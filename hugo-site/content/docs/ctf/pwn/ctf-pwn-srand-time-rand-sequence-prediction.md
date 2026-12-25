@@ -32,7 +32,7 @@ kb_aliases:
 - rand()%100+1 预测
 - libc rand 复算
 - 猜数关卡绕过
-- HGAME2024 Elden Random Challenge
+- Elden Random Challenge
 ---
 
 ## 一句话结论

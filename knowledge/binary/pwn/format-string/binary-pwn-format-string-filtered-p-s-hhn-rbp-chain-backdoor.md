@@ -11,7 +11,7 @@ aliases:
 - '%hhn 改栈地址'
 - rbp 链改返回地址
 - 格式化字符串打后门
-- HGAME2024 ezfmt string
+- ezfmt string
 tags:
 - pwn
 - format-string

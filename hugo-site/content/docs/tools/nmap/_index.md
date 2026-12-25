@@ -31,7 +31,8 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
-| （暂无卡片） | | | |
+| [nmap OS 指纹识别原理：16 个探针、SEQ/OPS/WIN/T/ECN/U1/IE 属性与 MatchPoints 加权匹配](tools-nmap-os-detection-probes-fingerprint-matchpoints/) | verified | high | 2026-11-14 |
+| [改 nmap 源码/数据文件重编译绕过 ET 公开 IDS 规则：tcpip.cc 窗口常量、osscan2.cc 的 CCCC 填充改随机、service-probes 关键词、NSE UA 与 sqlspider/heartbleed 载荷逐项去特征](tools-nmap-source-patch-bypass-emerging-threats-ids/) | verified | medium | 2026-12-15 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

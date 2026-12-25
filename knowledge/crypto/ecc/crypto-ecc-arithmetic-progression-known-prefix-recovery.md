@@ -100,7 +100,7 @@ print(flag)
 
 ## 变体与关联
 
-- 变体：前缀未知但格式可猜（`flag{`、`ctf{`、`DASCTF{`）；可用前 1–2 字节先试，或枚举常见前缀。
+- 变体：前缀未知但格式可猜（`flag{`、`ctf{`）；可用前 1–2 字节先试，或枚举常见前缀。
 - 变体：`n_i` 为等比/多项式序列时，`d·Q_i` 也保持同样线性关系，可推广为“点列线性关系 + 已知前缀”。
 - 变体：只给 x 坐标时，需处理 ±y 的符号歧义；用多组点的一致性筛选。
 - 关联：[[crypto-ecc-unknown-curve-point-halving-recover-flag]]、[[crypto-ecc-unknown-curve-projective-cubic-fit-weierstrass-dlp]]（未知曲线参数恢复）。

@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V194
   verified_at: '2026-11-06T22:51:05+08:00'
-  notes: 已对照原文与图16-32核对：10111 端口伪装官网（渊恒科技）、/api/init JSON 的 aesKey/aesIV 为 Base64 整数数组、data Base64→hex→AES-256-CBC→systemInfo（Code.exe 路径）、PNG tEXt Comment 同密钥解密、pwd taskId c0c6125e、drives C 盘 2018-09-14 23:09:26、fllllag.txt fileData 解出 RCTF flag 均一致；未对 pcap 复跑。
+  notes: 已对照原文与图16-32核对：10111 端口伪装官网（渊恒科技）、/api/init JSON 的 aesKey/aesIV 为 Base64 整数数组、data Base64→hex→AES-256-CBC→systemInfo（Code.exe 路径）、PNG tEXt Comment 同密钥解密、pwd taskId c0c6125e、drives C 盘 2018-09-14 23:09:26、fllllag.txt fileData 解出 flag 均一致；未对 pcap 复跑。
 url: /docs/ctf/forensics/ctf-forensics-http-c2-aes-init-png-text-command-channel/
 draft: false
 kb_aliases:

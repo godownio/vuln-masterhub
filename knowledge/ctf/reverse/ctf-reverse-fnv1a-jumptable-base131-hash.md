@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:08:49+08:00'
-  notes: 已对照原文核对：strlen==0x20、前 9 字符 FNV-1a（0x811c9dc5/0x1000193）、%1009、跳表 0x44e080、4 个 64 位常量、h*131+c 反解与 flag texsaw{VVhYd_U_M4k3_mE_s0_4n6ry} 均一致。未验证点：无二进制附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：strlen==0x20、前 9 字符 FNV-1a（0x811c9dc5/0x1000193）、%1009、跳表 0x44e080、4 个 64 位常量、h*131+c 反解与 flag flag{VVhYd_U_M4k3_mE_s0_4n6ry} 均一致。未验证点：无二进制附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -40,11 +40,11 @@ stripped ELF 用输入前 9 字符的 FNV-1a 32 位哈希对 1009 取模，从�
 
 - **入口限制**：`main` 检查参数存在且 `strlen == 0x20`（32 字符）。
 - **跳表分发**：取前 9 字符调用 `0x401216`（FNV-1a 32：offset basis `0x811c9dc5`、prime `0x1000193`），结果 `% 1009`，从 `0x44e080` 的表里取函数指针并调用。
-- **假分支**：`.rodata` 里有 `texsaw{nope_not_here}`、大量 `[SUCCESS] Flag: %s`、`/bin/sh`；跳表分支会打印假 flag、把输入当成功回显、直接 exit，或把输入喂给 `/bin/sh -c`。只看输出会被误导。
+- **假分支**：`.rodata` 里有 `flag{nope_not_here}`、大量 `[SUCCESS] Flag: %s`、`/bin/sh`；跳表分支会打印假 flag、把输入当成功回显、直接 exit，或把输入喂给 `/bin/sh -c`。只看输出会被误导。
 - **真校验**：`0x42fe9c` 初始化 4 个 64 位变量为 0，循环 `h[i%4] = h[i%4]*131 + input[i]`，最后与：
   `c0=0x0112996d9ae479fd`、`c1=0x00efb70b2a601818`、`c2=0x011c799cc5063ac2`、`c3=0x01100d35eadc1177` 比较。
 - **反解**：32 字符按 `i%4` 分组，每组正好 8 个字符；`h = ((...(0*131+s0)*131+s1)...)*131+s7` 就是 8 位 131 进制数。因为 ASCII < 131，反复 `divmod(h,131)` 得到 8 个字符（逆序），再按组交错拼回原串。
-- **结果**：`texsaw{VVhYd_U_M4k3_mE_s0_4n6ry}`。
+- **结果**：`flag{VVhYd_U_M4k3_mE_s0_4n6ry}`。
 
 ## 触发条件
 
@@ -81,7 +81,7 @@ for x in consts:
     groups.append("".join(reversed(s)))
 
 flag = "".join(groups[j][i] for i in range(8) for j in range(4))
-print(flag)  # texsaw{VVhYd_U_M4k3_mE_s0_4n6ry}
+print(flag)  # flag{VVhYd_U_M4k3_mE_s0_4n6ry}
 ```
 
 ## 变体与关联

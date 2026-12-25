@@ -12,7 +12,6 @@ aliases:
 - SLUB 页回收
 - SLAB_ACCOUNT 隔离绕过
 - baby_kk
-- 羊城杯 challenge
 - fork cred spray
 tags:
 - pwn

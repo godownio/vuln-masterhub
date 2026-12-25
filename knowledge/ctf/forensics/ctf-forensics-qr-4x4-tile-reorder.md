@@ -25,7 +25,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:42+08:00'
-  notes: 已对照原文核对：4×4 打乱二维码、ORDER=[2,6,15,13,11,14,12,3,5,4,1,7,0,8,10,9]、按目标位置贴回、pyzbar 解码、flag VishwaCTF{t00_sm4rt_t0_us3_brut3_f0rc3} 均一致。未验证点：无二维码附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：4×4 打乱二维码、ORDER=[2,6,15,13,11,14,12,3,5,4,1,7,0,8,10,9]、按目标位置贴回、pyzbar 解码、flag flag{...} 均一致。未验证点：无二维码附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

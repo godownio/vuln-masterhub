@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V115
   verified_at: '2026-11-06T01:55:47+08:00'
-  notes: 已对照原文 §如烟大帝独断万古核对：EF B8 变体选择符 U+FE00..U+FE0F 映射 0..f、拼接 hex→bytes、正则取 NepCTF{...}、flag 均一致；未本机复跑。
+  notes: 已对照原文 §如烟大帝独断万古核对：EF B8 变体选择符 U+FE00..U+FE0F 映射 0..f、拼接 hex→bytes、正则取 flag{...}、flag 均一致；未本机复跑。
 url: /docs/ctf/misc/ctf-misc-unicode-variation-selector-hex-stego/
 draft: false
 kb_aliases:
@@ -80,7 +80,7 @@ raw = bytes.fromhex(hex_stream)
 print(re.search(rb"flag\{[^}]+\}", raw, re.I).group(0).decode())
 ```
 
-案例输出：`NepCTF{var1at10n_s3l3ct0rs_h4unt_th3_n0v3l-afk6324}`。
+案例输出：`flag{...}`。
 
 ## 变体与关联
 

@@ -24,11 +24,10 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V65
   verified_at: '2026-11-05T11:54:44+08:00'
-  notes: 已对照原文与8张图核对：jku 白名单用 split('@')[1] 取到 localhost 而 requests 按最后一个 @ 请求攻击者 JWKS；CSP 的 report-uri 拼接 JWT token claim 注入 script-src/connect-src；Bot 经 nginx error_page 302 Location 的 %0d%0a 注入 Set-Cookie 换为攻击者 JWT，二次加载 /list 后存储型 XSS 外带 /api/list 中 admin idea；图01显示挑战已解出，末段日志有 GET /.well-known/jwks.json 与 GET /?leak=HTB%7B...%7D。未验证点：PoC 未在本机执行；CTF 环境非通用产品，Nginx 行为随版本可能不同。frontmatter 无 sources/source_url（全库惯例）。
+  notes: 已对照原文与8张图核对：jku 白名单用 split('@')[1] 取到 localhost 而 requests 按最后一个 @ 请求攻击者 JWKS；CSP 的 report-uri 拼接 JWT token claim 注入 script-src/connect-src；Bot 经 nginx error_page 302 Location 的 %0d%0a 注入 Set-Cookie 换为攻击者 JWT，二次加载 /list 后存储型 XSS 外带 /api/list 中 admin idea；图01显示挑战已解出，末段日志有 GET /.well-known/jwks.json 与 GET /?leak=flag%7B...%7D。未验证点：PoC 未在本机执行；CTF 环境非通用产品，Nginx 行为随版本可能不同。frontmatter 无 sources/source_url（全库惯例）。
 url: /docs/ctf/web/ctf-web-bot-jku-csp-crlf-cookie-hijack-chain/
 draft: false
 kb_aliases:
-- BoneChewerCon 链
 - Bot Cookie 劫持链
 - CSP 注入 + CRLF Set-Cookie
 - jku 伪造 + XSS 外带
@@ -72,7 +71,7 @@ kb_aliases:
 <meta http-equiv="refresh" content="3;URL=/list/foo%0D%0ASet-Cookie%3A%20auth%3d<JWT>%3Bpath%3D%2Flist%0d%0a">
 ```
 
-说明：原文在 HTB BoneChewerCon 挑战中按上述顺序打通，攻击者服务器收到 `GET /.well-known/jwks.json` 与 `GET /?leak=HTB{...}` 两条日志；PoC 未在本会话执行，`<JWT>` 需替换为伪造 token。
+说明：原文在某题中按上述顺序打通，攻击者服务器收到 `GET /.well-known/jwks.json` 与 `GET /?leak=flag{...}` 两条日志；PoC 未在本会话执行，`<JWT>` 需替换为伪造 token。
 
 ## 变体与关联
 

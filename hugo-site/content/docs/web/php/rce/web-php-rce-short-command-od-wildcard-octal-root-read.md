@@ -27,7 +27,6 @@ verification:
 url: /docs/web/php/rce/web-php-rce-short-command-od-wildcard-octal-root-read/
 draft: false
 kb_aliases:
-- 武功山杯 真君擒龙
 - od 通配符
 - 短命令绕过
 - 八进制还原 flag

@@ -32,7 +32,7 @@ kb_aliases:
 - uEmu 取 base64 换表
 - 魔改 RC4 轮数 0xFA
 - arm64 机器码模拟执行
-- 古剑山 India Pale Ale
+- India Pale Ale
 ---
 
 ## 一句话结论

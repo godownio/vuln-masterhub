@@ -28,9 +28,9 @@ status: verified
 created: '2026-11-07'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-V278
-  verified_at: '2026-11-08T01:06:49+08:00'
-  notes: '已对照原文与 img/01-05 核对：Shiro 1.2.4 尾部斜杠 /user/index/ 绕过；/user/upload 仅拦 ../ 与 .jsp、其余后缀写 /templates/<name>；User.getGift 对 username trim/lower 后仅拦 http/file 前缀，再 new URL+反射 URLClassLoader.addURL(getSystemClassLoader)；payload jar:file:///templates/evil.jar!/ 以 jar 开头绕过；POJONode+TextAndMnemonicHashMap/HashMap 在 readObject 触发 toString/getter；第二次反序列化加载 Evil 类 static 块外带（img/02-05 外带日志与 DASCTF flag）。卡内链条、PoC 与原文一致。注意与 web-java-deserialization-pojo-getter-urlclassloader-uriprefix（14878 同赛题、url: 前缀绕过、远程 HTTP 加载）共享入口/getter/gadget/sink，但本卡多了任意 JAR 上传落 /templates 与 jar:file 本地 JAR 载体、无需出网，前置与 PoC 不同，按不同 bypass/carrier 变体保留并建议互链；若维护者按同一链合并，可保留 14878 的 url: 版并删除本卡。未复跑。dedup 候选 c3p0 组件内置 URLClassLoader 链非同链。'
+ verified_by: verifier-V278
+ verified_at: '2026-11-08T01:06:49+08:00'
+ notes: '已对照原文与 img/01-05 核对：Shiro 1.2.4 尾部斜杠 /user/index/ 绕过；/user/upload 仅拦 ../ 与 .jsp、其余后缀写 /templates/<name>；User.getGift 对 username trim/lower 后仅拦 http/file 前缀，再 new URL+反射 URLClassLoader.addURL(getSystemClassLoader)；payload jar:file:///templates/evil.jar!/ 以 jar 开头绕过；POJONode+TextAndMnemonicHashMap/HashMap 在 readObject 触发 toString/getter；第二次反序列化加载 Evil 类 static 块外带（img/02-05 外带日志与 flag）。卡内链条、PoC 与原文一致。注意与 web-java-deserialization-pojo-getter-urlclassloader-uriprefix（14878 同赛题、url: 前缀绕过、远程 HTTP 加载）共享入口/getter/gadget/sink，但本卡多了任意 JAR 上传落 /templates 与 jar:file 本地 JAR 载体、无需出网，前置与 PoC 不同，按不同 bypass/carrier 变体保留并建议互链；若维护者按同一链合并，可保留 14878 的 url: 版并删除本卡。未复跑。dedup 候选 c3p0 组件内置 URLClassLoader 链非同链。'
 ---
 
 ## 一句话结论

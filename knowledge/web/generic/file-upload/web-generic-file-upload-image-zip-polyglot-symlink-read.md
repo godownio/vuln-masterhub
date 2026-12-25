@@ -12,7 +12,6 @@ aliases:
 - zip --symlinks
 - 图片内容检测绕过
 - 解压软链接
-- HECTF 数据库管理系统
 tags:
 - web
 - file-upload

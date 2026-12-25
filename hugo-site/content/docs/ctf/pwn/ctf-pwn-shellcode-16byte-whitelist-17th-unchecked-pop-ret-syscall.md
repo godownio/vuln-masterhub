@@ -29,7 +29,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-shellcode-16byte-whitelist-17th-unchecked-pop-ret-syscall/
 draft: false
 kb_aliases:
-- 羊城杯2023 shellcode
+- shellcode
 - 0x4F-0x5F shellcode
 - P0P code
 - push/pop 单字节 shellcode
@@ -44,7 +44,7 @@ kb_aliases:
 
 ## 原理
 
-- **题面（羊城杯2023-shellcode）**：主函数先 `read(0, buf, 2)`，若输入等于 `"ye"` 就打印假 flag，否则进入 `no_choice(buf)`。`no_choice` 中有 16 字节数组 `s`，用 `for (buf = s; buf; ++buf) { read(0, buf, 1); if ((buf - s) >> 4 > 0) break; }` 逐字节读入——偏移 16 时 `(16 >> 4) = 1 > 0` 才 break，因此实际写入 17 字节，比数组多 1 字节。随后 `while (*v4 >= 79 && *v4 <= 95) { ++v2; ++v4; }` 扫描，要求 `(v4 - s) >> 4 != 0`，即前 16 个字节必须全部落在十进制 79–95（`0x4F–0x5F`，字符 `O P Q R S T U V W X Y Z [ \ ] ^ _`）；第 17 字节只在扫描到它时才会被检查，而“前 16 字节合法”已让 `>>4` 校验通过，所以第 17 字节实际上不受约束。最后 `seccomp()` 后 `s[0]()` 直接执行栈上输入（NX disabled）。
+- **题面**：主函数先 `read(0, buf, 2)`，若输入等于 `"ye"` 就打印假 flag，否则进入 `no_choice(buf)`。`no_choice` 中有 16 字节数组 `s`，用 `for (buf = s; buf; ++buf) { read(0, buf, 1); if ((buf - s) >> 4 > 0) break; }` 逐字节读入——偏移 16 时 `(16 >> 4) = 1 > 0` 才 break，因此实际写入 17 字节，比数组多 1 字节。随后 `while (*v4 >= 79 && *v4 <= 95) { ++v2; ++v4; }` 扫描，要求 `(v4 - s) >> 4 != 0`，即前 16 个字节必须全部落在十进制 79–95（`0x4F–0x5F`，字符 `O P Q R S T U V W X Y Z [ \ ] ^ _`）；第 17 字节只在扫描到它时才会被检查，而“前 16 字节合法”已让 `>>4` 校验通过，所以第 17 字节实际上不受约束。最后 `seccomp` 后 `s[0]` 直接执行栈上输入（NX disabled）。
 - **白名单恰好是 push/pop 指令集**：0x50–0x5F 是 x86-64 的单字节 `push/pop` 寄存器指令（0x50 push rax、0x51 push rcx、0x52 push rdx、0x53 push rbx、0x54 push rsp、0x55 push rbp、0x56 push rsi、0x57 push rdi；0x58–0x5F 为对应 pop）。16 字节白名单 = 16 条单字节指令，可完全用栈搬运/交换寄存器，不需要任何立即数——所需常数直接从调用现场栈上已有值里取。
 - **第 17 字节留给 ret**：`ret` 的机器码 0xC3 不在白名单内，但正好放在漏检的第 17 字节，于是 17 字节程序 = 16 条 push/pop + 一条 ret。
 - **预置 syscall 的双重利用**：主函数最先读的 2 字节不是 `"ye"` 时进入 `no_choice`，把 `\x0f\x05`（`syscall`）发给它，这段字节留在调用者栈上的缓冲区里。它同时是：

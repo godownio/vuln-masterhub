@@ -61,7 +61,7 @@ kb_aliases:
 3. 第二次输入：`cyclic(0x20) + p32(pivot_addr) + p32(pivot_gadget)`，覆盖保存的 `$fp` 与 `$ra`；函数返回后迁移 gadget 把 `$sp` 切到 pivot 缓冲区。
 4. 在新栈上先调用 `foothold_function`（或任意库函数）触发 GOT 解析。
 5. 用读 GOT gadget 取 `foothold_function@got` 的实际地址；按 `ret2win - foothold_function_offset` 计算 delta，用 add gadget 得到 `ret2win` 地址并调用。
-6. `ret2win` 打开 `flag.txt` 并输出 flag（原文 `ROPE{a_placeholder_32byte_flag!}`）。
+6. `ret2win` 打开 `flag.txt` 并输出 flag（原文 `flag{a_placeholder_32byte_flag!}`）。
 
 ## PoC
 

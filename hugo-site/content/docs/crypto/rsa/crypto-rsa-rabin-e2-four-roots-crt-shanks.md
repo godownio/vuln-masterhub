@@ -22,7 +22,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V599
   verified_at: '2026-11-12T17:14:03+08:00'
-  notes: 已对照原文与唯一图（CRT 定义）核对：e=2、p≡q≡3(mod4) 时 pow(c,(p+1)//4,p) 求根、一般素数 Tonelli-Shanks、CRT 四组合、按明文筛选，均与原文一致（原文标题 Rabbit 为 Rabin 笔误，卡已用正确名称）。用原文两组数据实测复算：①p=13934102561950901579/q=14450452739004884887，p·q=n 成立、p,q 均为素数且≡3 mod4，四根中得 flag{r4b1n#4c58}；②p=275127860351348928173285174381581152299/q=319576316814478949870590164193048041239，Tonelli_Shanks 求根后 CRT 四根中得 PCTF{sp3ci4l_rsa}。卡内 PoC 与原文代码等价。dedup rec=new 成立：与 crypto-rsa-rabin-random-square-root-oracle（预言机攻击分解 N）场景相反，与 AMM（开 e 次根）等仅共享数学工具，非同链。跳过项核对：Schmidt-Samoa、Pollard p-1、Williams p+1 均有已验证专卡，skip 正确。原文无组件版本。
+  notes: 已对照原文与唯一图（CRT 定义）核对：e=2、p≡q≡3(mod4) 时 pow(c,(p+1)//4,p) 求根、一般素数 Tonelli-Shanks、CRT 四组合、按明文筛选，均与原文一致（原文标题 Rabbit 为 Rabin 笔误，卡已用正确名称）。用原文两组数据实测复算：①p=13934102561950901579/q=14450452739004884887，p·q=n 成立、p,q 均为素数且≡3 mod4，四根中得 flag{r4b1n#4c58}；②p=275127860351348928173285174381581152299/q=319576316814478949870590164193048041239，Tonelli_Shanks 求根后 CRT 四根中得 flag{...}。卡内 PoC 与原文代码等价。dedup rec=new 成立：与 crypto-rsa-rabin-random-square-root-oracle（预言机攻击分解 N）场景相反，与 AMM（开 e 次根）等仅共享数学工具，非同链。跳过项核对：Schmidt-Samoa、Pollard p-1、Williams p+1 均有已验证专卡，skip 正确。原文无组件版本。
 url: /docs/crypto/rsa/crypto-rsa-rabin-e2-four-roots-crt-shanks/
 draft: false
 kb_aliases:

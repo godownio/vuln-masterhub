@@ -27,11 +27,11 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-05'
+updated: '2026-11-13'
 verification:
-  verified_by: verifier-V13
-  verified_at: '2026-11-05T01:40:28+08:00'
-  notes: 已对照原文与 60 张本地图核对：getRequestURI 原始路径、startsWith/endsWith/contains/equals 各类绕过、context-path=/app 时 /swagger/../app 的 getContextPath 归一化、removeSemicolonContent、尾部 / 匹配、5.3 后缀匹配默认关闭与 StrictHttpFirewall 均一致；图 04/41/48/49/50/56/57 的 200 与图 03/40/16/51 的 401/404 对照吻合。原文 5 张 xzfile 外链图无法读取（对应 URL 编码 controller 与 StrictHttpFirewall 文字已覆盖）。Spring Boot 2.7.0/Spring Web 5.3.20 为靶场环境而非受影响区间，已清空 versions。
+  verified_by: verifier-V703-fix
+  verified_at: '2026-11-13T20:42:14+08:00'
+  notes: 依 12107 复验建议补一条版本边界：alwaysUseFullPath 在 Spring Boot <2.3.0 默认 false（getServletPath 已归一化 ../）、>=2.3.0 默认 true，按另一原文实测记录并注明需按实际版本确认；其余内容未动。
 ---
 
 ## 一句话结论
@@ -51,6 +51,7 @@ verification:
 - `initLookupPath` 还会调用 `UrlPathHelper#removeSemicolonContent`：把 `;` 到下一个 `/` 之间的内容删除；若 `;` 后没有 `/`，则删除到字符串末尾。因此 `;.js`、`;swagger`、`;666` 等路径参数会被路由忽略，但会保留在原始 URI 中供鉴权代码判断。
 - Controller 匹配阶段会对路径段做 URL 解码，并把末尾 `/` 当作可选结尾；因此被编码的段（`%61` 等）和尾部 `/` 仍能匹配到原 Controller。
 - 在 Spring Web 5.3 之前，`useSuffixPatternMatch` 默认开启（5.3 起默认关闭，Boot 下默认关闭），`/users.*` 会匹配 `/users`；攻击者可用 `.swagger` 等后缀满足 `endsWith` 类放行规则。
+- 纯 `../` 变体的可用性还受 `UrlPathHelper.alwaysUseFullPath` 影响：按另一原文的实测记录，Spring Boot 2.3.0 之前该值默认 false（处理器映射取 `getServletPath()`，`..` 已被容器归一化，`../` 差异不易利用），2.3.0 起默认 true（映射使用应用内原始 fullPath，`../` 差异可利用）；判断目标行为时需按实际版本确认。
 - 根因是“鉴权判断使用的路径表示”和“路由匹配使用的路径表示”不一致；Payload 只是让两者产生差异的手段。
 
 ## 触发条件

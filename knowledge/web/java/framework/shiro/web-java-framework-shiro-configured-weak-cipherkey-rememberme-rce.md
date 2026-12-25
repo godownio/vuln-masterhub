@@ -24,12 +24,12 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-08'
-updated: '2026-11-13'
+updated: '2026-11-20'
 affected_versions: Apache Shiro 1.4.0（原文实测版本；本场景不依赖 CVE-2016-4437 的版本区间）
 verification:
   verified_by: verifier-V653-fix
   verified_at: '2026-11-13T05:46:15+08:00'
-  notes: 依 12505 复验结论统一修正反序列化入口表述：DefaultSerializer 用 ClassResolvingObjectInputStream（ClassLoader.loadClass）而非原生 ObjectInputStream；其余内容未动。
+  notes: 依 12505 复验结论统一修正反序列化入口表述：DefaultSerializer 用 ClassResolvingObjectInputStream（ClassLoader.loadClass）而非原生 ObjectInputStream；其余内容未动。2026-11-20 依另一篇 Shiro 实战文章（0x03 节）补充密钥探测判据：部分环境对任何 rememberMe 恒返回 deleteMe，deleteMe 关键字判断失效；改用「空 SimplePrincipalCollection 序列化 + CBC/GCM 候选 key 加密 + 响应头长度与基线差分」筛选 key，可能有误报、需回显复核。卡内原理/利用步骤/变体/检测已同步。
 ---
 
 ## 一句话结论
@@ -42,7 +42,7 @@ Shiro 1.2.5 起 `rememberMe` 的 AES 密钥默认改为运行期随机生成（�
 - Shiro 1.2.x 的 `AbstractRememberMeManager` 里 `DEFAULT_CIPHER_KEY_BYTES` 是硬编码常量（CVE-2016-4437 的根因）。1.2.5 之后改为运行期随机生成，所以默认配置确实安全 —— 这正是"版本判断"成立的部分（本例 1.4.0 已在该改动之后）。
 - 失效点在于**配置覆盖**：项目为了多节点会话一致，会把 `securityManager.rememberMeManager.cipherKey` 写成固定值；而 Spring/Shiro 的 `setCipherKey(byte[])` 要求 16/24/32 字节，运维常用"业务名 + copyOf 补齐"的写法，于是密钥 = 可猜字符串。
 - 一旦 key 可猜，攻击链与 1.2.x 完全相同：本地用该 key 加密 CommonsBeanutils/CommonsCollections gadget（或 JNDI 链），放到 `rememberMe` Cookie 里发一个请求即可。
-- 判定的可观测信号：响应中出现 `Set-Cookie: rememberMe=deleteMe`（密钥不匹配时的清除动作）；反之若构造的 Cookie 没被 `deleteMe` 掉，说明 key 猜对了。
+- 判定的可观测信号：响应中出现 `Set-Cookie: rememberMe=deleteMe`（密钥不匹配时的清除动作）；反之若构造的 Cookie 没被 `deleteMe` 掉，说明 key 猜对了。但该信号并非总可靠：部分环境对任何 `rememberMe` 都返回 `deleteMe`，此时关键字判据失效，改用空 `SimplePrincipalCollection` + 响应头长度差分探测（见利用步骤第 2 步）。
 
 ## 触发条件
 
@@ -53,10 +53,11 @@ Shiro 1.2.5 起 `rememberMe` 的 AES 密钥默认改为运行期随机生成（�
 ## 利用步骤
 
 1. 确认 Shiro：请求带 `rememberMe=xxx`，观察响应是否出现 `rememberMe=deleteMe`。
-2. 找密钥：从源码包/配置文件/泄露的 `application.yml` 里搜 `cipherKey`、`setCipherKey`、`rememberMe`；若是"业务字符串 + copyOf"，按同样的补齐规则算出 16 字节。
-3. 把密钥按项目代码的方式转成 Base64（`Base64.getEncoder().encodeToString(Arrays.copyOf(keyBytes, 16))`）。
-4. 用 ShiroAttack2 或自写脚本：选 gadget 链 → 生成 payload → 用该 key AES-CBC 加密 → 拼 `base64(IV+ct)` 放入 `rememberMe`。
-5. 发送请求验证回显；无回显时换 DNS/JRMP 外带确认。
+2. 若环境对任何 rememberMe 恒返回 deleteMe（判据失效），改用差分探测：先发 `rememberMe=123` 记录响应头字符串长度基线，再把空 `SimplePrincipalCollection` 序列化后按目标 cipher 类型（CBC/GCM）用候选 key 逐个加密发送；响应头长度与基线不同且状态码非 400 即命中（可能误报，命中后要用实际 gadget 回显复核）。
+3. 找密钥：从源码包/配置文件/泄露的 `application.yml` 里搜 `cipherKey`、`setCipherKey`、`rememberMe`；若是"业务字符串 + copyOf"，按同样的补齐规则算出 16 字节。
+4. 把密钥按项目代码的方式转成 Base64（`Base64.getEncoder().encodeToString(Arrays.copyOf(keyBytes, 16))`）。
+5. 用 ShiroAttack2 或自写脚本：选 gadget 链 → 生成 payload → 用该 key AES-CBC 加密 → 拼 `base64(IV+ct)` 放入 `rememberMe`。
+6. 发送请求验证回显；无回显时换 DNS/JRMP 外带确认。
 
 ## PoC
 
@@ -85,10 +86,11 @@ Cookie: rememberMe=base64(IV + ct)
 
 - 密钥来源变体：默认常量（CVE-2016-4437 区间）、配置写死、从 heapdump/Actuator 里 dump 出来的运行期 key、多环境共用同一 key。
 - 利用变体：CommonsBeanutils1/CommonsCollectionsK1 直接命令执行；TemplatesImpl 打 JDK 高版本；JNDI 打不出网环境；无回显走 URLDNS/JRMP。
+- 密钥探测变体：空 `SimplePrincipalCollection` 反序列化成功时服务端不返回 `deleteMe`，配合响应头长度差分可批量筛 key；该方式不依赖外带，适合不出网环境，也可替代 URLDNS 存在性探测。
 - 与 Shiro-550（≤1.2.4 默认硬编码 key）的区别：本场景的版本不在 CVE 区间内，靠的是"自配置弱密钥"，检测点从"版本 < 1.2.5"变成"配置里存在固定 cipherKey"。
 - 关联：Shiro 路径鉴权绕过（`/xxx/..;/`、静态后缀）常与 rememberMe 组合，前者进后台、后者拿 shell。
 
 ## 检测与防御
 
-- 检测：审计时全局搜 `cipherKey`/`setCipherKey`/`rememberMeManager`，确认密钥是否为硬编码或可推导常量；运行时检查响应中是否出现 `rememberMe=deleteMe`（异常的密钥不匹配尝试）。
+- 检测：审计时全局搜 `cipherKey`/`setCipherKey`/`rememberMeManager`，确认密钥是否为硬编码或可推导常量；运行时检查响应中是否出现 `rememberMe=deleteMe`（异常的密钥不匹配尝试；部分环境恒返回 deleteMe，需结合响应头长度/内容差分判断）。
 - 防御：`cipherKey` 用 CSPRNG 生成的 16/24/32 字节并纳入密钥管理（KMS/Vault），禁止业务字符串派生；多节点共享密钥也要走密钥分发而非写死在配置；升级 Shiro 并移除所有自定义 `cipherKey` 配置项；classpath 清理不必要的 gadget 依赖。

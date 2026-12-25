@@ -30,7 +30,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W5
   verified_at: '2026-11-08T14:27:47+08:00'
-  notes: 已对照原文核对：每行一段 hex 逐行 unhexlify + scapy wrpcap 成 pcapng、Wireshark 追踪 TCP 流、载荷 FF D8 FF E0 ... JFIF 开头导出为 jpg 均与原文脚本与截图(08.png)一致；PoC 已去掉原文本机绝对路径，改为相对文件名，路径合法。未验证点：未重建流量包；flag 仅写 irisctf{...} 占位未抄原文值。
+  notes: 已对照原文核对：每行一段 hex 逐行 unhexlify + scapy wrpcap 成 pcapng、Wireshark 追踪 TCP 流、载荷 FF D8 FF E0 ... JFIF 开头导出为 jpg 均与原文脚本与截图(08.png)一致；PoC 已去掉原文本机绝对路径，改为相对文件名，路径合法。未验证点：未重建流量包；flag 仅写 flag{...} 占位未抄原文值。
 ---
 
 ## 一句话结论
@@ -87,7 +87,7 @@ Follow TCP Stream -> 载荷开头: FF D8 FF E0 ... JFIF ......... C ...
 显示模式切 Raw 并保存 -> 得到可用图片浏览器打开的 .jpg
 ```
 
-图片自带文本：`irisctf{...}`。PoC 未在本机执行。
+图片自带文本：`flag{...}`。PoC 未在本机执行。
 
 ## 变体与关联
 

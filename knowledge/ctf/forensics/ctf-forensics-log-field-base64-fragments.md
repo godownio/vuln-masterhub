@@ -25,7 +25,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:39+08:00'
-  notes: 已对照原文核对：server.log 中 packet anomaly detected id=... 与 backup failed code=... 异常字段、分片 Zmxh/Z3tP/YmZ1/c2Nh/dGVk/VHJ1dGh9 按序拼接为 ZmxhZ3tPYmZ1c2NhdGVkVHJ1dGh9、Base64 解码得 flag{ObfuscatedTruth}、提交 VishwaCTF{ObfuscatedTruth} 均一致。未验证点：无日志附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：server.log 中 packet anomaly detected id=... 与 backup failed code=... 异常字段、分片 Zmxh/Z3tP/YmZ1/c2Nh/dGVk/VHJ1dGh9 按序拼接为 ZmxhZ3tPYmZ1c2NhdGVkVHJ1dGh9、Base64 解码得 flag{ObfuscatedTruth}、提交 flag{...} 均一致。未验证点：无日志附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

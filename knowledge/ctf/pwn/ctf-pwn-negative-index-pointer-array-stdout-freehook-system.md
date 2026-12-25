@@ -7,7 +7,6 @@ path: ctf/pwn
 technique: negative-index-pointer-array-stdout-freehook
 aliases:
 - user
-- 上海市大学生网络安全大赛
 - 负下标指针数组
 - edit 缺下界
 - stdout 泄 libc

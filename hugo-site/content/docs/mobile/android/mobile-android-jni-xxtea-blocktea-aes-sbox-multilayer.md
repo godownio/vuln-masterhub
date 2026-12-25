@@ -65,7 +65,7 @@ Java 层调用两个 native 函数：`firstEncrypt` 是 Block-TEA 变体，`seco
 3. 按 Block-TEA 变体实现 `xxtea_decrypt_words`（注意 `sum += DELTA` 方向与 `rounds = 6 + 52/n`）。
 4. 按 `secondEncrypt` 的 8 轮结构实现 `second_decrypt`：撤白化、倒序轮、逆扩散、`inv_sbox32`。
 5. 对 target 先 `second_decrypt` 得到 H，再把 H 的 32 个 hex 字符转 4 个 32-bit 字，XXTEA 解密得到 `inner`。
-6. 拼成 `ISCC{inner}`，用 Java 校验或直接提交。
+6. 拼成 `flag{inner}`，用 Java 校验或直接提交。
 
 ## PoC
 
@@ -82,7 +82,7 @@ target = "57898bb607933b0d49ac35b2998d59c3"
 H = second_decrypt(target)                 # 逆 8 轮 AES-Sbox 算法，返回 32 hex
 words = [int(H[i:i + 8], 16) for i in range(0, 32, 8)]
 inner = u32s_to_bytes_le(xxtea_decrypt_words(words, KEY)).decode()
-print("ISCC{" + inner + "}")
+print("flag{" + inner + "}")
 ```
 
 `second_decrypt` 的核心步骤：`k = sbox32(rol32(seed,24)) ^ 0xF1BBCDC8`；`v0 ^= k`、`v1 ^= rol32(k,25)`、`v2 ^= rol32(k,18)`、`v3 ^= rol32(k,11)`；随后 8 轮倒序执行 `diffusion_layer_inverse` 与 `inv_sbox32`。完整逆函数按原文 exp 截图实现，未在本机复跑原 APK。

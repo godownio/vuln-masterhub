@@ -27,7 +27,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V131
   verified_at: '2026-11-06T05:51:03+08:00'
-  notes: 已对照原文与11张图片核对：0x31 RoutineControl 请求 04 31 01 i j、以 037f3131（7F 31 31）为非命中判定、命中 0x1337 后用 cansend 7E0#0431011337000000 与 0431031337000000 启动/取结果、补流控 3000000000000000 取回 bh{c0controll1ng_th3_r0ut1nes} 的流程与原文一致；原文为 VSEC Harborbay 仿真环境。未在实车/本机复跑。
+  notes: 已对照原文与11张图片核对：0x31 RoutineControl 请求 04 31 01 i j、以 037f3131（7F 31 31）为非命中判定、命中 0x1337 后用 cansend 7E0#0431011337000000 与 0431031337000000 启动/取结果、补流控 3000000000000000 取回 flag{c0controll1ng_th3_r0ut1nes} 的流程与原文一致；原文为 VSEC Harborbay 仿真环境。未在实车/本机复跑。
 ---
 
 ## 一句话结论
@@ -82,7 +82,7 @@ bus.shutdown()
 cansend vcan0 7E0#0431011337000000
 cansend vcan0 7E0#0431031337000000
 cansend vcan0 7E0#3000000000000000
-# 观察返回：本例得到 bh{c0ntroll1ng_th3_r0ut1nes}
+# 观察返回：本例得到 flag{c0ntroll1ng_th3_r0ut1nes}
 ```
 
 > 在繁忙总线上应把响应过滤到诊断响应 ID（如 0x7E8），并匹配 `7F 31` / `71 31`，避免 `bus.recv()` 收到无关帧导致误判。

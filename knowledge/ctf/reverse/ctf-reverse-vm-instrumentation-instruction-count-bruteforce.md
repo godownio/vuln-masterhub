@@ -158,7 +158,7 @@ for i in range(FLAG_LEN):
 ## 变体与关联
 
 - **符号执行/约束求解**：若计数不单调或校验不是逐字节，可在分发器/比较分支上做符号执行，把输入建模为 BitVec 求满足条件的解；见 [[ctf-reverse-self-modifying-vm-bytecode-z3-symbolic-execution]]、[[ctf-reverse-custom-stack-vm-bytecode-constraint-recovery]]。
-- **Ponce/IDA 插件**：在调试器里把输入内存标记为 symbolic，在比较分支用 SMT 求解，属于同一类“动态符号执行”变体；文章 HSCCTF 示例即用 Ponce 的 Symbolize memory + SMT Solver。
+- **Ponce/IDA 插件**：在调试器里把输入内存标记为 symbolic，在比较分支用 SMT 求解，属于同一类“动态符号执行”变体；文章的示例即用 Ponce 的 Symbolize memory + SMT Solver。
 - **换 hook 点**：不 hook 分发循环而 hook 每次比较后的分支/putchar，可减少噪声；若 VM 使用多线程/异步，需绑定线程或 hook 线程入口。
 - **反插桩**：目标可能检测 Frida/Pin（端口、线程名、模块、时间差）；需先绕过反调试，或改用静态还原/Z3。
 - 边界：计数爆破依赖“错误即退出 + 正确前缀执行更长”；对整体哈希/常量时间校验无效。

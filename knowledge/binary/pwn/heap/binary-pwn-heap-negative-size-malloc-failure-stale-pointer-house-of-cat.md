@@ -7,7 +7,6 @@ path: binary/pwn/heap
 technique: negative-size-malloc-failure-stale-pointer-uaf-largebin-house-of-cat
 aliases:
 - easy_rw_revenge
-- CISCN 2026
 - 负数 size
 - malloc 失败 UAF
 - 悬垂指针

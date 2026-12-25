@@ -21,14 +21,13 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V126
   verified_at: '2026-11-06T04:11:13+08:00'
-  notes: 已对照原文 bctf-infra 段核对：copytree 非原子、目标目录先创建后 copystat 700、扫描 /tmp/*/app/flag.txt + loopback 1337 反复触发 chal3 的竞态利用一致；竞态窗口为概率性，未本机复现。
+  notes: 已对照原文该题核对：copytree 非原子、目标目录先创建后 copystat 700、扫描 /tmp/*/app/flag.txt + loopback 1337 反复触发 chal3 的竞态利用一致；竞态窗口为概率性，未本机复现。
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-shutil-copytree-permission-race/
 draft: false
 kb_aliases:
 - copytree 竞态
 - 目录权限 TOCTOU
 - 多租户 challenge 越权读 flag
-- bctf-infra
 ---
 
 ## 一句话结论
@@ -54,7 +53,7 @@ kb_aliases:
 1. 在 `chal1` 中拿到代码执行（如字符黑名单 pyjail）。
 2. 起一组线程不断连接 `127.0.0.1:1337` 并发送 `chal3`，制造大量 `copytree` 窗口。
 3. 起另一组线程遍历 `/tmp/*/app/flag.txt`，尝试打开并读取。
-4. 过滤占位/假 flag（如 `fake{...}`），保留真正的 `bctf{...}`。
+4. 过滤占位/假 flag（如 `fake{...}`），保留真正的 `flag{...}`。
 5. 命中后立即退出。
 
 ## PoC
@@ -66,7 +65,7 @@ def watcher():
             path = '/tmp/' + name + '/app/flag.txt'
             try:
                 data = open(path).read().strip()
-                if data.startswith('bctf{') and 'fake' not in data:
+                if data.startswith('flag{') and 'fake' not in data:
                     print(data, flush=True)
                     os._exit(0)
             except Exception:

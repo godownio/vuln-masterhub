@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:31+08:00'
-  notes: 已对照原文核对：ext4 镜像 KASHI_LEDGER、strings 命中 decoy_ledger_*、stage2_ledger.enc/txt、ritual_words.txt、ritual_index_notes.md、ward_scans、聊天记录、stage2 JSON（ghat-manjari-copper-owl、AES salt/key/iv）以及未覆盖块中的明文 flag kashiCTF{ledger_ashes_remember_every_ritual} 均一致；卡片对 decoy 的排除逻辑与原文一致。未验证点：无镜像附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：ext4 镜像 KASHI_LEDGER、strings 命中 decoy_ledger_*、stage2_ledger.enc/txt、ritual_words.txt、ritual_index_notes.md、ward_scans、聊天记录、stage2 JSON（ghat-manjari-copper-owl、AES salt/key/iv）以及未覆盖块中的明文 flag flag{...} 均一致；卡片对 decoy 的排除逻辑与原文一致。未验证点：无镜像附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/ctf/forensics/ctf-forensics-ext4-image-unallocated-strings-residual/
 draft: false
 kb_aliases:

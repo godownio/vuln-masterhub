@@ -31,7 +31,7 @@ verification:
 url: /docs/binary/pwn/stack/binary-pwn-stack-iot-httpd-custom-aes-negative-index-marker-overflow-orw/
 draft: false
 kb_aliases:
-- 羊城杯 hello_iot3
+- hello_iot3
 - YCB2025
 - httpd libmicrohttpd
 - 自定义 S 盒 AES

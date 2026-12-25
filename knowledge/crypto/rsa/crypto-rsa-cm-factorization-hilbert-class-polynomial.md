@@ -93,7 +93,7 @@ if 1 < r < N:
 原文完整脚本对 D=427、ctries=10、utries=10 在 c=1,u=1 即得到非平凡因子，最终解密出：
 
 ```text
-ISCTF{You_have_an_extraordinary_talent_in_cryptography!_But_do_you_understand_number_theory_well_enough?}
+flag{...}
 ```
 
 ## 变体与关联

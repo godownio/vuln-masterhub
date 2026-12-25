@@ -28,12 +28,12 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V523
   verified_at: '2026-11-11T13:51:23+08:00'
-  notes: 已对照原文（第 5 题 共享素数+爆破）并独立复算：gcd(n1,n2) 为 1024 位素数且整除 n1、n2，各自商亦为素数；遍历 e<100000 得 e=52361 使 pow(294,e,n1)==c294；phi=(gcd-1)(n1/gcd-1)，解 c1 得 b'BJD{p_is_common_divisor}'，回加密验证一致。修正：一句话结论的 e 范围由“0..100000”改为“e < 100000”（range(100000) 实为 0..99999，复算 e=52361 在范围内）。dedup 候选（hidden e、dp 泄露、shared-prime batch gcd、unknown-e 等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。
+  notes: 已对照原文（第 5 题 共享素数+爆破）并独立复算：gcd(n1,n2) 为 1024 位素数且整除 n1、n2，各自商亦为素数；遍历 e<100000 得 e=52361 使 pow(294,e,n1)==c294；phi=(gcd-1)(n1/gcd-1)，解 c1 得 b'flag{p_is_common_divisor}'，回加密验证一致。修正：一句话结论的 e 范围由“0..100000”改为“e < 100000”（range(100000) 实为 0..99999，复算 e=52361 在范围内）。dedup 候选（hidden e、dp 泄露、shared-prime batch gcd、unknown-e 等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。
 ---
 
 ## 一句话结论
 
-题目给出两组 `(c, n)`、断言 `e < 100000`，并额外给出 `pow(294, e, n)` 时：先用 `gcd(n1, n2)` 求得共享素因子分解两个模数，再以“已知明文 294 的密文”为 oracle 遍历 `e < 100000` 匹配 `pow(294, e, n1) == c294`，得到 e 后标准解密即可（原文 BJD{p_is_common_divisor}）。
+题目给出两组 `(c, n)`、断言 `e < 100000`，并额外给出 `pow(294, e, n)` 时：先用 `gcd(n1, n2)` 求得共享素因子分解两个模数，再以“已知明文 294 的密文”为 oracle 遍历 `e < 100000` 匹配 `pow(294, e, n1) == c294`，得到 e 后标准解密即可（原文 flag{p_is_common_divisor}）。
 
 ## 原理
 
@@ -78,7 +78,7 @@ phi = (p - 1) * (q1 - 1)
 e = next(i for i in range(100000) if pow(294, i, n1) == c294)
 d = gmpy2.invert(e, phi)
 m = pow(c1, d, n1)
-print(libnum.n2s(int(m)))   # b'BJD{p_is_common_divisor}'
+print(libnum.n2s(int(m)))   # b'flag{p_is_common_divisor}'
 ```
 
 ## 变体与关联

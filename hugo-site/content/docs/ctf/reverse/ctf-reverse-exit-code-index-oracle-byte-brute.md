@@ -58,7 +58,7 @@ kb_aliases:
 1. 在 IDA 里定位校验循环：找到比较指令（如 `cmp [l+i], [v8+i]` 或 `cmp sil, [rbx+rax]`）与失败分支（`puts("Flag verification failed.")` + `exit(1)`）。
 2. 先恢复到可分析状态：若目标代码段被逐字节 XOR 加密（原文两个区间用 0x43/0x44 异或加密），先用 IDC/IDAPython `PatchByte` 把区间还原，再反编译出校验逻辑。
 3. patch 失败分支：把 `exit(1)` 的参数改成当前下标 `i`（寄存器或栈变量），腾出的字节用 `nop` 填充；保存 patched 可执行文件。
-4. 写爆破脚本：构造占位输入（如 `WuCup{` + 若干 `a` + `}`），对位置 i 枚举字符集，每次 `Popen` 运行 patched 程序、`communicate(input=候选)`，比较 `returncode`；返回码超过当前记录即采纳该字符并固定。
+4. 写爆破脚本：构造占位输入（如 `flag{` + 若干 `a` + `}`），对位置 i 枚举字符集，每次 `Popen` 运行 patched 程序、`communicate(input=候选)`，比较 `returncode`；返回码超过当前记录即采纳该字符并固定。
 5. 同时监听 stdout 的 `Congratulations`，命中即结束；全部位置完成即得 flag。
 6. 若返回码始终不变，检查：patch 是否真的改了 exit 参数、程序是否要求特定长度/前缀、字符集是否漏字符、加密是否跨字节。
 
@@ -69,7 +69,7 @@ import itertools, subprocess
 
 alp = ("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
        "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
-input_data = "WuCup{" + "a" * 20 + "}"
+input_data = "flag{" + "a" * 20 + "}"
 exe = "./love_patched"          # 已把 exit(1) patch 成 exit(i) 的副本
 best = 0
 ans = ""

@@ -21,7 +21,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V600
   verified_at: '2026-11-12T17:20:15+08:00'
-  notes: 已对照原文与截图核对：原文base32隐写小节给出等号数量→填充位映射(1→3/3→1/4→4/5→1/6→2)、提取脚本与示例flag hzuctf{base32_stegan0graphy_Y}，卡片结论/原理/PoC一致；与base64填充位卡(4字符组、低2/4bit)编码与取位规则不同，非同链，兄弟卡保留；未验证点：未用示例数据实跑脚本
+  notes: 已对照原文与截图核对：原文base32隐写小节给出等号数量→填充位映射(1→3/3→1/4→4/5→1/6→2)、提取脚本与示例flag flag{...}，卡片结论/原理/PoC一致；与base64填充位卡(4字符组、低2/4bit)编码与取位规则不同，非同链，兄弟卡保留；未验证点：未用示例数据实跑脚本
 url: /docs/ctf/misc/ctf-misc-base32-padding-bit-stego-recover/
 draft: false
 kb_aliases:
@@ -89,7 +89,7 @@ def extract(lines):
 # print(extract(open('encrypt.txt').read().splitlines()))
 ```
 
-- 原文示例：把 `hzuctf{base32_stegan0graphy_Y}` 按行写入普通文本的 Base32 编码低位，再用同样逻辑逐行提取还原。
+- 原文示例：把 `flag{...}` 按行写入普通文本的 Base32 编码低位，再用同样逻辑逐行提取还原。
 - 与 Base64 填充位隐写的区别：Base64 按 4 字符组、取低 2/4 bit；Base32 按 8 字符组，且 `=` 数量与可藏位数对应关系不同。
 
 ## 变体与关联

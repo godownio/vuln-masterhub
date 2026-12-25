@@ -43,7 +43,7 @@ verification:
 - **评分函数**：用英文 n-gram/常见片段（`_the_`、`_and_`、`_new_`、`_year_`、`happy`、`merry`、`christmas` 等）给解码文本打分；频繁二元组初始映射为 `_`、`e`、`t`、`a`、`o` 等。
 - **优化**：随机交换两个符号的映射，若分数提高则接受；否则以 `exp(delta/T)` 概率接受（模拟退火），`T` 逐步下降；保留历史最优映射，最后解目标密文。
 - **为什么可行**：替换密码保留字符频率/ngram 统计；数据量越大，爬山越容易收敛。5×6 只是把 26 个字母 + 下划线映射到 30 个坐标，未知表等价于 27 个符号的置换。
-- **本题**：解出 `happy_new_year_and_merry_christmas_to_all_participants_of_the_new_year_ctf_from_our_team_we_would_be_delighted_to_see_you_at_our_grand_finale_in_february`，按 `grodno{...}` 提交。
+- **本题**：解出 `happy_new_year_and_merry_christmas_to_all_participants_of_the_new_year_ctf_from_our_team_we_would_be_delighted_to_see_you_at_our_grand_finale_in_february`，按 `flag{...}` 提交。
 
 ## 触发条件
 
@@ -112,7 +112,7 @@ for _ in range(25000):
     T *= 0.9997
 
 plain = decode(target, best)
-print("grodno{" + plain + "}")
+print("flag{" + plain + "}")
 ```
 
 说明：PoC 按原文的频率初始化 + 爬山/退火流程重写；实际需按训练数据规模调整迭代/温度。未在本机对附件复跑。

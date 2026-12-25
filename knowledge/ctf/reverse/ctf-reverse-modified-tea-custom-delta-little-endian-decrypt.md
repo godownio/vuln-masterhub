@@ -7,7 +7,6 @@ path: ctf/reverse
 technique: modified-tea-custom-delta-little-endian-decrypt
 aliases:
 - cookie
-- 上海市大学生网络安全大赛
 - 魔改 TEA
 - 自定义 delta
 - TEA 解密

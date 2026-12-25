@@ -34,7 +34,6 @@ kb_aliases:
 - glibc 2.39 largebin
 - tcache_bins 放大
 - 大 chunk tcache poisoning
-- NCTF ezheap
 ---
 
 ## 一句话结论

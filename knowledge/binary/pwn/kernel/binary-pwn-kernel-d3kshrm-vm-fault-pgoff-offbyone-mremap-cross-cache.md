@@ -7,7 +7,6 @@ path: binary/pwn/kernel
 technique: kernel-vm-fault-pgoff-offbyone-mremap-pipe-buffer-page-overwrite
 aliases:
 - d3kshrm
-- D3CTF d3kshrm
 - vm_fault pgoff 越界
 - pgoff <= page_num off-by-one
 - 未注册 vm_mremap
@@ -34,7 +33,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-19
   verified_at: '2026-11-08T09:01:30+08:00'
-  notes: 已对照原文核对：22 张图确认 pages 0x88 / lock 0x90 / ref 0x94 / page_num 0x80、mmap 的 (end-start)>>12<=page_num、vm_fault 的 pgoff<=page_num 与 a1[10]=pages[a1[2]]、vm_ops 仅 vm_close/vm_fault（无 vm_mremap）均与卡片一致；img22 显示 Success to change poweroff 并打出 d3ctf flag，链路完整。未验证点：跨缓存风水成功率（原文自述约 10%）未复跑
+  notes: 已对照原文核对：22 张图确认 pages 0x88 / lock 0x90 / ref 0x94 / page_num 0x80、mmap 的 (end-start)>>12<=page_num、vm_fault 的 pgoff<=page_num 与 a1[10]=pages[a1[2]]、vm_ops 仅 vm_close/vm_fault（无 vm_mremap）均与卡片一致；img22 显示 Success to change poweroff 并打出 flag，链路完整。未验证点：跨缓存风水成功率（原文自述约 10%）未复跑
 ---
 
 ## 一句话结论

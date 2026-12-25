@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-linux-memory-rc4-encrypted-file-source-key-recovery/
 draft: false
 kb_aliases:
-- 强网杯 找到PNG了吗
+- 找到PNG了吗
 - have_your_fun.jocker
 - linux_enumerate_files
 - linux_find_file 导出为空
@@ -122,5 +122,5 @@ fwrite(buff, 1, 20000, file);
 
 ## 备注
 
-- 原文为 2023 强网杯 Misc 题"找到PNG了吗"的解题记录，Profile 为 `LinuxUbuntu20_5-4-0-100x64`，导出地址 `0xffff9ce28fe300e8`，CyberChef 输出 `It's_So_Hard_To_Find_A_Picture` 均来自截图。
+- 原文为 2023 Misc 题"找到PNG了吗"的解题记录，Profile 为 `LinuxUbuntu20_5-4-0-100x64`，导出地址 `0xffff9ce28fe300e8`，CyberChef 输出 `It's_So_Hard_To_Find_A_Picture` 均来自截图。
 - 原文中 `linux_find_file` 导出为空的具体原因未深究；本卡按"搜内存源码"路径记录，未在本机复现。

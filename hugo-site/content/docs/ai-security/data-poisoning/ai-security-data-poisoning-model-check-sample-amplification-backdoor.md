@@ -21,7 +21,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V624
   verified_at: '2026-11-12T22:27:02+08:00'
-  notes: 已对照12649原文与2张图核对：原文强网杯EZNN流程（先验证POW→提交基线模型过example测试30次≥25命中→程序输出10个backdoor样本矩阵及predict label→提交新模型→后门集+正常testset双测试→flag）、state_dict裸float32提交、1->1 3x3卷积x2+121->121->10全连接、backdoor数据*2000复制放大、3 epoch Adadelta训练、图01 99%基线精度、图02 backdoor矩阵(-0.42421背景)均与卡片一致。验证员修正两处：结论'单次提交即可通过双阶段校验'改为明确'基线模型先过首轮、后门模型一次提交同时过后门集+正常集'；原理'后门样本相对6万正常样本仍很少'改为'复制后约2万仍少于6万正常样本、正常样本占多数'（原文10×2000）。卡片原子、为校验方给定后门样本的离线训练+state_dict提交场景；dedup除自身外最高为sample-amplification-upload-api(0.9097，平台API清空/上传/触发训练)与backdoor-validation-gate-gtsrb-resnet50(0.8626，自造触发器.pth上传)，入口/提交协议/校验设计不同，非同链，三卡并列保留；dup-scan不涉及。无受影响版本不设versions。
+  notes: 已对照12649原文与2张图核对：原文EZNN流程（先验证POW→提交基线模型过example测试30次≥25命中→程序输出10个backdoor样本矩阵及predict label→提交新模型→后门集+正常testset双测试→flag）、state_dict裸float32提交、1->1 3x3卷积x2+121->121->10全连接、backdoor数据*2000复制放大、3 epoch Adadelta训练、图01 99%基线精度、图02 backdoor矩阵(-0.42421背景)均与卡片一致。验证员修正两处：结论'单次提交即可通过双阶段校验'改为明确'基线模型先过首轮、后门模型一次提交同时过后门集+正常集'；原理'后门样本相对6万正常样本仍很少'改为'复制后约2万仍少于6万正常样本、正常样本占多数'（原文10×2000）。卡片原子、为校验方给定后门样本的离线训练+state_dict提交场景；dedup除自身外最高为sample-amplification-upload-api(0.9097，平台API清空/上传/触发训练)与backdoor-validation-gate-gtsrb-resnet50(0.8626，自造触发器.pth上传)，入口/提交协议/校验设计不同，非同链，三卡并列保留；dup-scan不涉及。无受影响版本不设versions。
 url: /docs/ai-security/data-poisoning/ai-security-data-poisoning-model-check-sample-amplification-backdoor/
 draft: false
 kb_aliases:

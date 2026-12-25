@@ -14,9 +14,13 @@ tags:
 - edr
 severity: high
 confidence: high
-status: draft
+status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-22'
+verification:
+  verified_by: verifier-V1546
+  verified_at: '2026-12-22T17:17:26+08:00'
+  notes: 已对照原文全文与25张图核对：SetProcessMitigationPolicy(ProcessDynamicCodePolicy) 开启 ACG（图02/03 显示 Dynamic code prohibited）、DLL 注入后线程退出/进程退出（图05）、CS stager 请求完即退出（图06 事件日志 beacon stager）、msfvenom windows/x64/shell_reverse_tcp 经 OpenProcess+VirtualAllocEx(RWX)+WriteProcessMemory+CreateRemoteThread 注入成功、nc 684 收到 shell 且 whoami 为 erichas\administrator（图08）、未开 ACG 时 DLL 注入成功（图12）、第三方 VDI 客户端 DLL 在 ACG 进程仍被加载（图17-21）、CIG/MicrosoftSignedOnly 阻止未签名 DLL 加载报 0xc0000428（图23）、注入微软签名 DLL 可执行但网络请求失败（图25）、父进程 cmd 未退出导致 shell 存活（图10/11）均一致；CS 分阶段差异已标注为推断；dedup 仅自匹配，top 候选为经典远程线程/APC/DLL 注入卡（related），本卡核心为 ACG 缓解策略绕过，非同链；未设 affected_versions；未执行 PoC。
 url: /docs/code-analysis/reverse/windows/windows-acg-bypass-remote-code-injection-virtualallocex/
 draft: false
 kb_aliases:
@@ -33,7 +37,7 @@ kb_aliases:
 
 - ACG 是进程级缓解策略：内核内存管理器强制该进程的代码页不可变、不允许创建新的未签名可执行页——进程内部调用 `VirtualAlloc` 分配 RWX、`VirtualProtect` 改写已映射代码页、以及 `LoadLibrary` 加载并执行 DLL 内新代码，都会被拦截（DLL 注入测试中线程立即退出、进程关闭，CS stager 请求完即被杀，无法上线）。
 - 但 ACG 只约束**目标进程自身**的动态代码行为，不限制外部进程持有句柄后的远程操作：注入器在自身进程内准备好 shellcode（机器码不需目标进程生成任何动态代码），`VirtualAllocEx` 经目标进程句柄在目标地址空间分配 RWX 内存、`WriteProcessMemory` 写入、`CreateRemoteThread` 以远程线程执行——整条链上目标进程没有"创建/修改代码页"的自主动作，ACG 不生效。
-- CS/MSF 分阶段 stager 的差异验证了机制：CS payload 需要在目标内请求并处理 stage（涉及动态代码操作），在 ACG 进程中失败；而 msfvenom 单阶段 `windows/x64/shell_reverse_tcp` 纯机器码直执行，成功拿到 shell。
+- CS 与 MSF 单阶段 shellcode 的差异：原文观察到 CS payload 请求完即退出（事件日志显示为 beacon stager，原文推测与 CS 有关），而 msfvenom 单阶段 `windows/x64/shell_reverse_tcp` 纯机器码直执行成功拿到 shell；推测差异在于分阶段 payload 需在目标内获取/处理 stage（涉及动态代码操作，属推断），事先生成的完整 shellcode 不需要目标进程生成动态代码。
 
 # 触发条件
 

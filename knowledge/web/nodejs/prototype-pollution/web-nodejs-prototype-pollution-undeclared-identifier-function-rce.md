@@ -10,7 +10,6 @@ aliases:
 - Function(query)(query) RCE
 - Object.prototype.query
 - 标识符解析触发原型污染
-- ctfshow web339
 tags:
 - nodejs
 - prototype-pollution

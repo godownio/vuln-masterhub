@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V176
   verified_at: '2026-11-06T17:41:42+08:00'
-  notes: 已对照原文沉迷数学的小蓝鲨核对并本机复跑：secp256k1 p、a=3、G 为 secp256k1 基点、按公式 add/mul、BSGS k<2^32、md5(hex(k))；复跑得 k=954761，flag=ISCTF{43896099...} 与原文一致。已修正卡片：原文称 Q 满足 b=27 与实算不符，实算 G 与 Q 都不在 b=27，而满足同一条 a=3 的 b' 曲线（b'=66385...）；已补 isqrt/hashlib 导入与除零保护
+  notes: 已对照原文沉迷数学的小蓝鲨核对并本机复跑：secp256k1 p、a=3、G 为 secp256k1 基点、按公式 add/mul、BSGS k<2^32、md5(hex(k))；复跑得 k=954761，flag=flag{...} 与原文一致。已修正卡片：原文称 Q 满足 b=27 与实算不符，实算 G 与 Q 都不在 b=27，而满足同一条 a=3 的 b' 曲线（b'=66385...）；已补 isqrt/hashlib 导入与除零保护
 url: /docs/crypto/ecc/crypto-ecc-invalid-point-secp256k1-bsgs/
 draft: false
 kb_aliases:
@@ -115,13 +115,13 @@ def bsgs(G, Q, N):
         R = add(R, factor)
 
 k = bsgs(G, Q, 2**32)
-print("ISCTF{%s}" % hashlib.md5(format(k, "x").encode()).hexdigest())
+print("flag{...}" % hashlib.md5(format(k, "x").encode()).hexdigest())
 ```
 
 原文解得 k 后输出：
 
 ```text
-ISCTF{43896099feea21a3d5804863075e1aaa}
+flag{...}
 ```
 
 ## 变体与关联

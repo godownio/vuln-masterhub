@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/reverse
 technique: go-rc4-short-key-png-header-bruteforce
 aliases:
-- 2024 羊城杯 pic
+- 2024 pic
 - pic.exe
 - Go RC4 密钥爆破
 - PNG 文件头已知明文

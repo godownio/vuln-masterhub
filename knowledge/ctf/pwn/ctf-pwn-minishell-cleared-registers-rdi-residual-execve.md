@@ -89,7 +89,7 @@ p.interactive()
 - **栈不可用时的其它解法**：先用 `mov rsp, fs:[0x300]` 恢复栈再 `read` 二段加载完整 shellcode（作者本地通、远程不通）；若还有寄存器残留 libc 指针，可借 `xmm7` 等取回 libc 与现成 `syscall` gadget，见 [[binary-pwn-sandbox-escape-xmm7-residual-libc-24byte-shellcode]]。
 - **短 shellcode 族**：10 字节 `read` 覆盖自身 + `jmp` 回跳的分段加载（[[binary-pwn-sandbox-escape-tiny-shellcode-read-self-loop-staging]]）、纯 ASCII/可见字符 shellcode、自修改 shellcode 绕过 syscall 字节扫描（[[binary-pwn-sandbox-escape-self-modifying-shellcode-seccomp-orw]]）。
 - **若有 seccomp 禁 execve**：改用 ORW（openat/read/write）或 `execveat` 等，见 sandbox-escape 节点相关卡。
-- 本题与 2025 VNCTF 同类题思路相同（清空寄存器后借残留寄存器完成 execve），作者复用其极简 shellcode。
+- 本题与 2025 同类题思路相同（清空寄存器后借残留寄存器完成 execve），作者复用其极简 shellcode。
 
 ## 检测与防御
 

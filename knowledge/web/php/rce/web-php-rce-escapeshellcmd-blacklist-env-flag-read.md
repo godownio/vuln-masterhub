@@ -11,7 +11,6 @@ aliases:
 - 两段 md5 校验绕过
 - 0e 松散比较 + 数组严格比较
 - flag 在环境变量里
-- cnctf ezphp
 tags:
 - php
 - rce

@@ -23,7 +23,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-12
   verified_at: '2026-11-08T07:15:35+08:00'
-  notes: 已对照原文核对：原文实测 run 4411c07136a38c501609edae77d28f2a 回显 CTF{hmac_w0uld_h4ve_b33n_bett3r}，首 token ls 过白名单、分号后 cat /flag 被 shell=True 执行，链路真实打通；PoC 段占位仅出于保守。未验证点为未在本机复跑。
+  notes: 已对照原文核对：原文实测 run 4411c07136a38c501609edae77d28f2a 回显 flag{...}，首 token ls 过白名单、分号后 cat /flag 被 shell=True 执行，链路真实打通；PoC 段占位仅出于保守。未验证点为未在本机复跑。
 url: /docs/ctf/pwn/ctf-pwn-encrypted-command-whitelist-bypass-shell-injection/
 draft: false
 kb_aliases:
@@ -73,7 +73,7 @@ enc = AES.new(key, AES.MODE_ECB).encrypt(text)
 print(enc.hex())
 # nc 连接后：
 # run <上面输出的 hex>
-# Output: ... CTF{...}
+# Output: ... flag{...}
 ```
 
 （最小化示意，key/flag 为占位，未执行任何 PoC；注入命令仅作结构示意。）

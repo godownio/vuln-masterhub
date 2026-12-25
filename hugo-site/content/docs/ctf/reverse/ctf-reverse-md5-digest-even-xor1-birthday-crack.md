@@ -1,6 +1,6 @@
 ---
 id: ctf-reverse-md5-digest-even-xor1-birthday-crack
-title: SUCTF 2018 hash 逆向：MD5 摘要偶数位异或 1 还原 + 弱口令 birthday 爆破
+title: hash 逆向：MD5 摘要偶数位异或 1 还原 + 弱口令 birthday 爆破
 type: scenario
 domain: ctf
 path: ctf/reverse
@@ -21,11 +21,11 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V635
   verified_at: '2026-11-13T01:09:09+08:00'
-  notes: 已对照原文与 25 张图核对（本题相关 img/01 算法示意图）。独立复算：对常量 bf772f6ed89838b9gb9f7abf3cc09413 偶数下标 XOR 1 得 cf673f7ee88828c9fb8f6acf2cb08403 = md5('birthday')；第二段 chr(ord(c)-2i-1) 得 _ro2k0，均与原文脚本输出一致。已修正原卡一处表述：MD5 输入为 SUCTF{ 之后 8 字符（源串第 6–13 字节），非'输入前 8 个字符'。PoC 未在题目二进制上复现（未取得样题）。dedup：与既有 per-char salted MD5、right-shift md5 等卡非同链；dup-scan 无 pair。
+  notes: 已对照原文与 25 张图核对（本题相关 img/01 算法示意图）。独立复算：对常量 bf772f6ed89838b9gb9f7abf3cc09413 偶数下标 XOR 1 得 cf673f7ee88828c9fb8f6acf2cb08403 = md5('birthday')；第二段 chr(ord(c)-2i-1) 得 _ro2k0，均与原文脚本输出一致。已修正原卡一处表述：MD5 输入为 flag{ 之后 8 字符（源串第 6–13 字节），非'输入前 8 个字符'。PoC 未在题目二进制上复现（未取得样题）。dedup：与既有 per-char salted MD5、right-shift md5 等卡非同链；dup-scan 无 pair。
 url: /docs/ctf/reverse/ctf-reverse-md5-digest-even-xor1-birthday-crack/
 draft: false
 kb_aliases:
-- SUCTF 2018 hash
+- hash
 - MD5 摘要 XOR 1 混淆
 - md5(birthday)
 - 摘要位级变换还原
@@ -34,7 +34,7 @@ kb_aliases:
 
 ## 一句话结论
 
-程序把 `SUCTF{` 之后 8 个字符（源串第 6–13 字节）的 MD5 摘要转成 hex，再对偶数下标字符异或 1，与常量 `bf772f6ed89838b9gb9f7abf3cc09413` 比较；对常量再做一次同样的偶数位异或 1（XOR 自反）就还原出真实摘要 `cf673f7ee88828c9fb8f6acf2cb08403`，爆破/查表得到弱口令 `birthday`；第二段把输入字符按 `+ (2i+1)` 变换后与 `` `ut9t; `` 比较，逐字符减回去得到 `_ro2k0`，最终 flag 为 `flag{birthday_ro2k0}`。
+程序把 `flag{` 之后 8 个字符（源串第 6–13 字节）的 MD5 摘要转成 hex，再对偶数下标字符异或 1，与常量 `bf772f6ed89838b9gb9f7abf3cc09413` 比较；对常量再做一次同样的偶数位异或 1（XOR 自反）就还原出真实摘要 `cf673f7ee88828c9fb8f6acf2cb08403`，爆破/查表得到弱口令 `birthday`；第二段把输入字符按 `+ (2i+1)` 变换后与 `` `ut9t; `` 比较，逐字符减回去得到 `_ro2k0`，最终 flag 为 `flag{birthday_ro2k0}`。
 
 ## 原理
 

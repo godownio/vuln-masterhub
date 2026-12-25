@@ -1,6 +1,6 @@
 ---
 id: ctf-misc-pyc-magic-dict-pseudo-zip-des-bruteforce
-title: WKCTF2024 不套是你的谎言：pyc 魔术头版本字典还原十六进制 + 伪加密 zip + DES/rockyou 爆破
+title: 不套是你的谎言：pyc 魔术头版本字典还原十六进制 + 伪加密 zip + DES/rockyou 爆破
 type: scenario
 domain: ctf
 path: ctf/misc
@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/misc/ctf-misc-pyc-magic-dict-pseudo-zip-des-bruteforce/
 draft: false
 kb_aliases:
-- WKCTF2024 不套是你的谎言
+- 不套是你的谎言
 - pyc 魔术头版本字典
 - 伪加密 zip
 - DES rockyou 爆破

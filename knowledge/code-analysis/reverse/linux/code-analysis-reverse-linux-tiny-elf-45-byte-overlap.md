@@ -102,7 +102,7 @@ wc -c a.out          # 45
 - 变体：把退出码/程序逻辑换成任意 7 字节级代码（如 `write` 输出、打开文件），但会增大体积；也可把代码继续塞进其他被忽略字段。
 - 变体：x86-64 版 ELF 头为 64 字节、字段更宽且校验更严，达到同等极致的重叠更困难，通常以 80-120B 为目标。
 - 关联：[[code-analysis-reverse-linux-elf-section-header-zeroing]]（同样利用“节头表对执行非必需”）、[[code-analysis-reverse-linux-elf-pt-note-to-load-injection]]（利用 phdr 改写做注入）、[[binary-pwn-sandbox-escape-tiny-shellcode-read-self-loop-staging]]（体积受限 payload 的另一方向：把 shellcode 压到 10 字节）。
-- 边界：这是 ELF 格式/装载器行为的尺寸优化技术，本身不是漏洞或攻击链；不同内核/架构对 `e_phentsize`、`p_align`、重叠字段的校验不同，跨内核版本需重测。原文提到 2024 BraekerCTF 二进制题采用了该文的考点。
+- 边界：这是 ELF 格式/装载器行为的尺寸优化技术，本身不是漏洞或攻击链；不同内核/架构对 `e_phentsize`、`p_align`、重叠字段的校验不同，跨内核版本需重测。原文提到 2024 年的一道二进制题采用了该文的考点。
 
 ## 检测与防御
 

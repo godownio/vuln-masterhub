@@ -24,7 +24,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:10+08:00'
-  notes: 已对照原文核对：JNI 方法列表、k3y_j4va_k3y!!!! 掩码异或用户名 zkp_master、Zkp_+M_as+t3er 密码、MOVZ/MOVK/ADRP 提取 CH1 seed/4 常量/target 与 CH3 64 位常量、Unicorn PT_LOAD+hook 调用、state 计数与三个位标记、generateFlag 输出 ISCC{610e...}，均与卡片一致。未验证点：PoC/Unicorn 脚本未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：JNI 方法列表、k3y_j4va_k3y!!!! 掩码异或用户名 zkp_master、Zkp_+M_as+t3er 密码、MOVZ/MOVK/ADRP 提取 CH1 seed/4 常量/target 与 CH3 64 位常量、Unicorn PT_LOAD+hook 调用、state 计数与三个位标记、generateFlag 输出 flag{610e...}，均与卡片一致。未验证点：PoC/Unicorn 脚本未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 url: /docs/mobile/android/mobile-android-jni-native-unicorn-emulation-constant-extraction/
 draft: false
 kb_aliases:

@@ -29,12 +29,12 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V531
   verified_at: '2026-11-11T17:09:16+08:00'
-  notes: 已对照原文与图03-06核对：第一例256bit p已知136位/未知120位比值0.46875，需144位已知(0.4375)故爆破8位；第二例HGAME 1024bit N、p已知259位、未知253位、253/512=0.494需降到225/512=0.439；本地复算leak=7245...116为259位且leak<<10等于文中常量0x1907927e...f7000(269位)，kbits=512-269=243，截图p_root=12899...903为237位，与X=2^243和epsilon=0.015流程一致；图06显示解出flag b'now_you_know_how_to_use_coppersmith'。修正PoC循环为原文range(800,1,-1)并更正步骤2候选表述。dedup候选(prime-bit-chunks/crt-multi-modulus/multiprime)均related/new非同链；dup-scan无pair。原文无版本。
+  notes: 已对照原文与图03-06核对：第一例256bit p已知136位/未知120位比值0.46875，需144位已知(0.4375)故爆破8位；第二例 1024bit N、p已知259位、未知253位、253/512=0.494需降到225/512=0.439；本地复算leak=7245...116为259位且leak<<10等于文中常量0x1907927e...f7000(269位)，kbits=512-269=243，截图p_root=12899...903为237位，与X=2^243和epsilon=0.015流程一致；图06显示解出flag b'now_you_know_how_to_use_coppersmith'。修正PoC循环为原文range(800,1,-1)并更正步骤2候选表述。dedup候选(prime-bit-chunks/crt-multi-modulus/multiprime)均related/new非同链；dup-scan无pair。原文无版本。
 ---
 
 ## 一句话结论
 
-已知 `p` 的高位但未知低位比例超过经验阈值（约 `p_unknown_bits / p_bits > 0.44`）时，默认参数 `small_roots` 会返回空；可先爆破已知高位紧邻的 8–10 位（把已知高位延长、未知低位缩短），再用 `small_roots(X=2^kbits, beta=0.4, epsilon=0.015)` 逐候选求根，原文用该法解出 512-bit p 只差 253 位未知的 HGAME 题。
+已知 `p` 的高位但未知低位比例超过经验阈值（约 `p_unknown_bits / p_bits > 0.44`）时，默认参数 `small_roots` 会返回空；可先爆破已知高位紧邻的 8–10 位（把已知高位延长、未知低位缩短），再用 `small_roots(X=2^kbits, beta=0.4, epsilon=0.015)` 逐候选求根，原文用该法解出 512-bit p 只差 253 位未知的题。
 
 ## 原理
 

@@ -45,7 +45,7 @@ Linux 键盘记录通常直接保存 `/dev/input/event*` 的原始 `struct input
 - **事件语义**：`type==1` 是 `EV_KEY`；`value==1` 表示按下，`value==0` 表示释放，`value==2` 表示自动重复。通常只取按下事件；Shift 的 code 为 42（左）/54（右），按下时置位、释放时清零，用于切换大小写/符号映射。
 - **keycode 映射**：Linux input keycode 是内核键码（不是 ASCII），需要一张映射表（如 code 2→'1'，16→'q'，30→'a'，57→空格，28→回车）。原文用 `NORMAL_KEYMAP` 与 `SHIFT_KEYMAP` 两张表，Shift 状态决定用哪张。
 - **为什么要过滤**：事件流里还有 `EV_SYN`（type 0，同步）、`EV_MSC`、`EV_LED` 等非按键事件；不过滤会把同步码/扫描码误当输入。只处理 `EV_KEY` + 按下，能得到干净的按键序列。
-- **还原结果**：原文从记录中还原出 `whoami`、`ifconfig`、`uname -a`、`ps -aux`、`cat /etc/issue`、`pwd`、`mysql -uroot -proot`、`show databases;`、`use NepCTF-20250725-114514;`、`show tables;` 等命令，最终 flag 为 `NepCTF{NepCTF-20250725-114514}`（数据库名部分）。
+- **还原结果**：原文从记录中还原出 `whoami`、`ifconfig`、`uname -a`、`ps -aux`、`cat /etc/issue`、`pwd`、`mysql -uroot -proot`、`show databases;`、`use challenge_db;`、`show tables;` 等命令，最终 flag 为 `flag{...}`（数据库名部分）。
 - **退格/控制键**：`[BKSP]`（code 14）需要按文本编辑语义删除上一个字符；`[CTRL]`（29）等修饰键需要维护状态；若记录里包含 `[CTRL]c`，说明用户按了 Ctrl-C。
 - **为什么成立**：input_event 是内核到用户态的原始事件，捕获后无法从记录本身判断“哪些是敏感输入”；只要完整记录按键，就能离线还原。
 
@@ -110,7 +110,7 @@ def decode(path):
 print(decode("NepBot_keylogger"))
 ```
 
-原文输出包含 `mysql -uroot -proot`、`use NepCTF-20250725-114514;` 等，flag 为 `NepCTF{NepCTF-20250725-114514}`；本卡未复跑原始记录。
+原文输出包含 `mysql -uroot -proot`、`use challenge_db;` 等，flag 为 `flag{...}`；本卡未复跑原始记录。
 
 ## 变体与关联
 

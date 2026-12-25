@@ -41,7 +41,7 @@ verification:
 - **长度 bug**：`turn_in()` 目标 `[2,6,-4,6,0,4,-3,1]`，但 `memcmp(state, target, 8)` 的第三个参数是字节数；`int` 4 字节，所以只比较 `state[0]` 和 `state[1]`。只要前两个 int 是 `2,6`，后面 6 个任意即可通过。
 - **漏洞流**：`4`（a0=3,a3=-2）→`2`（右旋）→`3`×2（a0=2,a4=1→0）→`7`（a1=6）→`0`，状态 `[2,6,0,0,0,0,0,0]`，turn in 成功。
 - **为什么 reward 是乱码**：`handle_flag(state)` 不是简单打印；它用 8×8 常量矩阵对 state 做重排，按行调用 `transform()`/`calc_val()`，最后与 `.rodata` 密文异或。不同的 state 产生不同明文；漏洞状态只满足前两个 int，后 6 个为 0，所以解出乱码。
-- **intended 状态**：用主函数里初始化的 `[2,6,-4,6,0,4,-3,1]` 跑 `handle_flag()`，得到几乎可读的 `xexsawg1x_ju5t_wor...5_m0r3_l...k3_%t_d@e5nt_w0rk}`；结合 `texsaw{...}` 格式和 leetspeak 句意恢复为 `texsaw{1t_ju5t_work5_m0r3_l1k3_!t_d0e5nt_w0rk}`。
+- **intended 状态**：用主函数里初始化的 `[2,6,-4,6,0,4,-3,1]` 跑 `handle_flag()`，得到几乎可读的 `xexsawg1x_ju5t_wor...5_m0r3_l...k3_%t_d@e5nt_w0rk}`；结合 `flag{...}` 格式和 leetspeak 句意恢复为 `flag{1t_ju5t_work5_m0r3_l1k3_!t_d0e5nt_w0rk}`。
 - **两个“坏掉”的点**：`memcmp` 长度错（可绕过），`handle_flag` 本身也有字符损坏（reward 不完美）。
 
 ## 触发条件
@@ -91,7 +91,7 @@ def handle_flag_like(state):
     return bytes(out)
 
 print(handle_flag_like((2, 6, -4, 6, 0, 4, -3, 1)).decode("latin1"))
-# xexsawg1x_ju5t_wor... -> texsaw{1t_ju5t_work5_m0r3_l1k3_!t_d0e5nt_w0rk}
+# xexsawg1x_ju5t_wor... -> flag{1t_ju5t_work5_m0r3_l1k3_!t_d0e5nt_w0rk}
 ```
 
 ## 变体与关联

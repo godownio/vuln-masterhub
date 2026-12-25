@@ -1,12 +1,12 @@
 ---
 id: ctf-pwn-httpd-base64-typed-command-arb-rw-got-system
-title: vnctf2022 classic_httpd：base64 类型化命令协议暴露任意读/写，泄 PIE/libc 后改 GOT 为 system 执行命令
+title: classic_httpd：base64 类型化命令协议暴露任意读/写，泄 PIE/libc 后改 GOT 为 system 执行命令
 type: scenario
 domain: ctf
 path: ctf/pwn
 technique: httpd-base64-typed-command-arbitrary-rw-got-hijack
 aliases:
-- vnctf2022 classic_httpd
+- classic_httpd
 - classic_httpd
 - 自定义 httpd 任意读写
 - 0xf1 任意写
@@ -38,7 +38,7 @@ verification:
 
 ## 一句话结论
 
-vnctf2022 `classic_httpd` 是一个自实现的小型 HTTP 服务：请求 `submit.cgi` 分支会把 query 里 base64 编码的数据解码成 `{type, addr1, addr2, addr3}` 命令数组，其中 `0x66` 泄 PIE、`0x88` 任意读、`0xf1` 任意写（仅限次数）；先用 `0x66` 拿到 codebase，用 `0x88` 读 GOT 拿 libc，再用 `0xf1` 把 `system` 写到 `codebase+0x6048` 的 GOT，最后用 `0x22` 分支让服务端对攻击者提供的 `curl` 命令调用被劫持函数，把 `/flag` 外带。
+`classic_httpd` 是一个自实现的小型 HTTP 服务：请求 `submit.cgi` 分支会把 query 里 base64 编码的数据解码成 `{type, addr1, addr2, addr3}` 命令数组，其中 `0x66` 泄 PIE、`0x88` 任意读、`0xf1` 任意写（仅限次数）；先用 `0x66` 拿到 codebase，用 `0x88` 读 GOT 拿 libc，再用 `0xf1` 把 `system` 写到 `codebase+0x6048` 的 GOT，最后用 `0x22` 分支让服务端对攻击者提供的 `curl` 命令调用被劫持函数，把 `/flag` 外带。
 
 ## 原理
 

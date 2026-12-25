@@ -26,9 +26,9 @@ status: verified
 created: '2026-11-07'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-T2-3W
-  verified_at: '2026-11-08T17:15:41+08:00'
-  notes: 已对照原文核对；本次核对未读取图片；Mypow 奇偶分支、e=next_prime(666) 为奇数故实际指数 e-1、gcd(e,phi)=e、GF(p)/GF(q) 分别开 e 次根后 CRT、按 DASCTF 头筛选，均与原文一致；原文 hint 二次方程 2x^2+7n-hint*x 的解法与参数照抄无误；未验证点：脚本未在本机执行
+ verified_by: verifier-T2-3W
+ verified_at: '2026-11-08T17:15:41+08:00'
+ notes: 已对照原文核对；本次核对未读取图片；Mypow 奇偶分支、e=next_prime(666) 为奇数故实际指数 e-1、gcd(e,phi)=e、GF(p)/GF(q) 分别开 e 次根后 CRT、按 头筛选，均与原文一致；原文 hint 二次方程 2x^2+7n-hint*x 的解法与参数照抄无误；未验证点：脚本未在本机执行
 ---
 
 ## 一句话结论
@@ -39,7 +39,7 @@ verification:
 
 - RSA 解密的必要条件是私钥指数存在，即 `e` 与 `φ(n)` 互素。包装函数悄悄把指数减 1 后，`e'` 为偶数，而 `φ(n) = (p-1)(q-1)` 也是偶数，`gcd(e', φ(n))` 至少为 2，`d = e'^{-1} mod φ` 不存在——不能走常规私钥解密。
 - 但加密映射本身仍是「求 `e'` 次幂模 n」。只要在 `GF(p)` 和 `GF(q)` 上分别求 `x^{e'} ≡ c` 的所有根（`f(x) = x^{e'} - c` 的多项式求根），再用 CRT 把 `p` 侧根与 `q` 侧根两两组合，就能得到 `n` 上全部 `e'` 次根；真实明文必在其中。
-- 根的数量等于 `gcd(e', p-1) · gcd(e', q-1)`，本例因 `e'` 是小的偶数，根数有限（每侧通常 2~若干个），两两 CRT 的枚举量很小，用 flag 固定前缀（`DASCTF`/`flag{`）即可唯一定位。
+- 根的数量等于 `gcd(e', p-1) · gcd(e', q-1)`，本例因 `e'` 是小的偶数，根数有限（每侧通常 2~若干个），两两 CRT 的枚举量很小，用 flag 固定前缀（`flag{`）即可唯一定位。
 - 之所以可复用：这是“实现层 bug 改变数学前提”的典型——审计到 `pow` 被包装、指数被条件改写时，应先重算 `gcd(e, φ)`，而不是直接套脚本；一旦不互素就转向“求根 + CRT 筛选”而不是求逆。
 - 前提是能分解 `n`：本例由 `hint` 与 `n` 的二次关系 `2x² + 7n - hint·x = 0` 直接解出 `p`。
 
@@ -89,7 +89,7 @@ for i in r1:
     for j in r2:
         m = CRT_list([int(i[0]), int(j[0])], [p, q])
         flag = long_to_bytes(int(m))
-        if b'DASCTF' in flag:
+        if b'flag{' in flag:
             print(flag); break
 ```
 

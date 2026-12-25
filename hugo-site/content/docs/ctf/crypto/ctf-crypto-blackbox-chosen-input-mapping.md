@@ -92,7 +92,7 @@ print(flag)
 输出：
 
 ```text
-ISCTF{1ac04b37-3652-42e7-95dd-1d3b18a1b5f0}
+flag{...}
 ```
 
 ## 变体与关联

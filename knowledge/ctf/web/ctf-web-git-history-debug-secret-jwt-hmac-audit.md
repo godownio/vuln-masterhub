@@ -85,7 +85,7 @@ payload = b64url(json.dumps({
 }, ensure_ascii=False, separators=(",", ":")).encode())
 
 signing_input = f"{header}.{payload}".encode()
-sig = b64url(hmac.new(b"ISCC_2026_JWT_DEBUG_KEY_#9527", signing_input, hashlib.sha256).digest())
+sig = b64url(hmac.new(b"DEMO_2026_JWT_DEBUG_KEY_#9527", signing_input, hashlib.sha256).digest())
 print(f"{header}.{payload}.{sig}")
 ```
 
@@ -97,7 +97,7 @@ import hashlib, hmac, time
 node_id = "core-storage-01"
 ts = str(int(time.time()))
 sign = hmac.new(
-    b"ISCC_SERVER_SECRET_REAL",
+    b"DEMO_SERVER_SECRET_REAL",
     f"{node_id}:{ts}".encode(),
     hashlib.sha256,
 ).hexdigest()

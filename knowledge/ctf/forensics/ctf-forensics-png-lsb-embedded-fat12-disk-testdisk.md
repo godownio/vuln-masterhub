@@ -10,7 +10,7 @@ aliases:
 - PNG 藏 FAT12
 - LSB 内嵌 DOS/MBR 引导扇区
 - testdisk 恢复软盘镜像文件
-- BSidesSF diskimage 类型题
+- FAT12 磁盘镜像题
 tags:
 - ctf
 - forensics
@@ -29,7 +29,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V570
   verified_at: '2026-11-12T09:27:10+08:00'
-  notes: 已对照 12973 原文与图 26-30 核对：zsteg -a 命中 b8,rgb,lsb,xy 为 DOS/MBR boot sector、FAT (12 bit)、2880 扇区 1.44MB；按该参数 zsteg -e 提取 disk，FTK/X-Ways 与 testdisk 均列出 25.1KB 的 _LAG.ICO，打开得 CTF{FAT12_FTW...}；命令与 FAT12 断言有截图实证，未复跑。
+  notes: 已对照 12973 原文与图 26-30 核对：zsteg -a 命中 b8,rgb,lsb,xy 为 DOS/MBR boot sector、FAT (12 bit)、2880 扇区 1.44MB；按该参数 zsteg -e 提取 disk，FTK/X-Ways 与 testdisk 均列出 25.1KB 的 _LAG.ICO，打开得 flag{...}；命令与 FAT12 断言有截图实证，未复跑。
 ---
 
 ## 一句话结论

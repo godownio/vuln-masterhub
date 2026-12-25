@@ -32,7 +32,7 @@ url: /docs/ctf/misc/ctf-misc-ooxml-multipart-slide-layout-media-comment-stego/
 draft: false
 kb_aliases:
 - 神秘文件
-- CISCN 2024 神秘文件
+- 神秘文件
 - PPTX 多部件隐写
 - slideLayout2.xml 藏数据
 - notesSlide5.xml

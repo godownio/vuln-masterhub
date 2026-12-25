@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V114
   verified_at: '2026-11-06T02:02:38+08:00'
-  notes: 已通读全文并核对图01-03：GD1.exe/GD1.console.exe/GD1.pck 的 Godot 发布结构、gdre_tools --recover 解包反编译 main.gdc、main.gd 中 12 字符分组（3×4位二进制→三个 0-15 nibble→百/十/个位加权→异或33→String.chr）、score==177906 触发、修改 main.gd 后 --compile --bytecode=4.5.0 与 --pck-patch 替换 res://main.gdc、图03 补丁包显示 sdpcs ec{d235abf6-f773-43ba-a110-13d87da3e600}（字体渲染有间隙）均一致。已用卡片 PoC 离线复算得到 sdpcsec{d235abf6-f773-43ba-a110-13d87da3e600}，与补丁包输出对应。未在本机运行补丁包；CTF 题无组件版本。
+  notes: 已通读全文并核对图01-03：GD1.exe/GD1.console.exe/GD1.pck 的 Godot 发布结构、gdre_tools --recover 解包反编译 main.gdc、main.gd 中 12 字符分组（3×4位二进制→三个 0-15 nibble→百/十/个位加权→异或33→String.chr）、score==177906 触发、修改 main.gd 后 --compile --bytecode=4.5.0 与 --pck-patch 替换 res://main.gdc、图03 补丁包显示 sdpcs ec{d235abf6-f773-43ba-a110-13d87da3e600}（字体渲染有间隙）均一致。已用卡片 PoC 离线复算得到 flag{d235abf6-f773-43ba-a110-13d87da3e600}，与补丁包输出对应。未在本机运行补丁包；CTF 题无组件版本。
 ---
 
 ## 一句话结论

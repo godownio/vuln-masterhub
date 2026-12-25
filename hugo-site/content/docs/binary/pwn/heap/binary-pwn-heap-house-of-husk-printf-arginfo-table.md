@@ -52,7 +52,7 @@ House of Husk 把 `__printf_function_table` 改为非空、把 `__printf_arginfo
 - 两个必要条件：`__printf_function_table` 非空（写任意非零值即可）；`__printf_arginfo_table` 指向攻击者可控内存（或指向自身/堆上的 fake table），并在 `[spec]` 位置放目标函数地址。
 - 调用是“一次性”的，参数由调用点寄存器/栈状态决定（rdi 常指向格式串片段，rsi/rdx 等为解析状态）；因此通常配合 one_gadget（满足约束）或选择 `__stack_chk_fail` 这类对参数不敏感的函数。
 - **例 1（静态链接 husk）**：利用可写 .bss 的大块输入修改 `__libc_argv[0]`，使其指向 flag 字符串地址；把 `__printf_function_table` 写为 1、`__printf_modifier_table` 写 0、`__printf_arginfo_table` 指向自身，并在 `[0x73]` 放 `__stack_chk_fail`。下一次 printf 触发 `__stack_chk_fail → __fortify_fail`，后者打印 `argv[0]`，从而把 flag 当程序名打印出来。
-- **例 2（DASCTF X HDCTF 2024，libc 2.31）**：UAF 泄露 libc/heap；largebin attack 把堆地址写进 `__printf_arginfo_table`；用一次任意字节写把 `__printf_function_table` 置非零；堆上 fake table 的 `[0x73]` 放 one_gadget；触发 `printf("%s", ...)` 后 `call rax` 拿 shell。gdb 中 `rcx` 为 largebin attack 写入的堆地址、`rdx=0x73`、`rax` 为目标函数，最后 `call rax`。
+- **例 2（libc 2.31）**：UAF 泄露 libc/heap；largebin attack 把堆地址写进 `__printf_arginfo_table`；用一次任意字节写把 `__printf_function_table` 置非零；堆上 fake table 的 `[0x73]` 放 one_gadget；触发 `printf("%s", ...)` 后 `call rax` 拿 shell。gdb 中 `rcx` 为 largebin attack 写入的堆地址、`rdx=0x73`、`rax` 为目标函数，最后 `call rax`。
 - 根因：printf 扩展表是 libc 数据段中的可写函数指针表，程序只要拿到任意写/堆 UAF，就能在“下一次格式化输出”时把控制流导向表中的地址；表不在二进制 GOT 内，Full RELRO 并不能保护它。
 
 ## 触发条件

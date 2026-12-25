@@ -82,13 +82,13 @@ john --wordlist=/usr/share/wordlists/rockyou.txt zip.hash
 unzip -P tudorvianu tryme.zip
 
 # 3) 二进制要求 leet 主题词
-echo "5c0r71504r4" | ./tryme | grep -o "Vianu_CTF{[^}]*}"
+echo "5c0r71504r4" | ./tryme | grep -o "flag{...}]*}"
 ```
 
 输出：
 
 ```text
-Vianu_CTF{1l_1ub1m_p3_5c0r71504r4}
+flag{...}
 ```
 
 原文正文称 steghide 口令为 `scortisoara` 的 ROT13 `fpbegvfbnen`，代码块示例写 `-p "cinnamon"`，两者存在不一致；zip 口令 `tudorvianu` 由 john 得到，二进制口令 `5c0r71504r4` 为 `scortisoara` 的 leet 形式。PoC 未在本机复跑。

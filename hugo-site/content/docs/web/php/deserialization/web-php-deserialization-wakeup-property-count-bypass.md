@@ -31,7 +31,6 @@ kb_aliases:
 - 属性数绕过
 - 序列化属性数量大于实际
 - CVE-2016-7124
-- 极客大挑战 2019 PHP
 - Name username password
 ---
 
@@ -64,7 +63,7 @@ kb_aliases:
 
 ## PoC
 
-题目类（极客大挑战 2019 PHP 简化）：
+题目类（简化）：
 
 ```php
 class Name {

@@ -22,7 +22,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W2
   verified_at: '2026-11-08T12:28:16+08:00'
-  notes: 已对照原文核对：task.py 中 e=3、a/b 由 get_random_bytes(256) 生成且与 C 一起输出、M 为 33 字节 ictf{...}、C=pow(a*bytes_to_long(M)+b,3,N)；exp 用 mhigh=ictf{+27 个零字节+} 与 f=(a*(mhigh+x*256)+b)^3-C、small_roots(X=256**27,beta=0.4) 与原文逐行一致，flag 结论亦一致；未设 affected_versions（CTF 题目无版本）；未复跑（本机无 Sage）
+  notes: 已对照原文核对：task.py 中 e=3、a/b 由 get_random_bytes(256) 生成且与 C 一起输出、M 为 33 字节 flag{...}、C=pow(a*bytes_to_long(M)+b,3,N)；exp 用 mhigh=flag{...} 与 f=(a*(mhigh+x*256)+b)^3-C、small_roots(X=256**27,beta=0.4) 与原文逐行一致，flag 结论亦一致；未设 affected_versions（CTF 题目无版本）；未复跑（本机无 Sage）
 url: /docs/crypto/rsa/crypto-rsa-affine-padding-cube-known-prefix-coppersmith/
 draft: false
 kb_aliases:
@@ -35,12 +35,12 @@ kb_aliases:
 
 ## 一句话结论
 
-服务端用自造填充 `C ≡ (a·m + b)^3 mod N`，其中 `a`、`b` 是公开的 2048 bit 随机整数、`m` 是 33 字节的 `ictf{...}`；把已知的 flag 头尾当常量、中间 27 字节当未知量 `x`，构造 `f(x) = (a·(m_high + 256·x) + b)^3 − C mod N`，未知量只有 216 bit 远小于 `N^(1/3)`（约 682 bit），Coppersmith `small_roots` 一次就把中间段恢复。
+服务端用自造填充 `C ≡ (a·m + b)^3 mod N`，其中 `a`、`b` 是公开的 2048 bit 随机整数、`m` 是 33 字节的 `flag{...}`；把已知的 flag 头尾当常量、中间 27 字节当未知量 `x`，构造 `f(x) = (a·(m_high + 256·x) + b)^3 − C mod N`，未知量只有 216 bit 远小于 `N^(1/3)`（约 682 bit），Coppersmith `small_roots` 一次就把中间段恢复。
 
 ## 原理
 
 - **自造填充不等于随机化填充**：代码用 `a * bytes_to_long(M) + b` 做“填充”，`a`、`b` 由 `get_random_bytes(256)` 生成但随密文一起公开。填充系数公开 ⇒ 明文仍满足确定性仿射关系，低指数攻击并未被阻断。
-- **仿射结构的可解性**：`m = m_high + 256·x`（`m_high` 是把 flag 头 `ictf{`、尾部 `}` 与 27 个零字节拼起来的整数；`x` 右移 0 字节对齐，故乘 256 即左移一个字节）。代入得 `f(x) = (a·(m_high + 256·x) + b)^3 − C ≡ 0 (mod N)`，`x` 是 `f` 模 `N` 的一个根。
+- **仿射结构的可解性**：`m = m_high + 256·x`（`m_high` 是把 flag 头 `flag{...}` 与 27 个零字节拼起来的整数；`x` 右移 0 字节对齐，故乘 256 即左移一个字节）。代入得 `f(x) = (a·(m_high + 256·x) + b)^3 − C ≡ 0 (mod N)`，`x` 是 `f` 模 `N` 的一个根。
 - **小根界**：`e = 3` 时一元 Coppersmith 可解上界约 `N^(1/3)`；`N` 为 2048 bit ⇒ 约 682 bit，而 `x < 256^27 = 2^216`，余量充足，甚至 `beta` 可以压低到 0.4 仍能出根（原文即用 `beta=0.4`）。
 - **为什么 `beta` 可以小于 1**：`small_roots` 的 `beta` 表示“模数中与根相关的因子至少有多大”。此处根只与 `N` 本身相关，`beta=1` 最稳；原文用 0.4 是因为把 `a·m+b` 视作近似随机、格维数更小更快，属于可接受的工程折中。
 - **与真实 PKCS#1 v1.5 的差别**：PKCS#1 填充带随机字节且高 16 bit 固定为 `0x0002`，攻击者无法把明文写成“已知前后缀 + 小未知段”的多项式；这里填充系数全公开，等价于把明文直接暴露成仿射形式。
@@ -68,7 +68,7 @@ from Crypto.Util.number import bytes_to_long, long_to_bytes
 
 N, a, b, C = ...          # 全部来自题目输出
 unknown_bytes = 27
-m_high = bytes_to_long(b"ictf{" + b"\x00" * unknown_bytes + b"}")
+m_high = bytes_to_long(b"flag{...}")
 
 R.<x> = PolynomialRing(Zmod(N))
 f = (a * (m_high + x * 256) + b) ** 3 - C

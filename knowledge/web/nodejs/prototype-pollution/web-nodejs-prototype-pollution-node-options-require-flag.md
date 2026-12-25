@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:26:50+08:00'
-  notes: 已对照原文与图02核对：merge 仅过滤 __proto__、constructor.prototype 污染 NODE_OPTIONS=-r /flag、/api/status 用 for...in 复制 process.env 到 customEnv 并 spawn('node',...) 、正则只拦长选项 --require 不拦 -r、SyntaxError 回显 /flag 内容（图02 显示 XMCTF{8840fbce-9e2f-4c7e-8648-83a1e5bfe065}，Node v18.20.8）均一致。未验证点：无靶机，PoC 未复跑；原文未标注受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图02核对：merge 仅过滤 __proto__、constructor.prototype 污染 NODE_OPTIONS=-r /flag、/api/status 用 for...in 复制 process.env 到 customEnv 并 spawn('node',...) 、正则只拦长选项 --require 不拦 -r、SyntaxError 回显 /flag 内容（图02 显示 flag{...}，Node v18.20.8）均一致。未验证点：无靶机，PoC 未复跑；原文未标注受影响版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -46,7 +46,7 @@ verification:
   ```
 - `/api/status` 构建 `customEnv` 时用 `for (let key in process.env)` 遍历环境变量；`process.env` 的原型是 `Object.prototype`，被污染的可枚举属性 `NODE_OPTIONS` 会出现在 `for...in` 中，并被 `customEnv[key] = process.env[key]` 复制。
 - `spawn('node', ['-e', ...], {env: customEnv})` 启动子进程时，Node 会读取 `NODE_OPTIONS`。`-r`（`--require` 的短选项）表示在主程序执行前预加载指定模块；`/flag` 被当作 JS 文件加载。
-- flag 内容通常不是合法 JavaScript（例如 `XMCTF{...}`），Node 解析时抛出 `SyntaxError: Unexpected token`，错误信息包含源码行/文件内容；`/api/status` 把子进程 stderr 拼进 `info` 返回，flag 因此泄露。
+- flag 内容通常不是合法 JavaScript（例如 `flag{...}`），Node 解析时抛出 `SyntaxError: Unexpected token`，错误信息包含源码行/文件内容；`/api/status` 把子进程 stderr 拼进 `info` 返回，flag 因此泄露。
 - 代码中的正则 `/(?:^|\s)--(require|import|loader|openssl|icu|inspect)\b/i` 只拦长选项 `--require` 等，不拦短选项 `-r`，这是绕过点；`NODE_OPTIONS` 本身也不在 forbidden 关键字列表中。
 - 根因是“原型链污染 + 把用户可控环境变量传给子进程 + Node 的 NODE_OPTIONS 预加载能力”三者叠加；单独的污染或单独的 spawn 都不足以泄露 flag。
 
@@ -89,7 +89,7 @@ Host: target
 ```json
 {
   "status": "checked",
-  "info": "/flag:1\nXMCTF{...}\n    ^\n\nSyntaxError: Unexpected token ...\n    at Module._compile ..."
+  "info": "/flag:1\flag{...}\n    ^\n\nSyntaxError: Unexpected token ...\n    at Module._compile ..."
 }
 ```
 

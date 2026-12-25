@@ -6,7 +6,6 @@ domain: web
 path: web/php/rce
 technique: short-command-od-wildcard-octal-dump
 aliases:
-- 武功山杯 真君擒龙
 - od 通配符
 - 短命令绕过
 - 八进制还原 flag

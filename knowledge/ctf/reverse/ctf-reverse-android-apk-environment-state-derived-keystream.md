@@ -41,12 +41,12 @@ verification:
 
 ## 原理
 
-- **第一层假 flag**：dex 明文 `ISCC{this_is_only_the_first_echo}` 和 `FirstEchoCodec.check()` 是筛选器；真正校验在 `EchoGate.verify()`。只做 `strings` 会停在假答案。
+- **第一层假 flag**：dex 明文 `flag{this_is_only_the_first_echo}` 和 `FirstEchoCodec.check()` 是筛选器；真正校验在 `EchoGate.verify()`。只做 `strings` 会停在假答案。
 - **环境 key material**：`sha256(classes.dex)` + `sha256(APK 签名证书)` + `TraceRecorder.snapshot()`（静态数组 `11 23 7a 42 51 66`）+ `resourceKey()`（32 个资源 ID `0x7f010000..0x7f01001f` 的小端字节）。
 - **VM**：`ECH0` chunk 是 EFVM 字节码；`runVm(ech0, vmInput, flagLength)` 输出 keystream；`plain = cipher XOR stream`；再与输入 body 比较。
 - **为什么环境绑定**：dex hash 随代码变化，签名 hash 随重签名变化，资源 ID 随 aapt/aapt2 分配变化；三者任一变化，VM 输入变，keystream 变，flag 对不上。
 - **资源 ID 布局**：Android 资源 ID 为 `0xPPTTEEEE`；本题从 `0x7f010000` 起连续 32 个，`PP=0x7f`、`TT=0x01`、`EEEE=0x0000..0x001f`。
-- **本题结果**：flag body 为 `f0lded_echo_is_a_state_not_a_string`，flag 为 `ISCC{f0lded_echo_is_a_state_not_a_string}`；`classes.dex` SHA-256 为 `c82404bedd319ef962e9c114dcec9566265c140d621319f795c14a0a12d2df77`。
+- **本题结果**：flag body 为 `f0lded_echo_is_a_state_not_a_string`，flag 为 `flag{f0lded_echo_is_a_state_not_a_string}`；`classes.dex` SHA-256 为 `c82404bedd319ef962e9c114dcec9566265c140d621319f795c14a0a12d2df77`。
 
 ## 触发条件
 

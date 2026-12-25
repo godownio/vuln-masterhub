@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V156
   verified_at: '2026-11-06T07:40:11+08:00'
-  notes: 已对照原文re3与图1-21核对：PyInstaller ELF→client.pyc+crypt_core.so、PyMethodDef(off_D5C0/sub_9820)定位encode_data、PKCS#7填充、24轮、T/T' rotate常量2/10/18/24与13/23、自定义S-box前16字节EC CA 0E F3...、FK字节71DC3F7358ADBA8E83F7332D3B1F86A4、CK 24项、自定义Base64字母表派生16字节key，均与原文/截图一致。PoC已按原文表与pcap密文本机复跑，解出readme/flag/config，flag=dart{f4b547fc-b3d0-44c3-bf21-8f3fb5ad3220}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
+  notes: 已对照原文re3与图1-21核对：PyInstaller ELF→client.pyc+crypt_core.so、PyMethodDef(off_D5C0/sub_9820)定位encode_data、PKCS#7填充、24轮、T/T' rotate常量2/10/18/24与13/23、自定义S-box前16字节EC CA 0E F3...、FK字节71DC3F7358ADBA8E83F7332D3B1F86A4、CK 24项、自定义Base64字母表派生16字节key，均与原文/截图一致。PoC已按原文表与pcap密文本机复跑，解出readme/flag/config，flag=flag{f4b547fc-b3d0-44c3-bf21-8f3fb5ad3220}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
 ---
 
 ## 一句话结论

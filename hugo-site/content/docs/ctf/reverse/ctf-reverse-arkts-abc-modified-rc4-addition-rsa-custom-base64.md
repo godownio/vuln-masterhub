@@ -24,12 +24,11 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-16
   verified_at: '2026-11-08T08:06:03+08:00'
-  notes: 已对照原文与25张图核对三层是否完整：KSA 图1 为『i=(i+objArr[i]+arg0.charCodeAt(i%len))%256 后交换 objArr[i3]/objArr[i]』，与卡内下标互换一致；PRGA 图6 为『(arg1.charCodeAt(i6)+objArr[(objArr[i4]+objArr[i5])%256])%256』即加法替代异或，卡内减法求逆正确；RSA 图7 为 modPow(arg0[i],7,75067) 逐字节，n=75067=271*277、e=7 与卡一致；换表图8 为 Array.from(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/)，编码时 indexOf 标准表、输出取自定义表，卡内 CUSTOM→STD 翻译解码成立；密钥伪装 图4 构造函数 OHCTF2025、图5 onPageShow 改为 OHCTF2026（卡内写『OHCTF2025 一类』，实际诱饵 OHCTF2025/真值 OHCTF2026）。未验证点：图3 的 enc 反编译片段只显式看到 rc4Encrypt → 逐元素 customBase64(stringToUint8Array(...))，rsaEncrypt 未在该片段直接出现，卡内『customBase64(rsa(rc4(plain)))』的层序依据原文『RSA 对 RC4 结果逐字节加密』的文字描述，未见逐步对照图。另：文章后半 HMCTF ezAPP_And_SERVER（XOR 字符串→JWT 伪造→RSA2048+MD5 造 X-Sign→getflag，图16/20/25 已打通）未抽卡，已标 needs_extraction，不新增。
+  notes: 已对照原文与25张图核对三层是否完整：KSA 图1 为『i=(i+objArr[i]+arg0.charCodeAt(i%len))%256 后交换 objArr[i3]/objArr[i]』，与卡内下标互换一致；PRGA 图6 为『(arg1.charCodeAt(i6)+objArr[(objArr[i4]+objArr[i5])%256])%256』即加法替代异或，卡内减法求逆正确；RSA 图7 为 modPow(arg0[i],7,75067) 逐字节，n=75067=271*277、e=7 与卡一致；换表图8 为 Array.from(abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/)，编码时 indexOf 标准表、输出取自定义表，卡内 CUSTOM→STD 翻译解码成立；密钥伪装 图4 构造函数 KEY2025、图5 onPageShow 改为 KEY2026（卡内写『KEY2025 一类』，实际诱饵 KEY2025/真值 KEY2026）。未验证点：图3 的 enc 反编译片段只显式看到 rc4Encrypt → 逐元素 customBase64(stringToUint8Array(...))，rsaEncrypt 未在该片段直接出现，卡内『customBase64(rsa(rc4(plain)))』的层序依据原文『RSA 对 RC4 结果逐字节加密』的文字描述，未见逐步对照图。另：文章后半另一道 ezAPP_And_SERVER 题（XOR 字符串→JWT 伪造→RSA2048+MD5 造 X-Sign→getflag，图16/20/25 已打通）未抽卡，已标 needs_extraction，不新增。
 url: /docs/ctf/reverse/ctf-reverse-arkts-abc-modified-rc4-addition-rsa-custom-base64/
 draft: false
 kb_aliases:
 - HarmonyOS ArkTS 加密逆向
-- OHCTF arkts 题解
 - 魔改 RC4 加法
 - 单字节 RSA n=75067
 - 自定义 Base64 字母表
@@ -42,7 +41,7 @@ HarmonyOS 应用把加密逻辑写成 `enc = customBase64(rsa(customRC4(plain, k
 ## 原理
 
 - **入口与结构**：HAP 解包后核心逻辑在 `ets/modules.abc`，用 ABC 反编译器（如基于 jadx 的 abcdecompiler）可直接读到 `Index` 类的方法表；`func_main_0` 里能看到 `rc4Encrypt`、`rsaEncrypt`、`customBase64`、`stringToUint8Array`、`enc` 等字段被挂到原型上，`enc` 的调用顺序就是加密顺序。
-- **密钥伪装**：构造函数里初始化了一个 `secretKey`（`OHCTF2025` 一类），但真正参与运算的是 `onPageShow` 里重新赋的值；只读构造函数会拿到错 key，必须跟踪属性写入点。
+- **密钥伪装**：构造函数里初始化了一个 `secretKey`（`KEY2025` 一类），但真正参与运算的是 `onPageShow` 里重新赋的值；只读构造函数会拿到错 key，必须跟踪属性写入点。
 - **KSA 被改**：标准 RC4 是 `i = (i + S[i3] + key[i3 % len]) % 256` 后交换 `S[i3]`/`S[i]`；这里写成 `i = (i + S[i] + key[i % len]) % 256`（把 `i3` 换成当前的 `i`，key 下标也从 `i3` 改成 `i`），交换仍是 `S[i3] ↔ S[i]`。两者生成的 S 盒完全不同，直接套标准 RC4 解不出来。
 - **PRGA 被改**：标准是 `out = in ^ S[(S[i]+S[j])%256]`；这里是 `out = (in + S[(S[i]+S[j])%256]) % 256`，即用模 256 加法替换异或。求逆就是逐字节做 `(c - k + 256) % 256`，而不是再异或一次。
 - **单字节 RSA**：`rsaEncrypt` 对每个字节做 `modPow(m, 7, 75067)`，`N=75067=271*277` 可在 factordb 直接分解，`e=7`，`d = e^{-1} mod φ(N)`；因为明文被限制在单字节，逐个字节解密即可，不需要处理分组填充。

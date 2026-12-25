@@ -22,7 +22,7 @@ updated: '2026-11-10'
 verification:
   verified_by: verifier-V483
   verified_at: '2026-11-10T20:58:49+08:00'
-  notes: 已对照原文核对并复跑卡片 PoC：邻接矩阵、9 结点 17 边、奇度点 0/4、约束串完全一致，DFS 得唯一解 085134620568327814 可拼 aliyunctf{...}；原文脚本 v 未初始化/vis 随机全 0 的坑已在卡中标注
+  notes: 已对照原文核对并复跑卡片 PoC：邻接矩阵、9 结点 17 边、奇度点 0/4、约束串完全一致，DFS 得唯一解 085134620568327814 可拼 flag{...}；原文脚本 v 未初始化/vis 随机全 0 的坑已在卡中标注
 url: /docs/ctf/reverse/ctf-reverse-euler-path-dfs-graph-constraints/
 draft: false
 kb_aliases:
@@ -30,7 +30,7 @@ kb_aliases:
 - 欧拉路 DFS
 - 邻接表转图论
 - 路径约束过滤
-- AliyunCTF 欧拉
+- 欧拉
 ---
 
 ## 一句话结论
@@ -56,7 +56,7 @@ kb_aliases:
 1. 静态分析或动态跟踪，提取 9×9 邻接矩阵与逐位比较条件。
 2. 计算各结点度数，确认奇数度结点为 0 和 4，确定起点 0、终点 4。
 3. 用 `vis[i][j]` 标记边是否走过，从起点 DFS，每步选择未访问的邻边并记录结点。
-4. 当路径长度等于边数+1 时，按程序约束逐条过滤；命中即输出 `aliyunctf{序列}`。
+4. 当路径长度等于边数+1 时，按程序约束逐条过滤；命中即输出 `flag{...}`。
 5. 若存在多解，补充更多约束或回到程序确认比较顺序/下标。
 
 ## PoC
@@ -79,7 +79,7 @@ def dfs(cur, path, vis):
         if (r[1] > r[2] and r[3] < r[4] and r[0] == r[8] and
             r[11] == r[15] and r[10] > r[5] and r[3] < r[13] and
             r[7] < r[4] and r[14] == 7 and r[17] == 4):
-            print("aliyunctf{" + "".join(map(str, r)) + "}")
+            print("flag{...}")
         return
     for nxt in range(9):
         if graph[cur][nxt] and not vis[cur][nxt]:

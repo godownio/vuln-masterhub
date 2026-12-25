@@ -24,7 +24,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W5
   verified_at: '2026-11-08T14:27:39+08:00'
-  notes: 已对照原文核对：len<=4 内建过滤后可用 abs/chr/hash/open/ord/repr 列表、白名单 <ph[(cobras.den)]+~、长度<=1115 且点号<=1、~([]<[]) 取 -1 / abs([]<[]) 取 0、brainfuckize 递归编码与 open(chr(..)+..).read() 单点号均与原文脚本一致。未验证点：未执行 payload；flag 值 irisctf{python_has_some_whacky_shit} 仅来自原文截图，本卡正文未引用该 flag，符合要求。
+  notes: 已对照原文核对：len<=4 内建过滤后可用 abs/chr/hash/open/ord/repr 列表、白名单 <ph[(cobras.den)]+~、长度<=1115 且点号<=1、~([]<[]) 取 -1 / abs([]<[]) 取 0、brainfuckize 递归编码与 open(chr(..)+..).read() 单点号均与原文脚本一致。未验证点：未执行 payload；flag 值 flag{...} 仅来自原文截图，本卡正文未引用该 flag，符合要求。
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-pyjail-short-builtins-chr-open-whitelist/
 draft: false
 kb_aliases:
@@ -123,7 +123,7 @@ open(chr(102)+chr(108)+chr(97)+chr(103)).read()
 远端返回：
 
 ```text
-irisctf{python_has_some_whacky_shit}
+flag{...}
 ```
 
 PoC 未在本机执行；flag 为原文靶场数据。

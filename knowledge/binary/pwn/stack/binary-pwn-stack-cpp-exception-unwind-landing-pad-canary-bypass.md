@@ -31,9 +31,9 @@ status: verified
 created: '2026-11-08'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-V280
-  verified_at: '2026-11-08T02:56:49+08:00'
-  notes: 已对照原文与 img01-08 核对：mini_email 0x402EDE call edit/0x402EE3 landing pad、GFCTF exception PIE+0x1408 canary 校验与 add rsp,0x18;pop rbx;pop rbp;ret、GFCTF control 0x402237 leave;ret 均符；羊城杯 logger 异常对象 sink 仅作边界引用，已由 ctf-pwn-cpp-exception-payload-src-system-command 覆盖；staging 草稿已同步为知识库版本；未执行
+ verified_by: verifier-V280
+ verified_at: '2026-11-08T02:56:49+08:00'
+ notes: 已对照原文与 img01-08 核对：mini_email 0x402EDE call edit/0x402EE3 landing pad、exception 题 PIE+0x1408 canary 校验与 add rsp,0x18;pop rbx;pop rbp;ret、control 题 0x402237 leave;ret 均符；logger 异常对象 sink 仅作边界引用，已由 ctf-pwn-cpp-exception-payload-src-system-command 覆盖；staging 草稿已同步为知识库版本；未执行
 ---
 
 ## 一句话结论
@@ -69,7 +69,7 @@ verification:
 
 ## PoC
 
-以下为按原文 GFCTF exception 场景提取的最小结构（偏移/地址为原题示例，必须按目标重算；未在本机复跑）：
+以下为按原文 exception 场景提取的最小结构（偏移/地址为原题示例，必须按目标重算；未在本机复跑）：
 
 ```python
 # 溢出位于 vuln，调用方 main 在 pie+0x1403 call vuln，pie+0x1408 是 landing pad 头
@@ -97,8 +97,8 @@ payload += p64(puts_got) + ...   # 调用方栈帧的返回地址处布置 ROP
 ## 变体与关联
 
 - **mini_email 型**：`vuln` 内 `call edit` 后紧跟 `jmp goto_start`（landing pad），溢出把 `edit` 的返回地址写回该地址；`vuln` 帧的保存返回地址处放 ROP。抛异常后展开跳过 canary 检查，退出后先 `puts` 泄 libc，再 `system("/bin/sh")`。
-- **GFCTF exception 型**：保存返回地址必须精确为 `PIE+0x1408`（不能在 landing pad 内部加偏移）；landing pad 头先做 `[rbp-0x18] xor fs:0x28` 校验，因此把保存 RBP 指向栈上 canary 副本，catch 后由 `add rsp,0x18; pop rbx; pop rbp; ret` 进入 ROP。
-- **GFCTF control 型**：返回地址本身就是 `leave; ret`（`call vuln` 的下一条指令），无需覆盖返回地址；partial overwrite 保存 RBP，让 `leave; ret` 把栈迁到 `read` 写入的 ROP 上，1/16 概率爆破。
+- **exception 型**：保存返回地址必须精确为 `PIE+0x1408`（不能在 landing pad 内部加偏移）；landing pad 头先做 `[rbp-0x18] xor fs:0x28` 校验，因此把保存 RBP 指向栈上 canary 副本，catch 后由 `add rsp,0x18; pop rbx; pop rbp; ret` 进入 ROP。
+- **control 型**：返回地址本身就是 `leave; ret`（`call vuln` 的下一条指令），无需覆盖返回地址；partial overwrite 保存 RBP，让 `leave; ret` 把栈迁到 `read` 写入的 ROP 上，1/16 概率爆破。
 - **关联卡片**：[[binary-pwn-stack-tls-stack-guard-overwrite-canary-rop]]、[[binary-pwn-stack-canary-lowbyte-nul-overwrite-string-leak]]、[[binary-pwn-stack-fake-rbp-check-seccomp-orw]]（其余 canary/栈帧绕过思路）。
 - **边界（另一原子）**：同一原文中“异常对象保存指向可控全局缓冲区的指针，catch 把 `__cxa_begin_catch` 返回值交给 `system`”属于异常对象 sink，不是本卡的伪造调用帧原子；该原子已由 [[ctf-pwn-cpp-exception-payload-src-system-command]] 覆盖，本卡不重复展开。
 

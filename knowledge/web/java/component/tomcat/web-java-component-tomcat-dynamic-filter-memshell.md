@@ -25,11 +25,11 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-05'
+updated: '2026-11-17'
 verification:
   verified_by: verifier-V22
   verified_at: '2026-11-05T02:27:42+08:00'
-  notes: 已对照原文图04-07核对：Filter 继承 HttpFilter、cmd 参数执行、StandardContext 经 WebappClassLoaderBase.resources→StandardRoot 获取、defineClass 加载、addFilterDef/addFilterMapBefore/filterStart 注册、注入后 cmd 回显成功。前置条件（已能执行 Java 代码）已在触发条件中写明。原文未给 Tomcat 受影响版本区间，未设置 affected_versions。未复现 PoC。
+  notes: 已对照原文图04-07核对：Filter 继承 HttpFilter、cmd 参数执行、StandardContext 经 WebappClassLoaderBase.resources→StandardRoot 获取、defineClass 加载、addFilterDef/addFilterMapBefore/filterStart 注册、注入后 cmd 回显成功。前置条件（已能执行 Java 代码）已在触发条件中写明。原文未给 Tomcat 受影响版本区间，未设置 affected_versions。未复现 PoC。2026-11-17 追加另一篇经 verifier 核对后合并的增量：三表模型（filterDefs/filterMaps/filterConfigs）与注解初始化链路、ApplicationFilterRegistration 写法、反射直改三表写法及 filterStart 重建语义。
 ---
 
 ## 一句话结论
@@ -38,7 +38,7 @@ verification:
 
 ## 原理
 
-- **StandardContext 的 Filter 容器**：Tomcat 的 `StandardContext` 保存 `filterDefs`（`Map<String, FilterDef>`）和 `filterMaps`（`FilterMap[]`）；`ApplicationFilterFactory` 在处理请求时根据 `filterMaps` 组装 `ApplicationFilterChain`。
+- **StandardContext 的 Filter 容器（三表模型）**：Tomcat 的 `StandardContext` 以三张表维护 Filter——`filterDefs`（`Map<String, FilterDef>`，定义 filterName/filterClass 或实例）、`filterMaps`（FilterMap 集合，决定 URL/dispatcher 匹配与顺序）、`filterConfigs`（`Map<String, ApplicationFilterConfig>`，包装可 `init` 的实例）。`ApplicationFilterFactory.createFilterChain` 在处理请求时遍历 `filterMaps`，按 `matchDispatcher`/`matchFiltersURL` 匹配后用 `findFilterConfig(filterName)` 取 `ApplicationFilterConfig` 加入 `ApplicationFilterChain`；`internalDoFilter` 再经 `filterConfig.getFilter()`（依赖 `FilterDef.getFilterClass`）执行 `doFilter`。所以"注册内存马"本质就是把这**三张表同时写对**——只写 defs 不写 maps 不会匹配，只写 defs/maps 而 configs 里没有对应项则取不到实例。注解方式的 `@WebFilter` 也走同一条路：`ContextConfig.processClass` → `processAnnotationWebFilter` 解析成 FilterDef+FilterMap 装入 `WebXml` fragment，`configureContext` 时调 `context.addFilterDef`/`addFilterMap` 落进 StandardContext，可作注册写法的对照。
 - **运行时注册 API**：
   ```java
   context.addFilterDef(filterDef);          // 注册 Filter 定义
@@ -162,6 +162,7 @@ Host: target:8080
 ## 变体与关联
 
 - **映射顺序**：`addFilterMapBefore` 让内存马排在已有 Filter 之前；`addFilterMap` 追加在末尾，若前面的 Filter 提前 `return` 可能拦截不到，需按业务链选择。
+- **注册写法变体（同三表）**：① 本卡 API 写法 `addFilterDef` + `addFilterMapBefore` + `filterStart`；② `ApplicationFilterRegistration reg = new ApplicationFilterRegistration(filterDef, context); reg.addMappingForUrlPatterns(EnumSet.of(DispatcherType.REQUEST), false, "/*")`——第二个参数 `false` 走 `addFilterMapBefore`，`true` 走 `addFilterMap`；③ 反射直改内部结构：`filterDefs` 直接 `put`、`filterMaps` 反射调 `ContextFilterMaps.addBefore` 或改内部 array/insertPoint、`filterConfigs` 反射构造 `ApplicationFilterConfig` 后 `put`（跳过 `filterStart`）；注意 `filterStart()` 会按 `filterDefs` **清空重建** `filterConfigs`，先注册 config 再调 filterStart 会被覆盖。
 - **内存马类型变体**：Servlet（`StandardContext.addServletMappingDecoded` + `Wrapper`）、Listener（`addApplicationLifecycleListener`）、Valve（`Pipeline.addValve`）、Spring MVC Controller（`RequestMappingHandlerMapping#registerMapping`）、WebFlux WebFilter（`FilteringWebHandler.chain`）。
 - **获取 Context 变体**：从请求的 `ServletContext` 反射 `context` 字段；Spring Boot 嵌入式 Tomcat 可从 `ServletWebServerApplicationContext` 的 `webServer` → `TomcatWebServer` → `getTomcat().getHost()` 获取。
 - **与 Shiro 两段式卡的关系**：`web-java-framework-shiro-rememberme-two-stage-memshell-loader` 负责把本卡的 `Inject` 类在两段式请求中送进内存；本卡负责 `Inject` 构造函数里的 Filter 注册。

@@ -13,7 +13,6 @@ aliases:
 - 大堆块 tcache 越界索引
 - __free_hook 覆写
 - PassWordBox ProVersion
-- pi SDPCTF
 tags:
 - pwn
 - heap
@@ -71,7 +70,7 @@ verification:
 
 ## PoC
 
-原文两题（PassWordBox_ProVersion、SDPCTF pi）exp 结构相同，以下为合并后的最小骨架（偏移按原文 libc，需按目标重核）：
+原文两题 exp 结构相同，以下为合并后的最小骨架（偏移按原文 libc，需按目标重核）：
 
 ```python
 from pwn import *

@@ -6,7 +6,6 @@ domain: crypto
 path: crypto/hash
 technique: md5-three-way-collision-nested-identical-prefix
 aliases:
-- polarisCTF truck
 - MD5 三碰撞
 - 3-way collision
 - fastcoll

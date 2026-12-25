@@ -1,12 +1,12 @@
 ---
 id: ctf-pwn-php-extension-heap-offbynull-efree-got-system
-title: PHP 扩展双堆块间接指针 + off-by-null：edit 任意地址写改 efree GOT 为 system 执行命令（D3CTF PwnShell）
+title: PHP 扩展双堆块间接指针 + off-by-null：edit 任意地址写改 efree GOT 为 system 执行命令（PwnShell）
 type: scenario
 domain: ctf
 path: ctf/pwn
 technique: php-extension-heap-offbynull-efree-got-system
 aliases:
-- D3CTF PwnShell
+- PwnShell PHP 扩展
 - PHP 扩展堆利用
 - ck2 ck1 间接指针
 - off-by-null 指针低字节
@@ -37,7 +37,7 @@ verification:
 
 ## 一句话结论
 
-D3CTF PwnShell 的 PHP 扩展用“ck2 堆块保存 ck1 堆块地址”的两级结构实现 add/edit/delete：edit 通过 `*ck2` 定位后写入，因而一旦能改写 ck2 内容就得到任意地址写；利用 0x3f 字符串的结尾 `\x00` 制造 off-by-null，把 ck8 中指向 ck8 的指针低字节 `0x80` 改成 `0x00` 使其指向 ck5，再借 PHP 空闲堆块未校验的 `fd` 指针做类 tcache poison，两次 add 后把 `efree@got` 覆写为 `system`，最后 `removeHacker(0)` 触发 `system("/readflag > /var/www/html/flag.txt")`。
+ PwnShell 的 PHP 扩展用“ck2 堆块保存 ck1 堆块地址”的两级结构实现 add/edit/delete：edit 通过 `*ck2` 定位后写入，因而一旦能改写 ck2 内容就得到任意地址写；利用 0x3f 字符串的结尾 `\x00` 制造 off-by-null，把 ck8 中指向 ck8 的指针低字节 `0x80` 改成 `0x00` 使其指向 ck5，再借 PHP 空闲堆块未校验的 `fd` 指针做类 tcache poison，两次 add 后把 `efree@got` 覆写为 `system`，最后 `removeHacker(0)` 触发 `system("/readflag > /var/www/html/flag.txt")`。
 
 ## 原理
 

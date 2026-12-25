@@ -30,7 +30,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V203
   verified_at: '2026-11-07T02:17:26+08:00'
-  notes: 已对照原文核对：GIF 分帧到 gifframe、pyzbar/OpenCV 双解码+旋转回退、按帧号排序拼接 base64、QnQSec{...}，与原文脚本/flag 一致。未验证点：未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：GIF 分帧到 gifframe、pyzbar/OpenCV 双解码+旋转回退、按帧号排序拼接 base64、flag{...}，与原文脚本/flag 一致。未验证点：未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -59,7 +59,7 @@ verification:
 3. 仍失败时，把帧旋转 90/180/270 度重复步骤 2；记录每帧的解码结果与状态到 CSV/TXT 便于排查。
 4. 按帧号排序收集 payload；若单帧有多个二维码，按检测顺序或题目约定排列。
 5. 拼接所有片段（直接连接或按分隔符），尝试 `base64.b64decode(validate=True)`；失败则尝试去空白、补 `=`、URL-safe base64。
-6. 用 `flag{`/`QnQSec{` 前缀校验结果；若顺序错乱，检查帧号排序与是否有多余/重复帧。
+6. 用 `flag{`/`flag{` 前缀校验结果；若顺序错乱，检查帧号排序与是否有多余/重复帧。
 
 ## PoC
 

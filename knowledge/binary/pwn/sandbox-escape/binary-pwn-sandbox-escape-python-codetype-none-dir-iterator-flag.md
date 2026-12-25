@@ -1,12 +1,12 @@
 ---
 id: binary-pwn-sandbox-escape-python-codetype-none-dir-iterator-flag
-title: GoogleCTF 2025 Internship pyjail：CodeType 常量/名字白名单 + 小整数打乱下用 dir(None) 迭代拼出 flag
+title: Internship pyjail：CodeType 常量/名字白名单 + 小整数打乱下用 dir(None) 迭代拼出 flag
 type: scenario
 domain: binary
 path: binary/pwn/sandbox-escape
 technique: python-codetype-none-dir-iterator-string-build
 aliases:
-- GoogleCTF Internship
+- Internship pyjail
 - CodeType pyjail
 - co_consts 只有 None
 - dir(None) 迭代构造字符串
@@ -21,7 +21,6 @@ tags:
 - codetype
 - bytecode
 - ctf
-- google-ctf
 cve: []
 severity: high
 confidence: high

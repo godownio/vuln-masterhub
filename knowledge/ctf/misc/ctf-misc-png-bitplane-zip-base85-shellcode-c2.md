@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/misc
 technique: png-bitplane-zip-base85-shellcode-c2
 aliases:
-- CISCN 2024 盗版软件
+- 盗版软件
 - output.png 位面隐写
 - Stegsolve 提取 zip
 - Base85 shellcode

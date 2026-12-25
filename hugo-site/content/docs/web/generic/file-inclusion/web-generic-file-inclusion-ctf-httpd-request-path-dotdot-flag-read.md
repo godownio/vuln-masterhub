@@ -26,7 +26,6 @@ verification:
 url: /docs/web/generic/file-inclusion/web-generic-file-inclusion-ctf-httpd-request-path-dotdot-flag-read/
 draft: false
 kb_aliases:
-- vnctf2022 classic_httpd 非预期解
 - POST /../flag
 - 自实现 httpd 目录穿越
 - htdocs 上层 flag

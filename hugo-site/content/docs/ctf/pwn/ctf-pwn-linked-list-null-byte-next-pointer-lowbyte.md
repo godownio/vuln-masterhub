@@ -89,7 +89,7 @@ show(2, 2)
 p.interactive()
 ```
 
-原文 flag 常量在 `0x49B21E`（`.rodata: aFakectfNotTheR db 'fakectf{not the real flag}'`），远程由 `FLAGVAR` 编译进真实 flag；exp 用 4 个 A 节点 + 一个带 `flag-8` 的节点 + 一个 Z 节点完成低字节覆盖，show(2,2) 打印 flag。
+原文 flag 常量在 `0x49B21E`（`.rodata: aFakeFlagNotTheR db 'flag{...}'`），远程由 `FLAGVAR` 编译进真实 flag；exp 用 4 个 A 节点 + 一个带 `flag-8` 的节点 + 一个 Z 节点完成低字节覆盖，show(2,2) 打印 flag。
 
 ## 变体与关联
 

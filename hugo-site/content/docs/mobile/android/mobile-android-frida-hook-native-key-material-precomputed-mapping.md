@@ -92,7 +92,7 @@ Java.perform(function () {
 - native 函数经 `RegisterNatives` 动态注册、符号名不含 `Java_` 时，hook 点仍在 Java 层 wrapper，不受注册方式影响；需要进 so 内部时再用 IDA 静态分析或 frida Interceptor attach 偏移。
 - 加密结果与顺序相关时映射表思路失效，需还原算法或做逐位爆破。
 - 常配合：`Java_` 前缀导出函数定位、unicorn 模拟执行提取常量等 so 分析手段；本卡是「先试黑盒 hook，不行再白盒」流程中的第一步。
-- CTF 场景（ISCC mobile 邦布出击/HolyGrail）与真实 App 渗透中的白盒分析流程一致。
+- CTF 场景（移动端赛题）与真实 App 渗透中的白盒分析流程一致。
 
 ## 检测与防御
 

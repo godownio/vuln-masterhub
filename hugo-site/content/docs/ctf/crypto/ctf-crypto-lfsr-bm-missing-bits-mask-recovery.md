@@ -23,7 +23,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V277
   verified_at: '2026-11-07T23:48:40+08:00'
-  notes: 已对照原文与5张图：LCG 公式、MT 优点、移位/反馈寄存器、B-M 256 元方程组图均一致；原文 504 位（63×8）输出、爆破缺失 8 位、256×256 GF(2) 求解 mask、get_key 反推 KEY、SHA256 前缀 1224 过滤与卡内 PoC 一致。LCG 与 MT19937 两节已由既有 crypto-prng-lcg-parameter-recovery-delta-gcd、crypto-prng-mt19937-untemper-state-recovery-predict 覆盖（后者含自定义 temper 的 GF(2) 矩阵法与 unshift 函数），SUCTF2019 变体按 merge 跳过合理。原文未给最终 flag 输出、未本机复跑，confidence=medium 合理。
+  notes: 已对照原文与5张图：LCG 公式、MT 优点、移位/反馈寄存器、B-M 256 元方程组图均一致；原文 504 位（63×8）输出、爆破缺失 8 位、256×256 GF(2) 求解 mask、get_key 反推 KEY、SHA256 前缀 1224 过滤与卡内 PoC 一致。LCG 与 MT19937 两节已由既有 crypto-prng-lcg-parameter-recovery-delta-gcd、crypto-prng-mt19937-untemper-state-recovery-predict 覆盖（后者含自定义 temper 的 GF(2) 矩阵法与 unshift 函数），变体按 merge 跳过合理。原文未给最终 flag 输出、未本机复跑，confidence=medium 合理。
 url: /docs/ctf/crypto/ctf-crypto-lfsr-bm-missing-bits-mask-recovery/
 draft: false
 kb_aliases:
@@ -32,7 +32,7 @@ kb_aliases:
 - 504 位输出爆破 8 位
 - LFSR mask 恢复
 - GF(2) 矩阵求 mask
-- de1ctf B-M
+- B-M
 ---
 
 ## 一句话结论
@@ -46,7 +46,7 @@ Berlekamp-Massey（B-M）算法表明 n 级 LFSR 的连续 2n 个输出比特足
 - **本题的缺口**：程序每 8 位打包成一个字节，共 63 字节 = 504 位；LFSR 度 n=256，需要 512 位。作者选择爆破最后缺失的 8 位（2^8=256 种），对每个候选序列执行一次矩阵求解。
 - **矩阵构造**：对候选序列 `r`，取 `A[i][j] = r[i+j]`（i=0..255，j=0..255），`b[i] = r[256+i]`；解 `A · mask = b`（GF(2)）。若 A 可逆，`mask = b · A^{-1}`；不可逆则跳过该候选。
 - **反推 KEY**：已知 mask 和一段 256 位状态，可以按 LFSR 递推反向或正向恢复出题目使用的 256 位 `KEY`；`get_key(mask, state)` 用当前 mask 逐位计算新反馈并滑动状态，得到 256 位 KEY 的整数表示。
-- **约束过滤**：题目断言 `FLAG == "de1ctf{" + sha256(hex(KEY)[2:]) + "}"` 且 `FLAG[7:11]=='1224'`，即 SHA256(hex(KEY)) 的前 4 个 hex 字符必须是 `1224`。256 个候选 mask/KEY 中只有满足该前缀的一个（或极少）为真，从而唯一确定 KEY 并输出 flag。
+- **约束过滤**：题目断言 FLAG 以 7 字符固定前缀（形如 `xxxxxx{`）开头、后接 `sha256(hex(KEY)[2:])` 再以 `}` 结尾，且 `FLAG[7:11]=='1224'`，即 SHA256(hex(KEY)) 的前 4 个 hex 字符必须是 `1224`。256 个候选 mask/KEY 中只有满足该前缀的一个（或极少）为真，从而唯一确定 KEY 并输出 flag。
 - **为什么成立**：LFSR 是纯线性系统，B-M 保证 2n 位输出的线性复杂度足以恢复反馈多项式；爆破只针对“采集缺失”的 8 位，不改变线性求解的确定性；SHA256 前缀作为外部约束用于在多个候选里挑选正确解。
 
 ## 触发条件

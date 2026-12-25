@@ -23,11 +23,12 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-05'
+updated: '2026-11-15'
 verification:
   verified_by: verifier-V16
   verified_at: '2026-11-05T01:59:33+08:00'
   notes: 已对照原文与14张图片核对：图05异常栈确证请求已进入 Hessian2Input.readObject→SerializerFactory/MapDeserializer.readMap→HashMap.put→AbstractBeanFactoryPointcutAdvisor.getAdvice，仅因 adviceBeanName 被修补/不出网未打通；图06为 getAdvice 调 beanFactory.getBean；入口路径/Content-Type/PoC 与原文一致。与已 verified 的 JDK-only ProxyLazyValue 卡互补（本卡为 XXL-Job /api 入口）。原文未给受影响版本，未设 versions；PoC未本机执行；frontmatter无sources/source_url。
+affected_versions: xxl-job <= 2.0.2（原文标记）
 ---
 
 ## 一句话结论

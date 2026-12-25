@@ -105,7 +105,7 @@ print(bytes(p ^ k for p, k in zip(ciphertext, keystream)))
 `initState`（128 位）、`outputState`（256 位）与 `ciphertext_hex` 为原文题目数据，受篇幅限制未在此重复；需先 `ciphertext = bytes.fromhex(ciphertext_hex)`。按原文数据运行，恢复 mask 后解密得到：
 
 ```text
-ISCTF{lf5R_jUst_So_s0}
+flag{...}
 ```
 
 ## 变体与关联

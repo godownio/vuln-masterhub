@@ -28,11 +28,12 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-13'
 verification:
   verified_by: verifier-V343
   verified_at: '2026-11-08T22:13:32+08:00'
   notes: 已对照原文图01/02/03核对 type=3 SQLite 分支、getTableContent 表名拼接、111.db 的 user 表与 nc 5555 实测反连；CVE-2023-32697 为原文归因（NVD 区间 >=3.6.14.1,<3.41.2.2，原文未写故未设 affected_versions）；与两张既有 sqlite-jdbc 卡对比触发方式/环境/PoC 均不同（UNION 注入、未带 enable_load_extension、含扩展源码与实测），保留。
+affected_versions: '>=3.6.14.1, <3.41.2.2（原文明确：3.6.14.1–3.41.2.1 受影响，3.41.2.2 修复）'
 ---
 
 ## 一句话结论

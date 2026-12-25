@@ -100,7 +100,7 @@ r = requests.get("http://target/panel", cookies={"authz": cookie})
 print(r.text)
 ```
 
-原文先发清空 payload、再发执行 payload，得到 `NepCTF{be0cb2ec-db62-fd11-3cfa-985d117a0559}`；本卡未复跑。
+原文先发清空 payload、再发执行 payload，得到 `flag{...}`；本卡未复跑。
 
 ## 变体与关联
 

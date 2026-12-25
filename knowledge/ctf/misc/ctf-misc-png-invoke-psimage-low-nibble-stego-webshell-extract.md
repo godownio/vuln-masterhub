@@ -38,7 +38,7 @@ verification:
 
 ## 一句话结论
 
-Invoke-PSImage 把 PowerShell 脚本按字节拆成高/低 4 位，写入 PNG 每个像素两路颜色通道的低 4 位（另一路低 4 位用随机数填充），输出必须是无损 PNG；遇到可疑图片时用 Stegsolve 观察各通道低位/位面（多呈噪声），再按行读 G 通道低 4 位作低半字节、B 通道低 4 位作高半字节重组成字节，即可还原隐藏的 PowerShell 恶意脚本。本案例（湖南省赛题 `PNG.exe.zip` 内的 `flag.png`）还原出的是一个 base64 + XOR 35 的 shellcode 加载器，解码后可见 C2 IP `145.142.212.3`。
+Invoke-PSImage 把 PowerShell 脚本按字节拆成高/低 4 位，写入 PNG 每个像素两路颜色通道的低 4 位（另一路低 4 位用随机数填充），输出必须是无损 PNG；遇到可疑图片时用 Stegsolve 观察各通道低位/位面（多呈噪声），再按行读 G 通道低 4 位作低半字节、B 通道低 4 位作高半字节重组成字节，即可还原隐藏的 PowerShell 恶意脚本。本案例（某赛题附件内的 `flag.png`）还原出的是一个 base64 + XOR 35 的 shellcode 加载器，解码后可见 C2 IP `145.142.212.3`。
 
 ## 原理
 
@@ -96,6 +96,6 @@ open("payload.bin", "wb").write(data)
 
 ## 检测与防御
 
-- 检测：对上传目录/附件中的 PNG 做低 4 位统计与提取（正常图片低 4 位近似均匀随机，嵌入数据后按半字节重组会出现明文脚本特征）；关注 `PNG.exe.zip` 等双后缀与图片中隐藏的 PowerShell 关键字（`Set-StrictMode`、`FromBase64String`、`VirtualAlloc`）；Stegsolve/zsteg 先行筛查。
+- 检测：对上传目录/附件中的 PNG 做低 4 位统计与提取（正常图片低 4 位近似均匀随机，嵌入数据后按半字节重组会出现明文脚本特征）；关注双后缀压缩包与图片中隐藏的 PowerShell 关键字（`Set-StrictMode`、`FromBase64String`、`VirtualAlloc`）；Stegsolve/zsteg 先行筛查。
 - 防御：上传接口对图片做重编码（有损/重采样可破坏隐写）；禁止从图片解析/执行任何脚本；监控 Web 服务进程派生 `powershell.exe` 的行为； PowerShell 启用约束语言模式、AMSI 与脚本块日志。
 - 取证：提取出的 payload 与 C2 IOC（本例 `145.142.212.3`）用于阻断与关联分析。

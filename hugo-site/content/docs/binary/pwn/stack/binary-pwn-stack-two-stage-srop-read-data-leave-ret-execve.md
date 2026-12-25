@@ -29,7 +29,6 @@ draft: false
 kb_aliases:
 - SROP 链构造
 - 连续 rt_sigreturn
-- rootersctf_2019_srop
 - pop rax syscall 触发 sigreturn
 - 无栈地址泄漏 SROP
 - frame.rbp 控制 leave;ret

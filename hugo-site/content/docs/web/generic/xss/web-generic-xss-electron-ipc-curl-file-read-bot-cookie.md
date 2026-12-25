@@ -65,7 +65,7 @@ Electron 客户端在 preload 里把 `curl` 暴露成 `window.electronAPI.curl(u
 3. 以管理员身份（或修改 Cookie 为 admin）调用 `/api/set-login-bg`，提交带 `" onload="...` 的 key；服务端拼进登录页 iframe。
 4. 构造 onload JS：写入管理员 `connect.sid` Cookie → `window.electronAPI.curl('file:///flag')` → `fetch('/api/save-bio')` 把返回内容写进 bio。
 5. 触发 `/api/bot`，让 bot 用 Electron 客户端访问登录页；XSS 执行，flag 写入管理员 bio。
-6. 用管理员会话 `GET /api/user` 读取 `bio`，得到 flag（原文 `NepCTF{10362373-...}`）。
+6. 用管理员会话 `GET /api/user` 读取 `bio`，得到 flag（原文 `flag{...}`）。
 
 ## PoC
 
@@ -94,7 +94,7 @@ ipcMain.handle('load-remote-url', async (event, url) => { mainWindow.loadURL(url
 GET /api/user HTTP/1.1
 Host: target
 Cookie: connect.sid=<admin session>
-# -> {"username":"admin",...,"bio":"{&#x22;success&#x22;:true,&#x22;data&#x22;:&#x22;NepCTF{...}\\n&#x22;}"}
+# -> {"username":"admin",...,"bio":"{&#x22;success&#x22;:true,&#x22;data&#x22;:&#x22;flag{...}\\n&#x22;}"}
 ```
 
 原文截图显示管理员面板、假 flag 的 `/vault`、以及最终 `/api/user` 返回的 bio；本卡未复跑。

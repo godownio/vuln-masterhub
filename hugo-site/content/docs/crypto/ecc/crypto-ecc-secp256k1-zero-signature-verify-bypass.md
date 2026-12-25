@@ -22,7 +22,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V568
   verified_at: '2026-11-12T09:16:59+08:00'
-  notes: 已对照原文12937及全部21张图逐张核对：图21 verify源码（r,s=int(signature[:64],16),int(signature[64:],16); s_inv=pow(s,q-2,q); u1=(z*s_inv)%q; u2=(r*s_inv)%q; point=u1*G+u2*self.P; return point.x==r）与卡片缺陷逻辑一致；图20 发送128个0后返回Hello xenny!与flag DASCTF{...}，host 1.14.108.193:30406一致。已修正两处表述：r/s 应为各64个hex字符(32字节)而非64字节；Hello xeny→Hello xenny。dedup最接近的CVE-2022-21449 JWT Web卡为不同实现/场景，无同链，无需删除。原文无受影响版本，未设versions。
+  notes: 已对照原文12937及全部21张图逐张核对：图21 verify源码（r,s=int(signature[:64],16),int(signature[64:],16); s_inv=pow(s,q-2,q); u1=(z*s_inv)%q; u2=(r*s_inv)%q; point=u1*G+u2*self.P; return point.x==r）与卡片缺陷逻辑一致；图20 发送128个0后返回Hello xenny!与flag flag{...}，host 1.14.108.193:30406一致。已修正两处表述：r/s 应为各64个hex字符(32字节)而非64字节；Hello xeny→Hello xenny。dedup最接近的CVE-2022-21449 JWT Web卡为不同实现/场景，无同链，无需删除。原文无受影响版本，未设versions。
 url: /docs/crypto/ecc/crypto-ecc-secp256k1-zero-signature-verify-bypass/
 draft: false
 kb_aliases:

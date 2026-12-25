@@ -45,7 +45,7 @@ kb_aliases:
 - **重命名痕迹**：`flagsegment_unc0v3rs.txt` 与 `notetoself.txt` 紧邻出现，说明前者可能是后者的旧名；`gsegment_4lter3d` 少了前缀，是 MFT slack/被截断的 resident data，按同题固定前缀补全为 `flagsegment_4lter3d`。
 - **ADS（Alternate Data Stream）**：NTFS 文件可以有多个命名数据流，`tasks.txt:source` 不会出现在普通目录列表里，但内容仍在卷上；本题最后一段 `flagsegment_3fd19982505363d0` 就藏在 `tasks.txt` 的 `source` 流附近。
 - **顺序线索**：`tasks.txt` 正文写着 “find out where part 5 is...”，明确最后一段是 part 5；前四段按语义拼成 “unusual uncovers altered files” 的 leetspeak，得到 `u5njOurn@l unc0v3rs 4lter3d f1les`。
-- **结果**：`texsaw{u5njOurn@l_unc0v3rs_4lter3d_f1les_3fd19982505363d0}`。
+- **结果**：`flag{u5njOurn@l_unc0v3rs_4lter3d_f1les_3fd19982505363d0}`。
 
 ## 触发条件
 

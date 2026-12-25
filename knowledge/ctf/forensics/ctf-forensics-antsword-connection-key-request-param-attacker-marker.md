@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/forensics
 technique: antsword-connection-key-and-attacker-marker-extraction
 aliases:
-- 陇剑杯 SmallSword
+- SmallSword
 - 蚁剑连接密码
 - AntSword 连接密钥
 - '@eval($_POST[密钥])'

@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:29+08:00'
-  notes: 已对照原文与图06核对：pcap 以 ICMP Echo Request 为主、TTL 仅 64/65、266 包（64 出现 145 次、65 出现 121 次）、64→0/65→1 按包序拼 bit 每 8 位转字节、解出 kashiCTF{ttl_stego_is_evil} 均一致。未验证点：无 pcap 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图06核对：pcap 以 ICMP Echo Request 为主、TTL 仅 64/65、266 包（64 出现 145 次、65 出现 121 次）、64→0/65→1 按包序拼 bit 每 8 位转字节、解出 flag{...} 均一致。未验证点：无 pcap 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -79,7 +79,7 @@ for off in range(8):
     print(off, data[:120])
 ```
 
-说明：PoC 为原文思路的结构化复现，未在本机执行；原文 266 个 ICMP 包、TTL 64 出现 145 次、65 出现 121 次，解码得到 `kashiCTF{ttl_stego_is_evil}`。
+说明：PoC 为原文思路的结构化复现，未在本机执行；原文 266 个 ICMP 包、TTL 64 出现 145 次、65 出现 121 次，解码得到 `flag{...}`。
 
 ## 变体与关联
 

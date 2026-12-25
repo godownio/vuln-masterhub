@@ -38,7 +38,7 @@ kb_aliases:
 - 随机打乱 shellcode
 - seccomp 禁 read 用 preadv2
 - openat writev ORW
-- 春秋杯 Shuffled_Execution
+- Shuffled_Execution
 ---
 
 ## 一句话结论

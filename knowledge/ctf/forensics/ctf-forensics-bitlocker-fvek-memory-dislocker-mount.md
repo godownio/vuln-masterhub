@@ -47,7 +47,7 @@ BitLocker 卷处于解锁/挂载状态时，直接用于数据加解密的 FVEK 
 ## 触发条件
 
 - 拿到 Windows 内存镜像（如 `memdump.mem`），且目标 BitLocker 卷在采集时处于解锁/使用状态。
-- 同时拿到对应的整盘或分区镜像（如 `0xGame.dd`），且知道/能推算出分区偏移。
+- 同时拿到对应的整盘或分区镜像（如 `disk.dd`），且知道/能推算出分区偏移。
 - 能运行 Volatility 2 或 3 及对应 bitlocker 插件；Linux 侧能使用 `dislocker`、`ntfs-3g`、`mount`。
 - 内存镜像 profile 可识别（Windows 常见版本），或能提供自制 profile。
 
@@ -58,8 +58,8 @@ BitLocker 卷处于解锁/挂载状态时，直接用于数据加解密的 FVEK 
    - Volatility 2：`python vol.py -f memdump.mem --profile=Win10x64 bitlocker --dislocker ./dislockerkeys`
    - Volatility 3：`python vol.py -f memdump.mem -vvv windows.bitlocker.BitlockerFVEKScan --tags FVEc Cngb None --dislocker`
    输出会给出 FVEK 地址、算法（AES-128/256）和导出的 `.fvek` 文件路径；全零的十六进制值是无效候选。
-3. 分析磁盘镜像分区：`fdisk -l 0xGame.dd`，找到 BitLocker 分区起始扇区 `Start`，计算 `offset = Start * 512`。
-4. 解密卷：`sudo dislocker -v --offset <offset> -k <候选.fvek> -- 0xGame.dd /mnt/dislocker_tmp`；成功后输出目录出现 `dislocker-file`。
+3. 分析磁盘镜像分区：`fdisk -l disk.dd`，找到 BitLocker 分区起始扇区 `Start`，计算 `offset = Start * 512`。
+4. 解密卷：`sudo dislocker -v --offset <offset> -k <候选.fvek> -- disk.dd /mnt/dislocker_tmp`；成功后输出目录出现 `dislocker-file`。
 5. 只读挂载：`sudo mount -o loop,ro -t ntfs-3g /mnt/dislocker_tmp/dislocker-file /mnt/decrypted`。
 6. 读取目标文件（如 `flag.txt`）；失败则换下一个 FVEK 候选重复 4–5 步。
 7. 清理：`umount` 两个挂载点，删除临时目录。
@@ -75,13 +75,13 @@ mkdir -p ./dislockerkeys
 python vol.py -f memdump.mem --profile=Win10x64 bitlocker --dislocker ./dislockerkeys
 
 # 3. 计算分区偏移（示例 Start=128, 512 字节/扇区 -> 65536）
-fdisk -l 0xGame.dd
+fdisk -l disk.dd
 
 # 4. 用候选 FVEK 解密，失败则换下一个
 sudo mkdir -p /mnt/dislocker_tmp /mnt/decrypted
 sudo dislocker -v --offset 65536 \
   -k ./dislockerkeys/0xe000899f7680-Dislocker.fvek -- \
-  0xGame.dd /mnt/dislocker_tmp
+  disk.dd /mnt/dislocker_tmp
 
 # 5. 挂载解密后的 NTFS 卷
 sudo mount -o loop,ro -t ntfs-3g \

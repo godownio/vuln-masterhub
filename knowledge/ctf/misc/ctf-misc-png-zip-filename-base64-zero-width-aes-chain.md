@@ -30,7 +30,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V604
   verified_at: '2026-11-12T18:33:55+08:00'
-  notes: 已对照原文与20图核对：正文明确 jpg 实为 PNG、内嵌加密 ZIP、密码为文件名 YXNkZHNh 的 Base64(asddsa)、解出 key.txt/flag.jpg、PNG 宽高被改；图13 拉伸/修复后显示 Base64 密文（1eu4+X0r...）；图14 零宽工具 Hidden Text=adsadwadsadad；图15 AES ECB/pkcs7padding/128位/key=adsadwadsadad 解密得 DASCTF{aac827d3d8e496ad844f2fef2f663090d}。卡片参数与截图一致。affected_versions 留空正确（CTF题）。dedup 报告判 new，related 的 Aztec 码密码、图片尾部伪加密ZIP、PNG IHDR CRC 爆破等为不同载体/步骤，非同链，保留。未验证点：ZIP 分离与宽高修复过程无截图，仅正文描述；Base64 密码 YXNkZHNh 仅见正文文字。
+  notes: 已对照原文与20图核对：正文明确 jpg 实为 PNG、内嵌加密 ZIP、密码为文件名 YXNkZHNh 的 Base64(asddsa)、解出 key.txt/flag.jpg、PNG 宽高被改；图13 拉伸/修复后显示 Base64 密文（1eu4+X0r...）；图14 零宽工具 Hidden Text=adsadwadsadad；图15 AES ECB/pkcs7padding/128位/key=adsadwadsadad 解密得 flag{...}。卡片参数与截图一致。affected_versions 留空正确（CTF题）。dedup 报告判 new，related 的 Aztec 码密码、图片尾部伪加密ZIP、PNG IHDR CRC 爆破等为不同载体/步骤，非同链，保留。未验证点：ZIP 分离与宽高修复过程无截图，仅正文描述；Base64 密码 YXNkZHNh 仅见正文文字。
 ---
 
 ## 一句话结论
@@ -70,7 +70,7 @@ echo YXNkZHNh | base64 -d   # asddsa，作为 zip 密码
 # 零宽隐写解码 key.txt -> adsadwadsadad
 # 修复 PNG 宽高后读取密文：
 # 1eu4+X0rAE79+rZQBxhAG7t85wcd20u0VfupQJx1H0Hm6HVnHQoLM...
-# AES-128-ECB / PKCS7 / key=adsadwadsadad -> DASCTF{...}
+# AES-128-ECB / PKCS7 / key=adsadwadsadad -> flag{...}
 ```
 
 ## 变体与关联

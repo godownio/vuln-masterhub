@@ -31,7 +31,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V202
   verified_at: '2026-11-07T02:13:06+08:00'
-  notes: 已对照原文 ezShiro 与图 19-27 核对：rememberMe/Cookie 结构、默认密钥 kPH+bIxk5D2deZiIxcaaaA==、AbstractTranslet 内存马 Authorization Basic 命令与 $$$base64$$$ 回显、DNS base64→rot13→rev 外带一致；本地复算 DNS 链得 0xGame{Just_Sh1r0}；未复跑靶场。
+  notes: 已对照原文与图 19-27 核对：rememberMe/Cookie 结构、默认密钥 kPH+bIxk5D2deZiIxcaaaA==、AbstractTranslet 内存马 Authorization Basic 命令与 $$$base64$$$ 回显、DNS base64→rot13→rev 外带一致；本地复算 DNS 链得 flag{Just_Sh1r0}；未复跑靶场。
 ---
 
 ## 一句话结论

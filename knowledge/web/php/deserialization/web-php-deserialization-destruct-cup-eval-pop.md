@@ -6,7 +6,6 @@ domain: web
 path: web/php/deserialization
 technique: php-destruct-method-eval-pop
 aliases:
-- 武功山杯 石能为鼓
 - ping cup POP 链
 - __destruct 调 cp
 - eval 反序列化

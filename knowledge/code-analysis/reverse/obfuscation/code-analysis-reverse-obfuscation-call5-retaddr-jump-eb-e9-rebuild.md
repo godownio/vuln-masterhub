@@ -28,9 +28,9 @@ status: verified
 created: '2026-11-09'
 updated: '2026-11-09'
 verification:
-  verified_by: verifier-V382
-  verified_at: '2026-11-09T08:42:59+08:00'
-  notes: 已对照原文第五节与例题 NCTF cccha 的 img/09-12、junk_jmp_change_1/2 反汇编核对：布局 53 53 9C E8 00000000 5B 48 81/83 C3 imm 48 89 5C 24 10 9D 5B C3 与原文一致；目标 T=ea+8+Δ、E9 rel=Δ+3、EB rel=Δ+6 的推导复核正确(原文脚本 patch_jmp_1 取 ea+12 dword+3、patch_jmp_2 取 ea+12 byte+6 与之一致)；imm8/imm32 宽度由 48 81/48 83 区分正确。与既有 ctf-reverse-oep-junk-code-call-add-retn(call $+5;add [esp];retn 整段 NOP)字节布局与 patch 策略不同，非重复。原文未给版本，已 clear。
+ verified_by: verifier-V382
+ verified_at: '2026-11-09T08:42:59+08:00'
+ notes: 已对照原文第五节与例题 cccha 的 img/09-12、junk_jmp_change_1/2 反汇编核对：布局 53 53 9C E8 00000000 5B 48 81/83 C3 imm 48 89 5C 24 10 9D 5B C3 与原文一致；目标 T=ea+8+Δ、E9 rel=Δ+3、EB rel=Δ+6 的推导复核正确(原文脚本 patch_jmp_1 取 ea+12 dword+3、patch_jmp_2 取 ea+12 byte+6 与之一致)；imm8/imm32 宽度由 48 81/48 83 区分正确。与既有 ctf-reverse-oep-junk-code-call-add-retn(call $+5;add [esp];retn 整段 NOP)字节布局与 patch 策略不同，非重复。原文未给版本，已 clear。
 ---
 
 ## 一句话结论
@@ -95,7 +95,7 @@ def patch_imm8(ea, total_len=22):
 
 - **变体（不改返回地址）**：`call $+5; add [esp], imm; retn`（直接把栈顶返回地址加偏移后 retn）、`call $+5; pop reg; add reg, imm; push reg; jmp target`（压回后 jmp），见 [[ctf-reverse-oep-junk-code-call-add-retn]] 与 [[code-analysis-reverse-obfuscation-tcc-junk-controlflow-idc-deobfuscation]]。
 - **变体（寄存器/宽度）**：x86 下 `add eax, imm32`、`mov [esp+var], eax`；x64 下 `add rbx/rax/rcx, imm8/imm32`；重建时始终按实际 `add` 编码读立即数。
-- **关联**：[[code-analysis-reverse-obfuscation-jz-skip-e8-junk-ida-repair]]（jmp-db 型）、[[code-analysis-reverse-obfuscation-junk-instruction-equivalence-cancellation]]（等价替换基础）、[[ctf-reverse-nctf2022-cccha-flower-patch-chacha20]]（该花指令的完整 CTF 应用）。
+- **关联**：[[code-analysis-reverse-obfuscation-jz-skip-e8-junk-ida-repair]]（jmp-db 型）、[[code-analysis-reverse-obfuscation-junk-instruction-equivalence-cancellation]]（等价替换基础）、[[ctf-reverse-cccha-flower-patch-chacha20]]（该花指令的完整 CTF 应用）。
 - **边界**：目标距离超出 `EB` 范围时必须用 `E9`；段后指令若被其他路径引用，patch 后需重新检查交叉引用；`mov [rsp+var]` 若被后续真实代码复用，NOP 前要确认该栈槽不再被读取。
 
 ## 检测与防御

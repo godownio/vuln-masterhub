@@ -29,7 +29,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V202
   verified_at: '2026-11-07T02:13:12+08:00'
-  notes: 已对照原文 NTFS 一节核对：$LogFile 提取、LogFileParser 输出 ntfs.db、RENAME 查询与数字转字节解码一致（本地复算 5 个数字得 0xGame{Y0u_H@vE_nnAsTered_NTF3!!!}）；已修正 LogFileParser 为 C# 工具的调用表述；未复跑镜像。
+  notes: 已对照原文 NTFS 一节核对：$LogFile 提取、LogFileParser 输出 ntfs.db、RENAME 查询与数字转字节解码一致（本地复算 5 个数字得 flag{Y0u_H@vE_nnAsTered_NTF3!!!}）；已修正 LogFileParser 为 C# 工具的调用表述；未复跑镜像。
 ---
 
 ## 一句话结论

@@ -66,7 +66,7 @@ verification:
 4. 在 `sub_47F6` 填充完 WQE、更新 producer_index 或写 doorbell 之前下断，dump 出 `qp->sq.queue->data` 的 WQE 内容。
 5. 对照 `rxe_send_wqe` 解析各字段，确认 FETCH_AND_ADD 的目标地址与 CAS 的 compare/swap 值如何串联。
 6. 按顺序提取每个 flag 位置对应的固定加数，手工/脚本累加得到各字节，拼出 flag；或直接采用投机解法。
-7. 投机解法：在 `puts(flag_buffer)` 后断下，dump 整个进程内存，`strings` 搜索 `aliyunctf` 及其后内容拼出 flag。
+7. 投机解法：在 `puts(flag_buffer)` 后断下，dump 整个进程内存，`strings` 搜索 `flag{` 及其后内容拼出 flag。
 
 ## PoC
 

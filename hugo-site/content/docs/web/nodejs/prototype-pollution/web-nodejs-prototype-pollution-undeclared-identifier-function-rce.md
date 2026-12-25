@@ -31,7 +31,6 @@ kb_aliases:
 - Function(query)(query) RCE
 - Object.prototype.query
 - 标识符解析触发原型污染
-- ctfshow web339
 ---
 
 ## 一句话结论

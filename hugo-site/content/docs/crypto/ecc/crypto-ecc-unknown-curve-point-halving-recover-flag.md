@@ -32,7 +32,6 @@ kb_aliases:
 - 未知曲线参数恢复
 - 2P P+Q 2Q
 - 四次方程求半点
-- HECTF ez_ecc
 ---
 
 ## 一句话结论
@@ -111,7 +110,7 @@ for pc in half_candidates(P2):
             print(flag.decode())
 ```
 
-原文输出：`HECTF{w0000w_Y0U_g0t_th3_ez_Ecc!!!}`。
+原文输出：`flag{...}`。
 
 ## 变体与关联
 

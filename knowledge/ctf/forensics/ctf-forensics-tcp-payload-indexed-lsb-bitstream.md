@@ -26,9 +26,9 @@ status: verified
 created: '2026-11-07'
 updated: '2026-11-07'
 verification:
-  verified_by: verifier-V273
-  verified_at: '2026-11-07T23:33:29+08:00'
-  notes: 已对照全文核对：The Least Secret 的 392 条 [序号:"8位二进制"] 记录、按 0..391 提取最低位、392 bit 转 ASCII 得 NSSCTF flag 的流程与原文一致；PoC 正则/取 b[-1] 的语义正确（原文正则 (\d)" 即取末位）。未验证点：文章未附该题流量/图片（img 01-05、06-10 为其他题目），无法复跑 pcap。
+ verified_by: verifier-V273
+ verified_at: '2026-11-07T23:33:29+08:00'
+ notes: 已对照全文核对：The Least Secret 的 392 条 [序号:"8位二进制"] 记录、按 0..391 提取最低位、392 bit 转 ASCII 得 flag 的流程与原文一致；PoC 正则/取 b[-1] 的语义正确（原文正则 (\d)" 即取末位）。未验证点：文章未附该题流量/图片（img 01-05、06-10 为其他题目），无法复跑 pcap。
 ---
 
 ## 一句话结论
@@ -77,7 +77,7 @@ print("".join(chr(int(s[i:i+8], 2)) for i in range(0, len(s), 8)))
 本例运行结果为：
 
 ```text
-NSSCTF{c0ngr4tu1ati0ns_U_4r3_r3a11y_a_LSB_m45ter}
+flag{...}
 ```
 
 ## 变体与关联

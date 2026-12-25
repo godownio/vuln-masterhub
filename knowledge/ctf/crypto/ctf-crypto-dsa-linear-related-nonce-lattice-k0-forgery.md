@@ -11,7 +11,7 @@ aliases:
 - k_i = A_i k0 + B_i
 - LLL 恢复 k0
 - DSA 伪造签名
-- 春秋杯 Signature
+- Signature
 - DSA nonce 线性关系
 tags:
 - ctf

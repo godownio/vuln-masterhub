@@ -41,7 +41,7 @@ verification:
 ## 原理
 
 - `environ`（`__environ`）与 libc 同处一个映射，`environ` 符号地址 = libc 基址 + 固定偏移；它保存的**值**是栈上 `envp` 数组的起始指针，所以一次 8 字节读就同时得到「libc 的具体版本位置」与「当前进程栈的大致位置」。
-- 栈地址与某个函数栈帧之间的距离在**同一二进制、同一启动方式**下是常量：`main`/目标函数执行到 `leave; ret` 时 `rsp` 与 environ 指向地址之差固定（例题为 `0x138`，CISCN2024-EzHeap 为 `0x188`）。这正是把「能泄露的栈地址」换算成「要写的返回地址」的关键，偏移需自行 gdb 标定，环境变量条数与长度变化会改变该偏移。
+- 栈地址与某个函数栈帧之间的距离在**同一二进制、同一启动方式**下是常量：`main`/目标函数执行到 `leave; ret` 时 `rsp` 与 environ 指向地址之差固定（例题为 `0x138`，-EzHeap 为 `0x188`）。这正是把「能泄露的栈地址」换算成「要写的返回地址」的关键，偏移需自行 gdb 标定，环境变量条数与长度变化会改变该偏移。
 - 任意地址写的通用来源是分配器元数据劫持：tcache 从链表中取块时不校验 `fd` 指向是否属于堆，把 `fd` 改成目标地址即可让下一次 `malloc` 返回该地址。glibc 2.32+ 的 safe-linking 把 `fd` 变成 `next ^ (fd字段地址 >> 12)`，因此需要先用「已知的 chunk 地址 >> 12」做异或编码；2.31 及更早无此编码，直接写裸地址。
 - 直接写到 `environ` 上会踩两个坑：一是多数菜单题的 `add` 在 `malloc` 后会 `memset(ptr, 0, size)`，目标 chunk 覆盖到 `environ` 就把栈指针清零；二是栈帧上 `rsp-0x8` 常放着程序自身的索引/局部变量，`rsp-0x10` 之后是 canary 与保存的 `rbp`。因此正确做法是把 chunk 起点放到目标地址**之前**一段（如 `environ-0x400`），先把这段填满再让读取越过它读到 `environ`；写返回地址时则精确落在 `rsp+0x10`（跳过 canary 与索引槽），并保证 canary/rbp 不被破坏以便 epilogue 正常返回。
 - 为什么必须「函数自己返回」而不是直接跳栈：覆盖点在返回地址处，`leave; ret` 先按未破坏的 `rbp` 恢复栈帧再 `ret` 取值，控制流才会走到 ROP 链；若 canary 被覆盖则先触发 `__stack_chk_fail`。
@@ -92,7 +92,7 @@ edit(1, 0x100, b'a'*0x18 + attack)
 
 - 变体：无 `show` 时可用 `printf` 不遇 0 不停的特性做越界读；有 `write` 且长度可控时更直接。
 - 变体：seccomp 只放行 ORW 时，用 `pop rax/rdi/rsi/rdx` + `syscall` 组链，不要用 libc wrapper（wrapper 会额外用栈破坏已覆盖的栈帧）。
-- 关联：[[binary-pwn-heap-glibc235-environ-front-chunk-overread-stack-orw]]（CISCN2024-EzHeap 同一手法的完整 2.35 落地，偏移 0x410/0x188 与 safe-linking 细节）。
+- 关联：[[binary-pwn-heap-glibc235-environ-front-chunk-overread-stack-orw]]（EzHeap 同一手法的完整 2.35 落地，偏移 0x410/0x188 与 safe-linking 细节）。
 - 关联：[[binary-pwn-heap-glibc235-tcache-counts-key-clear-environ-rop]]（用 tcache key/计数清零绕过检测后再打 environ）。
 - 关联：[[binary-pwn-heap-tcache-safe-linking-stack-leak-chunk-to-stack]]（safe-linking fd 做栈地址泄露的替代读法）。
 

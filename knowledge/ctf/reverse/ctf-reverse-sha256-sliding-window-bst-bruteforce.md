@@ -11,7 +11,7 @@ aliases:
 - 二叉搜索树乱序密文
 - BST 密文排序
 - 2 字节重叠链
-- 巅峰极客2024 Rev
+- Rev
 tags:
 - ctf
 - reverse

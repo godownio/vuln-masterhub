@@ -27,12 +27,12 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-05'
-affected_versions: Ignition < 2.5.2；Laravel < 8.4.2（debug mode）
+updated: '2026-11-16'
+affected_versions: Ignition < 2.5.2；laravel/laravel 应用骨架 <= 8.4.2（8.4.2 骨架实测可用；实际解析框架 8.78.1 + Ignition 2.5.1）；debug mode
 verification:
-  verified_by: verifier-V63
-  verified_at: '2026-11-05T12:02:22+08:00'
-  notes: 已对照原文与 NVD 截图核对：Ignition < 2.5.2、Laravel < 8.4.2 + debug、/_ignition/health-check 回显 can_execute_commands、MakeViewVariableOptionalSolution 的 viewFile stream wrapper、三重 base64-decode 清日志、UTF-16LE+QP 编码、phar:// 触发与 SHA1 签名对齐、最终 uid=0(root) 均与原文一致。已把卡内“AA 解码为两个 NUL 字节”修正为“产生 NUL 字节（2 个 base64 字符只够还原 1 个字节）”。未验证点：PoC 未在本机执行。
+  verified_by: verifier-V849
+  verified_at: '2026-11-16T06:40:56+08:00'
+  notes: 存量卡版本复核（依据文章 10265 vulntarget-c）：原文用 laravel-8.4.2.zip 骨架 + facade/ignition==2.5.1，CVE-2021-3129 利用成功（whoami 回显 www-data，原文 img 50/61）；但原文截图 img 19/49/57 的欢迎页 footer 为 Laravel v8.78.1 (PHP v7.4.3)，说明 composer 实际解析的框架是 8.78.1，'8.4.2' 只是应用骨架 zip 版本。原 affected_versions 'Laravel < 8.4.2' 会错误排除 8.4.2 骨架与 8.78.1 框架，已改为 'Ignition < 2.5.2；laravel/laravel 应用骨架 <= 8.4.2（8.4.2 骨架实测可用；实际解析框架 8.78.1 + Ignition 2.5.1）；debug mode'，并同步修正正文触发条件/边界/防御中把 Laravel 8.4.2 当硬上界的表述（本质约束为 Ignition < 2.5.2）。其余原理/PoC 未改动（前次 V63 已核对）。
 ---
 
 ## 一句话结论
@@ -71,7 +71,7 @@ Laravel 开启 debug 且使用 Ignition < 2.5.2 时，`/_ignition/execute-soluti
 
 ## 触发条件
 
-- Laravel < 8.4.2 且 Ignition < 2.5.2，`APP_DEBUG=true`。
+- Ignition < 2.5.2 且 `APP_DEBUG=true`；Laravel 框架版本不构成硬上界（本文 laravel/laravel 8.4.2 骨架实际解析框架 8.78.1 + Ignition 2.5.1，仍被成功 RCE）。
 - `/_ignition/execute-solution` 可从攻击面访问，`enableRunnableSolutions` 未被关闭。
 - 能确定 `storage/logs/laravel.log` 的绝对路径（开源项目路径固定，或通过报错泄露）。
 - PHP 允许 `phar://`、`php://filter` wrapper，且日志文件可写。
@@ -153,12 +153,12 @@ curl -s http://127.0.0.1:8000/_ignition/execute-solution \
 - 变体：清空日志的 filter 链可调整（重复次数、`convert.iconv` 组合）；不同 PHP 版本对 `convert.base64-decode` 的容错不同。
 - 变体：无回显时可用时间盲注或写文件；`phar://` 触发需要 `phar.readonly=0` 仅用于生成端，目标端只读即可。
 - 关联：[[web-php-deserialization-compressed-phar-include-bypass]]（PHAR 反序列化的通用形态）；[[web-php-framework-livewire-cve-2025-54068-snapshot-hydration-rce]]（Laravel 生态另一条 RCE）；[[web-nodejs-strapi-plugin-install-command-injection]]（同一靶机的前一跳）。
-- 边界：生产环境关闭 debug、升级 Ignition 2.5.2+/Laravel 8.4.2+、禁用 `phar://`/`php://filter`、日志不可写或路径不可知时，本链不成立。
+- 边界：生产环境关闭 debug、升级 Ignition 到 2.5.2+、禁用 `phar://`/`php://filter`、日志不可写或路径不可知时，本链不成立。
 
 ## 检测与防御
 
 - 检测：访问 `/_ignition/health-check`、`/_ignition/execute-solution`；请求体中出现 `Facade\\Ignition\\Solutions\\MakeViewVariableOptionalSolution`、`php://filter`、`phar://`、`convert.base64-decode`、`convert.quoted-printable-decode`、`convert.iconv.utf-16le.utf-8`。
 - 检测：`laravel.log` 中出现大量 `=00` 编码串、PHAR 二进制或 `file_get_contents(...): failed` 的异常长文件名；日志被异常清空/重写。
-- 防御：生产环境设置 `APP_DEBUG=false`；升级 Laravel 到 8.4.2+、Ignition 到 2.5.2+；关闭 `enableRunnableSolutions`。
+- 防御：生产环境设置 `APP_DEBUG=false`；升级 Ignition 到 2.5.2+；关闭 `enableRunnableSolutions`。
 - 加固：PHP 禁用不必要的 `phar://` wrapper（或使用 `phar.readonly=1` 并限制反序列化）、限制 `php://filter` 的滥用；Web 进程以低权限运行；日志目录权限最小化并做完整性监控。
 

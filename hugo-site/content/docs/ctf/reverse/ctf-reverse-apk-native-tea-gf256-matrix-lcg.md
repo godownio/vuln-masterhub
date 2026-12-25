@@ -24,7 +24,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:32+08:00'
-  notes: 已对照原文核对：Java 层只校验 ISCC{} 长度/前后缀；native 三组 16 字节静态表 decode((b-0x13)^0x5A)、x/y/z 派生、16 轮 TEA delta 0x9E3779B9、GF(2^8) 0x1B 矩阵求逆、LCG 0x5851F42D4C957F2D/0x14057B7EF767814F 取 >>24、puzzle.bin 4 行校验与字符映射、最终 ISCC{fPmuXTY)...} 均与卡片/exp 一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：Java 层只校验 flag{} 长度/前后缀；native 三组 16 字节静态表 decode((b-0x13)^0x5A)、x/y/z 派生、16 轮 TEA delta 0x9E3779B9、GF(2^8) 0x1B 矩阵求逆、LCG 0x5851F42D4C957F2D/0x14057B7EF767814F 取 >>24、puzzle.bin 4 行校验与字符映射、最终 flag{fPmuXTY)...} 均与卡片/exp 一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-apk-native-tea-gf256-matrix-lcg/
 draft: false
 kb_aliases:
@@ -39,7 +39,7 @@ kb_aliases:
 
 ## 一句话结论
 
-APK 的 Java 层只检查 `ISCC{...}` 的长度与前后缀，native 把 30 字节主体拆成 8+12+10 三段，分别由 16 轮 TEA、GF(2^8) 上的 4×4 矩阵变换和 LCG 异或流约束；密钥、矩阵与种子由 native 内置的三组 16 字节静态表按统一规则解码派生，按当前 APK 的 `assets/cipher*.bin` 逆解并通过 `puzzle.bin` 一致性校验即可恢复 flag。
+APK 的 Java 层只检查 `flag{...}` 的长度与前后缀，native 把 30 字节主体拆成 8+12+10 三段，分别由 16 轮 TEA、GF(2^8) 上的 4×4 矩阵变换和 LCG 异或流约束；密钥、矩阵与种子由 native 内置的三组 16 字节静态表按统一规则解码派生，按当前 APK 的 `assets/cipher*.bin` 逆解并通过 `puzzle.bin` 一致性校验即可恢复 flag。
 
 ## 原理
 
@@ -63,7 +63,7 @@ APK 的 Java 层只检查 `ISCC{...}` 的长度与前后缀，native 把 30 字�
 3. `tea_decrypt_block(cipher1, x)` 后与 `z[1:9]` 异或，得第 1 段 8 字节。
 4. 对 `y` 求 GF(2^8) 逆矩阵，按 4 字节一行作用到 `cipher2`，得第 2 段 12 字节。
 5. 以 `z[:8]` 大端为种子跑 LCG 流，与 `cipher3` 异或，得第 3 段 10 字节。
-6. 用 `puzzle.bin` 的 4 行有限域校验、第 2 段首字节字符映射、第 3 段末两字节 xor/sum 映射做一致性校验；全部通过后拼 `ISCC{seg1+seg2+seg3}`。
+6. 用 `puzzle.bin` 的 4 行有限域校验、第 2 段首字节字符映射、第 3 段末两字节 xor/sum 映射做一致性校验；全部通过后拼 `flag{seg1+seg2+seg3}`。
 7. 再正向用 `y` 乘 `seg2` 应等于 `cipher2`，作为逆变换正确性的回验。
 
 ## PoC

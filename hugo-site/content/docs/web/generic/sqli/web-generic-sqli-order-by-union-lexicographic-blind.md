@@ -23,7 +23,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V232
   verified_at: '2026-11-07T09:23:34+08:00'
-  notes: 已对照原文与7张图核对：' or 1 union select 1,1,'候选' order by 3# 的字典序 oracle、首个回显 admin 的候选减一、列数探测、filter 黑名单与 ctfshow web691 实例均与原文一致。核对中发现并修正 PoC 回显判断：原写 if "</code>admin" in r.text or "admin" in r.text，highlight_file 源码本身含 admin，裸匹配会使 oracle 恒真；已改为仅匹配 "</code>admin"（与原文远程脚本一致），同步修改 staging 与 knowledge 文件。未重新连接靶场复跑。
+  notes: 已对照原文与7张图核对：' or 1 union select 1,1,'候选' order by 3# 的字典序 oracle、首个回显 admin 的候选减一、列数探测、filter 黑名单与某题实例均与原文一致。核对中发现并修正 PoC 回显判断：原写 if "</code>admin" in r.text or "admin" in r.text，highlight_file 源码本身含 admin，裸匹配会使 oracle 恒真；已改为仅匹配 "</code>admin"（与原文远程脚本一致），同步修改 staging 与 knowledge 文件。未重新连接靶场复跑。
 url: /docs/web/generic/sqli/web-generic-sqli-order-by-union-lexicographic-blind/
 draft: false
 kb_aliases:
@@ -32,7 +32,6 @@ kb_aliases:
 - UNION ORDER BY 盲注
 - 首行回显盲注
 - 字典序盲注
-- ctfshow web691
 - 无括号无等号盲注
 ---
 
@@ -94,7 +93,7 @@ for _ in range(50):
 print("password/flag:", prefix)
 ```
 
-原文在本地 `login` 表（`admin / 123456`）验证：`union select 1,1,1 order by 3` 回显 `1`，`union select 1,1,2 order by 3` 回显 `admin`，说明候选 2 大于真实密码 123456；远程 ctfshow web691 用 `'c'` 回显 `1`、`'d'` 回显 `admin`，因此第一位为 `chr(ord('d')-1)='c'`。脚本中的字符集和响应标记需按目标调整。
+原文在本地 `login` 表（`admin / 123456`）验证：`union select 1,1,1 order by 3` 回显 `1`，`union select 1,1,2 order by 3` 回显 `admin`，说明候选 2 大于真实密码 123456；远程实例用 `'c'` 回显 `1`、`'d'` 回显 `admin`，因此第一位为 `chr(ord('d')-1)='c'`。脚本中的字符集和响应标记需按目标调整。
 
 ## 变体与关联
 

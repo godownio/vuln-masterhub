@@ -6,7 +6,6 @@ domain: web
 path: web/generic/sqli
 technique: sqli-case-sensitive-blacklist-backslash-blind-ascii
 aliases:
-- 武功山杯 禅蕴杨岐
 - strpos 大小写绕过
 - str_ireplace 递归替换绕过
 - 反斜杠转义引号注入

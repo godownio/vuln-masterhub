@@ -30,7 +30,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V520
   verified_at: '2026-11-11T13:23:04+08:00'
-  notes: 已对照原文并独立复算：按 P_p=P[9] 用 sympy.prevprime/nextprime 双向重建 17 个相邻素数（全部为素数且严格递增，P[0] 128 位），n=∏P[i] 为 2164 位、φ_n=∏(P[i]-1) 同位数，d1=invert(65537,φ_n)，p=nextprime(pow(P_factor,d1,n)) 得 1024 位素数；q=nextprime(pow(sub_Q,Q_2,Q_1)) 亦为 1024 位；最终 RSA 解密得到明文 MRCTF{sti11_@_b@by_qu3st10n}（原文注释写作 flag{...} 漏了 MRCTF 前缀，卡片已按复算结果修正并注明）。卡片的多素数欧拉函数、p<n 前提、q 分支、边界与防御描述均成立。10 张图片全部 Read（img_small 已补全），图片为文章后四题（多文件型、base64 隐写、pem 共模、加解密文件）的截图，与连续素数链卡无冲突。dedup Top 候选（ed-1 位长 k/prevprime、十进制逆序 nextprime、多素数立方提示、素数模数、完全平方模数、结构化素数 etc.）均为不同素数生成结构，全部 related，本卡链式还原不重复。affected_versions 空、cve 空合理。未验证点：无（数值已复算）。
+  notes: 已对照原文并独立复算：按 P_p=P[9] 用 sympy.prevprime/nextprime 双向重建 17 个相邻素数（全部为素数且严格递增，P[0] 128 位），n=∏P[i] 为 2164 位、φ_n=∏(P[i]-1) 同位数，d1=invert(65537,φ_n)，p=nextprime(pow(P_factor,d1,n)) 得 1024 位素数；q=nextprime(pow(sub_Q,Q_2,Q_1)) 亦为 1024 位；最终 RSA 解密得到明文 flag{...}（原文注释写作 flag{...} 漏了前缀，卡片已按复算结果修正并注明）。卡片的多素数欧拉函数、p<n 前提、q 分支、边界与防御描述均成立。10 张图片全部 Read（img_small 已补全），图片为文章后四题（多文件型、base64 隐写、pem 共模、加解密文件）的截图，与连续素数链卡无冲突。dedup Top 候选（ed-1 位长 k/prevprime、十进制逆序 nextprime、多素数立方提示、素数模数、完全平方模数、结构化素数 etc.）均为不同素数生成结构，全部 related，本卡链式还原不重复。affected_versions 空、cve 空合理。未验证点：无（数值已复算）。
 ---
 
 ## 一句话结论
@@ -94,7 +94,7 @@ m = pow(c, d, p * q)
 print(long_to_bytes(m))
 ```
 
-按原文给定数值复算（P 链重建→φ_n→d1→p/q→RSA 解密）成功，明文为 `MRCTF{sti11_@_b@by_qu3st10n}`（原文注释写作 `flag{sti11_@_b@by_qu3st10n}`，漏了 MRCTF 前缀；n 实际 2164 位、p/q 各 1024 位、p·q 2047 位，与卡片描述相符）。
+按原文给定数值复算（P 链重建→φ_n→d1→p/q→RSA 解密）成功，明文为 `flag{...}`（原文注释写作 `flag{sti11_@_b@by_qu3st10n}`，漏了前缀；n 实际 2164 位、p/q 各 1024 位、p·q 2047 位，与卡片描述相符）。
 
 ## 变体与关联
 

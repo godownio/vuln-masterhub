@@ -6,7 +6,6 @@ domain: binary
 path: binary/pwn/heap
 technique: protobuf-memcpy-overread-tcache-safelink-got-onegadget
 aliases:
-- 2024ciscn ez_buf
 - protobuf-c 堆题 ez_buf
 - memcpy 固定长度过读
 - show UAF 泄堆

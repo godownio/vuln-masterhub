@@ -35,11 +35,18 @@ PLC、SCADA、DCS 与 OT 协议。
 | [IEC 60870-5-104 报文结构与关键帧构造：APCI 长度/控制域 I·S·U、ASDU VSQ/COT/公共地址/IOA，总召、单双点遥控（选择-执行）、对时与复位帧](iot-industrial-iec104-apci-asdu-frame-construction/) | verified | high | 2026-11-10 |
 | [MMS fileWrite 恶意固件上传取证：TPKT/COTP/MMS TLV 重组与 XOR/ZIP/LZMA 分层解码](iot-industrial-mms-filewrite-firmware-upload-forensics/) | verified | medium | 2026-11-06 |
 | [Modbus/TCP 写命令按来源屏蔽：放行操作员写寄存器、阻断 PLC 自动逻辑，使温度失去自动调节](iot-industrial-modbus-write-command-source-shielding/) | verified | medium | 2026-11-08 |
+| [Modbus/TCP 无认证直连 PLC：写线圈解锁维护模式、写控制寄存器改变阀门开度并读附加寄存器取结果](iot-industrial-modbus-unauth-coil-register-plc-control/) | verified | high | 2026-12-14 |
 | [Modbus/TCP 读输入寄存器响应篡改：温度 >4300 时改写为 4100+value%200，让 HMI 持续显示安全值](iot-industrial-modbus-read-input-register-response-tamper/) | verified | medium | 2026-11-08 |
+| [Modicon UMAS 预定令牌旁路：1 字节令牌暴力/旁路复用与 ARP 中间人截获预定](iot-industrial-modicon-umas-reservation-token-sidechannel-mitm/) | verified | low | 2026-11-17 |
+| [PLC 驻留蠕虫实现（S7-1200 场景）：在用户程序里用 TCON/TSEND/TRCV 扫 102 端口、判断未感染后按 S7 时序下载自身程序、以高位 OB（OB9999）为入口在新宿主上启动并回连 C&C](iot-industrial-plc-worm-tcon-tsend-ob9999-self-propagate/) | verified | medium | 2026-12-22 |
 | [S7comm Write Var 流量提取：筛 func=0x05/rosctr=Job 还原 PLC 写入载荷](iot-industrial-s7comm-write-var-payload-extraction/) | verified | high | 2026-11-07 |
 | [S7comm 多组件 DB 同步写入：伪造电梯开门/上行/跨层异常状态触发 HMI flag](iot-industrial-s7comm-elevator-multi-db-state-forgery/) | verified | high | 2026-11-06 |
 | [S7comm 未认证 CPU 启停：向 102 端口发送 COTP 连接 + Setup Communication + CPU Start/Stop 原始 PDU，任意可达主机可令 S7-300/400 停机或启动](iot-industrial-s7comm-unauth-cpu-start-stop-control/) | verified | medium | 2026-11-12 |
 | [SCADA 快照文件 mmap 伪造：真实反应釜越限 + 传感器/SIEM 安全值欺骗](iot-industrial-scada-snapshot-mmap-state-forgery/) | verified | high | 2026-11-06 |
+| [Schneider Electric Modbus Serial Driver（SEIG Modbus 3.4）CVE-2013-0662：TCP 27700 协议解析栈溢出，key=0xffff 二段 recv 被校验阻断，改走 0x64 分支进 handle_data 无界拷贝 0x5DC 栈缓冲，XP 无 DEP 用 jmp esp + shellcode](iot-industrial-modbus-serial-driver-cve-2013-0662-stack-overflow-jmp-esp-shellcode/) | verified | high | 2026-12-17 |
+| [施耐德 EcoStruxure Operator Terminal Expert (Vijeo XD) 恶意 .VXDZ 项目文件 RCE：DriverConfig.db 视图 + pragma_database_list 实时泄露随机解压路径，ModuleName 路径遍历加载任意 DLL](iot-industrial-schneider-ecostruxure-vxdz-sqlite-view-pragma-driver-dll-path-traversal/) | verified | high | 2026-11-21 |
+| [施耐德 Modicon UMAS 预定认证绕过与降级原生 RCE：MemoryBlockRead 泄露应用密码哈希→上传无密码项目→未公开命令读写内存/调用内部函数](iot-industrial-modicon-umas-reservation-bypass-downgrade-native-rce/) | verified | medium | 2026-11-17 |
+| [组态王工程加密可被无原密码清除：取消打开密码框后经 工具→加密 把新旧密码留空确定，工程保护即失效并可读取画面与操作记录](iot-industrial-kingview-project-password-clear-without-old-password/) | verified | high | 2026-12-13 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

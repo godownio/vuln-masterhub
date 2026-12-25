@@ -28,7 +28,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:30+08:00'
-  notes: 已对照原文 hiden 段与图 30 核对：ROT47/ROT13 解码出的 wave 脚本、file_len.to_bytes(3,'little')+txt、wav_data[index*4]=txt_data[index]、提取脚本与 DASCTF{12jkl-456m78-90n1234} 均一致；卡内步长 4/偏移 0 与原文一致。未验证点：未拿到 hiden.wav 复跑；16-bit 立体声/左声道低字节为常见格式推断（写入本身只依赖 stride=4）。
+  notes: 已对照原文 hiden 段与图 30 核对：ROT47/ROT13 解码出的 wave 脚本、file_len.to_bytes(3,'little')+txt、wav_data[index*4]=txt_data[index]、提取脚本与 flag{...} 均一致；卡内步长 4/偏移 0 与原文一致。未验证点：未拿到 hiden.wav 复跑；16-bit 立体声/左声道低字节为常见格式推断（写入本身只依赖 stride=4）。
 ---
 
 ## 一句话结论

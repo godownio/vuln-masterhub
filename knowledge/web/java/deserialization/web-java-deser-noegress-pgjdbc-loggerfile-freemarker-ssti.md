@@ -31,9 +31,9 @@ status: verified
 created: '2026-11-12'
 updated: '2026-11-12'
 verification:
-  verified_by: verifier-V607
-  verified_at: '2026-11-12T18:42:49+08:00'
-  notes: 已对照第六届安洵杯 ezjava 全文与图25-28核对：MyObjectInputStream 按 startsWith 黑名单未含 BAVE/TiedMapEntry/LazyMap/TreeMap/BeanComparator/PGSimpleDataSource；链 BAVE.readObject→TiedMapEntry.getValue→LazyMap.get→TreeMap.put→BeanComparator(property=connection)→PGSimpleDataSource.getConnection→pgjdbc loggerLevel/loggerFile 写入 /app/templates/index.ftl→FreeMarker springMacroRequestContext 逃逸执行；postgresql-42.3.1/freemarker-2.3.32 依赖与截图一致，图28 异常栈显示最终 jdbc URL 已带出 flag。未在本机复跑 PoC。
+ verified_by: verifier-V607
+ verified_at: '2026-11-12T18:42:49+08:00'
+ notes: 已对照第六届ezjava 全文与图25-28核对：MyObjectInputStream 按 startsWith 黑名单未含 BAVE/TiedMapEntry/LazyMap/TreeMap/BeanComparator/PGSimpleDataSource；链 BAVE.readObject→TiedMapEntry.getValue→LazyMap.get→TreeMap.put→BeanComparator(property=connection)→PGSimpleDataSource.getConnection→pgjdbc loggerLevel/loggerFile 写入 /app/templates/index.ftl→FreeMarker springMacroRequestContext 逃逸执行；postgresql-42.3.1/freemarker-2.3.32 依赖与截图一致，图28 异常栈显示最终 jdbc URL 已带出 flag。未在本机复跑 PoC。
 ---
 
 ## 一句话结论

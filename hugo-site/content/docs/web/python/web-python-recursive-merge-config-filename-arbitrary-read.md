@@ -25,7 +25,6 @@ verification:
 url: /docs/web/python/web-python-recursive-merge-config-filename-arbitrary-read/
 draft: false
 kb_aliases:
-- ez_python
 - Python merge 属性污染
 - config.filename
 - 递归合并读文件
@@ -53,7 +52,7 @@ kb_aliases:
           else:
               setattr(dst, k, v)
   ```
-- 入口 `merge(json.loads(request.data), instance)` 中，`instance` 是 `Polaris` 实例；`Polaris` 没有 `__getitem__`，但有 `config` 属性且其值是 `Config` 对象。因此 `{"config":{"filename":"/flag"}}` 会走 `hasattr(dst, 'config')` 分支，递归进入 `instance.config`。
+- 入口 `merge(json.loads(request.data), instance)` 中，`instance` 是 `App` 实例；`App` 没有 `__getitem__`，但有 `config` 属性且其值是 `Config` 对象。因此 `{"config":{"filename":"/flag"}}` 会走 `hasattr(dst, 'config')` 分支，递归进入 `instance.config`。
 - `Config` 对象同样没有 `__getitem__`，`filename` 不是 dict，最终执行 `setattr(instance.config, 'filename', '/flag')`，把原本的 `"app.py"` 覆盖成 `/flag`。
 - `/read` 路由直接 `open(instance.config.filename).read()`，于是读取 `/flag` 并返回。
 - 这个漏洞不需要 `__class__`/`__base__` 等 dunder 路径；它利用的是“merge 允许用户控制任意属性名 + 业务把属性当文件路径”的组合。若 merge 还允许 dunder，则可进一步做类属性提权、`__globals__` 污染/RCE（见关联卡片）。

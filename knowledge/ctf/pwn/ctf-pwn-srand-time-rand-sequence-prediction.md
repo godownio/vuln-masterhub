@@ -11,7 +11,7 @@ aliases:
 - rand()%100+1 预测
 - libc rand 复算
 - 猜数关卡绕过
-- HGAME2024 Elden Random Challenge
+- Elden Random Challenge
 tags:
 - pwn
 - ctf

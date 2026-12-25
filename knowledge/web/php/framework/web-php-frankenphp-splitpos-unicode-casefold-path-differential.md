@@ -30,9 +30,9 @@ status: verified
 created: '2026-11-06'
 updated: '2026-11-06'
 verification:
-  verified_by: verifier-V168
-  verified_at: '2026-11-06T13:44:43+08:00'
-  notes: 已对照原文 0CTF ezupload 全文与图01-09核对：splitPos 先 strings.ToLower 再 Index(.php) 返回小写串下标、splitCgiPath 用该下标切原始 path；K(U+212A) 3字节->k 1字节，KK.txt.php 原长14/小写10，path[:10]=KK.txt，php_server 的 @phpFiles *.php 与 create KK.txt.php 步骤均一致；未在本机复跑
+ verified_by: verifier-V168
+ verified_at: '2026-11-06T13:44:43+08:00'
+ notes: 已对照原文 ezupload 全文与图01-09核对：splitPos 先 strings.ToLower 再 Index(.php) 返回小写串下标、splitCgiPath 用该下标切原始 path；K(U+212A) 3字节->k 1字节，KK.txt.php 原长14/小写10，path[:10]=KK.txt，php_server 的 @phpFiles *.php 与 create KK.txt.php 步骤均一致；未在本机复跑
 ---
 
 ## 一句话结论

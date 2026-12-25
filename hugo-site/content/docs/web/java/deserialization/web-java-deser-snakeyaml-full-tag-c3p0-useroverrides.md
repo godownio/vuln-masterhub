@@ -24,7 +24,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V607
   verified_at: '2026-11-12T18:42:51+08:00'
-  notes: 已对照 CISCN2023华北 normal_snake 全文：/read 只拦 !!、JAVA/JNDI/JDBC 与两个类名十六进制串；PoC 用 !<tag:yaml.org,2002:com.mchange.v2.c3p0.WrapperConnectionPoolDataSource> + userOverridesAsString=HexAsciiSerializedMap:<PoolBackedDataSourceBase hex>，内层 ReferenceableUtils.referenceToObject+URLClassLoader 远程类加载，与原文一致；原文未附该题执行截图，confidence medium 合理。affected_versions 原为题目依赖版本（snakeyaml 1.30、c3p0 0.9.5.2），非受影响区间，已按简报清除。未在本机复跑。
+  notes: 已对照 华北 normal_snake 全文：/read 只拦 !!、JAVA/JNDI/JDBC 与两个类名十六进制串；PoC 用 !<tag:yaml.org,2002:com.mchange.v2.c3p0.WrapperConnectionPoolDataSource> + userOverridesAsString=HexAsciiSerializedMap:<PoolBackedDataSourceBase hex>，内层 ReferenceableUtils.referenceToObject+URLClassLoader 远程类加载，与原文一致；原文未附该题执行截图，confidence medium 合理。affected_versions 原为题目依赖版本（snakeyaml 1.30、c3p0 0.9.5.2），非受影响区间，已按简报清除。未在本机复跑。
 url: /docs/web/java/deserialization/web-java-deser-snakeyaml-full-tag-c3p0-useroverrides/
 draft: false
 kb_aliases:

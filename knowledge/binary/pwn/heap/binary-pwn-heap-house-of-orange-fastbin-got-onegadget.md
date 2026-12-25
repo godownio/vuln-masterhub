@@ -1,12 +1,12 @@
 ---
 id: binary-pwn-heap-house-of-orange-fastbin-got-onegadget
-title: WKCTF2024 easy_heap：无 del 用 house_of_orange 将 top chunk 送入 fastbin，edit 溢出改 fd 分配到 fake_chunk，改 puts GOT 泄 libc + one_gadget
+title: easy_heap：无 del 用 house_of_orange 将 top chunk 送入 fastbin，edit 溢出改 fd 分配到 fake_chunk，改 puts GOT 泄 libc + one_gadget
 type: scenario
 domain: binary
 path: binary/pwn/heap
 technique: house-of-orange-fastbin-fake-chunk-got-onegadget
 aliases:
-- WKCTF2024 easy_heap
+- easy_heap
 - house_of_orange 无 free
 - top chunk 进 fastbin
 - edit 溢出 fastbin attack

@@ -28,7 +28,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:24:50+08:00'
-  notes: 已对照原文核对：RIFF/WEBP 头、从 offset 12 遍历 chunk、VP8L 17 字节后 ECH0 236 字节、奇数长度 padding (size & 1)、ECH0 交给 EFVM 且需环境 key material，最终 flag ISCC{f0lded_echo_is_a_state_not_a_string} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：RIFF/WEBP 头、从 offset 12 遍历 chunk、VP8L 17 字节后 ECH0 236 字节、奇数长度 padding (size & 1)、ECH0 交给 EFVM 且需环境 key material，最终 flag flag{f0lded_echo_is_a_state_not_a_string} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -42,7 +42,7 @@ WebP 是 RIFF 容器，按 `tag(4) + size(4LE) + data` 遍历 chunk，未知 tag
 - **自定义 chunk**：本题在 `VP8L`（17 字节）后放 `ECH0`（236 字节）；`ECH0` 不是标准 WebP chunk，是出题人植入的 VM 字节码/数据块。
 - **为什么容易漏**：只看图片解码器会忽略未知 chunk；用 `strings` 可能看到 `ECH0` 但不知道边界；不处理 padding 会把后续数据读错。
 - **取出后**：ECH0 是自定义 VM（EFVM）的输入，VM 还接收 dex hash、签名 hash、TraceRecorder 状态、资源 ID 等作为 key material；本题最终 flag 由 VM keystream XOR 密文得到。
-- **本题结果**：flag 为 `ISCC{f0lded_echo_is_a_state_not_a_string}`；ECH0 只是中间载荷，不能直接当明文。
+- **本题结果**：flag 为 `flag{f0lded_echo_is_a_state_not_a_string}`；ECH0 只是中间载荷，不能直接当明文。
 
 ## 触发条件
 

@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V116
   verified_at: '2026-11-06T01:54:46+08:00'
-  notes: 已对照原文 base64换表/base58换表/base64魔改三节与图 01-02、19 核对：标准表与变表 ZYX...、索引 ^0x15、密文与 SDPCSEC{th1s_7s_A_g1ft_f0r_new_Reverser}、变表交换生成 CDAB...、key=[1,2,3,4] 的加法变体及 (idx-key)&0x3f 注意事项均一致。未验证点：PoC 未在本机复跑；CTF 题无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文 base64换表/base58换表/base64魔改三节与图 01-02、19 核对：标准表与变表 ZYX...、索引 ^0x15、密文与 flag{th1s_7s_A_g1ft_f0r_new_Reverser}、变表交换生成 CDAB...、key=[1,2,3,4] 的加法变体及 (idx-key)&0x3f 注意事项均一致。未验证点：PoC 未在本机复跑；CTF 题无组件版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-base64-table-index-mutation/
 draft: false
 kb_aliases:
@@ -92,7 +92,7 @@ key = [1, 2, 3, 4]
 idx = [(table.index(ch) - key[i % 4]) & 0x3f for i, ch in enumerate(cipher.rstrip('='))]
 ```
 
-原文实测：异或变体还原出 `SDPCSEC{th1s_7s_A_g1ft_f0r_new_Reverser}`；回加密与比较串一致。
+原文实测：异或变体还原出 `flag{th1s_7s_A_g1ft_f0r_new_Reverser}`；回加密与比较串一致。
 
 ## 变体与关联
 

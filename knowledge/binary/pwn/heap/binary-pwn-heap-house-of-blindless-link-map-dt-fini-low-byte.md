@@ -12,7 +12,7 @@ aliases:
 - link_map DT_FINI 低位覆盖
 - 无泄露 exit 劫持
 - _rtld_global+2312
-- WMCTF2023 blindless house of blindless
+- blindless house of blindless
 tags:
 - pwn
 - heap
@@ -82,7 +82,7 @@ House of Blindless 是在**没有任何地址泄露**的前提下，利用“相
 
 ## PoC
 
-原文针对 WMCTF2023 blindless 的 exp 核心（偏移按本地 libc/ld 与二进制重算；未在本机复跑）：
+原文针对 blindless 的 exp 核心（偏移按本地 libc/ld 与二进制重算；未在本机复跑）：
 
 ```python
 def write(content):
@@ -114,7 +114,7 @@ itr()
 ## 变体与关联
 
 - **House of Banana**（[[binary-pwn-heap-house-of-banana-link-map-dl-fini]]）：同样走 `exit → _dl_fini`，但它伪造整条 link_map 链并用 `DT_FINI_ARRAY` 调用任意函数指针，需要泄露 libc/堆地址并用 large bin attack 写入；本技术不伪造节点、不需要泄露，直接改真实 link_map 的 DT_FINI 元数据，二者触发条件与写原语完全不同。
-- **exit_hook**（[[binary-pwn-format-string-exit-hook-rtld-global]]、[[binary-pwn-heap-exit-hook-onegadget-negative-size-arbitrary-write]]、[[binary-pwn-heap-wmctf2023-blindless-brainfuck-relative-write-exit-hook-bruteforce]]）：改 `_rtld_global` 锁函数指针；其中同一赛题的 blindless exit_hook 卡与本卡共享 mmap/Brainfuck 写原语，但最终劫持对象是锁函数指针并依赖 ASLR 爆破，本卡改为 DT_FINI 计算链，一次成型。
+- **exit_hook**（[[binary-pwn-format-string-exit-hook-rtld-global]]、[[binary-pwn-heap-exit-hook-onegadget-negative-size-arbitrary-write]]、[[binary-pwn-heap-blindless-brainfuck-relative-write-exit-hook-bruteforce]]）：改 `_rtld_global` 锁函数指针；其中同一赛题的 blindless exit_hook 卡与本卡共享 mmap/Brainfuck 写原语，但最终劫持对象是锁函数指针并依赖 ASLR 爆破，本卡改为 DT_FINI 计算链，一次成型。
 - **变体**：若 ELF 段也可写，可直接改 `l_info[DT_FINI]->d_un.d_ptr` 或 `.dynamic` 中 `DT_FINI` 的值，无需低位覆盖；若可改两个字节，可适应更大的 `system_offset - DT_INIT.d_ptr` 差值；也可选择其他 `Elf64_Dyn`（如 `DT_INIT_ARRAY` 等）组合出目标地址。
 - **通用化**：任何“相对任意写 + 程序正常退出 + 目标 glibc 的 link_map 可写”的场景都可用；写原语不限 Brainfuck，任意堆越界/相对写均可。
 

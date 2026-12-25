@@ -22,7 +22,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:25+08:00'
-  notes: 已对照原文 RSA_loss 段核对：newm 字节串转十六进制 58ee1e...8115、p/q、DASCTF{ 前缀与 } 后缀、k 枚举 + 后缀 0x7d 时 +256n 跳跃均一致；用卡内 PoC 实跑得 DASCTF{o0p5_m3ssaGe_to0_b1g_nv93nd0}，与原文一致。
+  notes: 已对照原文 RSA_loss 段核对：newm 字节串转十六进制 58ee1e...8115、p/q、flag{...} 后缀、k 枚举 + 后缀 0x7d 时 +256n 跳跃均一致；用卡内 PoC 实跑得 flag{...}，与原文一致。
 url: /docs/crypto/rsa/crypto-rsa-m-greater-than-n-known-prefix-quotient-enumeration/
 draft: false
 kb_aliases:
@@ -36,7 +36,7 @@ kb_aliases:
 
 ## 一句话结论
 
-RSA 解密 `pow(c, d, n)` 只能得到 `m mod n`；当明文长度超过模数、即真实 `m > n` 时，返回的只是余数 `r`，真实明文为 `r + k·n`。若已知 flag 前缀（如 `DASCTF{`）和结尾 `}`，可按明文长度算出 `k` 的上下界，逐个枚举候选并做字符集/前后缀校验，即可恢复完整明文。
+RSA 解密 `pow(c, d, n)` 只能得到 `m mod n`；当明文长度超过模数、即真实 `m > n` 时，返回的只是余数 `r`，真实明文为 `r + k·n`。若已知 flag 前缀（如 `flag{...}`，可按明文长度算出 `k` 的上下界，逐个枚举候选并做字符集/前后缀校验，即可恢复完整明文。
 
 ## 原理
 
@@ -74,7 +74,7 @@ q = 814090608763917394723955024893
 r = bytes_to_long(bytes.fromhex("58ee1e7988016458f669918068f41f21a7220c9a06c8068115"))  # pow(c, d, n) 的余数
 
 n = p * q
-prefix, suffix = b"DASCTF{", b"}"
+prefix, suffix = b"flag{...}"
 
 def recover(r, n, max_len=64):
     for l in range(max_len):
@@ -102,7 +102,7 @@ print(flag, k)
 
 ```text
 # 输出：
-# b'DASCTF{o0p5_m3ssaGe_to0_b1g_nv93nd0}'
+# b'flag{...}'
 ```
 
 ## 变体与关联

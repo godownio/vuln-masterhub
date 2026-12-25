@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-antsword-connection-key-request-param-attacker-marker/
 draft: false
 kb_aliases:
-- 陇剑杯 SmallSword
+- SmallSword
 - 蚁剑连接密码
 - AntSword 连接密钥
 - '@eval($_POST[密钥])'

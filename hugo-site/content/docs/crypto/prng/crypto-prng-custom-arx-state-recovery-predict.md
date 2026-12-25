@@ -198,7 +198,7 @@ pt = AES.new(key, AES.MODE_ECB).decrypt(bytes.fromhex(enc_hex))
 print(pt.decode("utf-8", "ignore"))
 ```
 
-案例解出 `DASCTF{fuNn9_r@nd_in_l1n3@r!!!!}`。
+案例解出 `flag{...}`。
 
 ## 变体与关联
 

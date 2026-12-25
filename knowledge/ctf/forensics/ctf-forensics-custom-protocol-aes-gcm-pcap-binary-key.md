@@ -42,7 +42,7 @@ pcap 中的自定义协议以 `ET3RNUMX` 为 magic、后跟 4 字节长度、12 
 - **密钥定位**：Go 二进制去符号且使用 AES-NI，但 AES-256 密钥通常以 32 字节字符串常量形式存在；`strings`/IDA 搜索 32 字节可打印字符串，找到 `xfqGcVjrOWp5tUGCPFQq448nPDjILTe7`，用其作为 AES-256 密钥。
 - **GCM 解密**：`AESGCM(key).decrypt(nonce, ciphertext, None)`；nonce 从帧头取 12 字节，ciphertext 为剩余部分（含 tag）。解密成功即得到明文帧。
 - **为什么能解**：密钥硬编码在客户端/服务端二进制中，属于“密钥随样本落地”；GCM 的 nonce 不是秘密，随帧传输；只要拿到 binary 和 pcap，就能离线解密。
-- **命令与编码**：解密后的明文显示攻击者执行 `base32 /var/opt/secret`，返回一行 Base32 字符串；Base32 解码得到 32 位十六进制 `665a4bf7903bb6ea0b05c1fa8a447f4e`，按题目格式加 `CISCN{}` 即 flag。
+- **命令与编码**：解密后的明文显示攻击者执行 `base32 /var/opt/secret`，返回一行 Base32 字符串；Base32 解码得到 32 位十六进制 `665a4bf7903bb6ea0b05c1fa8a447f4e`，按题目格式加 `flag{}` 即 flag。
 - **解析细节**：pcap 全局头 24 字节，每包 16 字节包头（`ts_sec, ts_usec, incl_len, orig_len`）；以太网头 14 字节，IP 头长度由 `(pkt[14] & 0x0F) * 4` 得到，TCP 头长度由 `(tcp[12] >> 4) * 4` 得到；去掉头后取 TCP payload，再按 magic 定位帧。
 
 ## 触发条件

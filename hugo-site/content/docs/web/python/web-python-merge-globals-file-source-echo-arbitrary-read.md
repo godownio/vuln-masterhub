@@ -24,7 +24,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-17
   verified_at: '2026-11-08T08:57:49+08:00'
-  notes: 已对照原文核对：EzFlask/GHCTF 两题源码的 merge(hasattr/getattr/setattr) 入口与 open(__file__).read() sink 一致；图15 显示 unicode 转义绕过黑名单后 /proc/1/environ 回显 FLAG=NSSCtf{...}，图03 显示读 /etc/passwd 成功，任意读取已打通。affected_versions 保持为空正确（python3.10、flask 路径仅为靶机环境）。未验证点：多 worker 场景需逐个进程污染，原文未涉及。
+  notes: 已对照原文核对：EzFlask/两题源码的 merge(hasattr/getattr/setattr) 入口与 open(__file__).read sink 一致；图15 显示 unicode 转义绕过黑名单后 /proc/1/environ 回显 FLAG=flag{...}，图03 显示读 /etc/passwd 成功，任意读取已打通。affected_versions 保持为空正确（python3.10、flask 路径仅为靶机环境）。未验证点：多 worker 场景需逐个进程污染，原文未涉及。
 url: /docs/web/python/web-python-merge-globals-file-source-echo-arbitrary-read/
 draft: false
 kb_aliases:

@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V126
   verified_at: '2026-11-06T04:11:10+08:00'
-  notes: 已对照原文 bctf-infra chal1 段核对：白名单为小写+标点+数字去 e/o、exec(inp)、八进制拼 __import__/subprocess/Popen 并拉起无限制子 Python，payload 与原文一致；未在远端复跑；原文未标注版本。
+  notes: 已对照原文第 1 题核对：白名单为小写+标点+数字去 e/o、exec(inp)、八进制拼 __import__/subprocess/Popen 并拉起无限制子 Python，payload 与原文一致；未在远端复跑；原文未标注版本。
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-python-eo-blacklist-octal-subprocess/
 draft: false
 kb_aliases:

@@ -119,7 +119,7 @@ def recover_witness(instructions, target, perms, inv_sbox):
     return b"".join(x.to_bytes(4, "little") for x in regs)
 ```
 
-案例恢复出的 witness 写入 `generated_witness.hpp` 后编译运行，输出 `NepCTF{N0t_th1s_rUNtimE_m4y_be_next_T1me}`。
+案例恢复出的 witness 写入 `generated_witness.hpp` 后编译运行，输出 `flag{...}`。
 
 ## 变体与关联
 

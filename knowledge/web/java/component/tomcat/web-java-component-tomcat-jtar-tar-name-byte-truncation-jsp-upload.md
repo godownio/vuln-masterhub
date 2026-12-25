@@ -33,7 +33,7 @@ affected_versions: org.kamranzafar:jtar 2.3
 verification:
   verified_by: verifier-T1-18
   verified_at: '2026-11-08T08:58:53+08:00'
-  notes: 已对照原文与17张截图核对：pom 明确写出 org.kamranzafar:jtar 2.3 且 IDE 里为 jtar-2.3.jar，affected_versions 属原文明确标记的组件版本（非 advisory 区间）予以保留；getNameBytes 的 (byte)name.charAt(i) 截断、untar 用 entry.getName() 直接拼路径、黑名单 jsp/jspx/jspf... 均已核图；呪U+546A/乳U+4E73/买U+4E70 低字节 0x6A/0x73/0x70 计算正确；img17 显示 /view 回显 env 且含 FLAG=d3ctf{...}，RCE 实证成立。未验证点：article 未讨论 jtar 其他版本，卡片已用『或任何用 (byte)charAt 写 tar 头的实现』限定。
+  notes: 已对照原文与17张截图核对：pom 明确写出 org.kamranzafar:jtar 2.3 且 IDE 里为 jtar-2.3.jar，affected_versions 属原文明确标记的组件版本（非 advisory 区间）予以保留；getNameBytes 的 (byte)name.charAt(i) 截断、untar 用 entry.getName() 直接拼路径、黑名单 jsp/jspx/jspf... 均已核图；呪U+546A/乳U+4E73/买U+4E70 低字节 0x6A/0x73/0x70 计算正确；img17 显示 /view 回显 env 且含 FLAG=flag{...}，RCE 实证成立。未验证点：article 未讨论 jtar 其他版本，卡片已用『或任何用 (byte)charAt 写 tar 头的实现』限定。
 ---
 
 ## 一句话结论

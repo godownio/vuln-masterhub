@@ -35,7 +35,6 @@ kb_aliases:
 - stack index underflow
 - VM 栈下溢
 - puts@GOT 改 system
-- 2025moe pwn16
 ---
 
 ## 一句话结论

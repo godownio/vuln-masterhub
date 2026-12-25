@@ -12,7 +12,6 @@ aliases:
 - 不一致寄存器
 - array_map_ops 劫持
 - bpf_map_ops 伪造
-- UofTCTF 2026 extended-eBPF
 - d3bpf
 - modprobe_path eBPF
 tags:
@@ -35,7 +34,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V153
   verified_at: '2026-11-06T07:44:09+08:00'
-  notes: 已对照原文与2张图核对：UofTCTF 2026 extended-eBPF 的 can_skip_alu_sanitation/is_safe_to_compute_dst_reg_range patch、ARSH umin_val 不一致寄存器（1 arsh 1：verifier 1/runtime 0, r9 verifier 0/runtime 1）、0xf8 OOB 读 map->ops 泄露 kbase、map_push_elem→array_map_get_next_key 4 字节写、modprobe_path 收尾；图2 显示 kernel_base=0xffffffff81000000、map_addr/victim_map_addr 与 FAKEFLAG；d3bpf RSH(&63)、d3bpf-v2 bpf_skb_load_bytes、ROL 32/64 位不一致、SECCON JIT 变体均与原文一致。路径/无 sources/source_url；原文内核版本(6.12.47/5.16.12)均为靶机环境而非受影响区间，未设 affected_versions。未验证点：未复跑 PoC，完整偏移需按目标内核校准。
+  notes: 已对照原文与2张图核对：该 CTF 题的 can_skip_alu_sanitation/is_safe_to_compute_dst_reg_range patch、ARSH umin_val 不一致寄存器（1 arsh 1：verifier 1/runtime 0, r9 verifier 0/runtime 1）、0xf8 OOB 读 map->ops 泄露 kbase、map_push_elem→array_map_get_next_key 4 字节写、modprobe_path 收尾；图2 显示 kernel_base=0xffffffff81000000、map_addr/victim_map_addr 与 FAKEFLAG；d3bpf RSH(&63)、d3bpf-v2 bpf_skb_load_bytes、ROL 32/64 位不一致、JIT 变体均与原文一致。路径/无 sources/source_url；原文内核版本(6.12.47/5.16.12)均为靶机环境而非受影响区间，未设 affected_versions。未验证点：未复跑 PoC，完整偏移需按目标内核校准。
 ---
 
 ## 一句话结论
@@ -69,7 +68,7 @@ eBPF Pwn 的核心是构造一个 verifier 与 runtime 认知不一致的寄存�
 ## 利用步骤
 
 1. **对比 verifier 与 runtime**：读题目 patch/内核源码，重点看 `adjust_scalar_min_max_vals`、`scalar_min_max_*`、`retrieve_ptr_limit`、`can_skip_alu_sanitation`、`core.c` 的 ALU 宏，找出移位/ROL/边界处理的不一致。
-2. **构造不一致寄存器**：例如（UofTCTF 2026 extended-eBPF 的 ARSH 思路）：
+2. **构造不一致寄存器**：例如（ARSH 不一致思路）：
    ```c
    BPF_MOV64_REG(BPF_REG_7, BPF_REG_0),          // r7 = map value ptr
    BPF_LDX_MEM(BPF_W, BPF_REG_8, BPF_REG_7, 0),  // r8 = *(u32*)value (runtime 1)
@@ -89,7 +88,7 @@ eBPF Pwn 的核心是构造一个 verifier 与 runtime 认知不一致的寄存�
 
 ## PoC
 
-核心不一致寄存器与泄露（UofTCTF 2026 extended-eBPF 思路）：
+核心不一致寄存器与泄露（ARSH 思路）：
 
 ```c
 BPF_ST_MEM(BPF_W, BPF_REG_10, -4, 0),
@@ -132,15 +131,15 @@ arb_write(current_task_struct + CRED_OFFSET, init_cred);
 system("/bin/sh");
 ```
 
-说明：以上为文章 UofTCTF 2026 extended-eBPF 打法的精简，完整偏移需按目标内核调整；文章未在本机复跑，PoC 未执行。真实内核利用需对应具体 CVE。
+说明：以上为文章该打法的精简，完整偏移需按目标内核调整；文章未在本机复跑，PoC 未执行。真实内核利用需对应具体 CVE。
 
 ## 变体与关联
 
 - **RSH 不一致**（D^3CTF 2022 d3bpf）：patch 把 `umax_val >= insn_bitness` 改为 `umin_val >= insn_bitness`，verifier 把越界右移标记为已知 0，runtime 仍按 `& 63` 执行。
-- **ARSH 不一致**（UofTCTF 2026 extended-eBPF）：`scalar_min_max_arsh` 用 `umin_val` 计算边界，导致 verifier 与实际值相反；同时 patch `can_skip_alu_sanitation` 返回 true、`is_safe_to_compute_dst_reg_range` 放宽。
-- **ROL 不一致**（DownUnderCTF 2025 Rolling Around）：32 位 rol 在 verifier 用 `>> (64 - IMM)`，runtime 用 `>> (32 - IMM)`；`dst=2; dst rol 31` 即可构造差异。
+- **ARSH 不一致**：`scalar_min_max_arsh` 用 `umin_val` 计算边界，导致 verifier 与实际值相反；同时 patch `can_skip_alu_sanitation` 返回 true、`is_safe_to_compute_dst_reg_range` 放宽。
+- **ROL 不一致**：32 位 rol 在 verifier 用 `>> (64 - IMM)`，runtime 用 `>> (32 - IMM)`；`dst=2; dst rol 31` 即可构造差异。
 - **bpf_skb_load_bytes 栈溢出**（d3bpf-v2，内核 5.16.12）：高版本 ALU sanitation 加强后，改用 helper 把 socket 数据拷贝到 bpf 栈，`len` 用不一致寄存器构造为大于栈长度，造成栈溢出后 ROP。
-- **JIT 路径**（SECCON 2021 kone_gadget）：`bpf` 系统调用被禁但 JIT 开启时，用 `prctl` 写入 seccomp BPF 程序，JIT 编译后在内存中形成可控 x86 指令；利用自定义 syscall 跳转到 JIT 代码。该路径与 verifier 利用不同，原文仅复述参考文章、未给出可运行 exp。
+- **JIT 路径**：`bpf` 系统调用被禁但 JIT 开启时，用 `prctl` 写入 seccomp BPF 程序，JIT 编译后在内存中形成可控 x86 指令；利用自定义 syscall 跳转到 JIT 代码。该路径与 verifier 利用不同，原文仅复述参考文章、未给出可运行 exp。
 - 关联：[[binary-pwn-kernel-qemu-initramfs-gdb-workflow]]（CTF 内核调试环境）、[[binary-pwn-kernel-cve-2024-1086-nft-verdict-double-free-dirty-pagetable-modprobe]]（modprobe_path 收尾）、[[binary-pwn-kernel-dirty-pagetable-pmd-pte-overlap-physical-rw]]（内核任意物理读写）。
 - 边界：内核已修复对应 verifier 缺陷、`unprivileged_bpf_disabled=2` 且无 CAP_BPF、`bpf_jit_harden` 开启、缺少 map 偏移/内核符号泄露时，本链不成立或需换其他入口。
 

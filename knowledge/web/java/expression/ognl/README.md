@@ -26,10 +26,13 @@ OGNL 注入与 Struts2 利用。
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [MyBatis Provider 动态 SQL 先拼接后解析：用户输入进入 SQL 模板触发 ${} OGNL 表达式注入 RCE](web-java-expression-ognl-mybatis-provider-concat-ognl-injection.md) | verified | medium | 2026-12-11 |
+| [OGNL (one)(two) 二次求值（ASTEval）：左侧表达式的结果被当字符串重新解析成 OGNL，以右侧结果为 root 再求值——字符黑名单下用括号链组织多段表达式的通用原语](web-java-expression-ognl-asteval-one-two-double-evaluation.md) | verified | high | 2026-12-22 |
 | [OGNL expressionMaxLength 长度限制绕过：@ognl.Ognl@applyExpressionMaxLength 覆盖静态上限](web-java-expression-ognl-expression-maxlength-apply-bypass.md) | verified | high | 2026-11-11 |
 | [OGNL 出网加载远程 Spring XML：new ClassPathXmlApplicationContext 使目标拉取攻击者 XML 并实例化 bean](web-java-expression-ognl-classpathxmlapplicationcontext-remote-xml-rce.md) | verified | medium | 2026-11-11 |
 | [OGNL 高版本黑名单反射绕过：Class.forName + Method.invoke 调用 Runtime](web-java-expression-ognl-high-version-reflection-invoke-bypass.md) | verified | high | 2026-11-05 |
 | [OGNL 黑名单 JShell 绕过：@jdk.jshell.JShell@create().eval() 执行任意 Java](web-java-expression-ognl-jshell-eval-bypass.md) | verified | high | 2026-11-05 |
+| [OGNL 黑名单绕过：@Character@valueOf 拼字符 + @ognl.Ognl@getValue 二次求值执行构造出的表达式](web-java-expression-ognl-blacklist-character-valueof-double-eval.md) | verified | high | 2026-12-13 |
 | [泛微 E10 testExecute1 的 Arthas OGNL 执行：serverId+input 调 Runtime.exec（依赖 JDK 环境）](web-java-expression-ognl-weaver-e10-testexecute1-arthas-rce.md) | verified | medium | 2026-11-07 |
 <!-- AUTO-INDEX:END -->
 

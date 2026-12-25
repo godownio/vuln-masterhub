@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V176
   verified_at: '2026-11-06T17:46:07+08:00'
-  notes: 已对照原文 baby_equation 核对并用 sympy 复跑：S=K1-K3、T=K1-(2/3)K3、poly=(b^5+2bY-K2)X+6Y³；复跑得整数根 b=311960913464334198969500852124413736815，回代得 c 并解出 ISCTF{y0u_93t_7h3_3qu4710n_50lv3}，与原文一致；已注明原文文字相加得 K1+K3 与可复现代码 S=K1-K3 的符号差异
+  notes: 已对照原文 baby_equation 核对并用 sympy 复跑：S=K1-K3、T=K1-(2/3)K3、poly=(b^5+2bY-K2)X+6Y³；复跑得整数根 b=311960913464334198969500852124413736815，回代得 c 并解出 flag{...}，与原文一致；已注明原文文字相加得 K1+K3 与可复现代码 S=K1-K3 的符号差异
 url: /docs/ctf/crypto/ctf-crypto-multivariate-elimination-univariate-polynomial/
 draft: false
 kb_aliases:
@@ -98,7 +98,7 @@ print(long_to_bytes(int(c0)).decode())
 原文数据求得 c 的字节形式：
 
 ```text
-ISCTF{y0u_93t_7h3_3qu4710n_50lv3}
+flag{...}
 ```
 
 ## 变体与关联

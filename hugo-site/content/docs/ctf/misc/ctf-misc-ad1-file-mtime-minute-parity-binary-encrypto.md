@@ -23,7 +23,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:27+08:00'
-  notes: '已对照原文 so much 段与图 45-47 核对：AD1 挂载密码 !@#￥%……&（1234567 的键盘 Shift 变换）、0.crypto~ 文件列表与 key is: 1234567、分/秒两值映射 0/1 得 700229c053b4ebbcf1a3cc37c389c4fa、Encrypto 解密 0/1 文件得 DASCTF{85235bd803c2a0662b771396bce9968f} 均一致。未验证点：未拿到 AD1 附件复跑；卡内标 confidence=medium。'
+  notes: '已对照原文 so much 段与图 45-47 核对：AD1 挂载密码 !@#￥%……&（1234567 的键盘 Shift 变换）、0.crypto~ 文件列表与 key is: 1234567、分/秒两值映射 0/1 得 700229c053b4ebbcf1a3cc37c389c4fa、Encrypto 解密 0/1 文件得 flag{...} 均一致。未验证点：未拿到 AD1 附件复跑；卡内标 confidence=medium。'
 url: /docs/ctf/misc/ctf-misc-ad1-file-mtime-minute-parity-binary-encrypto/
 draft: false
 kb_aliases:
@@ -87,7 +87,7 @@ decode(["1" if m == lo else "0" for m in minutes], "map_lo=1")
 # 该题示例：二进制串按 8 位分组解码得到
 # 700229c053b4ebbcf1a3cc37c389c4fa
 # 用该串在 Encrypto 中解密 0.crypto/1.crypto，得到：
-# DASCTF{85235bd803c2a0662b771396bce9968f}
+# flag{...}
 ```
 
 ## 变体与关联

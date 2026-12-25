@@ -25,7 +25,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V227
   verified_at: '2026-11-07T06:35:46+08:00'
-  notes: 已对照原文 RE 与 img27-38 核对：DIE 识别 Themida/WinLicense(3.XX)、unlicense OEP=0x4218fe/BASE=0x420000/IAT 修复、75 00→90 90 花指令 NOP、RC4 密钥 th0s_i0_ke9 与加法+0x33、TEA key/33 轮/8 字节重叠窗口/offset 36→0 解密顺序均一致。复核时编译原文 C 代码实际输出近似串 DASCTF{Th1l_t8e1a_rc4_l8s_s8o_int9r3es4t1ng}（原文截图亦为同类乱码），并非干净 flag；卡内已注明原文 C 的 TEA 逆运算参数与伪代码不一致，题面意图 flag 记为 DASCTF{Th1s_TEA1s_rc4_1s_s0_1nt9r3s4t1ng}，该干净串未被原文/PoC 复现。未验证点：未动态脱壳复跑原二进制。
+  notes: 已对照原文 RE 与 img27-38 核对：DIE 识别 Themida/WinLicense(3.XX)、unlicense OEP=0x4218fe/BASE=0x420000/IAT 修复、75 00→90 90 花指令 NOP、RC4 密钥 th0s_i0_ke9 与加法+0x33、TEA key/33 轮/8 字节重叠窗口/offset 36→0 解密顺序均一致。复核时编译原文 C 代码实际输出近似串 flag{...}（原文截图亦为同类乱码），并非干净 flag；卡内已注明原文 C 的 TEA 逆运算参数与伪代码不一致，题面意图 flag 记为 flag{...}，该干净串未被原文/PoC 复现。未验证点：未动态脱壳复跑原二进制。
 url: /docs/code-analysis/reverse/unpacking/code-analysis-reverse-themida-unlicense-oep-rc4-tea/
 draft: false
 kb_aliases:
@@ -50,7 +50,7 @@ PE 被 Themida/WinLicense 3.x 保护时，可用 unlicense（基于 Frida 跟踪
 - **花指令**：脱壳后的 main/loc_421290/loc_4210C0/loc_4213C0 入口处有 `test eax,eax; jz short loc+1; jnz short $+2` 这类恒跳/跨字节跳转，把真实指令拆散；用 IDA Patch Bytes 把 `75 00` 等替换成 `90 90`（NOP），再让 IDA 重新分析，即可恢复普通函数。
 - **第一层：魔改 RC4**：`loc_4210C0` 用密钥 `th0s_i0_ke9` 做标准 KSA 初始化 256 字节 S 盒；`loc_421290` 逐字节生成流密钥：`i=(i+1)&0xFF; j=(j+S[i])&0xFF; swap(S[i],S[j]); k=S[(S[i]+S[j])&0xFF] ^ 0x33; out[n]=in[n]+k`（8 位溢出）。与标准 RC4 的区别是最后一步用加法而不是 XOR，且流密钥再异或 0x33。
 - **第二层：魔改 TEA**：`loc_4213C0` 每次处理 8 字节（两个 32-bit），33 轮，key 为 `0x6E982837,0x44332211,0x11223344,0x3728986E`，轮函数使用移位 6/5、乘 32/16 和 delta `0x9E3779B8`，与标准 TEA 的移位/常量不同；main 对 `v8[i]`（i=0..36）做重叠窗口加密，再与 44 字节密文比较。
-- **解密顺序**：加密是“先 RC4 变换、后 TEA（i 从 0 到 36）”，所以解密要“先逆 TEA（i 从 36 到 0 倒序）、后逆 RC4（逐字节减去流密钥）”；注意原文 C 解密代码的 TEA 逆运算移位/常量与伪代码不完全一致，直接编译运行得到的是近似串（原文截图同为 `DASCTF{Th1l_t8e1a_rc4_l8s_s8o_int9r3es4t1ng}` 一类乱码），按题面语义应为 `DASCTF{Th1s_TEA1s_rc4_1s_s0_1nt9r3s4t1ng}`，需按伪代码修正逆运算后才能复现。
+- **解密顺序**：加密是“先 RC4 变换、后 TEA（i 从 0 到 36）”，所以解密要“先逆 TEA（i 从 36 到 0 倒序）、后逆 RC4（逐字节减去流密钥）”；注意原文 C 解密代码的 TEA 逆运算移位/常量与伪代码不完全一致，直接编译运行得到的是近似串（原文截图同为 `flag{...}` 一类乱码），按题面语义应为 `flag{...}`，需按伪代码修正逆运算后才能复现。
 - **根因/价值**：这是 CTF 逆向题的多层保护组合；复用点是“商业壳自动化脱壳 + 花指令修复 + 识别魔改 RC4/TEA 的常数与运算顺序”。
 
 ## 触发条件
@@ -139,7 +139,7 @@ int main() {
 }
 ```
 
-原文 C 代码直接编译运行输出（截图同）：`DASCTF{Th1l_t8e1a_rc4_l8s_s8o_int9r3es4t1ng}`（因 TEA 逆运算参数与伪代码不一致产生的近似串）；题面可读 flag 记为 `DASCTF{Th1s_TEA1s_rc4_1s_s0_1nt9r3s4t1ng}`，但原文与该 C 代码未复现该干净串。
+原文 C 代码直接编译运行输出（截图同）：`flag{...}`（因 TEA 逆运算参数与伪代码不一致产生的近似串）；题面可读 flag 记为 `flag{...}`，但原文与该 C 代码未复现该干净串。
 
 ## 变体与关联
 

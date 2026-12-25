@@ -55,7 +55,7 @@ CTF 杂项给出“游戏 exe”时，可先按文件尾部的 `MSCF` 头切出�
 
 1. 读取 exe 字节流，搜索 `b"MSCF"`，从该偏移写出 `payload.cab`。
 2. 用 7z/`expand.exe` 解包 CAB，查看目录结构，确认 `Game.rvproj2`、`Data/*.rvdata2`，识别为 RPG Maker VX Ace。
-3. 对 `Data/Weapons.rvdata2`、`Items.rvdata2`、`MapXXX.rvdata2`、`Scripts.rvdata2` 执行 `strings`，搜索 `flag`、`DASCTF{`、UUID 片段等。
+3. 对 `Data/Weapons.rvdata2`、`Items.rvdata2`、`MapXXX.rvdata2`、`Scripts.rvdata2` 执行 `strings`，搜索 `flag`、`flag{`、UUID 片段等。
 4. 或用 Ruby 读取 Marshal 对象，枚举实例变量与字符串字段，定位隐藏片段。
 5. 运行游戏到退出/触发脚本错误，记录报错信息中的另一段 flag，按题目提示拼接。
 
@@ -73,7 +73,7 @@ print(hex(pos))
 ```bash
 # 2) 解包并检索字符串
 7z x payload.cab -o game
-strings game/Data/Weapons.rvdata2 | grep -E 'flag|DASCTF|[0-9a-f]{8}-'
+strings game/Data/Weapons.rvdata2 | grep -E 'flag|[0-9a-f]{8}-'
 ```
 
 ```ruby

@@ -6,7 +6,6 @@ domain: binary
 path: binary/pwn/sandbox-escape
 technique: jmprsp-mmap-wx-two-stage-orw
 aliases:
-- 极客大挑战 2019 Not Bad
 - Not Bad pwn
 - jmp_rsp 0x400A01
 - sub rsp 0x30 jmp rsp

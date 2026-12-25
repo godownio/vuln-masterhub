@@ -27,7 +27,6 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-s7comm-tcp-checksum-valid-packet-filter/
 draft: false
 kb_aliases:
-- 武功山杯 仙风三宝
 - TCP 校验和过滤
 - S7COMM 报文分析
 - 校验和正确的分组

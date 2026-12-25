@@ -101,7 +101,7 @@ key = hashlib.sha256(str(solution).encode()).digest()[:16]
 print(unpad(AES.new(key, AES.MODE_CBC, iv).decrypt(enc)).decode())
 ```
 
-案例输出：`secret = [0, 0, 2, 1, 1, 1]`，flag 为 `DASCTF{LWE_l4tt1c3_r3duct10n_i5_p0w3rful!}`。
+案例输出：`secret = [0, 0, 2, 1, 1, 1]`，flag 为 `flag{...}`。
 
 ## 变体与关联
 

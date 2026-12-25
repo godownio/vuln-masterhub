@@ -39,7 +39,7 @@ verification:
 ## 原理
 
 - 服务端对每个文档计算 `score = dot(vec, doc["vector"])`，对 flag 文档只隐藏文本，不隐藏 `doc_id` 与 `score`。因此 `flag_doc.score` 是一个关于查询向量 `q` 的线性函数 `q·f`（在归一化之前）。
-- 攻击者不知道 `f`，但可以选择查询向量。先用一个锚点 `a`（例如 `NepCTF{aaaa...}` 的 embedding）得到基线 `b = a·f`，并确保 flag 文档出现在 top-k。
+- 攻击者不知道 `f`，但可以选择查询向量。先用一个锚点 `a`（例如 `flag{...}` 的 embedding）得到基线 `b = a·f`，并确保 flag 文档出现在 top-k。
 - 查询 `q = a + t*e_i`，服务端先归一化 `q`：`q' = (a + t e_i)/||a + t e_i||`，返回 `y_i = q'·f`。
 - 因此 `f_i = (y_i * ||a + t e_i|| - b) / t`。`||a + t e_i|| = sqrt(1 + t^2 + 2t a_i)`（假设 `a` 已归一化）。
 - 对 `i=0..63` 重复，得到完整 `f`；归一化后按公开的 embedding 编码规则解码字符：`v[i]/v[63] = exp((char_i - 128)/64)`，即 `char_i = round(log(v[i]/v[63])*64 + 128)`。
@@ -55,7 +55,7 @@ verification:
 ## 利用步骤
 
 1. 阅读源码，确认 `score = dot(normalize(query), doc_vector)`、受保护文档仍返回 `doc_id` 与 `score`、embedding 编码规则。
-2. 构造锚点文本（如 `NepCTF{aaaa-...}`），计算其 embedding `a`，查询得到 flag 文档基线分数 `b` 与排名。
+2. 构造锚点文本（如 `flag{...}`），计算其 embedding `a`，查询得到 flag 文档基线分数 `b` 与排名。
 3. 对每个坐标 `i`，查询 `a + t*e_i`，记录返回的 `y_i`；若 flag 文档不在 top-k，调大 top_k 或换锚点。
 4. 按 `f_i = (y_i*sqrt(1+t^2+2t*a_i) - b)/t` 计算 `f_i`，得到完整向量并归一化。
 5. 按 `char_i = round(log(f[i]/f[63])*64 + 128)` 解码可打印字符，拼出 flag。
@@ -87,7 +87,7 @@ def flag_score(vec):
             return item["score"]
     return None
 
-anchor = embed("NepCTF{aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa}")
+anchor = embed("flag{...}")
 b = flag_score(anchor)
 
 for t in [0.2, 0.1, 0.05, 0.02, 0.01]:
@@ -116,7 +116,7 @@ for t in [0.2, 0.1, 0.05, 0.02, 0.01]:
     break
 ```
 
-案例输出：`NepCTF{f2fad3ec-be45-59ef-f914-026371caafac}`（另一实例为 `NepCTF{9f43ad65-21b6-276c-b938-8c0b32723e2e}`）。
+案例输出：`flag{...}`（另一实例为 `flag{...}`）。
 
 ## 变体与关联
 

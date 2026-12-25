@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V173
   verified_at: '2026-11-06T17:18:54+08:00'
-  notes: 已对照原文与图10核对：env探测Ruby环境、%x{cat /f*}执行并回显HECTF flag一致；原文未给模板源码，ERB触发点为合理归纳，卡内已按通用SSTI原理描述
+  notes: 已对照原文与图10核对：env探测Ruby环境、%x{cat /f*}执行并回显 flag 一致；原文未给模板源码，ERB触发点为合理归纳，卡内已按通用SSTI原理描述
 ---
 
 ## 一句话结论
@@ -80,7 +80,7 @@ env
 <%= %x{cat /f*} %>
 ```
 
-原文在输入 `env` 确认 Ruby 环境后，直接提交 `%x{cat /f*}` 得到 flag：`HECTF{1bffdda743011e-9bd222f75db7c01-9a152b72e1b1eba}`。
+原文在输入 `env` 确认 Ruby 环境后，直接提交 `%x{cat /f*}` 得到 flag：`flag{...}`。
 
 ## 变体与关联
 

@@ -7,7 +7,6 @@ path: binary/pwn/sandbox-escape
 technique: python-ast-name-source-check-nfkc-decorator-cr-bypass
 aliases:
 - no nonsense
-- JailCTF 2024 no nonsense
 - AST Name 检查绕过
 - 装饰器链无括号调用
 - \r 换行绕过 input

@@ -1,6 +1,6 @@
 ---
 id: ctf-reverse-rust-vm-bitboard-knight-tour-hamiltonian-input
-title: TetCTF2024 rust_vm：Rust 自定义 VM 逆向，识别 8×8 位矩阵马步校验后用骑士巡游（Hamiltonian 路径）构造输入
+title: rust_vm：Rust 自定义 VM 逆向，识别 8×8 位矩阵马步校验后用骑士巡游（Hamiltonian 路径）构造输入
 type: scenario
 domain: ctf
 path: ctf/reverse
@@ -24,11 +24,11 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V565
   verified_at: '2026-11-12T07:56:28+08:00'
-  notes: 已对照原文全文与12张图核对：主函数/switch分派(unwrap/Unknown ops code)、反汇编器opcode表(0..28)逐条与原文代码一致；起点reg7=2/reg8=6对应mem[0xa0+6] bit2（图06）、终局sum==0x7f8且reg7==7/reg8==2（图08/09/10手绘盘与PoC chess矩阵一致：1在C2、64在H6）；原文伪代码把0x1ac求和写成0xa8个元素，按反汇编实际为mem[0xa0..0xa8)共8字节，卡内已修正（8×0xff=0x7f8）；PoC的(y<<4)|x编码与range(2,65)逻辑同原文，图12显示Seem correct/flag TetCTF{TheRe_i$...}一致。dedup：除自身外最高为ctf-reverse-custom-python-vm-bytecode-disassembler等VM题卡，均为related/new，题目与解题模型不同，非同链；关联的4张卡均存在。CTF题无组件版本，未设versions；未实际连远程复现（服务已下线），但矩阵逻辑经手算核对自洽。
+  notes: 已对照原文全文与12张图核对：主函数/switch分派(unwrap/Unknown ops code)、反汇编器opcode表(0..28)逐条与原文代码一致；起点reg7=2/reg8=6对应mem[0xa0+6] bit2（图06）、终局sum==0x7f8且reg7==7/reg8==2（图08/09/10手绘盘与PoC chess矩阵一致：1在C2、64在H6）；原文伪代码把0x1ac求和写成0xa8个元素，按反汇编实际为mem[0xa0..0xa8)共8字节，卡内已修正（8×0xff=0x7f8）；PoC的(y<<4)|x编码与range(2,65)逻辑同原文，图12显示Seem correct/flag flag{...}一致。dedup：除自身外最高为ctf-reverse-custom-python-vm-bytecode-disassembler等VM题卡，均为related/new，题目与解题模型不同，非同链；关联的4张卡均存在。CTF题无组件版本，未设versions；未实际连远程复现（服务已下线），但矩阵逻辑经手算核对自洽。
 url: /docs/ctf/reverse/ctf-reverse-rust-vm-bitboard-knight-tour-hamiltonian-input/
 draft: false
 kb_aliases:
-- TetCTF2024 rust_vm
+- rust_vm
 - Rust VM 逆向
 - 自定义 VM 反汇编器
 - 骑士巡游校验
@@ -39,7 +39,7 @@ kb_aliases:
 
 ## 一句话结论
 
-TetCTF2024 的 `rust_vm` 用 Rust 实现了一个自定义字节码 VM：主循环把输入按"低 4 位 x、高 4 位 y"逐个解释为棋盘坐标，要求每一步都是相对当前位置的合法马步（knight move）且不能落在已点亮的格子，最终点亮 8×8 棋盘全部 64 位（8 字节和 = 0x7f8）并停在 (7,2)。逆向时先识别 VM 的 opcode/寄存器/内存/栈布局、写 switch-case 反汇编器，再从字节码还原出"位矩阵 + 马步校验"，最后用一条满足起点 (2,6)、终点 (7,2) 的骑士巡游路径（Hamiltonian 路径）编码成输入即可通关。
+`rust_vm` 用 Rust 实现了一个自定义字节码 VM：主循环把输入按"低 4 位 x、高 4 位 y"逐个解释为棋盘坐标，要求每一步都是相对当前位置的合法马步（knight move）且不能落在已点亮的格子，最终点亮 8×8 棋盘全部 64 位（8 字节和 = 0x7f8）并停在 (7,2)。逆向时先识别 VM 的 opcode/寄存器/内存/栈布局、写 switch-case 反汇编器，再从字节码还原出"位矩阵 + 马步校验"，最后用一条满足起点 (2,6)、终点 (7,2) 的骑士巡游路径（Hamiltonian 路径）编码成输入即可通关。
 
 ## 原理
 
@@ -94,7 +94,7 @@ io.recv()
 io.sendline(bytes(to_send))
 io.interactive()
 # Seem correct. Here is your flag
-# TetCTF{TheRe_i$_4_KNighT_iN$iD3_VirTu41_w0RLd}
+# flag{...}
 ```
 
 ## 变体与关联

@@ -1,6 +1,6 @@
 ---
 id: blockchain-solidity-merkle-tree-second-preimage-internal-node-forged-leaf
-title: Merkle Tree 第二原像攻击：把内部节点冒充叶子缩短证明链，用 64 字节 packed 原像伪造空投领取（Paradigm CTF 2022 MerkleDrop）
+title: Merkle Tree 第二原像攻击：把内部节点冒充叶子缩短证明链，用 64 字节 packed 原像伪造空投领取（MerkleDrop）
 type: scenario
 domain: blockchain
 path: blockchain/solidity
@@ -38,7 +38,7 @@ kb_aliases:
 
 ## 一句话结论
 
-在 Merkle 空投/MerkleDistributor 合约里，如果叶子哈希由用户可控参数现场计算（如 `keccak256(abi.encodePacked(index, account, amount))`）且没有域分隔，而叶子原像恰好是 64 字节（与"两个 32 字节子哈希拼接"的内部节点原像同形），攻击者就能把某个合法叶子哈希与其兄弟哈希拼成一个"叶子"——它实际上就是树中的内部节点——再用截短一层的证明通过 `MerkleProof.verify`，从而伪造任意份额领取、掏空合约（Paradigm CTF 2022 MerkleDrop 的完整解法）。
+在 Merkle 空投/MerkleDistributor 合约里，如果叶子哈希由用户可控参数现场计算（如 `keccak256(abi.encodePacked(index, account, amount))`）且没有域分隔，而叶子原像恰好是 64 字节（与"两个 32 字节子哈希拼接"的内部节点原像同形），攻击者就能把某个合法叶子哈希与其兄弟哈希拼成一个"叶子"——它实际上就是树中的内部节点——再用截短一层的证明通过 `MerkleProof.verify`，从而伪造任意份额领取、掏空合约（MerkleDrop 的完整解法）。
 
 ## 原理
 

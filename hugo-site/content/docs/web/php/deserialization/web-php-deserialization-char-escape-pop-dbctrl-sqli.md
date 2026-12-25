@@ -22,11 +22,10 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V172
   verified_at: '2026-11-06T17:01:46+08:00'
-  notes: 已对照原文ctfshow game-gyctf web2与图01核对：safe()替换表与净增、52*+3union=263逃逸长度、逃逸串实测263字符、POP链UpdateHelper::__destruct→User::__toString→Info::__call→dbCtrl::login(token=admin分支)均一致；SQL读取凭据后仍需正常登录取flag，卡内已注明；无sources/source_url；未在本机复跑
+  notes: 已对照原文与图01核对：safe()替换表与净增、52*+3union=263逃逸长度、逃逸串实测263字符、POP链UpdateHelper::__destruct→User::__toString→Info::__call→dbCtrl::login(token=admin分支)均一致；SQL读取凭据后仍需正常登录取flag，卡内已注明；无sources/source_url；未在本机复跑
 url: /docs/web/php/deserialization/web-php-deserialization-char-escape-pop-dbctrl-sqli/
 draft: false
 kb_aliases:
-- ctfshow game-gyctf web2
 - UpdateHelper __destruct
 - Info __call
 - dbCtrl login

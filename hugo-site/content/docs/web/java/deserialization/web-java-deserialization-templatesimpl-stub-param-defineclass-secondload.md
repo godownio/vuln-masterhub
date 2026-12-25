@@ -57,7 +57,7 @@ data=<CC11+stub 的 base64>&c=<内存马类字节码的 base64>
 GET /e  （Header: c: dir）
 ```
 
-原文 miniLCTF 2025 ezCC（Spring Boot 2.7.4/JDK8，CC3.2.1）实测打通并回显命令结果。
+原文某题（Spring Boot 2.7.4/JDK8，CC3.2.1）实测打通并回显命令结果。
 
 ## 变体与关联
 

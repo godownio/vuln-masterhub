@@ -43,7 +43,7 @@ verification:
 - **椭圆曲线阶泄露**：程序计算某条曲线（isogeny 后）的阶 `E.order()` 并对 256-bit 的 `mod` 取余输出 `gift`。Hasse 定理给出 `|#E(F_p) − (p+1)| ≤ 2√p`，因此 `E.order ≈ p`；在模 `mod` 下可近似认为 `p ≡ gift (mod mod)`（误差项 `1−t` 相对 `mod` 很小，必要时对少量偏移枚举）。
 - **模二次方程**：由 `p − 3 = s(s+1)` 得 `s² + s − (gift−3) ≡ 0 (mod mod)`。判别式 `D = 1 + 4·(gift−3)`；若 `mod` 为素数且 `D` 是二次剩余，Tonelli-Shanks 求出 `sqrt(D) mod mod`，两个根为 `s ≡ (−1 ± sqrt(D)) · 2⁻¹ (mod mod)`。
 - **枚举真实 s**：真实 `s` 约在 `[2^255, 2^257)`，而 `mod` 也是 256-bit，故 `s = s_res + t·mod` 中 `t` 的范围很小（通常 0..几）。对每个候选计算 `p = s(s+1)+3`，按位宽/素性/AES 解密结果筛选。
-- **AES key 派生**：程序用 `long_to_bytes(p)[:16]` 作为 AES 密钥，`AES.MODE_CTR` 使用给定 8 字节 nonce（PyCryptodome 默认 counter=0）；对每个候选 `p` 尝试解密，命中 `QnQSec{`/`flag{` 即正确。
+- **AES key 派生**：程序用 `long_to_bytes(p)[:16]` 作为 AES 密钥，`AES.MODE_CTR` 使用给定 8 字节 nonce（PyCryptodome 默认 counter=0）；对每个候选 `p` 尝试解密，命中 `flag{`/`flag{` 即正确。
 - **为什么成立**：泄露把 512-bit 的 `p` 压缩成 256-bit 模方程的两个残类；结构化又把剩余搜索空间压到个位数候选，整体从 2^512 降到多项式级。
 
 ## 触发条件
@@ -103,7 +103,7 @@ for s_res in {((-1 + sqrtD) * inv2) % mod, ((-1 - sqrtD) * inv2) % mod}:
         p = s * (s + 1) + 3
         key = long_to_bytes(p)[:16]
         pt = AES.new(key, AES.MODE_CTR, nonce=nonce).decrypt(c)
-        if b"QnQSec{" in pt or b"flag{" in pt:
+        if b"flag{" in pt or b"flag{" in pt:
             print(pt)
 ```
 

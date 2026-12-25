@@ -98,7 +98,7 @@ echo urlencode(serialize($c));
 ?>
 ```
 
-说明：原文在 [2020 极客大挑战] Greatphp 中实测该 payload 带出 flag；本库未复跑。
+说明：原文在某题中实测该 payload 带出 flag；本库未复跑。
 
 ## 变体与关联
 

@@ -25,7 +25,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V285
   verified_at: '2026-11-08T05:02:34+08:00'
-  notes: 已对照原文与3张图核对：图01为 strtok 包装源码（while token is not None 后仍 ctypes.string_at(token)）、图02为普通输入返回 ['hello','world'] 与以冒号结尾输入 Segmentation fault (core dumped)、图03为访问写入模板后回显 TFCCTF{Cr4Sh_g0_bRbRbRbRbR}。卡片链条与原文一致：启动时 os.listdir 快照 registered_templates、basename+白名单+isfile 检查、render_template(page) 可控模板名、SQLi INTO OUTFILE 写 app/templates/a.html、把 admin 密码改为 '1:' 触发 ctypes.string_at(None) 段错误使 worker 重启刷新清单、万能密码登录后访问 a.html 触发 Jinja globals RCE。卡内已注明原文未标版本，未设置 versions；SQLi 写文件与 Jinja payload 作为组件引用既有卡不重复建卡，路径合理。dedup new（6 个 related 为 session 伪造/SSTI 绕过/pydash loader/Flask 内存马，机制不同），dup-scan 无本卡 pair。未在本机复现或攻击靶场。
+  notes: 已对照原文与3张图核对：图01为 strtok 包装源码（while token is not None 后仍 ctypes.string_at(token)）、图02为普通输入返回 ['hello','world'] 与以冒号结尾输入 Segmentation fault (core dumped)、图03为访问写入模板后回显 flag{...}。卡片链条与原文一致：启动时 os.listdir 快照 registered_templates、basename+白名单+isfile 检查、render_template(page) 可控模板名、SQLi INTO OUTFILE 写 app/templates/a.html、把 admin 密码改为 '1:' 触发 ctypes.string_at(None) 段错误使 worker 重启刷新清单、万能密码登录后访问 a.html 触发 Jinja globals RCE。卡内已注明原文未标版本，未设置 versions；SQLi 写文件与 Jinja payload 作为组件引用既有卡不重复建卡，路径合理。dedup new（6 个 related 为 session 伪造/SSTI 绕过/pydash loader/Flask 内存马，机制不同），dup-scan 无本卡 pair。未在本机复现或攻击靶场。
 url: /docs/web/python/framework/web-python-framework-flask-template-list-startup-snapshot-restart-ssti/
 draft: false
 kb_aliases:

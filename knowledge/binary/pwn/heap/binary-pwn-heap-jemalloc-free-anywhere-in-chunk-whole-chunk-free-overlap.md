@@ -29,7 +29,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-T2-3W6
   verified_at: '2026-11-09T00:36:01+08:00'
-  notes: 已对照原文核对（强网拟态2024 final Jemalloc）：jemalloc 无 per-chunk 头、free 块内任意地址即释放整块、Free fun chunk 写成 free(&p_fun_chunk) 误释放 table chunk、fold 三模式 type0/1/2 对应 123/312/231、利用链（堆泄漏→PIE→puts→libc→ucontext→setcontext+61→do_func）与 exp 的偏移 0x6ff0/0x7018/0x15bd/0x10f75b 均与正文一致；本次核对未读取图片，仅依据正文；未验证点为 table 结构偏移与 do_func 把 rdx 设为 memory 的说法来自正文文字与 exp 常量，未读反汇编截图；属 CTF 题目非 CVE，原文无受影响版本，未填 affected_versions
+  notes: 已对照原文核对（某题 Jemalloc）：jemalloc 无 per-chunk 头、free 块内任意地址即释放整块、Free fun chunk 写成 free(&p_fun_chunk) 误释放 table chunk、fold 三模式 type0/1/2 对应 123/312/231、利用链（堆泄漏→PIE→puts→libc→ucontext→setcontext+61→do_func）与 exp 的偏移 0x6ff0/0x7018/0x15bd/0x10f75b 均与正文一致；本次核对未读取图片，仅依据正文；未验证点为 table 结构偏移与 do_func 把 rdx 设为 memory 的说法来自正文文字与 exp 常量，未读反汇编截图；属 CTF 题目非 CVE，原文无受影响版本，未填 affected_versions
 ---
 
 ## 一句话结论

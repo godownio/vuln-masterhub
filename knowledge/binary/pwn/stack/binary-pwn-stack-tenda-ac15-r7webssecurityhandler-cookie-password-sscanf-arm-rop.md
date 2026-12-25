@@ -25,13 +25,14 @@ tags:
 - uclibc
 - rop
 - ret2libc
-cve: []
+cve:
+- CVE-2018-5767
 severity: high
 confidence: high
 status: verified
 affected_versions: Tenda AC15 15.03.1.16_multi（原文复现固件）
 created: '2026-11-13'
-updated: '2026-11-13'
+updated: '2026-11-15'
 verification:
   verified_by: verifier-V682
   verified_at: '2026-11-13T13:59:13+08:00'

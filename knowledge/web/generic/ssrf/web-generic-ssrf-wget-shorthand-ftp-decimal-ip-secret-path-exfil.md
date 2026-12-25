@@ -29,7 +29,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-T2-3W6
   verified_at: '2026-11-09T00:35:26+08:00'
-  notes: 已对照原文核对（HITCTF2024 wget 题）：单参数 subprocess.run 拼接、黑名单含点号与斜杠、payload 2130706433:kkkkk、vsftpd log_ftp_protocol 取回 flag、预建 kkkkk@127.0.0.1:5000 目录均与正文一致；本次核对未读取图片，仅依据正文；CVE-2024-10524 来自原文标题，原文未给受影响版本区间故未填 affected_versions
+  notes: 已对照原文核对（原题）：单参数 subprocess.run 拼接、黑名单含点号与斜杠、payload 2130706433:kkkkk、vsftpd log_ftp_protocol 取回 flag、预建 kkkkk@127.0.0.1:5000 目录均与正文一致；本次核对未读取图片，仅依据正文；CVE-2024-10524 来自原文标题，原文未给受影响版本区间故未填 affected_versions
 ---
 
 ## 一句话结论

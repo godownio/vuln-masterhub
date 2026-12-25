@@ -22,7 +22,7 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V642
   verified_at: '2026-11-13T02:32:58+08:00'
-  notes: 已对照原文 12559 全文与 49 张图核对：Lab4 用 mftparser 从 $MFT 记录恢复已删除 Users\SlimShady\Desktop\Important.txt，输出 $FILE_NAME/$DATA 段与 ctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3} 均与图27一致；常驻 $DATA 原理与约 700 字节阈值表述合理；PoC 命令与 grep 思路可复现。查重 top 候选（screenshot 桌面恢复、Volatility3 二次转储等）均非同链，无重复。CTF 靶场无产品版本，affected_versions 保持省略。未实际运行 Volatility。
+  notes: 已对照原文 12559 全文与 49 张图核对：Lab4 用 mftparser 从 $MFT 记录恢复已删除 Users\SlimShady\Desktop\Important.txt，输出 $FILE_NAME/$DATA 段与 flag{...} 均与图27一致；常驻 $DATA 原理与约 700 字节阈值表述合理；PoC 命令与 grep 思路可复现。查重 top 候选（screenshot 桌面恢复、Volatility3 二次转储等）均非同链，无重复。CTF 靶场无产品版本，affected_versions 保持省略。未实际运行 Volatility。
 url: /docs/ctf/forensics/ctf-forensics-volatility-mftparser-deleted-file-recover/
 draft: false
 kb_aliases:
@@ -74,7 +74,7 @@ $DATA
 0000000080: ...  d0$3...Goo d_work.?
 ```
 
-按 ASCII 列读出即可得到类似 `ctf{1_is_n0t_EQu4l_7o_2_bUt_th1s_d0s3nt_m4ke_s3ns3}` 的完整内容。
+按 ASCII 列读出即可得到类似 `flag{...}` 的完整内容。
 
 ## 变体与关联
 

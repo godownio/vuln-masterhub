@@ -98,7 +98,7 @@ res = zxingcpp.read_barcode(Image.open("decoded.png").convert("RGB"))
 print(res.text)
 ```
 
-说明：原文脚本按 1189 块还原出 PNG，`zxingcpp` 解出 `alictf{...}`；本卡未对附件复跑。阈值 1e6 与频点集合来自原文，其他题目需按频谱重新标定。
+说明：原文脚本按 1189 块还原出 PNG，`zxingcpp` 解出 `flag{...}`；本卡未对附件复跑。阈值 1e6 与频点集合来自原文，其他题目需按频谱重新标定。
 
 ## 变体与关联
 

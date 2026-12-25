@@ -1,6 +1,6 @@
 ---
 id: ctf-reverse-embedded-wasm-gc-function-references-devtools-equation-solve
-title: 内嵌 wasm 校验逆向：Wasm GC/函数引用类型令 wasm2c 失败，改 Chrome 断点观察运行时异或解密的 g 数组并解 4 元方程组（TetCTF babywasm）
+title: 内嵌 wasm 校验逆向：Wasm GC/函数引用类型令 wasm2c 失败，改 Chrome 断点观察运行时异或解密的 g 数组并解 4 元方程组（babywasm）
 type: scenario
 domain: ctf
 path: ctf/reverse
@@ -24,11 +24,11 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V577
   verified_at: '2026-11-12T11:13:43+08:00'
-  notes: 已对照原文与13张图核对：内嵌十进制字节码、wabt1.0.34 wasm2c报unexpected type form (got -0x30)、wabt维护者不支持function-references/gc、DevTools中check签名(ref null type1)与type incompatibility、运行时XOR 19/55/32/36解密假g数组、5组4元方程；卡片PoC实测解出TetCTF{WebAss3mblyMystique}。CTF题无affected_versions。dedup最近候选code-analysis-reverse-wasm-browser-debug-memory-helpers为Go wasm AES通用双路径案例，非同链。未验证点：无。
+  notes: 已对照原文与13张图核对：内嵌十进制字节码、wabt1.0.34 wasm2c报unexpected type form (got -0x30)、wabt维护者不支持function-references/gc、DevTools中check签名(ref null type1)与type incompatibility、运行时XOR 19/55/32/36解密假g数组、5组4元方程；卡片PoC实测解出flag{...}。CTF题无affected_versions。dedup最近候选code-analysis-reverse-wasm-browser-debug-memory-helpers为Go wasm AES通用双路径案例，非同链。未验证点：无。
 url: /docs/ctf/reverse/ctf-reverse-embedded-wasm-gc-function-references-devtools-equation-solve/
 draft: false
 kb_aliases:
-- TetCTF babywasm
+- babywasm wasm 逆向
 - WebAssembly 内嵌字节码
 - wasm2c unexpected type form
 - Wasm GC 逆向
@@ -44,7 +44,7 @@ CTF 题目把 wasm 字节码以十进制数组内嵌在 JS 中，且模块使用
 ## 原理
 
 - **内嵌字节码的形态**：页面里 `code = [0,97,115,109,1,0,0,0,...]` 是 wasm 魔数 `\0asm` + 版本号的十进制数组，`new Uint8Array(code)` 后交给 `WebAssembly.Module/Instance`；模块导出 `{init, array_fill, check}`。收集这些十进制数用 CyberChef 的 "From Decimal" 或 Python `bytes(code)` 即可还原 `.wasm`。
-- **校验流程**：JS 先要求输入满足 `TetCTF{...}`、长度 27；然后 `array_size=20`，循环 `array_fill(array_obj, i, text.charCodeAt(i+7))` 把花括号内的 20 个字符填入 wasm 数组；最后 `check(array_obj)` 返回真假。也就是说 flag 体（含右花括号）共 20 字节参与校验。
+- **校验流程**：JS 先要求输入满足 `flag{...}`、长度 27；然后 `array_size=20`，循环 `array_fill(array_obj, i, text.charCodeAt(i+7))` 把花括号内的 20 个字符填入 wasm 数组；最后 `check(array_obj)` 返回真假。也就是说 flag 体（含右花括号）共 20 字节参与校验。
 - **静态工具的失败点**：wabt 1.0.34 的 `wasm2c` 报 `000000c: error: unexpected type form (got -0x30)`；原因是模块用了 Wasm GC / function-references 提案的类型：`(type $type0 (struct (field $field0 (mut i32))))`、`(type $type1 (array (field (mut (ref null $type0)))))`，函数参数写成 `(ref null $type1)`。当时 wabt 明确不支持 function-references 与 GC 提案，所以 `wasm2c`/`wasm2wat` 这条最方便的路径失效；JEB 能打开并反编译出部分伪代码，但可读性差、基本靠猜。
 - **浏览器动调绕过版本限制**：Chrome 的 wasm 引擎支持这些新提案，DevTools → Sources 中可直接查看 wat 并下断点。在 `$check` 断点可看到 `(func $check (param $var0 (ref null $type1)))` 调用 `$3`/`$4` 以及 `$global0..`；由于引用类型参数无法从 JS 直接构造，console 里 `wasm.check()` 会抛 `type incompatibility`，需通过页面输入或临时改页面脚本触发。
 - **运行时全局解密（本题的坑）**：data 段初始化的 `$global0..19` 是假值（96,101,20,177,155,...），模块启动函数会逐个 `global.get` → `i32.const k` → `i32.xor` → `global.set`，k 按 19、55、32、36 循环，得到真实 g 数组（115,82,52,149,136,67,...）。只静态看 wat 会拿假密钥，必须在初始化后读取或在断点时观察。
@@ -72,10 +72,10 @@ CTF 题目把 wasm 字节码以十进制数组内嵌在 JS 中，且模块使用
 1. 在页面源码/DevTools 中找到内嵌的十进制数组 `code`；用 CyberChef "From Decimal" 或 `bytes(code)` 还原 `.wasm`，确认魔数 `00 61 73 6d`。
 2. 先试静态路径：`wasm2wat`/`wasm2c`（wabt）、JEB 的 wasm 反编译。若 `wasm2c` 报 `unexpected type form (got -0x30)`，在 wat 中检查是否有 struct/array 类型与 `(ref null $type)` 参数，判断为 GC/function-references 提案导致。
 3. Chrome DevTools → Sources → 打开 wasm 模块（wat 视图），在 `init`、`array_fill`、`check` 等导出函数上下断点。
-4. 构造格式合法的假 flag（如 `TetCTF{0123456789abcdefghi}`）从页面输入触发；或在 Overrides 中把 `wasm` 实例挂到 `window` 后从 console 调用页面自身的封装函数。
+4. 构造格式合法的假 flag（如 `flag{...}`）从页面输入触发；或在 Overrides 中把 `wasm` 实例挂到 `window` 后从 console 调用页面自身的封装函数。
 5. 单步执行 `$check`，记录：密文比较常量、每组的运算顺序与掩码、以及启动函数对全局 g 的异或解密过程，取解密后的真实 g。
 6. 把 `$check` 的逻辑整理成每 4 字节一组的方程；用 Python 四层爆破或 z3 求解（注意所有输入字符先加 83）。
-7. 拼接解出的 ASCII 得到 flag：本题为 `TetCTF{WebAss3mblyMystique}`。
+7. 拼接解出的 ASCII 得到 flag：本题为 `flag{...}`。
 
 ## PoC
 
@@ -104,7 +104,7 @@ def solve(g, t, o):
     return None
 
 inside = ''.join(chr(x - 83) for o in range(5) for x in solve(g, t, o))
-print('TetCTF{' + inside)  # inside 已含右花括号：WebAss3mblyMystique}
+print('flag{...}
 ```
 
 - 若用 z3，可直接把上面四条等式写成 `Int` 约束，并加 `32+83 <= x <= 126+83`，无需爆破。

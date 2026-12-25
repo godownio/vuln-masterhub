@@ -28,7 +28,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V600
   verified_at: '2026-11-12T17:20:17+08:00'
-  notes: 已对照原文与截图核对：图13为噪声石原氏图、图14过滤后显示 sdctf{c0untle55_colorful_colors_cov3ring_3v3rything}，已按截图逐字修正原稿示例flag(原写sdctf{c0untle55_col0rful_3v3rything}有误)；c1/c3/c6筛选脚本与原文一致；库内无SVG隐写同类卡；未验证点：未实际运行过滤脚本
+  notes: 已对照原文与截图核对：图13为噪声石原氏图、图14过滤后显示 flag{...}，已按截图逐字修正原稿示例flag(原写flag{...}有误)；c1/c3/c6筛选脚本与原文一致；库内无SVG隐写同类卡；未验证点：未实际运行过滤脚本
 ---
 
 ## 一句话结论
@@ -73,7 +73,7 @@ with open('sanitized_flag.svg', 'w', encoding='utf-8') as f:
     f.write(header + '\n' + '\n'.join(keep) + '\n' + footer)
 ```
 
-- 原文示例：SDCTF 2022 `Ishihara test++.`，保留 class 含 c1/c3/c6 的 circle 后，噪声图变为可读的 `sdctf{c0untle55_colorful_colors_cov3ring_3v3rything}` 文字（按原文截图逐字辨认）。
+- 原文示例（某 CTF 题），保留 class 含 c1/c3/c6 的 circle 后，噪声图变为可读的 `flag{...}` 文字（按原文截图逐字辨认）。
 - 若 class 是样式而非分组，可改用浏览器开发者工具逐个禁用 `<g>`/class 观察。
 
 ## 变体与关联

@@ -32,7 +32,7 @@ verification:
 url: /docs/binary/pwn/heap/binary-pwn-heap-glibc235-offby-null-unlink-bss-size-array-largebin-apple2-stderr/
 draft: false
 kb_aliases:
-- DASCTF garbage
+- garbage
 - off by null unlink 打 bss 数组
 - 改 size 数组造堆溢出
 - stderr 指针劫持 House of Apple2

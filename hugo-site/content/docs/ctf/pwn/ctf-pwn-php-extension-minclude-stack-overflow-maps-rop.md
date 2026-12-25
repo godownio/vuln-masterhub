@@ -1,6 +1,6 @@
 ---
 id: ctf-pwn-php-extension-minclude-stack-overflow-maps-rop
-title: PHP 扩展 Minclude 无长度限制 memcpy 栈溢出：/proc/self/maps 泄 libc/栈后 ROP 反弹 shell（2020 De1CTF mixture）
+title: PHP 扩展 Minclude 无长度限制 memcpy 栈溢出：/proc/self/maps 泄 libc/栈后 ROP 反弹 shell（mixture）
 type: scenario
 domain: ctf
 path: ctf/pwn
@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-php-extension-minclude-stack-overflow-maps-rop/
 draft: false
 kb_aliases:
-- De1CTF mixture
+- mixture
 - PHP 扩展栈溢出
 - Minclude 任意文件读取
 - /proc/self/maps 泄露 libc
@@ -37,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-2020 De1CTF mixture 的自定义 PHP 扩展函数 `Minclude` 把 PHP 字符串参数直接 `memcpy` 进 0x60 字节栈缓冲区且不限制长度，构成栈溢出；由于同一函数还能读任意文件，用 `ob_start()` 包裹 `Minclude("/proc/self/maps")` 即可泄露 libc-2.27 与 `[stack]` 基址，随后以 0x88 偏移覆盖返回地址，用 libc 2.27 的 ROP 链调用 `system`/`execve` 执行栈内命令字符串，反弹 shell。
+mixture 的自定义 PHP 扩展函数 `Minclude` 把 PHP 字符串参数直接 `memcpy` 进 0x60 字节栈缓冲区且不限制长度，构成栈溢出；由于同一函数还能读任意文件，用 `ob_start()` 包裹 `Minclude("/proc/self/maps")` 即可泄露 libc-2.27 与 `[stack]` 基址，随后以 0x88 偏移覆盖返回地址，用 libc 2.27 的 ROP 链调用 `system`/`execve` 执行栈内命令字符串，反弹 shell。
 
 ## 原理
 
@@ -113,7 +113,7 @@ Minclude($payload);
 - **换 sink**：任意“扩展函数把 PHP 字符串拷贝到固定栈缓冲区”的实现都可用同一套 maps 泄露 + ROP；若目标有 canary，需要先用同类越界读/泄露函数读 canary。
 - **换泄露源**：除 `/proc/self/maps` 外，`/proc/self/stat`、`/proc/self/environ`、扩展自身的错误输出也可作为地址/栈泄露面；`Minclude` 本质是任意文件读取，泄露面取决于可读文件。
 - **调试配合**：本题远程调试需附加 Apache 的 php 进程并在 `vuln.so` 加载后按 `zif_Minclude` 下断，见 PHP 扩展远程调试卡。
-- **同类题**：PHP 扩展 pwn 的另一大类是扩展内自定义堆结构导致的 UAF/off-by-null 任意写，见 D3CTF PwnShell 卡；两者分别代表栈与堆两条路径。
+-**同类题**：PHP 扩展 pwn 的另一大类是扩展内自定义堆结构导致的 UAF/off-by-null 任意写，见 PwnShell 卡；两者分别代表栈与堆两条路径。
 
 ## 检测与防御
 

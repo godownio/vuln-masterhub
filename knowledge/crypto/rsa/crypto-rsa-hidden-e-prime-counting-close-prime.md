@@ -97,7 +97,7 @@ print(long_to_bytes(m))
 
 ```text
 # 本题数据输出：
-# b'DASCTF{Ot2N63D_n8L6kJt_f40V61m_zS1O8L7}'
+# b'flag{...}'
 ```
 
 ## 变体与关联

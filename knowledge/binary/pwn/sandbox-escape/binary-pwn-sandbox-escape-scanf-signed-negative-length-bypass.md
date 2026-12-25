@@ -10,7 +10,7 @@ aliases:
 - 长度检查负数绕过
 - signed unsigned 长度混用
 - -1 变 4294967295
-- Hgame2024 ezshellcode
+- ezshellcode
 - 长度上限绕过
 tags:
 - pwn
@@ -30,7 +30,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V529
   verified_at: '2026-11-11T15:35:50+08:00'
-  notes: 已对照原文 Hgame2024 ezshellcode 反编译与 exp 核对：scanf(%2d,&unsigned v4)+(int)v4<=10+myread(v5,v4) 形参 unsigned->read 长度链路一致，输入 -1 得 0xFFFFFFFF；过滤按 read 实际返回值逐字节检查可见字符；PoC 与原文 exp 一致（-1 + 64 位 ASCII 串）。6 张截图核对：01/02 execve 版本成功、03/04 demo1 read 现场、05/06 0xb reread 现场，无读取失败。
+  notes: 已对照原文反编译与 exp 核对：scanf(%2d,&unsigned v4)+(int)v4<=10+myread(v5,v4) 形参 unsigned->read 长度链路一致，输入 -1 得 0xFFFFFFFF；过滤按 read 实际返回值逐字节检查可见字符；PoC 与原文 exp 一致（-1 + 64 位 ASCII 串）。6 张截图核对：01/02 execve 版本成功、03/04 demo1 read 现场、05/06 0xb reread 现场，无读取失败。
 ---
 
 ## 一句话结论
@@ -63,7 +63,7 @@ verification:
 ## PoC
 
 ```c
-// 典型错误代码（原文 Hgame2024 ezshellcode 简化）
+// 典型错误代码（原文简化）
 unsigned int v4;
 void (*v5)(void) = mmap((void*)0x20240000, 0x1000, 7, 33, -1, 0);
 scanf("%2d", &v4);          // 输入 "-1" -> v4 = 0xFFFFFFFF

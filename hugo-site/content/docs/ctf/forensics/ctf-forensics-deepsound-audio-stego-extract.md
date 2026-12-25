@@ -57,7 +57,7 @@ kb_aliases:
 2. 用 DeepSound 2.2 打开载体 WAV，点击 `Extract secret files`；输入密码（本题 `To the stars we come from`）。
 3. 提取出 `flag.docx`；用 `office2john.py flag.docx > hash.txt`，`hashcat -m 9600 hash.txt rockyou.txt` 或 `john --wordlist=rockyou.txt hash.txt` 爆破。
 4. 用得到的密码 `skadi2520` 打开 DOCX；若正文是“FLAG NOT THERE”，检查图片/隐藏文字/文本框/批注。
-5. 本题在图片中看到 `sdpcsec{AD_ASTRA_INFINITUM}`。
+5. 本题在图片中看到 `flag{AD_ASTRA_INFINITUM}`。
 6. 若 DeepSound 不可用，尝试 `deepsound2john.py` 提取 hash 后用 hashcat 爆破密码，再回到 GUI 提取。
 
 ## PoC

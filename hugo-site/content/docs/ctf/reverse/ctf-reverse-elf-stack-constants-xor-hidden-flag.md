@@ -20,7 +20,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:58+08:00'
-  notes: '已对照原文核对：64 位静态未 strip ELF、主流程固定打印 invalid、栈上成对 8 字节常量（[rsp-0x48]^[rsp-0x08]=Enter Se、[rsp-0x40]^[rsp+0x00]=cret: 验证配对）、6 对常量异或还原 VishwaCTF{50rry_17_w4s_r3411y_m3s53d_UP!!!} 均一致。未验证点：无 ELF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。'
+  notes: '已对照原文核对：64 位静态未 strip ELF、主流程固定打印 invalid、栈上成对 8 字节常量（[rsp-0x48]^[rsp-0x08]=Enter Se、[rsp-0x40]^[rsp+0x00]=cret: 验证配对）、6 对常量异或还原 flag{...} 均一致。未验证点：无 ELF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。'
 url: /docs/ctf/reverse/ctf-reverse-elf-stack-constants-xor-hidden-flag/
 draft: false
 kb_aliases:

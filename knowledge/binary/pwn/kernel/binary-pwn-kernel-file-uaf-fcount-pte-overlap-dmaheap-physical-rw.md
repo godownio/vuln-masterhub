@@ -6,8 +6,6 @@ domain: binary
 path: binary/pwn/kernel
 technique: file-uaf-fcount-increment-pte-self-overlap-dma-heap-physical-rw
 aliases:
-- keasy
-- m0leCon keasy
 - file object UAF 页表利用
 - f_count 自增当 PTE 偏移
 - dup 递增页表项

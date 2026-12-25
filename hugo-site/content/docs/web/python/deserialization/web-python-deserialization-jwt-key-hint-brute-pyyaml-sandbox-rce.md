@@ -30,7 +30,7 @@ draft: false
 kb_aliases:
 - JWT 密钥前缀提示爆破
 - 部分已知 HS256 密钥爆破
-- ez_python JWT PyYAML 链
+- JWT PyYAML 链
 - PyYAML object/new os.system
 - '!!python/object/new:eval'
 ---

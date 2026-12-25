@@ -109,4 +109,4 @@ Cookie: session-name=<forged-cookie>
 
 ## 备注
 
-原文为国赛 go_session 题：`store := sessions.NewCookieStore([]byte(os.Getenv("SESSION_KEY")))` 且环境变量未设置；本地运行同版本程序生成 `session-name` cookie 替换后访问 `/admin` 成功（图 26-28），随后进入 pongo2 模板注入链。原文未标注库版本，affected_versions 省略。PoC 未在本机执行（代码为等价示意）。
+原文为某题：`store := sessions.NewCookieStore([]byte(os.Getenv("SESSION_KEY")))` 且环境变量未设置；本地运行同版本程序生成 `session-name` cookie 替换后访问 `/admin` 成功（图 26-28），随后进入 pongo2 模板注入链。原文未标注库版本，affected_versions 省略。PoC 未在本机执行（代码为等价示意）。

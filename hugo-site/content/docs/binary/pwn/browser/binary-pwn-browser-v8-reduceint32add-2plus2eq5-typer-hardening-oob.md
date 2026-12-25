@@ -35,7 +35,6 @@ kb_aliases:
 - machine-operator-reducer.cc
 - turbo_typer_hardening 恒假
 - kAbortOnOutOfBounds 被去掉
-- UMDCTF2025 literally-1984/1985
 - 数组越界泄露 map 与 properties
 ---
 

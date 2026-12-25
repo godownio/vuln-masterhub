@@ -33,7 +33,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V287
   verified_at: '2026-11-08T05:29:01+08:00'
-  notes: 已对照原文与图34-47核对：ezapk 4.38M/V1+V2+V3/未加固（35）、Manifest application 原无debuggable（39）与加入android:debuggable=true（38）、jadx混淆onCreate（40）、Waiting For Debugger（41）、jadx ADB面板online且com.xyctf.ezapk pid4334（44）、附加日志（45）、Click me后XYCTF{d3bugg3r_15_v3ry_u53ful}（47）均一致。已修正两处：原文adb devices首次显示emulator-5554 offline（图42），非online；jadx截图仅提示可升级1.5.0。未验证点：未复跑重打包/附加；原文无组件影响版本，未设affected_versions；frontmatter无sources/source_url。
+  notes: 已对照原文与图34-47核对：demoapp 4.38M/V1+V2+V3/未加固（35）、Manifest application 原无debuggable（39）与加入android:debuggable=true（38）、jadx混淆onCreate（40）、Waiting For Debugger（41）、jadx ADB面板online且com.example.demoapp pid4334（44）、附加日志（45）、Click me后flag{...}（47）均一致。已修正两处：原文adb devices首次显示emulator-5554 offline（图42），非online；jadx截图仅提示可升级1.5.0。未验证点：未复跑重打包/附加；原文无组件影响版本，未设affected_versions；frontmatter无sources/source_url。
 ---
 
 ## 一句话结论
@@ -44,7 +44,7 @@ verification:
 
 - **debuggable 控制调试能力**：`android:debuggable` 是应用级清单属性，决定系统是否允许该进程被调试。发布版为 `false` 时，应用进程不会暴露 JDWP，`adb`/jadx/Android Studio 不能附加；改为 `true` 后，系统在启动进程时开启 JDWP 并允许调试器连接。
 - **为什么必须重签名**：修改 `AndroidManifest.xml` 会改变 APK 内容，原签名失效；Android 安装时校验签名，必须用 MT 管理器的“自动签名”或 apksigner 重新签名（V1/V2/V3）后才能安装。重签名后的应用与原应用签名不同，可被应用自身的签名校验发现。
-- **jadx 的调试方式**：jadx GUI 通过 ADB 连接设备，枚举可调试进程（`adb jdwp` 等价），选择目标包名的进程后附加；附加成功后可在反编译代码中下断点、查看寄存器/局部变量/调用栈。示例在 `MainActivity.onCreate` 下断点，附加后点击 `Click me!`，应用检测到调试器并输出 `XYCTF{d3bugg3r_15_v3ry_u53ful}`。
+- **jadx 的调试方式**：jadx GUI 通过 ADB 连接设备，枚举可调试进程（`adb jdwp` 等价），选择目标包名的进程后附加；附加成功后可在反编译代码中下断点、查看寄存器/局部变量/调用栈。示例在 `MainActivity.onCreate` 下断点，附加后点击 `Click me!`，应用检测到调试器并输出 `flag{...}`。
 - **“等待调试器”机制**：在开发者选项里把目标应用设为调试应用后，启动时会显示 `Waiting For Debugger`，进程暂停等待调试器附加；这正是确认 `debuggable=true` 生效、且可被 jadx 看到的信号。
 - **边界**：加固/加壳应用可能校验 Manifest、签名或 `ApplicationInfo.FLAG_DEBUGGABLE`；修改后可能无法启动。部分应用会检测 JDWP/调试器并退出，需要配合 Frida/静态补丁。Android 高版本对重打包和调试权限有更多限制，需真机 root/模拟器环境。
 
@@ -62,7 +62,7 @@ verification:
 3. 返回后选择“自动签名”，生成重签名后的 APK 并安装（覆盖原应用需卸载或同签名；重签后签名不同，通常需先卸载原应用）。
 4. 打开系统设置 → 开发者选项 → 打开 USB 调试；在“选择调试应用”中选择目标应用（若 Manifest 修改生效，列表中可见）。
 5. 电脑端执行 `adb devices` 确认设备连接（原文首次显示 `emulator-5554 offline`，jadx 的 ADB 面板显示 `online` 后可附加）；必要时替换模拟器自带的有问题 adb。
-6. 启动目标应用，确认出现 `Waiting For Debugger`；打开 jadx 加载 APK，点击调试按钮，选择目标进程（如 `com.xyctf.ezapk`）并附加。
+6. 启动目标应用，确认出现 `Waiting For Debugger`；打开 jadx 加载 APK，点击调试按钮，选择目标进程（如 `com.example.demoapp`）并附加。
 7. 在 jadx 中定位关键方法（示例 `MainActivity.onCreate`）下断点，回到应用触发按钮/输入；断点命中后观察变量与控制流，继续运行得到隐藏输出（示例 flag）。
 
 ## PoC
@@ -76,17 +76,17 @@ verification:
 
 # 2) 保存 -> 自动签名 -> 安装
 
-# 3) 开发者选项：USB 调试开；选择调试应用 = com.xyctf.ezapk
+# 3) 开发者选项：USB 调试开；选择调试应用 = com.example.demoapp
 
 # 4) 电脑端：
 adb devices
 # 原文首次为 emulator-5554   offline；jadx ADB 面板显示 online 后附加
 
-# 5) jadx-gui 打开 APK -> 点击调试图标 -> 选择进程 com.xyctf.ezapk -> 附加
+# 5) jadx-gui 打开 APK -> 点击调试图标 -> 选择进程 com.example.demoapp -> 附加
 # 6) 在 MainActivity.onCreate 下断点 -> 点击应用中的 Click me! -> 查看 flag
 ```
 
-示例应用启动后显示 `Waiting For Debugger`，jadx 附加到 `com.xyctf.ezapk`（pid 4334）后在 `onCreate` 命中，点击按钮即输出 `XYCTF{d3bugg3r_15_v3ry_u53ful}`。
+示例应用启动后显示 `Waiting For Debugger`，jadx 附加到 `com.example.demoapp`（pid 4334）后在 `onCreate` 命中，点击按钮即输出 `flag{...}`。
 
 ## 变体与关联
 

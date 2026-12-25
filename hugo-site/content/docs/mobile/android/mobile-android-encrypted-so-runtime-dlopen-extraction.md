@@ -23,11 +23,10 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V121
   verified_at: '2026-11-06T04:20:59+08:00'
-  notes: 已对照原文及15张图核对：checkFlag 包装、initNative→sub_18BC、AAssetManager_open(qwqer1)、密钥 p0l1st、sub_14DC 解密与 PKCS#7 去填充、fopen/chmod(0x1ED)/dlopen/dlsym/off_40A8/byte_40B0、/data/data 提取 validator_decrypted_4621.so、TEA 32 轮密钥与密文、vctf flag 均与原文/截图一致；已把“12 个 32 位块”修正为“12 个 32 位字（6 个 TEA 块）”；CTF 应用无版本标记，affected_versions 已清空；PoC 未本机执行
+  notes: 已对照原文及15张图核对：checkFlag 包装、initNative→sub_18BC、AAssetManager_open(qwqer1)、密钥 p0l1st、sub_14DC 解密与 PKCS#7 去填充、fopen/chmod(0x1ED)/dlopen/dlsym/off_40A8/byte_40B0、/data/data 提取 validator_decrypted_4621.so、TEA 32 轮密钥与密文、flag 均与原文/截图一致；已把“12 个 32 位块”修正为“12 个 32 位字（6 个 TEA 块）”；CTF 应用无版本标记，affected_versions 已清空；PoC 未本机执行
 url: /docs/mobile/android/mobile-android-encrypted-so-runtime-dlopen-extraction/
 draft: false
 kb_aliases:
-- VCTF ez_app
 - qwqer1
 - p0l1st
 - validator_decrypted
@@ -47,7 +46,7 @@ APK 的 `checkFlag` 只是 JNI 包装层，真正逻辑在 `initNative` 里：�
 - **initNative**：`onCreate` 中先调用 `initNative()`；它通过 JNI 拿 `AssetManager`，`AAssetManager_open("qwqer1")`，读取加密 so 到内存；`sub_14DC` 用密钥 `p0l1st` 做魔改 AES 解密（带 PKCS#7 去填充）；`fopen(...,"wb")` 写到临时文件，`chmod(0x1ED)`，`dlopen`，`dlsym("Java_com_qwq_myapplication_MainActivity_checkFlag")`，把函数指针存到 `off_40A8`，置 `byte_40B0=1`。
 - **为什么直接提取**：魔改 AES 逆起来费时；App 自己会解密并落盘，运行时提取明文 so 更省事。so 里还有 `unlink`/反调试，patch 掉即可；APK 有签名校验，需要重签名/模拟器自动签名后再安装。
 - **提取路径**：运行 App 后，解密 so 落在 `/data/data/com.qwq.myapplication/validator_decrypted_4621.so`；`su` 下 `cp` 到 `/sdcard/`，`adb pull` 到主机。
-- **TEA 校验**：提取的 so 里 `checkFlag` 把输入与十六进制密文 `c2f6...e9ae` 比较；TEA 32 轮、密钥 `{0xA56BABCD,0x1F1234F1,0x12345678,0xFEDCBA98}`；解密 12 个 32 位字（6 个 TEA 块）得到 `vctf{5e7db573-a852-4ab8-84a1-6c64a2603157}`。
+- **TEA 校验**：提取的 so 里 `checkFlag` 把输入与十六进制密文 `c2f6...e9ae` 比较；TEA 32 轮、密钥 `{0xA56BABCD,0x1F1234F1,0x12345678,0xFEDCBA98}`；解密 12 个 32 位字（6 个 TEA 块）得到 `flag{...}`。
 
 ## 触发条件
 
@@ -101,7 +100,7 @@ int main(void) {
         0xc89f8017, 0x4a0d9618, 0x20ebf4b2, 0x0328e9ae
     };
     for (int i = 0; i < 6; i++) tea_decrypt(&blocks[i * 2], key);
-    printf("%s\n", (char *)blocks);  // vctf{5e7db573-a852-4ab8-84a1-6c64a2603157}
+    printf("%s\n", (char *)blocks);  // flag{...}
     return 0;
 }
 ```

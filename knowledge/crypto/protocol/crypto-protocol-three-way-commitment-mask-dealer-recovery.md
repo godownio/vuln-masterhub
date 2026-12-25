@@ -80,7 +80,7 @@ def choose_move(n, e, r, token, masked):
 # MOVES = ("rock", "scissors", "paper"); send MOVES[player]
 ```
 
-案例输出：40 轮全胜，得到 `NepCTF{6f859e1b-fe35-87d2-08f7-b55697a2d08b}`。
+案例输出：40 轮全胜，得到 `flag{...}`。
 
 ## 变体与关联
 

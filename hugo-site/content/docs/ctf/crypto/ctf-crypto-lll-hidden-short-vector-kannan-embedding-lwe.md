@@ -63,7 +63,7 @@ kb_aliases:
 2. 构造 `F=x^24+Σ f_i x^i`，计算 `a(x)=Σ A_i x^i`，构造 `M_A[i,j]=(a·x^j mod F)` 的系数。
 3. 构造 Kannan embedding 格 `L`（如上），对 `c∈{1,3,10,100}` 逐个尝试；LLL 后用 fpylll 的 `BKZ.reduction(block_size=20)` 加强。
 4. 遍历约减基行，取最后一维 `w`；若 `w!=0` 且 `c % w == 0`，令 `mul=c//w`，得到 `e=[-row[i]*mul]`、`s=[row[n+i]*mul]`。
-5. 验证 `|e_i|≤3` 且 `M_A·s+e ≡ B (mod p)`；成功则 `s` 的字节即 flag（`0xGame{kiss then kill}`）。
+5. 验证 `|e_i|≤3` 且 `M_A·s+e ≡ B (mod p)`；成功则 `s` 的字节即 flag（`flag{kiss then kill}`）。
 6. 若 LLL 失败，尝试不同 `c`、提高 BKZ block size 或调整格基排列。
 
 ## PoC

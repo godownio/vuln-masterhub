@@ -36,7 +36,6 @@ kb_aliases:
 - CustomProxy compareTo 代理
 - FileCredentialsCache exec
 - Hessian 反射调用链
-- HKCERT CTF 2025 labyrinth
 ---
 
 ## 一句话结论

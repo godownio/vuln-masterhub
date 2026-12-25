@@ -19,11 +19,12 @@ severity: critical
 confidence: medium
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-10'
 verification:
   verified_by: verifier-T1-18
   verified_at: '2026-11-08T12:12:57+08:00'
   notes: 已对照原文核对：img09 mirror.Parse 中 Source=fmt.Sprintf("/_mirror-%v", ing.UID) UID 无引号拼接、img10 uid 注入 payload、img11 注入后 nginx 配置中确实出现 ssl_engine testxxx 与 init_by_lua_block {#、img12/13 通过 ENGINE_by_id 报错差异形成 /proc 文件存在性 oracle（Exec format error vs No such file or directory），注入与 oracle 均有实证。CVE 标注判断：原文正文只明示 CVE-2025-24513（文中已放弃）及 IngressNightmare 系列前篇链接，未直接写 CVE-2025-1974；该编号系卡作者按公开对应关系（mirror-target/uid admission 配置注入即 CVE-2025-1974 的公开利用面）补充，归类客观正确、非虚构，判定不越界，保留。confidence medium 恰当：注入与 oracle 有实证非纯理论，但最终 ssl_engine 加载 .so 的 RCE 无端到端回显，不降 low 也不删除。dedup：spec-path 卡判 related（注入字段/入口/利用方式不同），dedup_review 成立；dup-scan 无涉及 pair。未验证点：RCE 最后一公里（so 加载执行）未演示。
+affected_versions: ingress-nginx ≤1.11.4、=1.12.0（原文明确）；1.11.5/1.12.1 修复（修复方式为 Controller 校验期间停用生成配置的 nginx -t 校验）
 url: /docs/cloud/k8s/cloud-k8s-ingress-nginx-mirror-uid-config-injection/
 draft: false
 kb_aliases:

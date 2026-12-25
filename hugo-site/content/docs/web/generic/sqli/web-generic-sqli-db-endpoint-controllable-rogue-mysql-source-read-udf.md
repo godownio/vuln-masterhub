@@ -23,7 +23,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V568
   verified_at: '2026-11-12T09:16:57+08:00'
-  notes: 已对照原文12937及全部21张图逐张核对：图06 通过rogue MySQL回传的query.php源码含 $db_password='1q2w3e4r5t!@#'（卡片示例一致）；图07 执行数据库命令界面 sys_eval('env') 输出含 FLAG=DASCTF{...}；步骤/命令（@@basedir、unhex into dumpfile、create function sys_eval、sys_eval('env')）与原文一致；原文将plugin路径写作/usr/lib/mysql/p1ugin，卡片已在步骤4标注为字符混淆/拼写需按实际plugin_dir，处理正确；0xFB LOAD DATA LOCAL INFILE机制为卡片补充的标准协议解释（原文只写起rogue server读文件），与结果一致。dedup：与防守视角rogue MySQL读攻击者文件卡、MySQL UDF提权卡均非同链（本卡为可控连接→读目标源码拿密码→真实库UDF完整攻击链），无需删除。原文无受影响版本声明，未设versions。
+  notes: 已对照原文12937及全部21张图逐张核对：图06 通过rogue MySQL回传的query.php源码含 $db_password='1q2w3e4r5t!@#'（卡片示例一致）；图07 执行数据库命令界面 sys_eval('env') 输出含 FLAG=flag{...}；步骤/命令（@@basedir、unhex into dumpfile、create function sys_eval、sys_eval('env')）与原文一致；原文将plugin路径写作/usr/lib/mysql/p1ugin，卡片已在步骤4标注为字符混淆/拼写需按实际plugin_dir，处理正确；0xFB LOAD DATA LOCAL INFILE机制为卡片补充的标准协议解释（原文只写起rogue server读文件），与结果一致。dedup：与防守视角rogue MySQL读攻击者文件卡、MySQL UDF提权卡均非同链（本卡为可控连接→读目标源码拿密码→真实库UDF完整攻击链），无需删除。原文无受影响版本声明，未设versions。
 url: /docs/web/generic/sqli/web-generic-sqli-db-endpoint-controllable-rogue-mysql-source-read-udf/
 draft: false
 kb_aliases:

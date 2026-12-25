@@ -35,7 +35,7 @@ verification:
 
 ## 一句话结论
 
-从一张 Discord 截图里的用户名/句柄 `ionelmesi1337` 出发，在 Discord 资料页找到其外链 Steam 账号 `messi cel adevarat`，再查看 Steam 的“曾用名/以前使用过的名称”历史，即可直接看到 flag `CTF{5c4mm3r_m3375_4_81993r_f15h}`。
+从一张 Discord 截图里的用户名/句柄 `ionelmesi1337` 出发，在 Discord 资料页找到其外链 Steam 账号 `messi cel adevarat`，再查看 Steam 的“曾用名/以前使用过的名称”历史，即可直接看到 flag `flag{...}`。
 
 ## 原理
 
@@ -70,7 +70,7 @@ Discord 截图：ionel mesi / ionelmesi1337
   └─ 资料页 Connections → Steam: messi cel adevarat
        └─ Steam 曾用名列表：
           messi cel adevarat
-          CTF{5c4mm3r_m3375_4_81993r_f15h}
+          flag{...}
           ionelmesi1137
 ```
 

@@ -66,7 +66,7 @@ kb_aliases:
 4. 命中后把该字符并入已知前缀，`i += 1`；遇到 `}` 或达到最大长度停止。
 5. 字符集大时改二分：payload 里用 `cmp al, mid; ja $-2; ret`，若挂起说明真值 > mid，否则 ≤ mid，7 轮内定位。
 6. 复测：对每个新确定的字节用相同 payload 再打 2~3 次，剔除抖动导致的误判；若整体变慢，重启靶机或缩短每轮探测次数。
-7. 收集所有命中字符拼成完整 flag，与题面格式（如 `NepCTF{...}`）核对。
+7. 收集所有命中字符拼成完整 flag，与题面格式（如 `flag{...}`）核对。
 
 ## PoC
 
@@ -76,7 +76,7 @@ import time
 
 context(arch='amd64', os='linux', log_level='error')
 charset = '0123456789abcdef'
-flag = 'NepCTF{'
+flag = 'flag{'
 THRESH = 2.0            # clean(2) 的等待窗口
 
 for i in range(len(flag), 50):

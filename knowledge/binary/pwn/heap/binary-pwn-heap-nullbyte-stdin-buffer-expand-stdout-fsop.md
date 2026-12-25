@@ -13,7 +13,7 @@ aliases:
 - house of cat
 - puts _IO_sputn 劫持
 - setcontext 栈迁移 ORW
-- 强网杯 bph
+- bph
 tags:
 - pwn
 - glibc

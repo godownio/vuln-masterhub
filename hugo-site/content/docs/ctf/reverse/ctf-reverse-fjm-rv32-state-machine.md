@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V115
   verified_at: '2026-11-06T01:51:25+08:00'
-  notes: 已对照原文 §2 ColorfulArray 核对：FJM 高地址 RV32 小端程序、NepCTF{} 格式、targets/skip_mask 0x210042/body_order/idx_order/base_state/used_from_raw/DFS 与已知 Real 均一致；原文有实测 flag，未本机复跑。注：卡片称 FJM 为 Flash/嵌入式资源容器系推测，原文未说明 FJM 格式，属次要表述。
+  notes: 已对照原文 §2 ColorfulArray 核对：FJM 高地址 RV32 小端程序、flag{} 格式、targets/skip_mask 0x210042/body_order/idx_order/base_state/used_from_raw/DFS 与已知 Real 均一致；原文有实测 flag，未本机复跑。注：卡片称 FJM 为 Flash/嵌入式资源容器系推测，原文未说明 FJM 格式，属次要表述。
 url: /docs/ctf/reverse/ctf-reverse-fjm-rv32-state-machine/
 draft: false
 kb_aliases:
@@ -36,16 +36,16 @@ kb_aliases:
 
 ## 一句话结论
 
-附件歌词文本不是重点；真正的校验逻辑藏在 `colorful.fjm` 高地址数据区的一段 RV32 小端程序里。反汇编后确认输入需要满足 `NepCTF{...}` 格式，并还原一个 16-bit 状态机：25 个目标 u16、跳步掩码、按特定 body/index 顺序的转移。用 DFS 枚举可打印字符，按 `base_state` 与 `used` 关系匹配目标，即可恢复唯一的 25 字节 flag body。
+附件歌词文本不是重点；真正的校验逻辑藏在 `colorful.fjm` 高地址数据区的一段 RV32 小端程序里。反汇编后确认输入需要满足 `flag{...}` 格式，并还原一个 16-bit 状态机：25 个目标 u16、跳步掩码、按特定 body/index 顺序的转移。用 DFS 枚举可打印字符，按 `base_state` 与 `used` 关系匹配目标，即可恢复唯一的 25 字节 flag body。
 
 ## 原理
 
 - **FJM 与 RV32**：FJM 是 Flash/嵌入式资源容器；高地址数据区嵌入一段 RV32 小端程序。先用 RV32 反汇编器定位入口、输入读取和比较循环。
-- **输入格式**：程序检查 `NepCTF{` 前缀和 `}` 后缀，body 长度 25；body 字符限制在可打印 ASCII（32..126）。
+- **输入格式**：程序检查 `flag{...}` 后缀，body 长度 25；body 字符限制在可打印 ASCII（32..126）。
 - **状态机**：当前 16-bit 状态 `state` 先经过 `base_state(state) = (((state >> 13) ^ 2) | ((state << 3) ^ 0x75A8)) & 0xFFFF`；对每个位置按 `body_order`/`idx_order` 处理：
   - 若 `skip_mask` 对应位为 0（checked），目标 `nxt = targets[idx]`，要求 `(nxt - base) & 0xFFFF <= 0xFF`；`used = (nxt - base) & 0xFFFF`；原始字符 `raw = used ^ pos`（pos<10）或 `used`；`raw` 必须在可打印范围。
   - 若 unchecked，则枚举可打印字符 `raw`，下一状态 `(base + used_from_raw(pos, raw)) & 0xFFFF`。
-- **DFS**：按固定顺序递归，已知位置（如 body 10..13 = `Real`）作为剪枝；每一步候选唯一或很少，最终得到唯一 25 字节 body，加上 `NepCTF{}` 即 flag。
+- **DFS**：按固定顺序递归，已知位置（如 body 10..13 = `Real`）作为剪枝；每一步候选唯一或很少，最终得到唯一 25 字节 body，加上 `flag{}` 即 flag。
 - **为什么可解**：状态转移是确定性的且每步约束强（目标值 + 可打印范围 + 已知明文片段），搜索空间被大幅剪枝。
 
 ## 触发条件
@@ -59,9 +59,9 @@ kb_aliases:
 
 1. 解包 `colorful.fjm`，定位高地址 RV32 程序；用 RV32 反汇编确认入口与比较逻辑。
 2. 提取 25 个目标 u16、`skip_mask`、`body_order`、`idx_order`、`base_state`、`used_from_raw`。
-3. 确认输入格式 `NepCTF{...}` 与 body 长度；记录已知字符（如 `Real`）。
+3. 确认输入格式 `flag{...}` 与 body 长度；记录已知字符（如 `Real`）。
 4. 按顺序 DFS：checked 位置反推 `used`/`raw` 并校验范围；unchecked 位置枚举可打印字符并更新状态。
-5. 得到唯一 body，拼接 `NepCTF{body}`。
+5. 得到唯一 body，拼接 `flag{...}`。
 
 ## PoC
 
@@ -119,7 +119,7 @@ for pos, ch in known.items():
     body[pos] = ch
 dfs(0, 0, body)
 print(solutions[0].decode())
-print("NepCTF{%s}" % solutions[0].decode())
+print("flag{...}" % solutions[0].decode())
 ```
 
 ## 变体与关联

@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:36+08:00'
-  notes: 已对照原文核对：n=p² 用 math.isqrt 直接开方、φ=p(p−1)、d=e^{-1} mod φ、m=c^d mod n、取明文末 16 字节作 AES key、AES-CBC 解 flag_ct、flag kashiCTF{wh3n_0n3_pr1m3_1s_n0t_3n0ugh_p_squared_1s_w0rs3} 均一致；卡片区分了完全平方与近素数 Fermat 场景。未验证点：无附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：n=p² 用 math.isqrt 直接开方、φ=p(p−1)、d=e^{-1} mod φ、m=c^d mod n、取明文末 16 字节作 AES key、AES-CBC 解 flag_ct、flag flag{...} 均一致；卡片区分了完全平方与近素数 Fermat 场景。未验证点：无附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -81,7 +81,7 @@ pad = pt[-1]
 print(pt[:-pad].decode())
 ```
 
-说明：PoC 为原文 exp 的结构化精简，未在本机执行；原文通过 `n=p²` 恢复 AES key，解出 `kashiCTF{wh3n_0n3_pr1m3_1s_n0t_3n0ugh_p_squared_1s_w0rs3}`。
+说明：PoC 为原文 exp 的结构化精简，未在本机执行；原文通过 `n=p²` 恢复 AES key，解出 `flag{...}`。
 
 ## 变体与关联
 

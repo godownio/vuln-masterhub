@@ -12,7 +12,7 @@ aliases:
 - upx -d 失败
 - 010 Editor 改区段名
 - UPX 区段还原
-- NSSCTF Ultimate Packer
+- Ultimate Packer
 tags:
 - reverse
 - upx

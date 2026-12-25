@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/forensics
 technique: dns-binary-label-qr-pgp-multichannel
 aliases:
-- CISCN 2024 DNS
+- DNS
 - DNS 二进制子域名
 - dns.id 分流
 - 二维码得到压缩包密码

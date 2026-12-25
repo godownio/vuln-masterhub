@@ -32,12 +32,15 @@ weight: 1
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
 | [access.log 攻击链还原：DirBuster→sqlmap→后台登录→KindEditor 上传→蚁剑的 UA 与路径时间线](defense-forensics-access-log-attack-chain-tool-ua/) | verified | high | 2026-11-08 |
+| [access.log 构图溯源：IP→URL 访问图谱导入 Neo4j，Cypher 逐层遍历区分真实攻击者、shell 转手与黑灰产团伙](defense-forensics-access-log-ip-url-graph-neo4j-cypher-trace/) | verified | high | 2026-11-15 |
 | [AD CS 证书滥用取证：certocm.log 定位可疑 CA 名，再用 ESEDatabaseView 解析 CertLog 下 CA 数据库 .edb 的 Certificates/RequestAttributes 表定位恶意证书模板与序列号](defense-forensics-adcs-abuse-certocm-log-ca-edb-template-serial/) | verified | high | 2026-11-08 |
 | [AdaptixC2 BeaconHTTP 流量解密：DB 取 Listener EncryptKey、RC4 解心跳提 SessionKey 再还原命令与回显](defense-forensics-adaptixc2-beacon-http-rc4-session-key-traffic-decrypt/) | verified | high | 2026-11-07 |
 | [AdaptixC2 Gopher TCP 配置提取与流量解密：Listener Key、INIT_PACK 会话密钥与多层 msgpack 帧](defense-forensics-adaptixc2-gopher-tcp-config-session-key-decrypt/) | verified | high | 2026-11-07 |
 | [AdaptixC2 HTTP Beacon 配置提取与 RC4 解密：4 字节长度 + 加密 Profile + 16 字节 Key](defense-forensics-adaptixc2-http-beacon-profile-rc4-extract/) | verified | high | 2026-11-07 |
 | [Agent Tesla 内存邮箱取证：套壳提取 .NET 母体后，dnSpy 替换资源号解密 SMTP NetworkCredential 账号与口令](defense-forensics-agenttesla-dotnet-smtp-credential-resource-decrypt/) | verified | high | 2026-11-11 |
 | [AhMyth Android RAT C2 流量识别与解析：Socket.IO 明文 order 指令、x0000ca/fm/lm 等远控码与二进制附件回传](defense-forensics-ahmyth-android-rat-socketio-c2-traffic-parse/) | verified | high | 2026-11-09 |
+| [AI/Agent 辅助攻击的访问日志判读：默认脚本 UA 占主力 + 读前端 JS→测 Swagger→接口模糊测试的连续决策 + 多 IP 分工（扫描爆破/业务操作/漏洞探测）+ 响应长度筛选与按放款反馈调金额的闭环](defense-forensics-ai-assisted-attack-access-log-multi-ip-role-division/) | draft | medium | 2026-12-25 |
+| [Android 全盘镜像 misc 目录（/data/misc）取证：adb_keys 统计授权主机数、bt_config.conf 提取蓝牙 MAC 与设备名](defense-forensics-android-misc-adb-keys-bt-config/) | verified | high | 2026-12-13 |
 | [ANSI 转义序列注入日志：清屏与隐藏文本篡改终端显示](defense-forensics-ansi-escape-log-poisoning/) | verified | high | 2026-11-05 |
 | [AsyncRAT 内存取证：按配置结构特征（长度前缀+0x00000080+0x2C Key）定位提取配置，MegaDumper+dnspy 提模块](defense-forensics-asyncrat-memory-config-extract/) | verified | high | 2026-11-12 |
 | [AsyncRAT 服务端自带无口令 p12 解 C2 流量：openssl 导出 ServerCertificate.p12 私钥，Wireshark 解 TLS 1.0 RSA_WITH_AES_128_CBC_SHA 后再解 gzip 载荷](defense-forensics-asyncrat-servercert-p12-empty-pass-tls-gzip-decrypt/) | verified | high | 2026-11-12 |
@@ -58,8 +61,10 @@ weight: 1
 | [ELF 构造器顺序取证：DT_NEEDED 顺序不等于实际初始化顺序](defense-forensics-elf-constructor-order-dt-needed/) | verified | high | 2026-11-05 |
 | [ELF 符号顶替的四路取证：dladdr、readelf、LD_DEBUG 与 objdump](defense-forensics-elf-symbol-interposition-triage/) | verified | high | 2026-11-05 |
 | [Flask SSTI 注入的 RC4 加密后门：从错误处理器 payload 提取密钥并解密 C2 流量](defense-forensics-flask-ssti-rc4-backdoor-traffic-decrypt/) | verified | high | 2026-11-06 |
+| [fsutil usn readdata 单文件 USN 查询的 Time Stamp=0 与 Reason=0 不是时间清零；USN_RECORD_V3 文件名偏移 0x4c，与扩展目录通知 0x54 差 8 字节](defense-forensics-usn-single-file-zero-timestamp-v3-offset/) | verified | high | 2026-12-25 |
 | [Go 挖矿样本内存取证：gdb dump 可读段并用 strings 提取 msgpack 上报字段](defense-forensics-go-miner-heap-msgpack-field-extraction/) | verified | high | 2026-11-06 |
 | [HomuWitch 勒索加密格式与免赎金解密：硬编码口令 + 文件头 16B salt 经 PBKDF2(10000) 派生 AES-256-CBC 密钥，DEFLATE 压缩](defense-forensics-homuwitch-pbkdf2-aes-cbc-deflate-decrypt/) | verified | high | 2026-11-10 |
+| [iehistory 插件取不到时从内存提取 IE 浏览历史：yarascan 用 /(URL|REDR|LEAK)/ 正则扫 iexplore 进程，或 memdump 后 strings | grep http:// 去重](defense-forensics-ie-history-memory-yarascan-redr-leak-memdump-strings/) | verified | medium | 2026-12-21 |
 | [IFUNC resolver 行为取证：readelf、strace 与 LD_DEBUG 判定加载期执行](defense-forensics-ifunc-resolver-triage/) | verified | high | 2026-11-05 |
 | [IIS 默认日志盲区与 FREB 捕获请求头攻击载荷](defense-forensics-iis-freb-header-payload-capture/) | verified | medium | 2026-11-04 |
 | [IM 客户端 SQLCipher 数据库解密：定位 sqlite3_key 并从进程内存提取密钥](defense-forensics-sqlcipher-im-db-memory-key-extraction/) | verified | high | 2026-11-05 |
@@ -70,8 +75,12 @@ weight: 1
 | [Java 内存马 heap dump 取证：cafebabe/yv66 字节码特征与 strings 请求记录](defense-forensics-java-memshell-heapdump-bytecode/) | verified | high | 2026-11-05 |
 | [Java 远控插件加载与内网穿透：PluginUtil 下载 JAR + neutrino proxy 隧道 + PscpService 远程文件/DB/PowerShell](defense-forensics-java-rat-plugin-loader-neutrino-tunnel/) | verified | high | 2026-11-06 |
 | [Java 远控配置解密：AES-ECB version.txt + SHA1 派生 key 与 H2 agent.mv.db 历史配置](defense-forensics-java-rat-encrypted-config-h2-db/) | verified | high | 2026-11-06 |
+| [JSP 源文件被删后从 Tomcat work 目录编译缓存取证：org/apache/jsp 下 .class 的首次执行时间与 Payload 命名目录还原注入点](defense-forensics-tomcat-work-dir-compiled-jsp-class-trace/) | draft | medium | 2026-12-25 |
+| [Kerberos 认证的 SMB2 加密流量解密：keytab 解 Kerberos 取 TGS-REP sessionKey，与 SMB2 SessionId 一一映射后填入 Wireshark 解密并导出 SMB 对象](defense-forensics-kerberos-smb2-session-key-tgsrep-wireshark-decrypt/) | verified | high | 2026-12-11 |
 | [Linux 进程名伪装取证：comm/cmdline/exe 三源不一致与 15 字节上限](defense-forensics-linux-process-name-masquerade-comm-cmdline/) | verified | high | 2026-11-05 |
 | [LocalSend 传输时间取证：GUI 只显示到分钟时从 settings.json/FlutterSharedPreferences 取秒级时间戳](defense-forensics-localsend-config-precise-timestamp/) | verified | high | 2026-11-06 |
+| [LockCrypt（EncryptServer2018）勒索软件自定义 XOR/ROL 流式加密的已知明文解密：逆字节序+ROR5 归一化后按 25000 字节循环流密钥 XOR，再建 200000×200000 GF(2) 稀疏矩阵（SageMath solve_right）还原原始密钥解前 1MB](defense-forensics-lockcrypt-ransomware-stream-key-gf2-linear-recovery-decrypt/) | verified | high | 2026-12-21 |
+| [MEGAcmd 窃密客户端取证：~/.megaCmd 日志暴露窃密账号、state cache/session 文件与公共临时邮箱 recovery code 取回云盘共享证据](defense-forensics-megacmd-client-account-artifacts-recovery-mailbox/) | verified | medium | 2026-12-10 |
 | [MemProcFS 挂载内存镜像为虚拟文件系统：pid/sys 浏览、forensic 时间线与 findevil 异常定位](defense-forensics-memprocfs-mount-findevil-timeline/) | verified | medium | 2026-11-09 |
 | [Merlin Agent 内存取 OPAQUE 会话密钥：64 位 hex 字符串扫描 + transformers 解密全协议流量](defense-forensics-merlin-agent-opaque-memory-secret-traffic-decrypt/) | verified | high | 2026-11-07 |
 | [MSSQL 1433 TDS 流量复盘：从 SQL batch 还原 xp_cmdshell 建号、加管理员与开 RDP 命令](defense-forensics-mssql-tds-xpcmdshell-traffic-replay/) | verified | high | 2026-11-07 |
@@ -82,17 +91,23 @@ weight: 1
 | [Office 外链 RTF 样本分析：oleid/oleobj 取外部关系、rtfobj 提 Equation.3 对象、xorsearch 定位 GetEIP、scDbg FindSc/CreateDump 还原下载执行 shellcode](defense-forensics-office-rtf-equation-editor-sample-shellcode-triage/) | verified | medium | 2026-11-12 |
 | [OSC 52 剪贴板读取：在受害者终端内窃取宿主机剪贴板内容](defense-forensics-terminal-osc52-clipboard-read/) | verified | high | 2026-11-05 |
 | [OverlayFS/挂载覆盖隐藏 /var/log 的识别与恢复](defense-forensics-overlayfs-mount-shadowing-log-hide/) | verified | high | 2026-11-05 |
+| [Panda Banker C2 通信协议解析：RSA 封装 32 字节 AES 会话密钥 + 16 字节 IV + AES-256-CBC(JSON)，外层 SHA256(URL+数据)、响应二层 JSON 用 RSA 公钥验签，内嵌配置按 0x000 校验/0x020 密钥偏移/0x140 IV/0x150 密文解密](defense-forensics-panda-banker-c2-aes-rsa-sha256-two-layer-json-protocol/) | verified | medium | 2026-12-20 |
+| [pcap 取证：NetNTLMv2 破解出会话账户口令后回灌 Wireshark 解密 NTLMSSP 保护的 AD 管理流量，从 LDAP ModifyRequest 的 unicodePwd 属性还原被改写的 Administrator 新口令](defense-forensics-ntlmv2-crack-ntlmssp-decrypt-unicodepwd-recover/) | verified | high | 2026-12-11 |
 | [pslist 与 psscan 双视角对比：从内存镜像发现隐藏与已退出进程](defense-forensics-pslist-psscan-hidden-terminated-process-diff/) | verified | medium | 2026-11-09 |
 | [PyInstaller 勒索样本取证：解包提取内嵌 RSA 私钥，OAEP 解 AES key，ECB 解密 PDF](defense-forensics-pyinstaller-ransomware-embedded-rsa-aes-ecb-recovery/) | verified | high | 2026-11-06 |
 | [PyInstaller 木马 C2 流量解密：4 字节长度 + 12 字节 nonce + 密文 + 16 字节 GCM tag](defense-forensics-pyinstaller-aes-gcm-c2-frame-decrypt/) | verified | high | 2026-11-06 |
 | [PyInstaller 木马双载荷分析：诱饵 PDF + Dropbox 标题死信箱密钥 + DWService 静默安装](defense-forensics-pyinstaller-dropbox-dead-drop-dwservice/) | verified | medium | 2026-11-06 |
+| [PyREbox 影子堆栈插件动态验证 RTF 样本返回地址覆盖：call/RET 影子栈在非法 RET 停机进 IPython，跟出 CVE-2017-11882 多阶段 shellcode 并转储内存给 IDA](defense-forensics-pyrebox-shadow-stack-ret-overwrite-rtf-11882-shellcode-trace/) | verified | high | 2026-12-20 |
 | [Python 信息窃取脚本：win32crypt/AES 解 Chrome/Edge Cookie 与密码，ipinfo 国家围栏后经 ngrok 中转外联](defense-forensics-python-stealer-browser-credentials-geofence-ngrok/) | verified | medium | 2026-11-09 |
 | [Python 木马配置字符串：反转 + Base64 + URL 编码还原 C2、暂存目录与监视关键字](defense-forensics-python-malware-reversed-base64-url-config/) | verified | high | 2026-11-06 |
 | [QEMU socket 隧道流量取证：4 字节长度前缀 + 以太网帧，editcap 去 58 字节还原内层 PCAP](defense-forensics-qemu-socket-tunnel-pcap-extract/) | verified | high | 2026-11-11 |
 | [Quasar RAT 解密载荷的无 schema protobuf 解码：From Hex + Protobuf Decode 还原进程与连接消息](defense-forensics-quasar-protobuf-tls-payload-decode/) | verified | medium | 2026-11-11 |
 | [RDP 流量解密与输入还原：导出 .pfx 私钥解 TLS，提取 fastpath scancode 还原键盘输入](defense-forensics-rdp-pfx-tls-decrypt-scancode-replay/) | verified | high | 2026-11-06 |
 | [RDP 登录来源显示为路由器网关：DNAT 叠加 SNAT 掩盖真实来源](defense-forensics-rdp-source-gateway-snat/) | verified | medium | 2026-11-04 |
+| [ReadDirectoryChangesExW 扩展目录通知解析与 FileId 关联：按文件名过滤会得到「同一文件改去又改回」的假象，实际是两个文件对象](defense-forensics-readdirectorychangesex-fileid-rename-correlation/) | verified | high | 2026-12-25 |
 | [RedLine Stealer 信息窃取面：浏览器 Login Data/Autofill、Telegram tdata、Discord leveldb、Steam/钱包、FileZilla、VPN DPAPI 与 ip.sb 地理围栏](defense-forensics-redline-stealer-collection-geofence/) | verified | medium | 2026-11-08 |
+| [ReplaceFile 后的创建时间与 Zone.Identifier/HostUrl 归属被替换目标、正文与 FileId 归属替换源：下载来源与内容分离取证](defense-forensics-replacefile-zoneidentifier-creation-time-attribution/) | verified | high | 2026-12-25 |
+| [RSA 分块文件加密的离线解密：私钥从样本资源/伴生图片恢复，OAEP/PKCS1v15 回退逐块还原](defense-forensics-rsa-block-file-encryption-embedded-private-key-offline-decrypt/) | verified | medium | 2026-12-10 |
 | [RSA 私钥销毁后的内存残留：符号化污点跟踪 CryptDestroyKey/CryptReleaseContext 定位用户态/内核态密钥副本](defense-forensics-rsa-key-lifecycle-residue-taint-analysis/) | verified | low | 2026-11-10 |
 | [SChannel 套件顺序降级强制 RSA 密钥交换：用 p12 私钥解密原本 ECDHE 的 TLS 1.2 流量](defense-forensics-schannel-cipher-order-downgrade-rsa-tls-decrypt/) | verified | high | 2026-11-11 |
 | [Security.evtx 账户持久化取证：4720/4726/4727/4728 事件还原攻击者建组建用户加域管的操作序列，再以 ntds.dit+SYSTEM 离线提 hash 用 john 爆破出新用户明文密码](defense-forensics-security-evtx-account-persistence-4720-4727-4728-audit/) | verified | high | 2026-11-08 |
@@ -103,6 +118,7 @@ weight: 1
 | [Suo5 HTTP 隧道流量识别：/connect 分块 POST、UA 口令与内存马注入特征](defense-forensics-suo5-http-tunnel-traffic-identify/) | verified | medium | 2026-11-07 |
 | [Synaptics/Synares 类文件感染病毒的主机取证：落盘、Run 键、缓存副本与版本伪装](defense-forensics-synaptics-file-infector-artifacts/) | verified | medium | 2026-11-05 |
 | [TinyShell 后门流量解密：40 字节 IV 握手 + SHA1(secret||IV) 派生 AES-128-CBC 会话密钥与 HMAC-SHA1 尾](defense-forensics-tinyshell-backdoor-traffic-decrypt/) | verified | high | 2026-11-09 |
+| [Tomcat Manager 部署流量取证：从 deployWar multipart 还原 JSP 马取密钥并解密后续木马流量](defense-forensics-deploywar-pcap-carve-godzilla-jsp-key-decrypt/) | verified | high | 2026-12-13 |
 | [ValleyRAT C2 流量解密：6666/0x36 线索与载荷前缀多字节 XOR 密钥还原主机信息与登录模块插件](defense-forensics-valleyrat-c2-6666-xor-traffic-decrypt/) | verified | medium | 2026-11-06 |
 | [VBA Stomping 识别：olevba 发现 VBA 源码与 p-code 不一致，静态审计不能只看源码](defense-forensics-vba-stomping-source-pcode-mismatch/) | verified | medium | 2026-11-06 |
 | [Ventoy 日志取证：从 log.txt 恢复删除分区大小与启动介质制作完成时间](defense-forensics-ventoy-log-partition-history/) | verified | high | 2026-11-06 |
@@ -118,8 +134,13 @@ weight: 1
 | [Volatility3 二次转储：导出进程内存、地址映射、DLL、缓存文件与注入段](defense-forensics-volatility3-secondary-dump-process-memmap-dll-dumpfiles/) | verified | medium | 2026-11-09 |
 | [VShell C2 配置提取与流量解密：0x5000 AES-CBC 配置块、md5(salt) 派生的 AES-GCM 帧](defense-forensics-vshell-config-aes-cbc-traffic-aes-gcm-decrypt/) | verified | high | 2026-11-06 |
 | [Web 访问日志溯源：按 IP 频次、敏感路径与 2xx 状态定位入侵者](defense-forensics-web-access-log-attacker-ip-triage/) | verified | medium | 2026-11-07 |
+| [WebSocket 自定义编码流量还原：导出 ws 帧并逆向 JS 自定义 base64 字母表与 XOR 进制编码](defense-forensics-websocket-js-custom-base64-xor-frame-decode/) | verified | high | 2026-11-15 |
 | [Windows SID 取证关联：用计算机 SID 前缀与 RID 把 4624/4726/4688 串成横向移动与账户清理时间线](defense-forensics-windows-sid-correlation-timeline/) | verified | medium | 2026-11-06 |
+| [Windows USB 设备接入与驱动安装溯源：SetupAPI.dev.log 的 USBSTOR 条目、Kernel-PnP 400/410/420 事件、DeviceSetupManager 就绪事件与 Amcache 驱动记录交叉验证](defense-forensics-windows-usb-setupapi-kernelpnp-devicesetup-amcache-timeline/) | verified | medium | 2026-12-12 |
 | [Windows 主机入侵取证：Security.evtx 4624/4688 + PSReadLine + TeamViewer/known_hosts 还原 wmiexec 横向与持久化链](defense-forensics-windows-evtx-psreadline-rmm-chain-reconstruction/) | verified | high | 2026-11-07 |
+| [Windows 剪贴板历史磁盘取证：Pinned 目录元数据与 ActivitiesCache.db ClipboardPayload 还原](defense-forensics-windows-clipboard-history-activitiescache-db/) | verified | high | 2026-12-11 |
+| [Windows 文件执行痕迹 artifacts 位置与单条清除：Prefetch、UserAssist、MUICache、ShimCache、BAM 等](defense-forensics-windows-execution-artifacts-single-clear/) | verified | medium | 2026-12-14 |
+| [Windows 文件替换后的句柄、路径与只读映射身份分离：旧句柄/映射读旧版、按路径重开读新版，用 FileId 与最终路径名定归属](defense-forensics-replacefile-handle-path-mmap-fileid-diverge/) | verified | high | 2026-12-25 |
 | [Winos4 C2 通信解密：4 字节长度 + 10 字节密钥 + 1 字节指令 + (key+0x36) 滚动 XOR](defense-forensics-winos4-c2-frame-xor-decrypt/) | verified | high | 2026-11-06 |
 | [Winos4 插件注册表驻留与提取：HKCU\Console\0|1\<MD5> 三段式二进制载荷](defense-forensics-winos4-plugin-registry-residency-extraction/) | verified | high | 2026-11-06 |
 | [WinRM 流量解密与命令还原：明文口令解 NTLM 会话，提取 SOAP stdout Base64](defense-forensics-winrm-ntlm-traffic-decrypt-soap-command/) | verified | medium | 2026-11-06 |
@@ -128,6 +149,7 @@ weight: 1
 | [Xeno-RAT 配置提取与通信密钥推导：dnSpy 定位 C# 静态字段，EncryptionKey=SHA256(密码)，服务端 Config.json 明文对照](defense-forensics-xeno-rat-client-config-encryption-key-sha256/) | verified | high | 2026-11-09 |
 | [XMRig 配置提取与 Monero 支付 ID 追踪：矿池 worker/支付记录到区块链交易与收益归因](defense-forensics-xmrig-monero-payment-id-pool-tracking/) | verified | high | 2026-11-08 |
 | [xRAT 通信数据解密：长度前缀帧 + MD5(Password) 派生 AES key + 前 16 字节 IV + QuickLZ 解压](defense-forensics-xrat-traffic-aes-cbc-quicklz-decrypt/) | verified | medium | 2026-11-11 |
+| [中国菜刀 PHP 一句话木马流量解析：密码参数内的 @eval %01 包装、base64_decode($_POST[随机参数]) 与 ->| |<- 回显标记](defense-forensics-chopper-php-webshell-eval-base64-traffic/) | verified | medium | 2026-11-17 |
 | [中文勒索软件加密方案取证：RSA 封装随机口令 + 按 50MB 分流 AES-CFB/CBC（固定盐 11223344），密钥日志 libadvpack.dll 与 ._locked 结构](defense-forensics-chinese-ransomware-rsa-wrapped-aes-cfb-cbc-dual-branch/) | verified | medium | 2026-11-11 |
 | [事件日志被批量清除后的多源时间线重建](defense-forensics-multisource-timeline-log-clear/) | verified | medium | 2026-11-04 |
 | [从 Microsoft-Windows-Windows Defender%4Operational.evtx 的 1116/1117 事件还原被查杀木马的文件名与绝对路径](defense-forensics-defender-operational-evtx-1116-1117-malware-path/) | verified | high | 2026-11-08 |
@@ -135,6 +157,7 @@ weight: 1
 | [从应用异常堆栈识别 Java 原生反序列化 JNDI 链](defense-forensics-java-native-deser-jndi-log-triage/) | verified | high | 2026-11-04 |
 | [伪装 v2ray 的恶意程序：RC4 解密同目录载荷提取 DLL 并还原文件加密链](defense-forensics-fake-v2ray-embedded-rc4-dll-extract/) | verified | high | 2026-11-06 |
 | [伪造邮件 .eml 的头部溯源与硬信号判定](defense-forensics-email-header-spoof-detection/) | verified | high | 2026-11-04 |
+| [内存取证识别 Meterpreter metsvc 服务持久化：svcscan 见服务名 metsvc、Binary Path 在用户 Temp 随机目录且带 service 参数、Display Name 显示为 Windows Biometric Service](defense-forensics-memory-metsvc-service-temp-dir-trace/) | verified | medium | 2026-12-21 |
 | [内存镜像按外联 IP 定位注入进程：Volatility3 netscan → malfind dump → IDA 还原](defense-forensics-memory-netscan-malfind-dump-injected-process/) | verified | high | 2026-11-06 |
 | [冰蝎 JSP WebShell 静态取证：按约 2.6KB 体积定位并从 xc/pass 提取 AES key 与连接密码](defense-forensics-behinder-jsp-static-key-password-extraction/) | verified | high | 2026-11-06 |
 | [冰蝎 JSP 内存马流量解密：密码 MD5 前 16 位派生 AES key，还原命令与分块上传文件](defense-forensics-behinder-jsp-md5-password-key-traffic-decrypt/) | verified | high | 2026-11-06 |
@@ -144,20 +167,27 @@ weight: 1
 | [冰蝎4.0 PHP 文件操作流量：目录列表字段级 Base64、读文件双层 Base64 与下载双包反序 JSON](defense-forensics-behinder40-php-file-operation-response-parse/) | verified | high | 2026-11-10 |
 | [加密 WebShell 流量解密：从流量取马源码，本地搭建后把 eval 改为 printf，回放密文请求体直接得明文](defense-forensics-webshell-local-replay-eval-to-printf-traffic-decrypt/) | verified | high | 2026-11-13 |
 | [勒索事件中入口跳板机常最后加密：用加密时间反推入口](defense-forensics-ransomware-entry-host-encrypted-last/) | verified | medium | 2026-11-04 |
+| [勒索软件应急恢复：注册表 Hive 日志找回已删除的 DPAPI 私钥，内存镜像取 LSASS master key 解密，再按 X25519 ECIES 还原被加密文件](defense-forensics-ransomware-registry-hive-log-dpapi-lsass-x25519-recovery/) | verified | high | 2026-11-14 |
 | [哥斯拉 EKP 版 JSP 流量解密：双 Base64 请求与 JS 变量 Re<md5>_config 回显](defense-forensics-godzilla-ekp-jsp-traffic-decode/) | verified | high | 2026-11-07 |
 | [哥斯拉 Java WebShell 流量识别与解密（JAVA_AES_BASE64 / JAVA_AES_RAW）](defense-forensics-godzilla-java-webshell-traffic-decode/) | verified | high | 2026-11-05 |
 | [哥斯拉 PHP payload 内部参数分帧与模块调度：0x02 分隔 + 4 字节长度 + methodName/codeName/includeCode 插件入 SESSION](defense-forensics-godzilla-php-payload-param-framing-module-dispatch/) | verified | medium | 2026-11-09 |
 | [哥斯拉 PHP WebShell 流量识别与解密（PHP_EVAL_XOR_BASE64 / PHP_XOR_BASE64 / PHP_XOR_RAW）](defense-forensics-godzilla-php-webshell-traffic-decode/) | verified | high | 2026-11-05 |
 | [图片/公文截图真实性鉴别：MagicEXIF 多维 EXIF 一致性与 Class 1–5 评级、JPEGsnoop 换算，再用公文格式与检索核对](defense-forensics-image-authenticity-exif-class-public-document-check/) | verified | medium | 2026-11-12 |
+| [密码保护的恶意宏动态分析：oledump 提取 VBA 流，移植 AutoOpen 到新文档、删自删除行并断点捕获释放的 exe](defense-forensics-password-protected-vba-macro-transplant-debug-capture/) | verified | high | 2026-12-13 |
+| [应急取证获取 Windows 内存镜像：系统完全内存转储（%SystemRoot%\MEMORY.DMP，重启生效）或 NotMyFault64.exe /crash 触发蓝屏转储，再用 Volatility 查进程/网络/服务/注入/历史](defense-forensics-windows-crash-dump-memory-acquisition-notmyfault/) | verified | high | 2026-12-21 |
 | [应用配置泄露 AES key/IV：离线解密数据库敏感字段（PbootCMS AES-128-CBC 实例）](defense-forensics-config-aes-key-iv-database-field-decrypt/) | verified | high | 2026-11-07 |
 | [微信 4.x WCDB 数据库离线解密：AES-256-CBC + PBKDF2-HMAC-SHA512 256000 次，4096 页/80 reserve 并修复 SQLite 头](defense-forensics-wcdb4-sqlcipher-offline-decrypt/) | verified | high | 2026-11-06 |
 | [微信 4.x 内存镜像密钥提取：Volatility3 转储 Weixin.exe，按 x'<64hex enc_key><32hex salt>' 扫描并用 salt 匹配数据库头](defense-forensics-wechat4-memory-image-key-extraction/) | verified | high | 2026-11-06 |
 | [恶意 Chrome 扩展遥测取证：Simple Allow Copy 0.8.8 用持久 UUID 关联 tabs 监听并上报全量 URL/浏览器指纹](defense-forensics-chrome-extension-url-telemetry-exfiltration/) | verified | high | 2026-11-08 |
+| [恶意软件同源溯源：以代码复用与罕见复用字符串（multipart boundary 7d414e351603fa）搜索定位开源 RAT 源码，再以源码-反汇编逐项比对（HTTP 上传构造/TrojUploader/LoadLibrary+GetProcAddress 写法/API 解析表）确证血统](defense-forensics-malware-origin-tracing-code-reuse-rare-string-source-compare/) | verified | medium | 2026-12-20 |
 | [按 60+ 加密钱包扩展 ID 定位 Chromium 扩展存储：读 Local Extension Settings/IndexedDB 并配合 ETH、TRON 钱包文件完成盗币](defense-forensics-wallet-extension-id-local-extension-settings-collection/) | verified | medium | 2026-11-09 |
+| [文件 ID、创建时间、长度与 HostUrl 全一致不等于内容未变：原地单字节修改不改 FileId，必须逐字节/哈希对比基线](defense-forensics-fileid-unchanged-content-modified-byte-compare/) | verified | high | 2026-12-25 |
 | [无 beacon_keys 时从进程内存提取 CobaltStrike 4.x Beacon 会话密钥：sha256 结构定位与 16 字节候选碰撞](defense-forensics-cobaltstrike-memory-beacon-session-key-collision/) | verified | high | 2026-11-07 |
 | [无中间件访问日志时用应用服务调用日志还原 Java 入侵](defense-forensics-app-service-call-log-timeline/) | verified | medium | 2026-11-04 |
 | [无密钥场景下哥斯拉 PHP_XOR_BASE64 密钥反推：用响应 16 个十六进制字符 md5 框架作 oracle 爆破原始口令再取 md5 前 16 位](defense-forensics-godzilla-php-xor-key-md5-bruteforce/) | verified | high | 2026-11-08 |
+| [无法识别格式的内存镜像取证：Autopsy 关键词搜索 + Data Unit 邻域定位恢复源码与密钥](defense-forensics-autopsy-unknown-memory-image-keyword-data-unit/) | verified | high | 2026-11-15 |
 | [无访问日志时用 Java 异常堆栈重建 Web 入侵时间线](defense-forensics-java-exception-timeline-reconstruction/) | verified | medium | 2026-11-04 |
+| [服务器取证镜像登录自毁防护绕过：profile.d 比对 shadow 哈希，rd.break 进救援模式 chroot 后执行同步更新基准的改密脚本](defense-forensics-linux-login-selfdestruct-checksum-rescue-bypass/) | verified | high | 2026-12-13 |
 | [照片 EXIF 伪造与校验器绕过：改 GPS/拍摄时间后用“图片重构”套用他机型号数据把可信度从 Class 1 刷到 Class 5](defense-forensics-exif-photo-forgery-reconstruct-verifier-bypass/) | verified | high | 2026-11-12 |
 | [用 S3 数据事件与 CloudTrail 追踪外泄角色、AssumeRole 与横向主机](defense-forensics-cloudtrail-s3-exfil-identity-trace/) | verified | high | 2026-11-05 |
 | [用回车符 \r 覆写终端同一行，伪造下载地址、校验结果与进程名](defense-forensics-carriage-return-output-overwrite/) | verified | high | 2026-11-05 |
@@ -172,6 +202,7 @@ weight: 1
 | [进程环境取证：/proc/pid/environ 只是启动视图，getenv 才是当前状态](defense-forensics-proc-environ-startup-view-split/) | verified | high | 2026-11-05 |
 | [远控软件本地日志取证：按创建时间选日志、用角色特征标签从向日葵/ToDesk/TeamViewer 日志提取对端真实 IP 并判断主控/被控角色](defense-forensics-remote-control-log-peer-ip-role/) | verified | high | 2026-11-12 |
 | [通讯软件诱饵传播的 Python 信息窃取器：BAT/CMD 两阶段下载链、7 浏览器凭据与 Facebook Cookie、Telegram sendDocument 双通道外传](defense-forensics-python-infostealer-messaging-bat-telegram-browser/) | verified | high | 2026-11-10 |
+| [钓鱼 HTML 附件分析：按分号断行美化后抽取内嵌 Base64 大变量解码，重命名混淆变量加 print 在隔离 VM 跑出二级函数，定位提交时改写表单 action 把凭据发往攻击者域的代码](defense-forensics-phishing-html-js-base64-deobfuscation-form-action-hijack/) | verified | medium | 2026-12-17 |
 | [钓鱼邮件基础设施取证：开放目录下的 PHPMailer 发件页、品牌落地页与按 IP 保存的凭据日志](defense-forensics-phishing-infra-open-directory-phpmailer-credential-logs/) | verified | medium | 2026-11-09 |
 | [银狐/Winos4 主机痕迹采集：Network 分组备注、DirectInput 键盘记录、kernelquick Rootkit 与 Dwm 注入 shellcode](defense-forensics-silverfox-winos4-file-registry-artifact-dump/) | verified | high | 2026-11-06 |
 | [魔改冰蝎 PHP 马流量：Base64+RC4+key[i+1] 异或双层解密](defense-forensics-behinder-php-rc4-xor-modified-traffic/) | verified | high | 2026-11-06 |

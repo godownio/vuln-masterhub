@@ -6,7 +6,7 @@ domain: binary
 path: binary/pwn/kernel
 technique: kernel-kqueue-maxentries-intwrap-seqops-ret2usr
 aliases:
-- 强网杯2021 notebook
+- notebook
 - kqueue 堆溢出
 - max_entries 整数溢出
 - seq_operations 堆喷

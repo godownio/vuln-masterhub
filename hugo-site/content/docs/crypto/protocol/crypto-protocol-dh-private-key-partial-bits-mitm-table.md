@@ -21,7 +21,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W2
   verified_at: '2026-11-08T12:28:34+08:00'
-  notes: 已对照原文核对：p 1024bit、g 1020bit、bob_secret=getPrime(1020) 但内存 dump 里约 44 位被 ? 遮住（已实测原文模板 1033 字符含 44 个 ?）、AES key=SHA256(long_to_bytes(pow(alice_pub,bob_secret,p)))，exp 先按 idx 记录 ? 位置再二等分、g^{-aa}*y 建表 + g^{bb} 查表、用 ictf 前缀判定命中；卡片按原文写法修正了 PoC 的 idx 反转/idx.append(-1) 哨兵/两半拼接细节（原文 idx 反转后 append(-1) 并据此按 2^(idx+1) 累加前缀基数），未设 affected_versions；未复跑（2^22 建表需较大内存，本机未执行）
+  notes: 已对照原文核对：p 1024bit、g 1020bit、bob_secret=getPrime(1020) 但内存 dump 里约 44 位被 ? 遮住（已实测原文模板 1033 字符含 44 个 ?）、AES key=SHA256(long_to_bytes(pow(alice_pub,bob_secret,p)))，exp 先按 idx 记录 ? 位置再二等分、g^{-aa}*y 建表 + g^{bb} 查表、用已知前缀判定命中；卡片按原文写法修正了 PoC 的 idx 反转/idx.append(-1) 哨兵/两半拼接细节（原文 idx 反转后 append(-1) 并据此按 2^(idx+1) 累加前缀基数），未设 affected_versions；未复跑（2^22 建表需较大内存，本机未执行）
 url: /docs/crypto/protocol/crypto-protocol-dh-private-key-partial-bits-mitm-table/
 draft: false
 kb_aliases:
@@ -59,7 +59,7 @@ Diffie-Hellman 的私钥 `a` 只剩约 44 个比特不确定（内存 dump 里�
 3. 反转字符串按下标记录每处 `?` 的位置，把下标列表二等分；同时对已知段按 `2^(idx+1)` 累加得到两半的固定基数。
 4. 建表阶段：枚举前半未知位（`product('01', repeat=n_unknown//2)`），`aa = base_left + bits`，算 `y * inverse(g^aa, p) mod p`，存 `table[value] = bits`。
 5. 查表阶段：枚举后半，`bb = base_right + bits`，算 `g^bb mod p`，命中 `table` 即拼出完整 `a`（用所有 `?` 位置的下标还原）。
-6. 用 `a` 算 `K = pow(y_peer, a, p)`（或 `pow(g, a*b, p)`），`SHA256(long_to_bytes(K))` 得 AES key，解密密文并用 flag 开头（如 `ictf`）判定命中。
+6. 用 `a` 算 `K = pow(y_peer, a, p)`（或 `pow(g, a*b, p)`），`SHA256(long_to_bytes(K))` 得 AES key，解密密文并用 flag 开头（如 `flag{`）判定命中。
 
 ## PoC
 
@@ -99,7 +99,7 @@ for bits in product('01', repeat=unknown - unknown // 2):
         K = powmod(y, secret, p)                # y 为对端公钥，等价于 g^(ab)
         key = SHA256.new(long_to_bytes(K)).digest()
         flag = AES.new(key, AES.MODE_ECB).decrypt(AES_data)
-        if b'ictf' in flag:
+        if b'flag{' in flag:
             print(secret, flag)
             break
 ```

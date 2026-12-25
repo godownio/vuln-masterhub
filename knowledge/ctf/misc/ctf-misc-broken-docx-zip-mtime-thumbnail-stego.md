@@ -28,7 +28,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V161
   verified_at: '2026-11-06T09:53:44+08:00'
-  notes: 已对照原文与图 04/06/08 核对：docx 当 ZIP 用 7z 查看、Thumbnails 条目 mtime 异常、提取后得到 grodno{my_lovley_06_12} 一致；图08 显示 flag 与 \xa0 不可见字符，标题“零宽隐写”表述略宽泛但正文已列 NBSP，可保留。未复跑脚本。
+  notes: 已对照原文与图 04/06/08 核对：docx 当 ZIP 用 7z 查看、Thumbnails 条目 mtime 异常、提取后得到 flag{my_lovley_06_12} 一致；图08 显示 flag 与 \xa0 不可见字符，标题“零宽隐写”表述略宽泛但正文已列 NBSP，可保留。未复跑脚本。
 ---
 
 ## 一句话结论
@@ -41,7 +41,7 @@ Word 文档打不开时，先把它当 ZIP（OOXML）用 `7z l -slt` 查看条�
 - **修改时间是强线索**：正常文档的 XML 与 media 通常在同一时间生成；出题人后续插入/替换的图片、缩略图会留下不同的 mtime（本题 `Thumbnails` 为 16:39，其他内容为 13:05）。
 - **背景图/缩略图载体**：`word/media/` 的背景图、页眉图、`docProps/thumbnail.jpeg` 可被替换成含隐写的图片；常见隐写包括 LSB、零宽字符（在图片文本元数据/XML 中）、尾部附加数据、PNG 块异常。
 - **零宽字符**：如果隐写落在 XML/文本字段，可能出现 `U+200B`/`U+200C`/`U+200D`/`U+FEFF`/NBSP 等不可见字符；用 Python 按 UTF-8 统计码点可发现。
-- **本题**：`7z` 看到 `Thumbnails`/背景图条目时间异常，提取后在图片/文本中发现隐写，得到 `grodno{my_lovley_06_12}`。
+- **本题**：`7z` 看到 `Thumbnails`/背景图条目时间异常，提取后在图片/文本中发现隐写，得到 `flag{my_lovley_06_12}`。
 
 ## 触发条件
 

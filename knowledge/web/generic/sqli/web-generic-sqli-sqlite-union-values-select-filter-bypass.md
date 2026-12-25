@@ -28,7 +28,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V142
   verified_at: '2026-11-06T06:23:14+08:00'
-  notes: '已对照原文 content.md 与 5 张图核对：SQLi 技术来自图 04 的 CTF 输出，注入点 username、正则 /SELECT/i 过滤、payload、生成的 SQL、is_admin 触发 include(''../flag.php'') 与 flag 均一致。已修正两处：①原文 payload 为 '' UNION VALUES(''admin'',1)--（两横线），卡片误写 #，而 SQLite 不把 # 当注释符（本机 sqlite3 验证 # 会报 unrecognized token，-- 正常返回 (''admin'',1)）；②flag 按截图逐字改为 KosenCTF{d0_y0u_kn0w_that_the_w0rd_valu35_can_b3_aft3r_un10n}。未验证点：仅图 04 的 writeup 输出，未在靶场复跑；原文未标受影响版本，未设置 affected_versions；frontmatter 无 sources/source_url。'
+  notes: '已对照原文 content.md 与 5 张图核对：SQLi 技术来自图 04 的 CTF 输出，注入点 username、正则 /SELECT/i 过滤、payload、生成的 SQL、is_admin 触发 include(''../flag.php'') 与 flag 均一致。已修正两处：①原文 payload 为 '' UNION VALUES(''admin'',1)--（两横线），卡片误写 #，而 SQLite 不把 # 当注释符（本机 sqlite3 验证 # 会报 unrecognized token，-- 正常返回 (''admin'',1)）；②flag 按截图逐字改为 flag{...}。未验证点：仅图 04 的 writeup 输出，未在靶场复跑；原文未标受影响版本，未设置 affected_versions；frontmatter 无 sources/source_url。'
 ---
 
 ## 一句话结论
@@ -77,7 +77,7 @@ UNION VALUES('admin',1) -- ' AND password = 'x'
 返回行包含 `('admin', 1)`，应用判断 `$is_admin` 为真后输出 flag。本例实测 flag：
 
 ```text
-KosenCTF{d0_y0u_kn0w_that_the_w0rd_valu35_can_b3_aft3r_un10n}
+flag{...}
 ```
 
 ## 变体与关联

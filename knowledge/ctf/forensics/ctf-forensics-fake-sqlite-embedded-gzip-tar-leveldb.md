@@ -43,7 +43,7 @@ verification:
 - **GZIP 可自定位**：GZIP 头为 `1F 8B 08`，后面是 flags、mtime、XFL、OS；从魔数处到文件尾就是一个完整 gzip member。只要在文件里搜索该三字节序列，就能把真正的载荷切出来，不需要知道题目为什么选 0x60。
 - **TAR 的识别**：解压后的数据在偏移 257（0x101）处出现 `ustar`，这是 POSIX tar 头中 `magic` 字段的位置；结合 512 字节块对齐与文件名字段即可确认是 tar，而不是普通文本。
 - **LevelDB 的结构**：tar 解出 `CURRENT`、`LOCK`、`LOG`、`MANIFEST-000002`、`000004.log`、`000005.ldb` 等文件，这是 LevelDB 的典型目录。LevelDB 把键值记录存在 `.ldb` SSTable 与 `.log` WAL 中，值可能被 Snappy 压缩；用 LevelDB 客户端或数据库取证工具打开目录即可遍历键值。
-- **flag 的编码方式**：取出的值是一长串 `_welcome_to_sknbCTF!!!_<char>` 的重复。填充段固定为 23 字符（`_welcome_to_sknbCTF!!!_`），真正的字符紧跟在 `!!!_` 后、下一个 `_welcome` 前；按该模式做正则提取并拼接即可。
+- **flag 的编码方式**：取出的值是一长串 `_welcome_to_demoFlag!!!_<char>` 的重复。填充段固定为 23 字符（`_welcome_to_demoFlag!!!_`），真正的字符紧跟在 `!!!_` 后、下一个 `_welcome` 前；按该模式做正则提取并拼接即可。
 
 ## 触发条件
 
@@ -58,7 +58,7 @@ verification:
 2. 以 `data.find(b"\x1f\x8b\x08")` 找到 gzip 起点，切出 `data[off:]`；用 `gzip`/`zlib` 解压（若尾部有填充，用 `zlib.decompressobj(16+zlib.MAX_WBITS)` 并忽略 `unused_data`）。
 3. 检查解压结果偏移 257 是否为 `ustar`；用 `tarfile` 列出成员并解包，确认得到 LevelDB 目录。
 4. 用 `plyvel`、`leveldb` 或取证工具（如 火眼）打开 LevelDB，遍历所有 key/value；若值被 Snappy 压缩而客户端不支持，先确认 LevelDB 库版本或改用能自动解压的工具。
-5. 对值做正则 `_welcome_to_sknbCTF!!!_(.)`，提取每个匹配到的字符并按顺序拼接，得到 flag。
+5. 对值做正则 `_welcome_to_demoFlag!!!_(.)`，提取每个匹配到的字符并按顺序拼接，得到 flag。
 6. 若 LevelDB 无法直接打开，可先 `strings` 扫描 `.ldb`/`.log`，固定填充串通常以明文出现；必要时用 `ldb dump` 或编写 SSTable 解析器。
 
 ## PoC
@@ -89,12 +89,12 @@ import plyvel
 
 db = plyvel.DB("out/test.ldb", create_if_missing=False)
 for key, value in db:
-    chars = re.findall(rb"_welcome_to_sknbCTF!!!_(.)", value)
+    chars = re.findall(rb"_welcome_to_demoFlag!!!_(.)", value)
     if chars:
         print(key, b"".join(chars))
 ```
 
-如果工具只能给出原始字节，等价的 `strings` 观察点是：`_welcome_to_sknbCTF!!!_s_welcome_to_sknbCTF!!!_k_...`，其中 `!!!_` 后的单字符依次组成 flag。
+如果工具只能给出原始字节，等价的 `strings` 观察点是：`_welcome_to_demoFlag!!!_s_welcome_to_demoFlag!!!_k_...`，其中 `!!!_` 后的单字符依次组成 flag。
 
 ## 变体与关联
 

@@ -53,6 +53,7 @@ ECDSA nonce、曲线参数、无效曲线攻击。
 | [曲线点当密文的指数加密：用 e 在曲线阶上的模逆乘回 eG 还原明文点，借 Edwards↔Weierstrass 双有理映射取曲线阶](crypto-ecc-exponent-invert-point-decrypt-weierstrass-birational/) | verified | high | 2026-11-09 |
 | [未知曲线参数 + 点减半：由 2P、P+Q、2Q 恢复 p/b 并反推 P、Q](crypto-ecc-unknown-curve-point-halving-recover-flag/) | verified | high | 2026-11-06 |
 | [未知模数 ECC：由两点曲线方程 gcd 恢复 p，再用小私钥范围枚举 k 解出乘法隐藏的两段明文](ctf-crypto-ecc-unknown-modulus-gcd-small-key-brute/) | verified | high | 2026-11-08 |
+| [未知模数与三次曲线参数全未知：多倍点样本的 Gröbner 基恢复 q/a/b/c，x 缩放为 Weierstrass 后解 DLP](crypto-ecc-unknown-modulus-groebner-cubic-parameter-recovery/) | verified | medium | 2026-12-13 |
 | [黑盒群未知椭圆曲线恢复：采样点射影三次拟合 + Weierstrass 化 + 有界 DLP](crypto-ecc-unknown-curve-projective-cubic-fit-weierstrass-dlp/) | verified | high | 2026-11-06 |
 <!-- AUTO-INDEX:END -->
 

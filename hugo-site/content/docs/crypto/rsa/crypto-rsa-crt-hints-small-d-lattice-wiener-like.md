@@ -27,7 +27,6 @@ url: /docs/crypto/rsa/crypto-rsa-crt-hints-small-d-lattice-wiener-like/
 draft: false
 kb_aliases:
 - ezRSA2
-- NepCTF 2025
 - d 的 CRT 残差
 - 小私钥格攻击
 - 类 Wiener 格

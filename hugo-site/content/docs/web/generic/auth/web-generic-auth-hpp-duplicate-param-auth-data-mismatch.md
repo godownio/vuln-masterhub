@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:22:37+08:00'
-  notes: 已对照原文与图04/06/08/10核对：前端 JS 暴露 SYS-ADMIN record/admin_access_code/action=verify、重复参数 patient_id=PT-1001&patient_id=SYS-ADMIN 读隐藏记录（图06 返回 admin_access_code=a029a028a027a026）、POST verify 换 admin_token=cdaaa20a86340104723d257d4d4bfde0（图08）、claim 得 SDG{c9dbd007298d92f9906a519fdf4ff24f}（图10）均一致。未验证点：无靶机，PoC 未复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图04/06/08/10核对：前端 JS 暴露 SYS-ADMIN record/admin_access_code/action=verify、重复参数 patient_id=PT-1001&patient_id=SYS-ADMIN 读隐藏记录（图06 返回 admin_access_code=a029a028a027a026）、POST verify 换 admin_token=cdaaa20a86340104723d257d4d4bfde0（图08）、claim 得 flag{c9dbd007298d92f9906a519fdf4ff24f}（图10）均一致。未验证点：无靶机，PoC 未复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/web/generic/auth/web-generic-auth-hpp-duplicate-param-auth-data-mismatch/
 draft: false
 kb_aliases:

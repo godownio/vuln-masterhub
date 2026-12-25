@@ -1,6 +1,6 @@
 ---
 id: binary-pwn-kernel-double-fetch-user-pointer-race-flag
-title: 内核驱动 double fetch 条件竞争：多线程改写用户指针，校验用假 buf、比较读真 flag（0CTF2018 baby kernel）
+title: 内核驱动 double fetch 条件竞争：多线程改写用户指针，校验用假 buf、比较读真 flag（baby kernel）
 type: scenario
 domain: binary
 path: binary/pwn/kernel
@@ -29,14 +29,14 @@ kb_aliases:
 - double fetch
 - 内核 double fetch
 - baby kernel
-- 0CTF2018 baby kernel
+- baby kernel
 - 条件竞争内核 pwn
 - user pointer race
 ---
 
 ## 一句话结论
 
-0CTF2018 baby kernel 的 `0x1337` ioctl 只从用户态取一个 `struct { char *buf; int len; }` 指针，先用 `buf/len` 做范围与长度校验，随后又多次解引用同一用户指针逐字节比较 flag；攻击者开一个线程在极短窗口内把 `buf` 从“长度恰好为 33 的假 flag”改成内核中真 flag 的地址，使校验通过而比较读到真 flag，驱动便把 flag `printk` 出来（`dmesg` 可读）。
+ baby kernel 的 `0x1337` ioctl 只从用户态取一个 `struct { char *buf; int len; }` 指针，先用 `buf/len` 做范围与长度校验，随后又多次解引用同一用户指针逐字节比较 flag；攻击者开一个线程在极短窗口内把 `buf` 从“长度恰好为 33 的假 flag”改成内核中真 flag 的地址，使校验通过而比较读到真 flag，驱动便把 flag `printk` 出来（`dmesg` 可读）。
 
 ## 原理
 

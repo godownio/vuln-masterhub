@@ -55,7 +55,7 @@ hashMap.put(tme, null);
 Field f = TiedMapEntry.class.getDeclaredField("map"); f.setAccessible(true); f.set(tme, lazymap);
 ```
 
-原文 miniLCTF ezCC（CC3.2.1、黑名单禁 ChainedTransformer 与 jackson）本地实测打通。
+原文某题（CC3.2.1、黑名单禁 ChainedTransformer 与 jackson）本地实测打通。
 
 ## 变体与关联
 

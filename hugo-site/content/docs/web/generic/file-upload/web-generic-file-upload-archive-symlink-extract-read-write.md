@@ -24,7 +24,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V7
   verified_at: '2026-11-05T00:27:33+08:00'
-  notes: 已对照原文与截图 16-21 核对：长城杯 EZ_upload 先解压 html->/var/www/html 软链接、再解压 html/shell.php 写 Web 根，成功读 flag；tar 默认保留 symlink、zip 需 --symlinks 均正确；未验证点：同名条目覆盖变体原文未实测
+  notes: 已对照原文与截图 16-21 核对：EZ_upload 先解压 html->/var/www/html 软链接、再解压 html/shell.php 写 Web 根，成功读 flag；tar 默认保留 symlink、zip 需 --symlinks 均正确；未验证点：同名条目覆盖变体原文未实测
 url: /docs/web/generic/file-upload/web-generic-file-upload-archive-symlink-extract-read-write/
 draft: false
 kb_aliases:

@@ -31,9 +31,14 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [AK/SK 具备 CVM 命令执行权限时经实例元数据读取腾讯云 CAM 角色临时凭据](cloud-metadata-cvm-command-exec-cam-credential/) | verified | medium | 2026-11-14 |
+| [ECS/Fargate 容器内窃取任务角色临时凭证：读 AWS_CONTAINER_CREDENTIALS_RELATIVE_URI 请求 169.254.170.2 凭证端点（EC2 IMDS 不可用）](cloud-metadata-ecs-fargate-container-credential-env-endpoint/) | verified | high | 2026-12-14 |
+| [GCP 元数据 SSRF：读 v1beta1 service-accounts token 拿服务账号 access_token，凭 compute scope 调 setCommonInstanceMetadata 注入 SSH 公钥接管 GCE 实例](cloud-metadata-gcp-service-account-token-setcommoninstancemetadata-ssh-key/) | verified | high | 2026-12-17 |
+| [PHP readfile(path) 的 URL wrapper SSRF → /etc/motd 认出 Elastic Beanstalk → EC2 IMDSv1 取 aws-elasticbeanstalk-ec2-role 临时凭证 → aws s3 cp 桶内 database.js/payment.config 泄露 MongoDB 凭据](cloud-metadata-ssrf-readfile-elasticbeanstalk-role-s3-config-mongodb/) | verified | high | 2026-12-17 |
 | [SSRF 代理可自定义方法与请求头时绕过 IMDSv2 读取 EC2 IAM 临时凭证](cloud-metadata-ssrf-imdsv2-token-credential/) | verified | high | 2026-11-05 |
 | [SSRF 经 UEditor catchimage 抓取阿里云 ECS/ECI 元数据 RAM 临时凭证并以图片落盘回读](cloud-metadata-ueditor-catchimage-aliyun-ram-credential/) | verified | high | 2026-11-09 |
 | [上传接口响应泄露云存储临时凭证实现任意文件上传与桶内覆盖](cos-oss-temp-credential-leak-overwrite/) | verified | high | 2026-11-08 |
+| [回显型 SSRF 经 EC2 IMDSv1 读取 IAM 临时凭证并调用 AWS API 接管资源](cloud-metadata-ssrf-imdsv1-iam-credential/) | verified | high | 2026-12-14 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

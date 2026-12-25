@@ -11,7 +11,6 @@ aliases:
 - include[association]
 - include[on]
 - eager loading 注入
-- corCTF 2024 erm
 tags:
 - web
 - nodejs
@@ -88,7 +87,7 @@ Host: target
       "title": "...",
       "Member": {
         "username": "goroo",
-        "secret": "corctf{erm?_more_like_orm_amiright?}",
+        "secret": "flag{...}",
         "kicked": true
       }
     }

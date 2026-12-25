@@ -121,4 +121,4 @@ GET /flask?name=/shell?cmd=ls$IFS/ HTTP/1.1
 
 ## 备注
 
-原文为 2023 国赛初赛 go_session 题复现：pongo2 模板拼用户输入、Execute 暴露 gin.Context；`/flask` 路由 SSRF 到本地 5000 端口 Flask（debug=True）；用 `{{c.SaveUploadedFile(c.FormFile(c.Request.UserAgent()),c.Request.UserAgent())}}` 覆盖 `/app/server.py`，Flask 热重载后经 `/flask?name=/shell?cmd=...` 执行命令（图 26-34）。前置的 session 伪造见关联卡。原文未标注组件版本，affected_versions 省略。PoC 未执行。
+原文为某题复现：pongo2 模板拼用户输入、Execute 暴露 gin.Context；`/flask` 路由 SSRF 到本地 5000 端口 Flask（debug=True）；用 `{{c.SaveUploadedFile(c.FormFile(c.Request.UserAgent),c.Request.UserAgent)}}` 覆盖 `/app/server.py`，Flask 热重载后经 `/flask?name=/shell?cmd=...` 执行命令（图 26-34）。前置的 session 伪造见关联卡。原文未标注组件版本，affected_versions 省略。PoC 未执行。

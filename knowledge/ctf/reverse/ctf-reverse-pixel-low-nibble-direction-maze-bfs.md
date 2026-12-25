@@ -27,7 +27,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:27:02+08:00'
-  notes: 已对照原文核对：extractPath 的 ISCC{}/E,N,S,W 限制、decryptPixel ^0x7f、isValidMove 低 4 位 E=bit0/W=bit1/S=bit2/N=bit3、10×10 起点 (0,0) 终点 (9,9)、三段像素与 qword 高低 32 位拆分、BFS 路径与 flag ISCC{SSENEEESENNEESWSESSSWNNWWWNWSSSWWSSEENESEENEESWSEEES} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：extractPath 的 flag{}/E,N,S,W 限制、decryptPixel ^0x7f、isValidMove 低 4 位 E=bit0/W=bit1/S=bit2/N=bit3、10×10 起点 (0,0) 终点 (9,9)、三段像素与 qword 高低 32 位拆分、BFS 路径与 flag flag{SSENEEESENNEESWSESSSWNNWWWNWSSSWWSSEENESEENEESWSEEES} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -44,17 +44,17 @@ verification:
 
 ## 触发条件
 
-- 程序检查 `ISCC{...}`，且花括号内只允许 E/N/S/W 四个字符。
+- 程序检查 `flag{...}`，且花括号内只允许 E/N/S/W 四个字符。
 - 反编译中存在 `decryptPixel`、`isValidMove`、`validatePath`、`extractPath` 等函数名或等价逻辑。
 - 数据区有 10×10 像素数组，像素值不是 0/1，而是按位编码方向。
 
 ## 利用步骤
 
-1. 从 `extractPath` 确认格式：`flag.substr(0,5)=="ISCC{"`、末位 `}`，中间只允许 E/N/S/W。
+1. 从 `extractPath` 确认格式：`flag.substr(0,5)=="flag{"`、末位 `}`，中间只允许 E/N/S/W。
 2. 从 `decryptPixel` 取异或常量（本例 `0x7f`）。
 3. 提取三段加密像素；qword 段按低 32/高 32 拆成两个像素值，按行优先拼成 100 项。
 4. 对每项异或常量，得到 10×10 网格。
-5. 按方向位映射建图，BFS 从 (0,0) 到 (9,9)；输出路径并包成 `ISCC{...}`。
+5. 按方向位映射建图，BFS 从 (0,0) 到 (9,9)；输出路径并包成 `flag{...}`。
 6. 用原程序验证；若有多条路径，按题目通常的唯一解或校验函数确认。
 
 ## PoC
@@ -80,7 +80,7 @@ q = deque([(0, 0, "")]); vis = {(0, 0)}
 while q:
     x, y, path = q.popleft()
     if (x, y) == (9, 9):
-        print("ISCC{" + path + "}")
+        print("flag{" + path + "}")
         break
     pixel = grid[x][y]
     for d, (dx, dy, bit) in moves.items():

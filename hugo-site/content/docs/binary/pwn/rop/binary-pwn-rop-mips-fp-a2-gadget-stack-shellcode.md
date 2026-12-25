@@ -24,7 +24,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V597
   verified_at: '2026-11-12T16:53:30+08:00'
-  notes: 已对照原文与 39 张图核对（DASCTF shaopi）：mipsrop.stackfinders 命中 0x0043965C addiu $a2,$sp,0x68+var_10(即 sp+0x58);jalr $fp，mipsrop.find('move $t9,$a2') 命中 0x0040ABB8 move $t9,$a2;jalr $a2；fp 在 buf+0x40、ra 在 buf+0x44，sp+0x58=buf+0xa0，payload 与 exp/getshell 截图一致。已把误引的 ret2text 尾声指令替换为本文 0x400CB4 尾声，并把搜索串改为 0x68+var_10。dedup 候选 binary-pwn-rop-mips32-stack-frame-gadget-args 为 fp+4/万能 gadget 基础，非同链。原文未标版本，affected_versions 留空。
+  notes: 已对照原文与 39 张图核对（shaopi）：mipsrop.stackfinders 命中 0x0043965C addiu $a2,$sp,0x68+var_10(即 sp+0x58);jalr $fp，mipsrop.find('move $t9,$a2') 命中 0x0040ABB8 move $t9,$a2;jalr $a2；fp 在 buf+0x40、ra 在 buf+0x44，sp+0x58=buf+0xa0，payload 与 exp/getshell 截图一致。已把误引的 ret2text 尾声指令替换为本文 0x400CB4 尾声，并把搜索串改为 0x68+var_10。dedup 候选 binary-pwn-rop-mips32-stack-frame-gadget-args 为 fp+4/万能 gadget 基础，非同链。原文未标版本，affected_versions 留空。
 url: /docs/binary/pwn/rop/binary-pwn-rop-mips-fp-a2-gadget-stack-shellcode/
 draft: false
 kb_aliases:

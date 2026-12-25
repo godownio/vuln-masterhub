@@ -110,6 +110,7 @@ public class InjectInterceptor {
 
 - 变体：`WebApplicationContext` 还可用 `ContextLoader.getCurrentWebApplicationContext()`、`WebApplicationContextUtils.getWebApplicationContext(...)`、`RequestContextUtils.getWebApplicationContext(request)` 获取。
 - 变体：除 `adaptedInterceptors` 外，也可注册 `MappedInterceptor` 到 `interceptors` 字段，但运行期直接改 `adaptedInterceptors` 最简单。
+- 变体：向 `adaptedInterceptors` 添加 `new MappedInterceptor(new String[]{"/login"}, null, evil)` 可把内存马限定到指定路径；路径必须是已存在的路由，否则 Spring Boot 会把请求落到 `/error`，`MappedInterceptor.matches` 读到 path=`/error` 而不触发（文章实测：不存在的 `/aaa` 不触发，改用已存在的 `/login` 后成功）。
 - 关联：[[web-java-framework-spring-mvc-dynamic-controller-memshell]]（动态添加 Controller 路由的另一种 Spring MVC 内存马）；[[web-java-framework-spring-webflux-filteringwebhandler-memshell]]（WebFlux 对应物）。
 - 边界：仅 Spring MVC；WebFlux 无 Interceptor 概念；重启清空；Spring 版本差异需确认字段名仍为 `adaptedInterceptors`。
 

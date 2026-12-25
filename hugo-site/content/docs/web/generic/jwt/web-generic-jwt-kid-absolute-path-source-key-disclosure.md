@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V117
   verified_at: '2026-11-06T01:55:51+08:00'
-  notes: 已对照原文与 3 张 data-URI 图（已解码到 ingest/staging/92907_imgs）核对：kid=nope.key 报错 KEY LOAD FAILED '/app/keys/nope.key' 证实 os.path.join(KEYS_DIR,kid) 拼接；kid=/etc/passwd 401/3964 内容被打印，flag.txt 与 editor.key 401/withheld；kid=/app/app.py 读到 load_key/is_protected 逻辑与硬编码 EDITOR_KEY=ch-pr0t0type-edit0r-s1gn1ng-k3y-d0-n0t-sh1p，is_protected 只控制是否打印；用该 key 重签 role=editor 的 HS256 JWT 后 /admin 返回 sun{h0tw1r3d_4dm1n_jwt}，与图03 一致。未复跑；无 CVE/版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与 3 张 data-URI 图（已解码到 ingest/staging/92907_imgs）核对：kid=nope.key 报错 KEY LOAD FAILED '/app/keys/nope.key' 证实 os.path.join(KEYS_DIR,kid) 拼接；kid=/etc/passwd 401/3964 内容被打印，flag.txt 与 editor.key 401/withheld；kid=/app/app.py 读到 load_key/is_protected 逻辑与硬编码 EDITOR_KEY=ch-pr0t0type-edit0r-s1gn1ng-k3y-d0-n0t-sh1p，is_protected 只控制是否打印；用该 key 重签 role=editor 的 HS256 JWT 后 /admin 返回 flag{h0tw1r3d_4dm1n_jwt}，与图03 一致。未复跑；无 CVE/版本；frontmatter 无 sources/source_url。
 url: /docs/web/generic/jwt/web-generic-jwt-kid-absolute-path-source-key-disclosure/
 draft: false
 kb_aliases:
@@ -91,7 +91,7 @@ r = requests.get("http://target/admin", cookies={"token": token})
 print(r.status_code, r.text)
 ```
 
-原文实测：`kid=/etc/passwd` 内容被原样打印；`kid=/app/flag.txt` 与 `kid=/app/keys/editor.key` 返回 `withheld`；`kid=/app/app.py` 读到源码与 `EDITOR_KEY`，重签后 `/admin` 返回 `sun{h0tw1r3d_4dm1n_jwt}`。
+原文实测：`kid=/etc/passwd` 内容被原样打印；`kid=/app/flag.txt` 与 `kid=/app/keys/editor.key` 返回 `withheld`；`kid=/app/app.py` 读到源码与 `EDITOR_KEY`，重签后 `/admin` 返回 `flag{h0tw1r3d_4dm1n_jwt}`。
 
 ## 变体与关联
 

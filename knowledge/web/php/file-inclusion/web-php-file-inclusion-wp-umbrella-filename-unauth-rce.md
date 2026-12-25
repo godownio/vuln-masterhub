@@ -29,11 +29,12 @@ severity: high
 confidence: medium
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-10'
 verification:
   verified_by: verifier-T2-3W5
   verified_at: '2026-11-08T23:21:21+08:00'
-  notes: 已对照原文核对 handleClonerRequest 完整代码（isset(query_vars[umbrella-backup]) 门禁、$_GET[filename] 缺省 cloner.php、file_exists 失败 wp_safe_redirect、include_once $filePath）、template_redirect 钩子的注册方式、以及原文的 favicon.ico?umbrella-backup=aaaaa&filename=license.txt 读文件请求与「上传图片马再包含」的 RCE 路径；本次核对未读取图片；未验证点：原文未给出受影响版本区间（通告细节在截图里），未设 affected_versions；穿越层数与上传路径按目标目录结构调整属推断
+  notes: 已对照原文核对 handleClonerRequest 完整代码（isset(query_vars[umbrella-backup]) 门禁、$_GET[filename] 缺省 cloner.php、file_exists 失败 wp_safe_redirect、include_once $filePath）、template_redirect 钩子的注册方式、以及原文的 favicon.ico?umbrella-backup=aaaaa&filename=license.txt 读文件请求与「上传图片马再包含」的 RCE 路径；本次核对未读取图片；未验证点：原文未给出受影响版本区间（通告细节在截图里），原未设 affected_versions（2026-12-10 依另一篇同漏洞文章补录 <2.17.0，该文原文明确）；穿越层数与上传路径按目标目录结构调整属推断
+affected_versions: <2.17.0
 ---
 
 ## 一句话结论

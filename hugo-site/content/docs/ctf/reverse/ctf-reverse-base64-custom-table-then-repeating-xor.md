@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V181
   verified_at: '2026-11-06T17:43:21+08:00'
-  notes: 已对照原文核对：XOR(key=Roses,周期5)在自定义表 Base64 之前，解密顺序为先 translate 再 b64decode 再 key[i%5] 异或；本地按卡内 PoC 复算得到含 SDPCSEC{M155_1da_thank_y0u_f0r_solv1ng_her_troub7e} 的明文块，PoC 注释仅展示其中的 flag 行；未复跑原二进制。
+  notes: 已对照原文核对：XOR(key=Roses,周期5)在自定义表 Base64 之前，解密顺序为先 translate 再 b64decode 再 key[i%5] 异或；本地按卡内 PoC 复算得到含 flag{M155_1da_thank_y0u_f0r_solv1ng_her_troub7e} 的明文块，PoC 注释仅展示其中的 flag 行；未复跑原二进制。
 url: /docs/ctf/reverse/ctf-reverse-base64-custom-table-then-repeating-xor/
 draft: false
 kb_aliases:
@@ -78,7 +78,7 @@ key      = b"Roses"
 raw  = base64.b64decode(cipher.translate(str.maketrans(custom, standard)))
 flag = bytes(b ^ key[i % len(key)] for i, b in enumerate(raw))
 print(flag.decode())
-# SDPCSEC{M155_1da_thank_y0u_f0r_solv1ng_her_troub7e}
+# flag{M155_1da_thank_y0u_f0r_solv1ng_her_troub7e}
 ```
 
 如果解出乱码，优先检查是否多加了 `i`（错误写法 `key[i%5] ^ (value + i)`）或把自定义表/标准表写反；可用 `flag.encode()` 重新走一遍加密验证。

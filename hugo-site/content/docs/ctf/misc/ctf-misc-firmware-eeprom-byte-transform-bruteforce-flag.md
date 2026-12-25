@@ -23,7 +23,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V203
   verified_at: '2026-11-07T02:17:22+08:00'
-  notes: 已对照原文核对：byte_20E0[33] 字节数组、单字节 XOR/ADD/SUB×ROL/ROR×NOT 枚举、key=0x3B/post_not=True/rot=0 命中 QnQSec{...}，与原文反汇编/爆破输出一致。未验证点：未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：byte_20E0[33] 字节数组、单字节 XOR/ADD/SUB×ROL/ROR×NOT 枚举、key=0x3B/post_not=True/rot=0 命中 flag{...}，与原文反汇编/爆破输出一致。未验证点：未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/misc/ctf-misc-firmware-eeprom-byte-transform-bruteforce-flag/
 draft: false
 kb_aliases:
@@ -43,7 +43,7 @@ kb_aliases:
 
 - **固件字符串混淆的常见形态**：为了不把 flag/口令以明文留在固件里，开发者常用一次性可逆变换处理整个字节数组：每字节 XOR 常量、加减常量、循环移位、按位取反，或这些操作的组合。它们都不改变数组长度，也不依赖位置/上下文，因此可以被逐字节枚举还原。
 - **搜索空间很小**：单字节 key 256 种 × 3 种算术操作（XOR/ADD/SUB）× 8 种旋转（含 0）× 2 种前置 NOT × 2 种后置 NOT ≈ 2.4 万种组合；33 字节数组的每次变换只是 33 次运算，整个空间可在秒级跑完。
-- **评分函数**：正确明文通常包含 `flag{`/`QnQSec{` 等前缀，且可打印 ASCII 比例接近 1.0。先按“包含 flag 前缀/关键字”精确命中，再按可打印率降序排列候选；两者结合可避免只靠可打印率误报。
+- **评分函数**：正确明文通常包含 `flag{`/`flag{` 等前缀，且可打印 ASCII 比例接近 1.0。先按“包含 flag 前缀/关键字”精确命中，再按可打印率降序排列候选；两者结合可避免只靠可打印率误报。
 - **位置无关性**：如果变换是逐字节的同一操作，还原后的每个字节独立恢复；若开发者用了两字节重复 key 或位置相关运算，需要把 key 长度与位置纳入搜索（本卡先覆盖单字节，两字节作为变体）。
 - **为什么成立**：混淆算法必须可逆且足够简单才能在固件里低成本还原；攻击者不需要逆向出具体分支，只要枚举等价的变换空间并用明文统计特征筛选。
 
@@ -51,7 +51,7 @@ kb_aliases:
 
 - 拿到固件/EEPROM dump 或反汇编，能定位到保存密文的字节数组（如 `byte_20E0[33]`）。
 - 程序对该数组只做打印/简单处理，提示“obfuscated”或没有明显解密函数；数组长度较短（几十字节）。
-- 已知 flag 格式（如 `QnQSec{...}`/`flag{...}`），或可用高可打印率作为启发式。
+- 已知 flag 格式（如 `flag{...}`/`flag{...}`），或可用高可打印率作为启发式。
 - 变换是逐字节、位置无关的简单操作；若是多字节 key/位置相关，需要扩展搜索空间。
 
 ## 利用步骤
@@ -104,7 +104,7 @@ for score, desc, s in sorted(hits, reverse=True)[:20]:
 
 ```text
 # 本例命中：key=0x3B，post_not=True，rot=0，op 为 XOR/ADD/SUB 之一
-# 明文：QnQSec{3x_s3snum_c4n_d0_h4rdw4r3}
+# 明文：flag{3x_s3snum_c4n_d0_h4rdw4r3}
 ```
 
 ## 变体与关联

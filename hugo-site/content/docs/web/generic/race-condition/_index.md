@@ -31,10 +31,17 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Go 闭包共享校验变量复用导致条件竞争绕过路径检查（read 接口并发读 ../../flag）](web-generic-race-condition-go-shared-check-variable-path-bypass/) | verified | high | 2026-12-10 |
+| [PHP file_put_contents 写 flag → usleep(100000) → 覆写 Too slow! 的时间窗竞争：并发灌写请求维持窗口 + 轮询 uploads/sha1(REMOTE_ADDR)/flag 读 flag](web-generic-race-condition-php-file-write-usleep-overwrite-window-flag-read/) | verified | high | 2026-12-20 |
+| [两步登录竞态改写 session.user_uid：/login 仅凭用户名把同一 session 行改绑 admin 且置 logged_in=FALSE，已过 is_logged_in 的耗时请求重读后以 admin 身份执行](web-generic-race-condition-two-step-login-session-user-uid-swap/) | verified | high | 2026-12-16 |
+| [两步登录第一步按用户名把加密 key 缓存进当前 sid：与写操作并发抢用目标用户 key 异或加密可控明文，密文与已知明文异或直接解出目标用户 note](web-generic-race-condition-login-key-cache-session-xor-known-plaintext-key-recovery/) | verified | high | 2026-12-20 |
 | [优惠券领取接口并发竞态：同券重复领取 + 横向枚举高面额券 ID 实现无限叠加](web-generic-race-condition-coupon-concurrent-claim-stack/) | verified | medium | 2026-11-07 |
 | [先落盘后审计的 TOCTOU：并发覆盖 pickle 绕过审计 RCE](web-generic-race-condition-pickle-audit-save-before-check-toctou/) | verified | high | 2026-11-06 |
 | [单端点条件竞争：并发改邮箱令管理员确认邮件改投攻击者，绑定内部域名邮箱提权](web-generic-race-condition-single-endpoint-email-change-confirm-misdelivery/) | verified | high | 2026-11-12 |
+| [商城购买接口「余额/库存判断后扣减」非原子：多线程并发下单同时通过校验，余额扣成负数、库存买成负数](web-generic-race-condition-purchase-balance-stock-check-negative/) | verified | medium | 2026-12-22 |
 | [多端点条件竞争：校验与扣款之间并发换货，10 元礼品卡订单夹带 1337 元夹克（加/删商品、用券、结算同组并行）](web-generic-race-condition-multi-endpoint-cart-item-swap-checkout/) | verified | high | 2026-11-12 |
+| [已下线活动领奖接口残留 + 并发重复领取：同一领奖请求并发重放刷出大量游戏金币](web-generic-race-condition-retired-activity-award-concurrent-claim/) | verified | medium | 2026-12-13 |
+| [并发竞争绕过购买数量上限（限购）：多请求同时通过库存/已购数量检查，超限买入](web-generic-race-condition-purchase-limit-concurrency-bypass/) | verified | medium | 2026-12-20 |
 | [打赏接口并发竞态：负余额刷声望→reviewer→导出 token→featured 读公告 flag](web-generic-race-condition-tip-reputation-role-escalation/) | verified | high | 2026-11-06 |
 | [找回密码并发替换目标邮箱：同一会话同时向受害邮箱与攻击者邮箱发码，验证码与待重置账号绑定混乱导致他人密码可被重置](web-generic-race-condition-password-reset-email-swap-code-confusion/) | verified | low | 2026-11-12 |
 | [时间戳派生重置 token 的并发碰撞：同一时刻请求得到相同 token 重置任意用户密码](web-generic-race-condition-time-based-reset-token-collision/) | verified | high | 2026-11-12 |

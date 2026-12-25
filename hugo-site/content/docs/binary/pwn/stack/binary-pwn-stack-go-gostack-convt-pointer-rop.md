@@ -1,6 +1,6 @@
 ---
 id: binary-pwn-stack-go-gostack-convt-pointer-rop
-title: CISCN 2024 gostack：Go 栈溢出保留 convT 字符串指针的 read+execve ROP
+title: gostack：Go 栈溢出保留 convT 字符串指针的 read+execve ROP
 type: scenario
 domain: binary
 path: binary/pwn/stack
@@ -30,7 +30,7 @@ url: /docs/binary/pwn/stack/binary-pwn-stack-go-gostack-convt-pointer-rop/
 draft: false
 kb_aliases:
 - gostack
-- CISCN 2024 gostack
+- gostack
 - runtime_convTstring
 - Go fmt.Fprintf 栈溢出
 - Go read execve ROP
@@ -39,7 +39,7 @@ kb_aliases:
 
 ## 一句话结论
 
-CISCN 2024 的 `gostack` 在 `main.main.func3` 中把 `bufio.Scanner` 读到的一行字节逐字节复制进 72 字节栈缓冲区 `buf[72]`，复制长度完全来自输入；溢出除了覆盖返回地址，还会覆盖后面 `runtime_convTstring(v33, ...)` 使用的字符串数据指针，payload 必须把该槽写成非零可读地址（如 BSS），再构造 `read(0, bss, 8)` + `execve(bss, 0, 0)` 的 ROP 链即可拿 shell。
+ 的 `gostack` 在 `main.main.func3` 中把 `bufio.Scanner` 读到的一行字节逐字节复制进 72 字节栈缓冲区 `buf[72]`，复制长度完全来自输入；溢出除了覆盖返回地址，还会覆盖后面 `runtime_convTstring(v33, ...)` 使用的字符串数据指针，payload 必须把该槽写成非零可读地址（如 BSS），再构造 `read(0, bss, 8)` + `execve(bss, 0, 0)` 的 ROP 链即可拿 shell。
 
 ## 原理
 
@@ -52,7 +52,7 @@ CISCN 2024 的 `gostack` 在 `main.main.func3` 中把 `bufio.Scanner` 读到的�
 
 ## 触发条件
 
-- 目标为 CISCN 2024 `gostack` 或同构的 Go 栈溢出程序：`main.main.func3` 用 `bufio.Scanner` 读入后逐字节复制到固定栈缓冲区，无长度检查。
+- 目标为 `gostack` 或同构的 Go 栈溢出程序：`main.main.func3` 用 `bufio.Scanner` 读入后逐字节复制到固定栈缓冲区，无长度检查。
 - 二进制关闭 PIE（或已泄露地址），存在可用的 `pop rax/rbx/rcx/rdx/rsi/rdi` 与 `syscall` gadget。
 - 目标允许 `read`/`execve` 系统调用；若被 seccomp 限制，需要改用 `open/read/write`（ORW）。
 - 输入长度可超过缓冲区到返回地址的距离；`runtime_convTstring` 的源指针槽必须能被 payload 写到非零可读地址。

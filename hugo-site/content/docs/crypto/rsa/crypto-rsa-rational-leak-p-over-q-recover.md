@@ -30,7 +30,6 @@ kb_aliases:
 - p/q 泄漏
 - 高精度有理泄漏
 - RSA 近似开方分解
-- HECTF babyRSA
 ---
 
 ## 一句话结论

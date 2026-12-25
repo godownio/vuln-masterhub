@@ -42,7 +42,7 @@ Cheat Engine 附加到 Unity Mono 游戏后会多出 Mono 菜单；用 “Dissec
 - 附加进程后，CE 菜单栏出现 `Mono`；`Dissect mono` 左侧列出模块/类（如 `UnityEngine.UmbraModule.Main`、游戏自己的类），右侧显示继承关系、静态字段、实例字段和方法。
 - 静态字段的“值”列可以直接看到运行时值：示例 `encryptKey` 为 `System.String`，地址 `157c493cbc0`，值 `test`；这类字段往往就是加密 key/校验开关。
 - 方法列表中的 `Decrypt`、`Encrypt`、`OnClick`、`Start` 可以直接右键 “Find out what calls this function” 查调用者，或在方法上设断点；也可以在 CE 中调用方法/修改字段值。
-- 对静态分析卡住的场景（例如 SCTF 题在输入框上又覆盖了一层点击框、真正逻辑在较新的 DLL），CE 能直接看到当前运行的对象与方法，快速定位实际执行路径；缺点是依赖进程运行、可能被反调试/CE 检测拦截。
+- 对静态分析卡住的场景（例如 题在输入框上又覆盖了一层点击框、真正逻辑在较新的 DLL），CE 能直接看到当前运行的对象与方法，快速定位实际执行路径；缺点是依赖进程运行、可能被反调试/CE 检测拦截。
 
 ## 触发条件
 

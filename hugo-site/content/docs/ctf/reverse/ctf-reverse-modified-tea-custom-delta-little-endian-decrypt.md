@@ -27,7 +27,6 @@ url: /docs/ctf/reverse/ctf-reverse-modified-tea-custom-delta-little-endian-decry
 draft: false
 kb_aliases:
 - cookie
-- 上海市大学生网络安全大赛
 - 魔改 TEA
 - 自定义 delta
 - TEA 解密

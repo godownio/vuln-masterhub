@@ -49,7 +49,7 @@ Unity3D 程序可以把 flag 校验放进 Compute Shader 的自定义 VM：用 I
   - `STORE_OUT enc[regs[a]&0xF]=regs[b]&0xFF`；
   - `CMP_LT_IMM`、`JNZ`（带符号偏移跳转）、`HALT`。
 - **加密流程**：`Check` 把 16 字节 flag 写入 Buffer，重复调用三次 `Compute Shader` 加密，得到 `enc[16]`；`K1` 把 `enc[i]` 与 `i` 做加法后与 `CiTex` 比较。因此密文是 16 字节，三轮变换可逆。
-- **逆变换**：每轮对字节 `c`：`v=(c-i) mod 256`、`v*=INV_7 (183，7 的模 256 逆元)`、`rotr8(v,i)`、`out=v^key`，然后 `key=(key+c) mod 256`；初始 key 0x2A。逆三轮后得到 `alictf{...}`。
+- **逆变换**：每轮对字节 `c`：`v=(c-i) mod 256`、`v*=INV_7 (183，7 的模 256 逆元)`、`rotr8(v,i)`、`out=v^key`，然后 `key=(key+c) mod 256`；初始 key 0x2A。逆三轮后得到 `flag{...}`。
 - **为什么可逆**：所有运算都在 8 位域（模 256），乘法 7 与 183 互逆，循环移位可逆，XOR 自逆；滚动 key 只依赖密文字节，可在解密时同步重算。
 
 ## 触发条件
@@ -67,7 +67,7 @@ Unity3D 程序可以把 flag 校验放进 Compute Shader 的自定义 VM：用 I
 4. **还原 opcode**：按 `switch(op)` 建立 opcode 表/解释器；必要时用 RenderDoc 抓 dispatch 参数、用已知输入验证 VM 行为。
 5. **提取密文**：读取 `ciTex.png` 前 16 个像素的红通道（或按 `K1` 的比较逻辑取字节）。
 6. **逆三轮**：实现 `decrypt_round`，初始 key 0x2A；对密文做三次逆变换，得到 16 字节明文。
-7. **拼 flag**：按格式 `alictf{plain}` 输出。
+7. **拼 flag**：按格式 `flag{...}` 输出。
 
 ## PoC
 
@@ -100,7 +100,7 @@ plain = enc
 for _ in range(3):
     plain = decrypt_round(plain, 0x2A)
 
-print("alictf{" + plain.decode("ascii") + "}")
+print("flag{...}")
 ```
 
 原文的 `K1` 还可能对字节做 `(enc[i]+i)` 比较，脚本已先减去 `i`；具体以反编译结果为准。本卡不执行 PoC。

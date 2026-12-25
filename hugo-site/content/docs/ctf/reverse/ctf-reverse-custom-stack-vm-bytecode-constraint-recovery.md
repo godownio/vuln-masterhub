@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:22:44+08:00'
-  notes: 已对照原文核对：jump table target=0x2068+*(int32*)(0x2068+4*(op-0x10))、vm_len=0x29a（666 字节）、0x10/0x20-0x25/0x30/0x31/0x40/0x50/0x60/0x61/0x71/0x72 共 15 条指令、input 越界补 0 的长度检查、逐字符模板（xor+add/mul+xor/rol+xor/acc xor/高低 4bit）与 flag SDG{39475a2a6c1852983d4201d2c9434d6f} 均一致。未验证点：无 ELF 附件，PoC 为骨架未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：jump table target=0x2068+*(int32*)(0x2068+4*(op-0x10))、vm_len=0x29a（666 字节）、0x10/0x20-0x25/0x30/0x31/0x40/0x50/0x60/0x61/0x71/0x72 共 15 条指令、input 越界补 0 的长度检查、逐字符模板（xor+add/mul+xor/rol+xor/acc xor/高低 4bit）与 flag flag{39475a2a6c1852983d4201d2c9434d6f} 均一致。未验证点：无 ELF 附件，PoC 为骨架未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-custom-stack-vm-bytecode-constraint-recovery/
 draft: false
 kb_aliases:

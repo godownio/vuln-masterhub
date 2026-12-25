@@ -93,7 +93,7 @@ module solve_week2::solve {
 }
 ```
 
-说明：PoC 为原文 week2 exp 的整理版，未在链上执行；原文通过该流程拿到 `CTF{MoveCTF-Task2}`。原文修复方案是在 `repay_flashloan` 中比较 `receipt_type_name == type_name::get<A>().into_string()`。
+说明：PoC 为原文 week2 exp 的整理版，未在链上执行；原文通过该流程拿到 `flag{...}`。原文修复方案是在 `repay_flashloan` 中比较 `receipt_type_name == type_name::get<A>().into_string()`。
 
 ## 变体与关联
 

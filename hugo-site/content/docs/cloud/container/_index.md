@@ -31,11 +31,16 @@ Docker、runc、镜像与运行时逃逸。
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Azure Container Registry 管理员凭据泄露：Basic Auth 直连 /v2/_catalog 与 tags/list 枚举、docker pull/run 翻镜像内密钥，进而横向 Azure 订阅](cloud-container-azure-acr-admin-credential-registry-enum-image-secret/) | verified | high | 2026-11-22 |
 | [CopyEscape：docker cp 归档一致性破坏与解包包含性失效导致宿主机任意文件写入（CVE-2026-17106）](cloud-container-docker-cp-copyescape-archive-inclusion-escape/) | verified | high | 2026-11-05 |
+| [CVE-2020-15257 containerd-shim API 经 host 网络抽象 socket 逃逸：CDK shim-pwn 反弹宿主 root shell](cloud-container-cve-2020-15257-containerd-shim-host-network-escape/) | verified | high | 2026-11-16 |
+| [Dirty Pipe 绕过 runc 只读挂载修复：容器内经 /proc/<pid>/exe 覆写宿主 runc 二进制，下一次 docker exec 以宿主 root 执行 payload](cloud-container-dirtypipe-runc-readonly-mount-binary-overwrite-escape/) | verified | high | 2026-11-14 |
+| [Docker build CVE-2019-13139：远程 git 上下文的 URL fragment 被当作 ref 参数拼进 git fetch，参数注入 --upload-pack 绕过 Go os/exec 无 shell 限制实现宿主命令执行](cloud-container-docker-build-cve-2019-13139-git-url-fragment-upload-pack-argument-injection/) | verified | medium | 2026-12-15 |
 | [docker cp chroot 辅助进程 NSS dlopen 注入：容器内 libnss 以宿主机 root 执行（CVE-2019-14271）](cloud-container-docker-cp-chroot-nss-dlopen-rce/) | verified | high | 2026-11-05 |
 | [docker cp 符号链接 TOCTOU 逃逸：容器内换链使 daemon 以 root 读写宿主机文件（CVE-2018-15664）](cloud-container-docker-cp-symlink-toctou-escape/) | verified | high | 2026-11-05 |
 | [Docker devices cgroup 提权逃逸：改写 devices.allow=a + mountinfo 取宿主根分区 major:minor + mknod 块设备，ext 用 debugfs 直写/xfs 挂载后写计划任务](cloud-container-docker-devices-allow-mknod-debugfs-escape/) | verified | medium | 2026-11-12 |
 | [Docker Registry v2 未授权：/v2/_catalog 枚举私有仓库、insecure-registries 拉取镜像并从镜像层/配置提取密钥](cloud-container-docker-registry-v2-unauth-catalog-image-secret-dump/) | verified | high | 2026-11-09 |
+| [Docker Socket 代理白名单绕过：多 Binds 夹带 /:/hostos 挂载、attach 替代 exec、Cmd 替代 Entrypoint 创建特权容器写宿主文件](cloud-container-docker-socket-proxy-whitelist-bypass/) | verified | medium | 2026-11-22 |
 | [Docker Socket 挂载或 TCP 2375 暴露导致宿主机逃逸](cloud-container-docker-socket-tcp-escape/) | verified | high | 2026-11-05 |
 | [Docker TLS 2376 + 泄露 CA 私钥：自签客户端证书接管 Docker API 并进入容器](cloud-container-docker-tls-ca-key-client-cert-api/) | verified | high | 2026-11-05 |
 | [Docker 容器 cgroup v1 notify_on_release 逃逸：挂载 cgroup 改 release_agent 指向 overlay upperdir 的 payload，内核以宿主机 root 执行（含 CVE-2022-0492 无 CAP_SYS_ADMIN 绕过）](cloud-container-docker-cgroup-release-agent-escape/) | verified | high | 2026-11-12 |
@@ -43,17 +48,21 @@ Docker、runc、镜像与运行时逃逸。
 | [Docker 特权容器逃逸：挂载宿主机磁盘并写入 crontab](cloud-container-docker-privileged-host-disk-escape/) | verified | high | 2026-11-05 |
 | [Docker 自定义网桥 br-* 被防火墙全放行：容器经泄露 Token 调用宿主机 Host Command API](cloud-container-docker-custom-bridge-firewall-host-command-api/) | verified | high | 2026-11-05 |
 | [Harbor CVE-2022-46463 未授权访问：列举项目并 dump 镜像，从镜像层翻出 flag 与 Spring Boot 数据库口令](cloud-container-harbor-cve-2022-46463-unauth-image-dump/) | verified | medium | 2026-11-08 |
+| [K8s imagePullSecrets 凭据窃取：按 Pod spec 中的 Secret 名读 dockerconfigjson，登录私有仓库拉镜像挖层内秘密](cloud-container-k8s-imagepullsecrets-dockerconfigjson-image-dump/) | verified | high | 2026-12-11 |
 | [K8s 危险工作负载配置逃逸宿主机（privileged/hostPath/hostPID）](cloud-container-k8s-workload-config-escape/) | verified | high | 2026-11-04 |
 | [NVIDIA Container Toolkit nvc_driver_mount TOCTOU 符号链接逃逸：挂载宿主机根目录并借 docker.sock 提权（CVE-2024-0132）](cloud-container-nvidia-toolkit-nvc-driver-mount-toctou-escape/) | verified | medium | 2026-11-06 |
 | [OCI 镜像 whiteout 层恢复被删除文件内容](cloud-container-oci-whiteout-deleted-file-recovery/) | verified | high | 2026-11-06 |
+| [runc CVE-2019-5736 容器逃逸：容器内覆盖宿主机 runc 二进制，借 /proc/self/exe 以宿主 root 执行 payload](cloud-container-runc-cve-2019-5736-overwrite-host-binary-escape/) | verified | medium | 2026-11-14 |
 | [runc 文件描述符泄漏容器逃逸：/proc/self/fd/8 读写宿主机与覆盖二进制（CVE-2024-21626）](cloud-container-runc-fd-leak-escape/) | verified | high | 2026-11-06 |
 | [sudo 授权 runc 包装器 + 可控 OCI config.json：bind mount 宿主机 /root 启动 uid=0 shell](cloud-container-sudo-runc-wrapper-oci-config-root/) | verified | high | 2026-11-06 |
 | [判断当前是否在 Docker 容器内：/.dockerenv 空文件与 /proc/1/cgroup 的 docker 前缀两条判据](cloud-container-docker-environment-identification-dockerenv-cgroup/) | verified | high | 2026-11-12 |
+| [同镜像多容器共享只读镜像层页缓存：Dirty Pipe 在一个容器内改写 /etc/passwd，另一个容器读到被篡改内容](cloud-container-dirtypipe-shared-image-layer-cross-container-file-tamper/) | verified | high | 2026-11-14 |
 | [容器共享挂载目录软链读取宿主文件：替换宿主侧读取的 error.txt 指向 /flag](cloud-container-bind-mount-symlink-host-file-read/) | verified | medium | 2026-11-12 |
 | [容器内核漏洞逃逸（Dirty Cow CVE-2016-5195）：共享内核下在容器内利用 dirtycow-vdso 回写宿主 vDSO 获取宿主 root shell](cloud-container-kernel-exploit-dirtycow-vdso-container-escape/) | verified | high | 2026-11-13 |
 | [容器内泄露 DB 凭据 → 连宿主机 MySQL 以 secure_file_priv 写宿主 Web 目录 getshell](cloud-container-mysql-host-outfile-webshell-pivot/) | verified | high | 2026-11-08 |
 | [容器同时持有 SYS_PTRACE 能力与 --pid=host 共享进程命名空间时，ptrace 注入宿主机 root 进程弹 shell 逃逸](cloud-container-sys-ptrace-pid-host-process-injection-escape/) | verified | high | 2026-11-08 |
 | [容器持有 CAP_DAC_READ_SEARCH 时用 shocker 爆破 inode 经 open_by_handle_at 读取宿主机任意文件（/etc/shadow）](cloud-container-cap-dac-read-search-shocker-open-by-handle-host-file-read/) | verified | high | 2026-11-13 |
+| [容器持有 CAP_DAC_READ_SEARCH：open_by_handle_at 取宿主文件 fd 后借 Dirty Pipe 覆写宿主文件页缓存逃逸](cloud-container-dirtypipe-open-by-handle-at-host-file-overwrite-escape/) | verified | high | 2026-11-14 |
 | [容器挂载宿主机 procfs：CDK mount-procfs 直接写宿主机 /root/.ssh/authorized_keys 逃逸](cloud-container-docker-host-procfs-mount-write-authorized-keys/) | verified | high | 2026-11-05 |
 | [拿到 Portainer 控制台后创建宿主机目录挂载容器：容器 console 内 chroot /host 接管宿主机](cloud-container-portainer-console-host-mount-container-escape/) | verified | medium | 2026-11-12 |
 | [私有镜像仓库定时拉取镜像的场景下，用同一 tag 重新 push 恶意镜像接管目标主机](cloud-container-registry-polling-image-tag-repoison-escape/) | verified | medium | 2026-11-08 |

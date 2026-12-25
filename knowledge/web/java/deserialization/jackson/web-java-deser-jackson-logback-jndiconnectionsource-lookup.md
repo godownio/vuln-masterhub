@@ -28,7 +28,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V607
   verified_at: '2026-11-12T18:42:36+08:00'
-  notes: 已对照红明谷2021 JavaWeb 全文与图11-13：Shiro jsessionid 绕过、/json 为 Jackson（START_OBJECT/expected START_ARRAY 报错）、JdbcRowSetImpl 被 security 拦截后改用 ch.qos.logback.core.db.JNDIConnectionSource + jndiLocation rmi://...:1099/Exploit 打通并读取 flag。卡片 PoC 的 @class 写法为通用形式，原文截图请求以类名为键；应用侧触发 getConnection 的代码原文未展示，卡内已注明边界并保持 confidence medium。未在本机复跑。
+  notes: 已对照原文全文与图11-13：Shiro jsessionid 绕过、/json 为 Jackson（START_OBJECT/expected START_ARRAY 报错）、JdbcRowSetImpl 被 security 拦截后改用 ch.qos.logback.core.db.JNDIConnectionSource + jndiLocation rmi://...:1099/Exploit 打通并读取 flag。卡片 PoC 的 @class 写法为通用形式，原文截图请求以类名为键；应用侧触发 getConnection 的代码原文未展示，卡内已注明边界并保持 confidence medium。未在本机复跑。
 ---
 
 ## 一句话结论

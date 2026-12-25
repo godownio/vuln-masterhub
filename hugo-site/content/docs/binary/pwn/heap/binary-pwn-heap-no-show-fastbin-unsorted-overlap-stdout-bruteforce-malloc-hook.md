@@ -33,7 +33,7 @@ verification:
 url: /docs/binary/pwn/heap/binary-pwn-heap-no-show-fastbin-unsorted-overlap-stdout-bruteforce-malloc-hook/
 draft: false
 kb_aliases:
-- de1ctf_2019_weapon
+- weapon
 - 无 show fastbin 堆题
 - fastbin 重叠 unsorted 块
 - main_arena 写进 fastbin fd

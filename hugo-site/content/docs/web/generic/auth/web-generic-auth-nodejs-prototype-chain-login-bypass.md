@@ -22,7 +22,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V15
   verified_at: '2026-11-05T01:39:24+08:00'
-  notes: 已对照原文与图03-06/09核对：users={} 使 users['isPrototypeOf'] 命中 Object.prototype.isPrototypeOf 函数，user 真值成立、user.password 为 undefined；省略 password 字段使 undefined===undefined，图06 显示进入 if 并设置 session。原文为 justCTF Positive Players CTF，无受影响版本；PoC 未在本机执行；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图03-06/09核对：users={} 使 users['isPrototypeOf'] 命中 Object.prototype.isPrototypeOf 函数，user 真值成立、user.password 为 undefined；省略 password 字段使 undefined===undefined，图06 显示进入 if 并设置 session。原文为某 CTF 题，无受影响版本；PoC 未在本机执行；frontmatter 无 sources/source_url。
 url: /docs/web/generic/auth/web-generic-auth-nodejs-prototype-chain-login-bypass/
 draft: false
 kb_aliases:

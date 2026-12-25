@@ -122,7 +122,7 @@ io.interactive()
 原文输出：
 
 ```text
-CTF{cRusty_cr4b_4lw@ys_t4k3_care_0f_unsaf3_c0de!}
+flag{...}
 ```
 
 ## 变体与关联

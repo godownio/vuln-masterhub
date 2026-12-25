@@ -54,7 +54,7 @@ verification:
 1. 定位加密循环，确认块宽（8）、有效字节位置（前 2 字节）、LCG 常数与掩码。
 2. 确认 `tmp1` 的初值来源：硬编码常量或初始化函数内赋值。
 3. 按块正序遍历：`state = (a*state + c) & mask`；`ans = lo ^ state`；`chr = tmp1 ^ (ans >> 4)`；`tmp1 = (ans << 4) & 0xff`。
-4. 若首字符不可打印，枚举 `tmp1` 的 256 个候选，选整串落在 `[0x20,0x7e]` 且匹配已知 flag 头（如 `DASCTF{`）的那个。
+4. 若首字符不可打印，枚举 `tmp1` 的 256 个候选，选整串落在 `[0x20,0x7e]` 且匹配已知 flag 头（如 `flag{`）的那个。
 
 ## PoC
 
@@ -84,7 +84,7 @@ for init in range(256):
         ans = ((enc[i+1] << 8) + enc[i]) ^ tmp
         out.append(tmp1 ^ (ans >> 4))
         tmp1 = (ans << 4) & 0xff
-    if all(0x20 <= c < 0x7f for c in out) and bytes(out).startswith(b"DASCTF{"):
+    if all(0x20 <= c < 0x7f for c in out) and bytes(out).startswith(b"flag{"):
         print(init, bytes(out))
 ```
 

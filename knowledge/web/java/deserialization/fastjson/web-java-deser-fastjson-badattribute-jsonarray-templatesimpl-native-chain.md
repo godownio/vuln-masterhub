@@ -29,11 +29,12 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-10'
 verification:
   verified_by: verifier-V301
   verified_at: '2026-11-08T11:37:16+08:00'
   notes: 已对照原文与全部 33 张图核对：BadAttributeValueExpException.readObject→val.toString→JSONArray/JSON.toJSONString→ASMSerializer_1_TemplatesImpl.write→getOutputProperties→newTransformer 调用栈一致；arthas dump 的 write() 依次调 getOutputProperties/getStylesheetDOM/getTransletIndex 与图一致；HashMap 必须 put(template,badAttribute) 及 TC_REFERENCE(113)→readHandle 复用已反序列化 template 的解释与图 23/28-33 一致；嵌套 [B 被 SecureObjectInputStream.resolveClass 裁成 B 后 checkAutoType 失败亦与图一致。affected_versions 原为原文『漏洞环境 fastjson1.2.83&fastjson2.x』（测试环境，非受影响区间），已按 brief 用 --clear。未验证点：未在本机执行 PoC；FastJson2 同类链原文未给代码细节。dedup 实跑仅命中自身 exact=duplicate，其余 top 候选（StringValueTransformer CSS、fastjson2 serialize getter、batchUpdate AutoType）均非同链，保留合理。
+affected_versions: fastjson 1.2.48-2.0.26（原文明确适用版本；2.0.27 起 ASM/JSONB OWG writer 不再调 getter，链失效）
 ---
 
 ## 一句话结论

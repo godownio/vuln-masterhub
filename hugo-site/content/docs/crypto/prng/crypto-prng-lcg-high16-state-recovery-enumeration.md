@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:22:59+08:00'
-  notes: 已对照原文与图26核对：LCG a=1664525/c=1013904223/m=2^32、output=state>>>16、观测 50383/18563/20506/8072/48125/3917/7486/21992/42234/50464、枚举 low16 用 output1 验证、state0=0xC4CFC551、迭代到位置 100 得 50019、提交后认证并 claim SDG{4607fa424c02d98dd4e13ea1740ef428} 均一致。未验证点：PoC 未本机复跑（已手工核对参数与序列）；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图26核对：LCG a=1664525/c=1013904223/m=2^32、output=state>>>16、观测 50383/18563/20506/8072/48125/3917/7486/21992/42234/50464、枚举 low16 用 output1 验证、state0=0xC4CFC551、迭代到位置 100 得 50019、提交后认证并 claim flag{4607fa424c02d98dd4e13ea1740ef428} 均一致。未验证点：PoC 未本机复跑（已手工核对参数与序列）；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/crypto/prng/crypto-prng-lcg-high16-state-recovery-enumeration/
 draft: false
 kb_aliases:

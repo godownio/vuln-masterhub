@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:22:23+08:00'
-  notes: 已对照原文核对：UPX0/1/2 脱壳、main 校验 ISCC{20字符}、.data +0x10 seed/+0x18 target/+0x00,+0x08 慢分支哈希指针、快分支 LCG 0x41C64E6D/0x3039 取 >>24 %95 可打印环移、快慢分支 OR、实测 ISCC{I3Rs&)d,Nj'`;$+WU(>+} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：UPX0/1/2 脱壳、main 校验 flag{20字符}、.data +0x10 seed/+0x18 target/+0x00,+0x08 慢分支哈希指针、快分支 LCG 0x41C64E6D/0x3039 取 >>24 %95 可打印环移、快慢分支 OR、实测 flag{I3Rs&)d,Nj'`;$+WU(>+} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-upx-pe-data-lcg-printable-shift-or-branch/
 draft: false
 kb_aliases:
@@ -37,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-PE 由 UPX 加壳，脱壳后 `main` 校验 `ISCC{20字符}`；快分支用 `.data` 中的 seed 驱动 LCG，对每个输入字符在 95 个可打印字符环上做加法移位并与 20 字符 target 比较，慢分支是耗时超过 5 秒后的 SHA-256 校验；两条分支是 OR，因此只逆快分支即可恢复 flag。
+PE 由 UPX 加壳，脱壳后 `main` 校验 `flag{20字符}`；快分支用 `.data` 中的 seed 驱动 LCG，对每个输入字符在 95 个可打印字符环上做加法移位并与 20 字符 target 比较，慢分支是耗时超过 5 秒后的 SHA-256 校验；两条分支是 OR，因此只逆快分支即可恢复 flag。
 
 ## 原理
 
@@ -49,7 +49,7 @@ PE 由 UPX 加壳，脱壳后 `main` 校验 `ISCC{20字符}`；快分支用 `.da
 ## 触发条件
 
 - 附件是 Windows x64 PE，带 UPX 壳。
-- 程序校验 `ISCC{...}` 格式与固定长度，主体由可逆变换生成。
+- 程序校验 `flag{...}` 格式与固定长度，主体由可逆变换生成。
 - `.data` 中存在 seed/target 参数，或可从反编译中恢复 LCG 参数。
 
 ## 利用步骤
@@ -58,7 +58,7 @@ PE 由 UPX 加壳，脱壳后 `main` 校验 `ISCC{20字符}`；快分支用 `.da
 2. `rizin -A -q -c 's main; pdg'` 或 IDA 反编译 main，确认长度/格式校验与快慢分支的 OR 关系。
 3. `objdump -s -j .data` 读 `.data` 头部：+0x10 取 seed，+0x18 取 target 字符串。
 4. 按 `state = state * 0x41C64E6D + 0x3039` 逐字符生成 shift，逆向还原主体。
-5. 拼 `ISCC{主体}`，正向再算一遍确认等于 target。
+5. 拼 `flag{主体}`，正向再算一遍确认等于 target。
 6. 若 `.data` 布局或 LCG 参数变化，从反编译的立即数中重新提取，不要写死 seed/target。
 
 ## PoC
@@ -75,7 +75,7 @@ def invert_fast_branch(target: str, seed: int) -> str:
     return "".join(out)
 
 # target = "WY|lFW#ImVR&OKNX-%Ji"; seed = 7
-# flag = "ISCC{" + invert_fast_branch(target, seed) + "}"
+# flag = "flag{" + invert_fast_branch(target, seed) + "}"
 ```
 
 ## 变体与关联

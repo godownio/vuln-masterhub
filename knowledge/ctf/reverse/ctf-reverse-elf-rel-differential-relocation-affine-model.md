@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:26:42+08:00'
-  notes: 已对照原文核对：ELF32 big-endian MIPS ET_REL、.lm.auth/.lm.auth.rel、26 个 UND __lm_cacheline_*、R_MIPS_32/HI16/LO16 应用、差分得 word[0]+=0xe、slot[0x2a4+0x24i]+=0x10、末槽基线 1、样本 SHA256 与 flag ISCC{n9Q4vX7k2P0mLd8R5tYz} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：ELF32 big-endian MIPS ET_REL、.lm.auth/.lm.auth.rel、26 个 UND __lm_cacheline_*、R_MIPS_32/HI16/LO16 应用、差分得 word[0]+=0xe、slot[0x2a4+0x24i]+=0x10、末槽基线 1、样本 SHA256 与 flag flag{n9Q4vX7k2P0mLd8R5tYz} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

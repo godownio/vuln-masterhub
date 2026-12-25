@@ -29,9 +29,9 @@ status: verified
 created: '2026-11-06'
 updated: '2026-11-06'
 verification:
-  verified_by: verifier-V173
-  verified_at: '2026-11-06T17:11:49+08:00'
-  notes: 已对照原文核对：fork子进程继承canary、x64最低字节\x00后爆7字节、star smashing oracle、ezcanary偏移0x58与CISCN偏移0x68均与exp一致；两题均无flag成功截图，机制与exp完整
+ verified_by: verifier-V173
+ verified_at: '2026-11-06T17:11:49+08:00'
+ notes: 已对照原文核对：fork子进程继承canary、x64最低字节\x00后爆7字节、star smashing oracle、ezcanary偏移0x58与偏移0x68均与exp一致；两题均无flag成功截图，机制与exp完整
 ---
 
 ## 一句话结论
@@ -96,7 +96,7 @@ io.sendafter(b'input>\n', payload)
 io.interactive()
 ```
 
-文章给出的 ezcanary 模板使用 `(0x60-8)*b'a' + canary + p8(i)`，并检查 `*** stack smashing detected ***`；2023 CISCN 版本用 `rt("welcome\n")` 同步每次 fork 的提示，payload 为 `b'a'*0x68 + canary + p8(i)`，最后 `b'a'*(0x70-8)+canary+b'a'*8+address`。两题的偏移不同，需按目标调试确定。
+文章给出的 ezcanary 模板使用 `(0x60-8)*b'a' + canary + p8(i)`，并检查 `*** stack smashing detected ***`；2023 版本用 `rt("welcome\n")` 同步每次 fork 的提示，payload 为 `b'a'*0x68 + canary + p8(i)`，最后 `b'a'*(0x70-8)+canary+b'a'*8+address`。两题的偏移不同，需按目标调试确定。
 
 ## 变体与关联
 

@@ -26,12 +26,15 @@
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Alpine apk 恶意包镜像 RCE：签名校验前先解压 .apk → /etc/apk/commit_hooks.d 符号链接绕过清理（ENOTEMPTY）→ commit hook 执行](cloud-cicd-apk-extract-before-verify-commit-hooks-symlink-rce.md) | verified | medium | 2026-12-20 |
+| [CI 依赖投毒中的 OIDC 联邦身份与云托管身份令牌窃取：启动钩子读取 CI 注入的 ACTIONS_ID_TOKEN_REQUEST_URL/TOKEN 换取受众为云令牌交换资源与管理面的身份断言，并向 IMDS（169.254.169.254 / IDENTITY_ENDPOINT）批量请求托管身份令牌；身份断言≠访问令牌](cloud-cicd-ci-oidc-id-token-federation-imds-managed-identity-theft.md) | draft | high | 2026-12-25 |
 | [CI 日志脱敏绕过：base32 不在掩码变体集合内，base64 折行反被 4 字符分组对齐规则啃成残片（Gitea 28.2.0 实测）](cloud-cicd-log-masking-bypass-base32-variant-threshold.md) | verified | high | 2026-11-06 |
 | [CVE-2026-33075 FastGPT：pull_request_target 检出外部 PR 代码并用攻击者 Dockerfile 构建推镜像](cloud-cicd-github-actions-pull-request-target-checkout-rce.md) | verified | high | 2026-11-05 |
 | [Git 依赖 tag 重发投毒：篡改依赖仓库后重打/新增 tag 让下游 CI 构建加载恶意代码](cloud-cicd-git-dependency-tag-republish-poisoning.md) | verified | medium | 2026-11-13 |
 | [GitHub Actions 表达式注入：PR 分支名（head.ref）经 github-script 输出进入 run 脚本导致 CI 命令执行](cloud-cicd-github-actions-pr-head-ref-expression-injection-rce.md) | verified | high | 2026-11-08 |
 | [GitHub App 私钥泄露到 CI 环境：生成安装令牌并以 organization_self_hosted_runners:write 换取组织 runner 注册令牌](cloud-cicd-github-app-private-key-runner-registration-token.md) | verified | high | 2026-11-08 |
 | [GitLab OIDC 通配符信任滥用：组内任意项目 CI 作业代入 AWS 角色并窃取 S3 凭据](cloud-cicd-gitlab-oidc-wildcard-sub-aws-role-assumption.md) | verified | high | 2026-11-07 |
+| [Gradle Plugin Portal 不校验 group 归属：攻击者在既有插件 group 下发布更高版本，配合依赖通配版本 + 在下次 ./gradlew 时执行恶意构建代码](cloud-cicd-gradle-plugin-portal-group-hijack-wildcard-version-rce.md) | verified | high | 2026-12-17 |
 | [Gradle Wrapper jar 供应链后门：.webp 伪装 class 自定义 ClassLoader + LLVM IR 解释器加密外传源码](cloud-cicd-gradle-wrapper-jar-backdoor-webp-classloader-llvm-vm.md) | verified | medium | 2026-11-06 |
 | [Jenkins Agent 管理弱口令接管：新建指向蜜罐的节点骗取 agent SSH 凭据](cloud-cicd-jenkins-agent-admin-weak-password-node-credential-honeypot.md) | verified | medium | 2026-11-13 |
 | [Jenkins Pipeline 指定 built-in 节点：绕过专用 agent 隔离读取控制器文件](cloud-cicd-jenkins-agent-label-builtin-node-file-read.md) | verified | high | 2026-11-13 |
@@ -53,10 +56,14 @@
 | [PyPI 拼写抢注 requests→request：克隆官方包源码植入 Cookie 外传，pip install 后静默劫持会话](cloud-cicd-pypi-typosquat-requests-cookie-exfil.md) | verified | high | 2026-11-07 |
 | [PyPI 拼写抢注投毒：setup.py 用 Fernet 硬编码密钥解密执行，分阶段拉取浏览器窃密与数字钱包劫持载荷](cloud-cicd-pypi-fernet-encrypted-staged-loader.md) | verified | high | 2026-11-10 |
 | [python-json-logger 可选依赖名被弃用后遭抢注导致安装期代码执行（CVE-2025-27607）](cloud-cicd-pypi-optional-dependency-name-takeover.md) | verified | high | 2026-11-05 |
+| [Rust 在线编译平台 Cargo.toml 模板注入 + proc-macro 路径穿越：编译期执行命令并替换 cargo 用退出码外带 flag](cloud-cicd-rust-proc-macro-path-traversal-compile-time-rce.md) | verified | high | 2026-12-10 |
+| [Rust 在线编译平台只编译不运行：Cargo build 脚本（build.rs 或 build="main.rs"）在编译期执行任意命令](cloud-cicd-rust-cargo-build-script-compile-time-rce.md) | verified | high | 2026-12-10 |
 | [SAST 配置投毒：提交 .checkov.yml soft-fail 与无效检查项绕过 IaC 扫描门禁](cloud-cicd-sast-config-soft-fail-bypass-checkov.md) | verified | medium | 2026-11-13 |
 | [云利用工具投毒：仿冒 enumerate-iam 依赖 + botocore 端点劫持回传 AWS AK/SK 与 STS](cloud-cicd-accesskey-tools-typosquat-sdk-endpoint-hijack.md) | verified | high | 2026-11-06 |
 | [以 ubuntu-latest 标签注册恶意自托管 runner：劫持组织内 GitHub 托管作业并窃取 CI secrets](cloud-cicd-github-actions-runner-label-ubuntu-latest-hijack.md) | verified | high | 2026-11-08 |
+| [伪装加密货币交易工具的 GitHub 项目 + PyPI 包 + 假官网多渠道投毒：PyInstaller 入口按 base64 模块名单从 C&C 下载混淆 Python 模块集到用户目录后执行](cloud-cicd-fake-crypto-tool-github-pypi-staged-module-set-loader.md) | verified | high | 2026-12-13 |
 | [依赖混淆攻击：公共仓库同名高版本包劫持内部依赖并在安装/构建期执行](cloud-cicd-dependency-confusion-public-package-name-collision.md) | verified | medium | 2026-11-06 |
+| [公开 Jenkins 构建页「Environment Variables」泄露 CI 用 GitHub API Token：token 带核心包仓库 push 权限，可直接向未保护分支提交 formula 形成供应链投毒](cloud-cicd-jenkins-public-build-env-vars-github-token-repo-push.md) | verified | high | 2026-12-20 |
 | [可控依赖包在 CI 中执行：构建并推送恶意基础镜像污染下游流水线运行环境](cloud-cicd-package-rce-poisoned-base-image-registry.md) | verified | medium | 2026-11-13 |
 | [开源项目维护者长期角色扮演接管：马甲账号施压 + 两年高质量贡献换取 commit/release 权限后向上游投毒](cloud-cicd-opensource-maintainer-takeover-long-con.md) | verified | high | 2026-11-10 |
 | [恶意 Java 注解处理器经 SPI 自动加载实现编译期命令执行与反弹 Shell](cloud-cicd-java-annotation-processor-compile-rce.md) | verified | high | 2026-11-05 |

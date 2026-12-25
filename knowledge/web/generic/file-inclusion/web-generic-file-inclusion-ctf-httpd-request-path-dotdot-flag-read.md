@@ -6,7 +6,6 @@ domain: web
 path: web/generic/file-inclusion
 technique: custom-httpd-request-line-dotdot-traversal
 aliases:
-- vnctf2022 classic_httpd 非预期解
 - POST /../flag
 - 自实现 httpd 目录穿越
 - htdocs 上层 flag

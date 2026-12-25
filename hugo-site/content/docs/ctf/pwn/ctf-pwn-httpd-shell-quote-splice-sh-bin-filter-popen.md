@@ -33,7 +33,7 @@ kb_aliases:
 - bin 子串过滤绕过
 - 引号拼接执行 /sh
 - popen sh stdin 注入
-- 羊城杯 httpd
+- httpd
 ---
 
 ## 一句话结论

@@ -113,6 +113,8 @@ hello #{T(java.lang.Runtime).getRuntime().exec('id')}
 - 关联：[[web-java-expression-spel-no-echo-exfil-streamutils]]（无回显时的回显与外带）。
 - 关联：[[web-java-expression-spel-bytecode-defineclass-memshell]]（进一步加载字节码/内存马）。
 
+- 变体（报表 SQL 模板 + TemplateParserContext）：报表新增接口把 `sqlinfo` 交给 `parseExpression(expression, new TemplateParserContext())`，`#{T(java.lang.Runtime)...}` 可混在 SQL 文本里被识别；结合登录 SQL 注入取得会话后可 RCE（2026-12-10 另一审计案例）。
+
 ## 检测与防御
 
 - 修复：不要把用户输入传给 `parseExpression`；表达式应来自固定模板或白名单。

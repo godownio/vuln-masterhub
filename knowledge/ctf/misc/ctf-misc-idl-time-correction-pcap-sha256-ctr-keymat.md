@@ -31,19 +31,19 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:08+08:00'
-  notes: 已对照原文核对：LX517.txt 末尾 Base64 提示 KEYMAT/ALGO:SHA256|XOR|CTR/REASM/IDRULE、EVT_A/B/C 时间锚点、经度估时区与 0/-1DAY 枚举、pcap 中 CIPH 密文、SHA256(keymat+BE32(counter)) 流异或、命中 ISCC{32hex} 与实测 keymat/flag 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：LX517.txt 末尾 Base64 提示 KEYMAT/ALGO:SHA256|XOR|CTR/REASM/IDRULE、EVT_A/B/C 时间锚点、经度估时区与 0/-1DAY 枚举、pcap 中 CIPH 密文、SHA256(keymat+BE32(counter)) 流异或、命中 flag{32hex} 与实测 keymat/flag 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
 
-日志末尾的 Base64 提示给出 `KEYMAT` 模板和 `SHA256|XOR|CTR` 算法；从事件行提取 TCP_SYN_SENT、IDL_CROSS、ANOMALY_MARKER_A2 三类本地时间，按经度猜时区并枚举 0/`-1DAY` 日期修正得到 UTC epoch 候选；pcap 的 TCP payload 重组出 `CIPH:<hex>`，用 `SHA256(keymat || BE32(counter))` 生成计数器流异或，命中 `ISCC{32hex}` 即为 flag。
+日志末尾的 Base64 提示给出 `KEYMAT` 模板和 `SHA256|XOR|CTR` 算法；从事件行提取 TCP_SYN_SENT、IDL_CROSS、ANOMALY_MARKER_A2 三类本地时间，按经度猜时区并枚举 0/`-1DAY` 日期修正得到 UTC epoch 候选；pcap 的 TCP payload 重组出 `CIPH:<hex>`，用 `SHA256(keymat || BE32(counter))` 生成计数器流异或，命中 `flag{32hex}` 即为 flag。
 
 ## 原理
 
 - **本地时间到 UTC 的多解性**：日志给的是本地时间，换算 UTC 需要时区偏移；跨国际日期变更线（IDL）后日期可能少一天，提示中的 `DATE_CORR=-1DAY` 与 `IDRULE:idx26_applied_to_idx>=27_only` 说明修正只对部分行生效，因此要按行枚举而不是全局套一个偏移。
 - **KEYMAT 模板**：`AURORA-ER|flight=LX-517|syn=<EVT_A_UTC>|idl=<EVT_B_UTC>|a2=<EVT_C_UTC>` 把三个时间锚点拼成密钥材料；模板本身来自日志末尾的长 Base64，解码后还给出 `REASM:SEQ_ORDER|frag=3`（按序号重组 3 段）和 `UTC:local+date_corr-timezone`。
 - **SHA256-CTR 流**：对每个 32 字节块计算 `SHA256(keymat + struct.pack(">I", i))`，拼成与密文等长的 keystream，再逐字节异或；这等价于以 SHA256 为 PRF 的 CTR 模式，计数器从 0 开始、大端 4 字节。
-- **可验证性**：明文格式固定为 `ISCC{32hex}`，穷举候选后只需正则全匹配即可判定命中，不需要人工看结果。
+- **可验证性**：明文格式固定为 `flag{32hex}`，穷举候选后只需正则全匹配即可判定命中，不需要人工看结果。
 
 ## 触发条件
 
@@ -58,7 +58,7 @@ verification:
 3. 对每条事件按经度估算时区（`round(lon/15)`，边界经度补 ±12/13/14 等），并枚举 `date_corr` 为 0 与 -1 天，得到 UTC epoch 候选集合。
 4. 从 pcap 提取 TCP payload，按序号重组后正则 `CIPH:([0-9a-fA-F]+)`；若失败则直接在原始字节中搜索。
 5. 对 `(syn, idl, a2)` 的笛卡尔积替换模板，生成 keymat；按块计算 SHA256 计数器流并异或密文。
-6. 用 `re.fullmatch(rb"ISCC\{[0-9a-fA-F]{32}\}", plain)` 判定命中，输出 keymat 与 flag。
+6. 用 `re.fullmatch(rb"flag\{[0-9a-fA-F]{32}\}", plain)` 判定命中，输出 keymat 与 flag。
 
 ## PoC
 
@@ -74,7 +74,7 @@ def decrypt(ciphertext: bytes, keymat: str) -> bytes:
     return bytes(c ^ k for c, k in zip(ciphertext, keystream))
 
 # keymat = template.replace("<EVT_A_UTC>", str(syn))...
-# 对候选 (syn, idl, a2) 逐一 decrypt，命中 ISCC{32hex} 即停止
+# 对候选 (syn, idl, a2) 逐一 decrypt，命中 flag{32hex} 即停止
 ```
 
 ## 变体与关联

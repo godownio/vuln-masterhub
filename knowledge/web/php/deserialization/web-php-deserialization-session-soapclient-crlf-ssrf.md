@@ -11,7 +11,6 @@ aliases:
 - php_serialize 处理器不一致
 - session.serialize_handler 绕过
 - SoapClient CRLF 注入
-- LCTF2018 babyphp
 - PHPSESSID 固定读 flag
 tags:
 - php
@@ -31,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V176
   verified_at: '2026-11-06T17:11:10+08:00'
-  notes: 已对照原文核对：php/php_binary/php_serialize 三种处理器、会话处理器不一致注入、SoapClient location/uri/user_agent CRLF+PHPSESSID、flag.php 的 REMOTE_ADDR 与 $_SESSION['flag'] 写入、PoC 均与原文代码及截图一致；LCTF2018 名称由原文代码字符串推断，PoC 未复跑
+  notes: 已对照原文核对：php/php_binary/php_serialize 三种处理器、会话处理器不一致注入、SoapClient location/uri/user_agent CRLF+PHPSESSID、flag.php 的 REMOTE_ADDR 与 $_SESSION['flag'] 写入、PoC 均与原文代码及截图一致；题目名称由原文代码字符串推断，PoC 未复跑
 ---
 
 ## 一句话结论
@@ -69,7 +68,7 @@ verification:
 
 ```php
 <?php
-// 生成写入 session 的恶意值（LCTF2018 babyphp 结构）
+// 生成写入 session 的恶意值（原题结构）
 $url = "http://127.0.0.1/flag.php";
 $a = new SoapClient(null, array(
     'user_agent' => "XiLitter\r\nCookie: PHPSESSID=123456",
@@ -94,7 +93,7 @@ Cookie: PHPSESSID=123456
 # if ($_SERVER["REMOTE_ADDR"] === "127.0.0.1") { $_SESSION['flag'] = $flag; }
 ```
 
-说明：原文用 LCTF2018 babyphp 演示，flag 接口截图与 payload 生成代码均在文中；本库未复跑。
+说明：原文用某题演示，flag 接口截图与 payload 生成代码均在文中；本库未复跑。
 
 ## 变体与关联
 

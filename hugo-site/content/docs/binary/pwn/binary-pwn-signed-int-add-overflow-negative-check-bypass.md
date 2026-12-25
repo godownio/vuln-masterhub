@@ -21,11 +21,10 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-V372
   verified_at: '2026-11-09T06:20:39+08:00'
-  notes: 已对照原文'整数溢出漏洞'节与图20-23核对：pwn105 scanf 两整数到[rbp-0x14]/[rbp-0x10]、test/js 正数检查、add eax,edx 存[rbp-0xc]、test/js 负数取shell 与图23汇编逐条一致；0x7fffffff(INT_MAX)+1=0x80000000 负数、Payload str(0x7fffffff)+str(1) 与原文一致。未验证点：原文该节未给出成功截图/flag，卡内'原文远程验证成功拿到 shell'属推断（PoC 语义由反汇编可证，实际未复跑）；与 ctf-pwn-signed-int-wrap-range-check-system(cos0.887，常量比较/范围绕过)入口条件不同，非同一链；dedup=new；dup-scan早于建卡；无sources；非组件--clear。
+  notes: 已对照原文'整数溢出漏洞'节与图20-23核对：程序 scanf 两整数到[rbp-0x14]/[rbp-0x10]、test/js 正数检查、add eax,edx 存[rbp-0xc]、test/js 负数取shell 与图23汇编逐条一致；0x7fffffff(INT_MAX)+1=0x80000000 负数、Payload str(0x7fffffff)+str(1) 与原文一致。未验证点：原文该节未给出成功截图/flag，卡内'原文远程验证成功拿到 shell'属推断（PoC 语义由反汇编可证，实际未复跑）；与 ctf-pwn-signed-int-wrap-range-check-system(cos0.887，常量比较/范围绕过)入口条件不同，非同一链；dedup=new；dup-scan早于建卡；无sources；非组件--clear。
 url: /docs/binary/pwn/binary-pwn-signed-int-add-overflow-negative-check-bypass/
 draft: false
 kb_aliases:
-- 整数溢出 pwn105
 - INT_MAX + 1
 - 正数相加变负数
 - 有符号加法回绕
@@ -45,7 +44,7 @@ kb_aliases:
   - `b > 0`：`1 > 0` 成立；
   - `a + b < 0`：相加结果 `0x80000000`，`test eax,eax; js` 判定符号位为 1，成立 → 进入 `system("/bin/sh")`。
 - **为什么开发者想不到**：开发者默认“两个正数相加一定为正”，但忽略固定宽度整数的上界；判断链中没有任何“和是否上溢”的检查。
-- **原文程序**（pwn105）流程：`scanf("%d")` 读两个整数到 `[rbp-0x14]`/`[rbp-0x10]`；分别 `test; js` 检查正数；`add eax, edx` 存入 `[rbp-0xc]`；`test eax,eax; js` 为负则打印 shell 提示并调用 `system("/bin/sh")`。
+- **原文程序**流程：`scanf("%d")` 读两个整数到 `[rbp-0x14]`/`[rbp-0x10]`；分别 `test; js` 检查正数；`add eax, edx` 存入 `[rbp-0xc]`；`test eax,eax; js` 为负则打印 shell 提示并调用 `system("/bin/sh")`。
 - **与有符号/无符号常量比较的区别**：本卡利用“加法结果上溢越过符号位”，不是常量 `0xFFFFFFF0` 被当作负数、也不是范围判断的符号混用；两类的入口条件与 PoC 不同。
 
 ## 触发条件
@@ -67,7 +66,7 @@ kb_aliases:
 
 ```python
 from pwn import *
-sh = process('./pwn105')
+sh = process('./pwn')
 sh.sendline(b'2147483647')   # 0x7fffffff，正数
 sh.sendline(b'1')            # 相加 -> 0x80000000（负数）
 sh.interactive()

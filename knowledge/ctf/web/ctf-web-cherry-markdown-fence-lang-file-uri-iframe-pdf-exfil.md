@@ -87,7 +87,7 @@ for path in PATHS:
     if r.status_code == 200 and r.content.startswith(b"%PDF"):
         text = pdf_text(r.content)
         print("==", path, text[:500])
-        if "flag{" in text or "DASCTF{" in text:
+        if "flag{" in text:
             break
 ```
 

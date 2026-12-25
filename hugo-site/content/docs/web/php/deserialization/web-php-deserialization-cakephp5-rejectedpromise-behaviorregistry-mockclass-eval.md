@@ -23,11 +23,11 @@ confidence: medium
 status: verified
 created: '2026-11-07'
 updated: '2026-11-07'
-affected_versions: CakePHP 5.1.4（原文标注的测试版本）
 verification:
   verified_by: verifier-T2-2
   verified_at: '2026-11-07T23:26:38+08:00'
-  notes: 已对照 16552 原文与 img/01-13 核对：Symfony\Process 新增 __wakeup throw、RejectedPromise::__destruct 的 'Unhandled promise rejection with ' . reason 拼接、ConstTypeNode::__toString 转发、Table::__call→BehaviorRegistry::call 的 _methodMap/_loaded 任意方法调用、ServerCommand::execute 因需 2 参报 Too few arguments、MockClass::generate 的 class_exists+eval 均与图01-13 一致；exp 对象图与原文一致（命名空间 React\Promise\Internal、PHPStan\PhpDocParser\Ast\Type 正确，原文正文写的 src\Internal\RejectedPromise 已按源码纠正）；affected_versions 保留 5.1.4（原文即分析该版本 vendor 源码）；未验证点：未本地复跑 exp，未验证 mockName 取 MockClass 时是否被 autoload 命中而跳过 eval
+  notes: 已对照 16552 原文与 img/01-13 核对：Symfony\Process 新增 __wakeup throw、RejectedPromise::__destruct 的 'Unhandled promise rejection with ' . reason 拼接、ConstTypeNode::__toString 转发、Table::__call→BehaviorRegistry::call 的 _methodMap/_loaded 任意方法调用、ServerCommand::execute 因需 2 参报 Too few arguments、MockClass::generate 的 class_exists+eval 均与图01-13 一致；exp 对象图与原文一致（命名空间 React\Promise\Internal、PHPStan\PhpDocParser\Ast\Type 正确，原文正文写的 src\Internal\RejectedPromise 已按源码纠正）；affected_versions 原记 5.1.4 为原文分析环境版本，2026-12-12 依现行规则（测试环境版本不是受影响版本）已清除；未验证点：未本地复跑 exp，未验证 mockName 取 MockClass 时是否被 autoload 命中而跳过 eval
+  additional_notes: 2026-12-12 依文章 16920 补录变体：同链在未装 phpunit 的 5.x 目标上可用 MapReduce 尾链——BehaviorRegistry::call 以空参调用 Cake\Collection\Iterator\MapReduce::getIterator()，进入 _execute() 后 mapper/val/key 三个属性均可控，经 exec() 命令执行；exp 为 new MapReduce('exec',['calc'])。并依现行规则清除 affected_versions（5.1.4 仅为原文分析环境）。
 url: /docs/web/php/deserialization/web-php-deserialization-cakephp5-rejectedpromise-behaviorregistry-mockclass-eval/
 draft: false
 kb_aliases:
@@ -37,7 +37,7 @@ kb_aliases:
 - ConstTypeNode __toString
 - BehaviorRegistry call 任意方法
 - PHPUnit MockClass generate eval
-- SUCTF CakePHP
+- CakePHP
 ---
 
 ## 一句话结论
@@ -137,7 +137,7 @@ Content-Type: application/x-www-form-urlencoded
 data=<base64(serialize($pop))>
 ```
 
-说明：原文用一个 SUCTF 题目的本地 vendor 源码调试出该链并给出上述 exp；`MockClass` 的 `mockName` 在原文示例中写成 `"MockClass"`，若该名字已被 autoload 解析会跳过 `eval`，实战中应换成随机不存在的类名。原文未在真实目标上执行，本卡未复跑。
+说明：原文用一个 题目的本地 vendor 源码调试出该链并给出上述 exp；`MockClass` 的 `mockName` 在原文示例中写成 `"MockClass"`，若该名字已被 autoload 解析会跳过 `eval`，实战中应换成随机不存在的类名。原文未在真实目标上执行，本卡未复跑。
 
 ## 变体与关联
 

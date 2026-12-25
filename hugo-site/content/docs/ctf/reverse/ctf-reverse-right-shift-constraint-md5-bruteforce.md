@@ -20,7 +20,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:14:00+08:00'
-  notes: 已对照原文核对：input[i]>>1==target[i] 的 29 字节约束、每位 2*t/2*t+1 候选、MD5 目标 3a22c098710019b31c328a861429d3ad、笛卡尔积爆破与 flag xmctf{welc0me_2_polar1s_1022} 均一致（候选与 flag 逐位已核对）。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：input[i]>>1==target[i] 的 29 字节约束、每位 2*t/2*t+1 候选、MD5 目标 3a22c098710019b31c328a861429d3ad、笛卡尔积爆破与 flag flag{...} 均一致（候选与 flag 逐位已核对）。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-right-shift-constraint-md5-bruteforce/
 draft: false
 kb_aliases:
@@ -39,7 +39,7 @@ kb_aliases:
 
 - 右移一位丢弃最低位：`input[i] >> 1 == target[i]` 意味着 `input[i]` 只能是 `2*target[i]` 或 `2*target[i]+1`；若目标字节对应可打印字符集只有一个合法值，则候选唯一。
 - 程序同时要求 `MD5(input) == 3a22c098710019b31c328a861429d3ad`，这是一个强约束；只要候选空间不大（每位 1-2 个），直接笛卡尔积枚举即可。
-- 示例 29 字节输入，前 6 位由 `xmctf{` 前缀唯一确定，其余每位最多 2 个候选；总空间远小于 2^29，普通 CPU 秒级可爆破。
+- 示例 29 字节输入，前 5 位由 `flag{` 前缀唯一确定，其余每位最多 2 个候选；总空间远小于 2^29，普通 CPU 秒级可爆破。
 - 该手法说明“位运算约束 + 哈希校验”不是安全校验：位运算泄露大量信息，MD5 只用于最终筛选，不能阻止枚举。
 
 ## 触发条件
@@ -73,7 +73,7 @@ cand = [
 ]
 
 for tup in itertools.product(*cand[6:]):
-    s = "xmctf{" + "".join(tup)
+    s = "flag{" + "".join(tup)
     if hashlib.md5(s.encode()).digest() == md5_target:
         print(s)
         break

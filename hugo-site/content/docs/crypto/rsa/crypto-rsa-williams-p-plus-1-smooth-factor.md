@@ -94,7 +94,7 @@ m = pow(c, d, N)
 print(long_to_bytes(m).decode())
 ```
 
-案例输出：`found P = 5`，明文为 `NepCTF{5m0o7h_m4k3s_w1lliam_gr34t}`。
+案例输出：`found P = 5`，明文为 `flag{...}`。
 
 ## 变体与关联
 

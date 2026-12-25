@@ -26,7 +26,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V277
   verified_at: '2026-11-08T00:49:30+08:00'
-  notes: 已对照原文与33张图：/lyrics 路径穿越读 /proc/self/environ、app.py、config/secret_key.py(EnjoyThePlayTime123456) 与 cookie.py；cookie 为 !HMAC-MD5?base64(pickle) 且验签后 pickle.loads；board 里对整段 cookie 的 pickle.loads 不可用；waf 黑名单含 b"R"，原文用 INST(i) 的 (S...ios system.) 绕过并反弹 shell 拿 DASCTF flag，均与图09-14一致。已修正卡内 PoC 的 print 括号语法错误（knowledge 与 staging 同步）。未本机复跑；affected_versions 无原文版本区间。dup-scan 无本卡 pair；dedup top related 为 Bottle 签名 cookie 同 sink 不同实现。
+  notes: 已对照原文与33张图：/lyrics 路径穿越读 /proc/self/environ、app.py、config/secret_key.py(EnjoyThePlayTime123456) 与 cookie.py；cookie 为 !HMAC-MD5?base64(pickle) 且验签后 pickle.loads；board 里对整段 cookie 的 pickle.loads 不可用；waf 黑名单含 b"R"，原文用 INST(i) 的 (S...ios system.) 绕过并反弹 shell 拿 flag，均与图09-14一致。已修正卡内 PoC 的 print 括号语法错误（knowledge 与 staging 同步）。未本机复跑；affected_versions 无原文版本区间。dup-scan 无本卡 pair；dedup top related 为 Bottle 签名 cookie 同 sink 不同实现。
 url: /docs/web/python/deserialization/web-python-deserialization-flask-path-traversal-signed-cookie-pickle-rce/
 draft: false
 kb_aliases:

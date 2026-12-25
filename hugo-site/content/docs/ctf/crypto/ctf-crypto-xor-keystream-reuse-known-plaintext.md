@@ -41,7 +41,7 @@ kb_aliases:
 
 - **异或自反**：`c = m ^ k`，则 `m = c ^ k`；同一 `k` 加密两段明文时，`c1 ^ c2 = m1 ^ m2`，即两段明文的异或。
 - **已知明文攻击**：如果 `m2` 已知（题面/格式/固定前缀），直接 `k = c2 ^ m2`，再 `m1 = c1 ^ k`；不需要恢复密钥本身。
-- **部分已知**：如果只知道 `m2` 的前缀（如 `litctf{`），可恢复密钥流前缀并解出 `m1` 的对应前缀；结合语言/格式做 crib-dragging 逐步扩展。
+- **部分已知**：如果只知道 `m2` 的前缀（如 `flag{`），可恢复密钥流前缀并解出 `m1` 的对应前缀；结合语言/格式做 crib-dragging 逐步扩展。
 - **为什么危险**：XOR 流密码/OTP 的安全性完全依赖密钥流一次性使用；重用后两段密文的异或抵消密钥，泄露明文间关系。
 
 ## 触发条件
@@ -62,7 +62,7 @@ kb_aliases:
 ```python
 c1 = bytes.fromhex("5f70a847ce12759e156e3cad1aa9530a119386a02ffc1c31bf14ab7a0a82ccc108f8476f75c98a28")
 c2 = bytes.fromhex("5f70a847ce123cc153283ca710ae7f042b8490a238eb2228970fad6a2694f2985dc5557e69e5f474")
-known_m2 = b"litctf2026_xor_keystream_reuse_40bytes!!"
+known_m2 = b"flag{known_plaintext_prefix_40bytes!!}"
 
 k = bytes(a ^ b for a, b in zip(known_m2, c2))
 m1 = bytes(a ^ b for a, b in zip(c1, k))

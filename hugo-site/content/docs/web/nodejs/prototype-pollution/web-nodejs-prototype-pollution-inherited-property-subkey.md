@@ -23,7 +23,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V15
   verified_at: '2026-11-05T01:39:26+08:00'
-  notes: 已对照原文与图02/08/09/10核对：deepMerge 用 key in target 递归，isPrototypeOf 在 Object.prototype 上，Object.assign 把 isAdmin=1 写入该共享函数对象；parseQueryParams 仅改名为 __unsafe$ 前缀过滤 __proto__/prototype/constructor，isPrototypeOf.isAdmin 不受影响；登录绕过使 users['isPrototypeOf'].isAdmin 与 true 宽松比较成立，图10 取得 flag。原文为 justCTF Positive Players CTF，无受影响版本；PoC 未在本机执行；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图02/08/09/10核对：deepMerge 用 key in target 递归，isPrototypeOf 在 Object.prototype 上，Object.assign 把 isAdmin=1 写入该共享函数对象；parseQueryParams 仅改名为 __unsafe$ 前缀过滤 __proto__/prototype/constructor，isPrototypeOf.isAdmin 不受影响；登录绕过使 users['isPrototypeOf'].isAdmin 与 true 宽松比较成立，图10 取得 flag。原文为某 CTF 题，无受影响版本；PoC 未在本机执行；frontmatter 无 sources/source_url。
 url: /docs/web/nodejs/prototype-pollution/web-nodejs-prototype-pollution-inherited-property-subkey/
 draft: false
 kb_aliases:

@@ -25,9 +25,9 @@ status: verified
 created: '2026-11-08'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-T2-3W5
-  verified_at: '2026-11-08T23:13:34+08:00'
-  notes: 已对照原文核对；本次核对未读取图片，仅依据正文。原文 2.5 节给出 BUUCTF RSA1 的 p/q/dp/dq/c 与 I=invert(q,p)、m1=pow(c,dp,p)、m2=pow(c,dq,q)、m=(((m1-m2)*I)%p)*q+m2 与卡片一致；未复算例题参数。
+ verified_by: verifier-T2-3W5
+ verified_at: '2026-11-08T23:13:34+08:00'
+ notes: 已对照原文核对；本次核对未读取图片，仅依据正文。原文 2.5 节给出 RSA1 的 p/q/dp/dq/c 与 I=invert(q,p)、m1=pow(c,dp,p)、m2=pow(c,dq,q)、m=(((m1-m2)*I)%p)*q+m2 与卡片一致；未复算例题参数。
 ---
 
 ## 一句话结论

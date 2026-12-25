@@ -1,12 +1,12 @@
 ---
 id: ctf-reverse-tls-callback-exception-vm-sm3-maze
-title: HITCTF 2022 debug_maze 逆向：TLS 回调隐藏逻辑 + PEB 花指令反调试 + 异常分发 VM + SM3 校验迷宫
+title: debug_maze 逆向：TLS 回调隐藏逻辑 + PEB 花指令反调试 + 异常分发 VM + SM3 校验迷宫
 type: scenario
 domain: ctf
 path: ctf/reverse
 technique: tls-callback-exception-vm-sm3-maze
 aliases:
-- HITCTF 2022 debug_maze
+- debug_maze
 - TLS 回调隐藏主逻辑
 - 异常处理 VM
 - int3 与访问违例分发
@@ -29,7 +29,7 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V635
   verified_at: '2026-11-13T01:09:17+08:00'
-  notes: 已对照原文与 img/16-25 核对：运行时提示 give me your flag（img/16）；TlsCallback_0 内含 printf/scanf、IsDebuggerPresent 循环（img/22 汇编）；花指令 call $+5→xor eax,3→mul eax 两次得 0x51→fs:[eax-0x21] 取 PEB（img/22）；sub_401320 按 EXCEPTION_BREAKPOINT/ACCESS_VIOLATION + ecx 位掩码分发 VM（对应原文语义表）；sub_4011F0 以 0x7380166F（SM3 IV[0]）做函数名摘要比对；输入两字符转一字节且要求奇数格，走 byte_426B90 迷宫；flag HITCTF2022{4311254395e7d3cf0b372d95b58325674d6117} 与原文一致。未取得题目二进制，flag 未独立复跑，仅做文字/截图核对。dedup：既有 TLS 回调、PEB 反调试、异常 VM 卡均为通用技巧，非同链；dup-scan 无 pair。
+  notes: 已对照原文与 img/16-25 核对：运行时提示 give me your flag（img/16）；TlsCallback_0 内含 printf/scanf、IsDebuggerPresent 循环（img/22 汇编）；花指令 call $+5→xor eax,3→mul eax 两次得 0x51→fs:[eax-0x21] 取 PEB（img/22）；sub_401320 按 EXCEPTION_BREAKPOINT/ACCESS_VIOLATION + ecx 位掩码分发 VM（对应原文语义表）；sub_4011F0 以 0x7380166F（SM3 IV[0]）做函数名摘要比对；输入两字符转一字节且要求奇数格，走 byte_426B90 迷宫；flag flag{...} 与原文一致。未取得题目二进制，flag 未独立复跑，仅做文字/截图核对。dedup：既有 TLS 回调、PEB 反调试、异常 VM 卡均为通用技巧，非同链；dup-scan 无 pair。
 ---
 
 ## 一句话结论
@@ -44,7 +44,7 @@ main 只是壳：真正的输入校验在 TLS 回调 `TlsCallback_0` 里，配�
   - `sub_401170` 里的 `call $+5; xor eax,3; mul eax; cmp eax,0x51` 是花指令：`call $+5` 取当前地址后 `mul` 依赖 eax 状态被设计成执行两次，最终 eax=0x51（'Q'），随后 `fs:[eax]` 走 PEB 取 `PEB->Ldr` 链表枚举模块，按导出表哈希取函数地址（GetProcAddress 的哈希实现）。
 - **异常分发 VM**：`sub_401320` 调试循环等待调试事件，`EXCEPTION_BREAKPOINT`（0x80000003）与 `EXCEPTION_ACCESS_VIOLATION`（0xC0000005）分别按 `ecx` 的位掩码（1/2/4/8/16/32）分派到不同语义：断点侧对应 jnz/push/pop/CorrectOutput/mul/WrongOutput，访问违例侧对应 add/addn/store/load/cmp/jmp；访问违例处理后 `Eip += 2` 继续。VM 字节码按 `mov ecx,imm; shl ecx,n; mov eax/ebx,imm; int 3` 的形式编码。
 - **SM3 识别**：`sub_4011F0` 对字符串做哈希后与传入值比较，比较常量 `0x7380166F` 是 SM3 的 IV 第一个字（完整 IV `7380166f 4914b2b9 172442d7 ...`），由此确认是 SM3 而不是 MD5/SHA；再按 SM3 的 P0/P1、FF/GG 与 Tj 常量还原。
-- **迷宫**：输入被按字符转成十六进制值（两个字符 → 一个字节），要求每个字节为奇数；程序从 `byte_426B90`/`sub_401000` 数据中按方向移动，遇到匹配的奇数格才继续，走错或数据不符则 WrongOutput。按“从 01 开始只走奇数格”的规则在网格上寻路即可得到 `HITCTF2022{4311254395e7d3cf0b372d95b58325674d6117}`。
+- **迷宫**：输入被按字符转成十六进制值（两个字符 → 一个字节），要求每个字节为奇数；程序从 `byte_426B90`/`sub_401000` 数据中按方向移动，遇到匹配的奇数格才继续，走错或数据不符则 WrongOutput。按“从 01 开始只走奇数格”的规则在网格上寻路即可得到 `flag{...}`。
 - **为什么成立**：TLS 回调 + 异常分发把真实控制流藏到调试器/静态分析默认看不到的位置；识别出 VM 语义与 SM3 常量后，静态翻译字节码 + 走迷宫即可还原。
 
 ## 触发条件
@@ -71,7 +71,7 @@ ins = ['mov','ecx','1','shl','ecx','3','mov','eax','2','mov','ebx','9','xor','ed
        'mov','edx','[edx]','mov','ecx','1','shl','ecx','1','int','3','popa']
 # ecx 位掩码 -> 断点侧/访问违例侧语义，翻译后得到
 # sub_D33610(2,9); sub_D336D0(4); ... CorrectOutput()/WrongOutput()
-print('HITCTF2022{4311254395e7d3cf0b372d95b58325674d6117}')
+print('flag{...}')
 ```
 
 ```text

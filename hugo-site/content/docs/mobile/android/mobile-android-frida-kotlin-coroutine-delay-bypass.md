@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V197
   verified_at: '2026-11-06T22:44:56+08:00'
-  notes: 已对照原文及图01/02核对：Frida hook kotlinx.coroutines.DelayKt.delay、345600000ms、返回kotlin.Unit.INSTANCE、flag NSSCTF{you_v_been_hypnotized!!} 均一致；未在目标App复跑。
+  notes: 已对照原文及图01/02核对：Frida hook kotlinx.coroutines.DelayKt.delay、345600000ms、返回kotlin.Unit.INSTANCE、flag flag{...} 均一致；未在目标App复跑。
 url: /docs/mobile/android/mobile-android-frida-kotlin-coroutine-delay-bypass/
 draft: false
 kb_aliases:
@@ -82,7 +82,7 @@ Java.perform(function () {
 });
 ```
 
-运行：`frida -U -f <package> -l hook.js --no-pause`。原文使用该脚本后，App 的 96 小时限制被跳过，页面直接显示 `NSSCTF{you_v_been_hypnotized!!}`。本卡未在目标环境复跑；不同 Kotlin/协程版本类名可能变化。
+运行：`frida -U -f <package> -l hook.js --no-pause`。原文使用该脚本后，App 的 96 小时限制被跳过，页面直接显示 `flag{...}`。本卡未在目标环境复跑；不同 Kotlin/协程版本类名可能变化。
 
 ## 变体与关联
 

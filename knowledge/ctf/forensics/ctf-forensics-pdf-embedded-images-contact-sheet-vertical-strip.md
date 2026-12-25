@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:33+08:00'
-  notes: 已对照原文与图08/10/12/14核对：pdfimages -j 导出 409 张嵌入图像、contact sheet 定位第 269 张、左侧灰条裁剪 (48,470,124,778)、旋转 270°、放大/灰度/autocontrast/对比度增强后读出 kashiCTF{1r0nhex_1s_n07_4_m4n} 均一致。未验证点：无 PDF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图08/10/12/14核对：pdfimages -j 导出 409 张嵌入图像、contact sheet 定位第 269 张、左侧灰条裁剪 (48,470,124,778)、旋转 270°、放大/灰度/autocontrast/对比度增强后读出 flag{...} 均一致。未验证点：无 PDF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -77,7 +77,7 @@ out = ImageEnhance.Contrast(gray).enhance(2.8)
 out.save("flag_revealed.png")
 ```
 
-说明：PoC 为原文脚本的结构化精简，未在本机执行；原文导出 409 张图，第 269 张左侧灰条旋转增强后读出 `kashiCTF{1r0nhex_1s_n07_4_m4n}`。
+说明：PoC 为原文脚本的结构化精简，未在本机执行；原文导出 409 张图，第 269 张左侧灰条旋转增强后读出 `flag{...}`。
 
 ## 变体与关联
 

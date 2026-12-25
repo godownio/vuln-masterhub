@@ -66,9 +66,9 @@ kb_aliases:
    ```
    以 `prefix%` 判断库名前缀；命中时响应含 `User_5`。
 3. 表名：把驱动表换成 `system.tables`，加 `WHERE inject.database='nepnep'`；列名：换成 `system.columns`，加 `WHERE inject.table='nepnep'`。
-4. flag：目标表/列确定后（原文 `nepnep.nepnep` 的列 `51@g_ls_h3r3`），把 `inject.name LIKE` 改为目标列 `LIKE`，用 `NepCTF{` 前缀逐字符 BFS。
+4. flag：目标表/列确定后（原文 `nepnep.nepnep` 的列 `51@g_ls_h3r3`），把 `inject.name LIKE` 改为目标列 `LIKE`，用 `flag{` 前缀逐字符 BFS。
 5. 处理 `MEMORY_LIMIT_EXCEEDED`：减少每次返回的行/列、加大延迟/重试，或改用更小的驱动表；原文脚本捕获该错误并等待重试。
-6. 脚本输出完整 flag；原文最终得到 `NepCTF{5da4d58e-...}`（截图显示前缀爆破）。
+6. 脚本输出完整 flag；原文最终得到 `flag{...}`（截图显示前缀爆破）。
 
 ## PoC
 
@@ -93,7 +93,7 @@ def check(prefix, exact=False):
     return False
 
 # 逐字符 BFS/DFS（原文脚本）
-prefix = "NepCTF{"
+prefix = "flag{"
 charset = "0123456789abcdef-}"
 while True:
     for ch in charset:

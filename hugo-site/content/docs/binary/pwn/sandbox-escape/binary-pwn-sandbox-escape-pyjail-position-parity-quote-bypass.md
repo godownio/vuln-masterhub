@@ -28,7 +28,6 @@ draft: false
 kb_aliases:
 - parity 1
 - parity 2
-- JailCTF parity
 - 奇偶校验 pyjail
 - 引号奇偶性
 - 下划线豁免

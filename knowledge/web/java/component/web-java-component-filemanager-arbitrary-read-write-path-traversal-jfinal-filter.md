@@ -24,11 +24,11 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-11-17'
 verification:
   verified_by: verifier-T2-W2
   verified_at: '2026-11-08T12:05:24+08:00'
-  notes: 已对照原文核对：editfile 读 /web-inf/classes/conf/db.properties 的请求与响应（含 mysql.user/mysql.password）见原文截图、download 与 add 走 new File(getRealFilePath()) 无过滤、currentpath 经 ISO8859-1→UTF-8 转码拼接、JFinalFilter denyAccessJsp 使 .jsp 直连 404 但文件已落地，均与原文一致；已修正写文件入口表述（原文实际是上传 mode=add + 界面 Replace file 覆写，mode=savefile 属组件版本变体并标注原文未演示）；未设 affected_versions
+  notes: 已对照原文核对：editfile 读 /web-inf/classes/conf/db.properties 的请求与响应（含 mysql.user/mysql.password）见原文截图、download 与 add 走 new File(getRealFilePath()) 无过滤、currentpath 经 ISO8859-1→UTF-8 转码拼接、JFinalFilter denyAccessJsp 使 .jsp 直连 404 但文件已落地，均与原文一致；已修正写文件入口表述（原文实际是上传 mode=add + 界面 Replace file 覆写，mode=savefile 属组件版本变体并标注原文未演示）；未设 affected_versions。2026-11-17 追加经 verifier 核对另一审计文章后合并的 sanitize 版本差异与 mode=getfolder/delete 面（读 WEB-INF 配置、Web 根内任意删除）。
 ---
 
 ## 一句话结论
@@ -38,7 +38,8 @@ jfinal cms 后台的 `FileManagerController` 把请求里的 `path`、`currentpa
 ## 原理
 
 - **`getRealFilePath()` 只做拼接**：`fileRoot + path`（或把 `currentPath` 经 ISO-8859-1→UTF-8 转码后拼进去）就交给 `new File(...)`，没有 `normalize`、没有 `startsWith(fileRoot)` 校验，`../` 一路向上即跳出 Web 目录甚至跳到磁盘任意位置。
-- **三个 mode 都受影响**：`editfile` 走 `FileManagerUtils.readString(getRealFilePath())` 并把结果 base64/HTML 编码后放进 JSON；`download` 走 `new File(getRealFilePath())` 再 `readFile(resp, file)`；`add`/`savefile` 走 `new File(path + filename)` 的 `FileOutputStream`——读写两侧都没有权限/路径约束。
+- **多个 mode 都受影响**：`editfile` 走 `FileManagerUtils.readString(getRealFilePath())` 并把结果 base64/HTML 编码后放进 JSON；`download` 走 `new File(getRealFilePath())` 再 `readFile(resp, file)`；`add`/`savefile` 走 `new File(path + filename)` 的 `FileOutputStream`；`getfolder` 按 `path` 列目录；`delete` 同样以 `path` 定位文件直接删除——读写删两侧都没有权限/路径约束。
+- **版本差异（sanitize 版）**：有的版本在 `path` 进控制器前先做 `sanitize()`——若干 `replaceAll` 去掉 `http://`、`https://`、`..` 等再拒绝仍含 `..` 的输入。这只挡住 `../` 穿越，但 `getRealFilePath()` 仍是 `fileRoot + path` 拼接、没有 `startsWith` 规范化校验，所以 Web 根内的任意绝对路径照样可操作：`path=/web-inf/classes/conf` 列配置目录、下载 `db.properties` 拿数据库口令、`mode=delete` 删除 Web 目录内任意文件（删除范围限于 Web 根）。
 - **为什么能读配置**：`/web-inf/classes/conf/db.properties` 是小写路径，落在 Tomcat 解包后的 `WEB-INF/classes/conf/` 下；由于拼接后仍能命中真实文件（Windows 上大小写不敏感、Linux 上原文用全小写正是为了在区分大小写的文件系统上也命中），一次 GET 就把 `mysql.user`/`mysql.password` 读出来。
 - **jsp 上传为什么失败**：`JFinalFilter` 在分发前做了 `if (constants.getDenyAccessJsp() && isJsp(target)) { renderError404(); return; }`，`isJsp()` 按扩展名倒着判 `j/x/p/s/./...`，所以 `.jsp`、`.jspx` 一律 404——但那只是“**直接访问**被拦”，文件本身已经落到磁盘。
 - **绕过思路**：拦截点是“URL 以 jsp 结尾”，不是“文件内容”。把 payload 写进 `.html` 模板（或任何被模板引擎解析的文件）后访问该页面，模板引擎会把 `${@...}`/`${...}` 求值；再配合本批次的 Beetl 静态类反射卡，就能从“写文件”走到“执行命令”（原文实测在后台模板里写 beetl 表达式即弹出计算器）。
@@ -99,11 +100,12 @@ GET /jfinal_cms/home
 - 变体：`mode=editfile` 返回的是 `encodeContent()` 后的内容（HTML 实体/编码），二进制文件会乱码；要下载原始字节改用 `mode=download`。
 - 变体：`JFinalFilter` 的 `isJsp` 只判后缀，若目标部署把 `denyAccessJsp` 配成 false，则直接上传 `.jsp` 即可执行，不需要绕模板。
 - 变体：`currentpath` 的 `getFilePath()` 若做了规范化，还可试 `%2e%2e%2f`、`..%5c`、绝对路径（Windows 盘符）等编码变体。
+- 变体：`sanitize()` 过滤 `..` 的版本（见上文“版本差异”）：放弃穿越，直接在 Web 根内定位目标——`mode=getfolder&path=/web-inf/lib` 枚举依赖包、`mode=download&path=/web-inf/classes/conf/db.properties` 下载数据库账号口令、`mode=delete&path=<web目录内文件>` 任意删除；后台配置读取 + 凭据获取仍是完整链。
 - 关联：本批次的 [[web-generic-ssti-beetl-static-class-reflect-runtime-blacklist-bypass]]（写模板后的执行链）、[[web-generic-sqli-jfinalcms-baseform-orderby-extractvalue]]（先拿管理员口令的前置）、[[web-java-component-halo-theme-savetpl-path-traversal-write]]（同类后台模板路径穿越写）。
 
 ## 检测与防御
 
 - 修复：`getRealFilePath()` 必须 `new File(fileRoot, path).getCanonicalPath()` 后校验 `startsWith(canonicalFileRoot)`；`path`/`currentpath` 用白名单目录 + 文件名正则。
 - 加固：文件管理器只允许在固定子目录内操作；禁止读写 `WEB-INF`、`META-INF`；模板文件纳入完整性监控。
-- 检测：访问日志中 `mode=editfile|download|add|savefile` 且 `path` 含 `../`、`/web-inf`、`/WEB-INF`、盘符；后台会话在短时间内连续读多个配置文件；Web 目录出现 `.jsp` 但访问 404 的“落地未执行”痕迹。
+- 检测：访问日志中 `mode=editfile|download|add|savefile|getfolder|delete` 且 `path` 含 `../`、`/web-inf`、`/WEB-INF`、`classes/conf`、`db.properties`、盘符；后台会话在短时间内连续读多个配置文件或删除文件；Web 目录出现 `.jsp` 但访问 404 的“落地未执行”痕迹。
 - 响应：轮换数据库中读出的凭据、检查模板与 `config.json` 是否被改写、按“后台已失陷”排查后续利用。

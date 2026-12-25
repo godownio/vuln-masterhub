@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V126
   verified_at: '2026-11-06T04:23:26+08:00'
-  notes: 已对照原文与图14/15/16核对：SMB 导出 LOCAL_MACHINE Remote Desktop 0 WIN-*.pfx/.der、openssl pkcs12 -legacy 导证书/私钥、导入 Wireshark 解 TLS、rdp.fastpath.scancode.keycode 提取、PS/2 映射与 Shift/退格处理均与原文一致；图15 还原文本含漏键噪声（dart{5b3a641f-...}），卡片已注明需结合上下文修正。PoC 未本机复跑；原文未标注组件版本。
+  notes: 已对照原文与图14/15/16核对：SMB 导出 LOCAL_MACHINE Remote Desktop 0 WIN-*.pfx/.der、openssl pkcs12 -legacy 导证书/私钥、导入 Wireshark 解 TLS、rdp.fastpath.scancode.keycode 提取、PS/2 映射与 Shift/退格处理均与原文一致；图15 还原文本含漏键噪声（flag{5b3a641f-...}），卡片已注明需结合上下文修正。PoC 未本机复跑；原文未标注组件版本。
 url: /docs/defense/forensics/defense-forensics-rdp-pfx-tls-decrypt-scancode-replay/
 draft: false
 kb_aliases:

@@ -30,7 +30,6 @@ kb_aliases:
 - Handlebars.compile 对象注入
 - NumberLiteral value 代码注入
 - Express query 对象解析
-- DownUnderCTF 2025 handlebars
 ---
 
 ## 一句话结论

@@ -31,7 +31,8 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
-| [Ghidra 列表视图定位并指令级修补有符号比较死循环（阶乘 INT_MAX 示例）](tools-ghidra-listing-patch-signed-comparison-loop/) | draft | high | 2026-11-13 |
+| [Ghidra Jython 批量解密调用点 XOR 字符串（Emotet decode_strings）：ECX=密文偏移/EDX=key，首 DWORD 异或得长度后逐 DWORD 异或，回扫 MOV ECX/EDX 并补丁注释](tools-ghidra-xref-xor-length-prefixed-string-decrypt/) | verified | high | 2026-12-16 |
+| [Ghidra 列表视图定位并指令级修补有符号比较死循环（阶乘 INT_MAX 示例）](tools-ghidra-listing-patch-signed-comparison-loop/) | verified | high | 2026-11-13 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

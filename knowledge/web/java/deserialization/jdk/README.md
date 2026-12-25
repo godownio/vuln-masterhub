@@ -29,11 +29,15 @@ JDK 内置类形成的反序列化链与触发点。
 | [EventListenerList 反序列化触发任意 toString（JDK17 可用）](web-java-deserialization-jdk-eventlistenerlist-tostring.md) | verified | high | 2026-11-05 |
 | [HashMap/HotSwappableTargetSource 配合 XString.equals 触发任意 toString](web-java-deserialization-jdk-xstring-equals-tostring.md) | verified | high | 2026-11-05 |
 | [Hashtable 配合 TextAndMnemonicHashMap 触发任意 toString](web-java-deserialization-jdk-hashtable-textandmnemonic-tostring.md) | verified | medium | 2026-11-05 |
+| [Java 序列化流手工构造与 TC_REFERENCE 句柄重定向（以 JRE8u20 链为例）](web-java-deser-serialization-stream-handle-tc-reference-forge.md) | verified | high | 2026-11-17 |
 | [JDK 8u20 原生链：BeanContextSupport 吞异常 + TC_REFERENCE 复用 AnnotationInvocationHandler](web-java-deserialization-jdk-8u20-beancontextsupport-native-chain.md) | verified | high | 2026-11-05 |
 | [JDK21 原生反序列化链：JFormattedTextField$FocusLostHandler.run 触发 commitEdit → DefaultFormatter.stringToValue 用任意 String 构造器实例化类，ClassPathXmlApplicationContext 加载远程 XML RCE](web-java-deser-jdk-defaultformatter-stringtovalue-swing-chain.md) | verified | high | 2026-11-09 |
+| [JDK7u21 原生 gadget 链：LinkedHashSet + AnnotationInvocationHandler 动态代理 equals 触发 TemplatesImpl 加载恶意字节码](web-java-deser-jdk7u21-linkedhashset-annotationinvocationhandler-templatesimpl.md) | verified | high | 2026-11-17 |
 | [JDK8 原生链：SwingLazyValue 调 Process._main 加载落地 XSLT 注入内存马](web-java-deser-jdk-xslt-process-main-chain.md) | verified | medium | 2026-11-05 |
+| [JLabel 反序列化触发 Swing HTML object 组件实例化：Batik JSVGCanvas 远程 SVG 脚本/远程 Jar RCE](web-java-deser-jlabel-object-tag-batik-svg-rce.md) | verified | high | 2026-12-12 |
 | [resolveClass 改用 URLClassLoader.loadClass 后数组类无法加载：用 RMIConnector 二次反序列化把 byte[][] 载荷藏进内层流](web-java-deser-resolveclass-urlclassloader-array-class-secondary-bypass.md) | verified | medium | 2026-11-11 |
 | [SignedObject 嵌套 ObjectInputStream 绕过反序列化过滤器](web-java-deserialization-jdk-signedobject-nested-stream-filter-bypass.md) | verified | high | 2026-11-05 |
+| [TemplatesImpl/BAVE/Jackson 全被 resolveClass 黑名单封禁时：EventListenerList+UndoManager 触发 JSONArray.toString，经 SignedObject 二次反序列化偷渡 TemplatesImpl](web-java-deser-eventlistenerlist-jsonarray-signedobject-templatesimpl.md) | verified | medium | 2026-12-11 |
 | [URLDNS 利用 HashMap 与 URL.hashCode 探测反序列化入口](web-java-deser-jdk-urldns-dns-probe.md) | verified | high | 2026-11-05 |
 | [原生 Java 反序列化 Overlong Encoding 生成：自定义 ObjectOutputStream 重写 writeClassDescriptor，用 2/3 字节编码类名绕过 WAF](web-java-deser-objectoutputstream-writeclassdescriptor-overlong.md) | verified | high | 2026-11-11 |
 | [原生 Java 反序列化字节黑名单绕过：UTF-8 Overlong Encoding 隐藏 TemplatesImpl/EventListenerList 类名](web-java-deser-objectinputstream-overlong-utf8-blacklist-bypass.md) | verified | high | 2026-11-05 |

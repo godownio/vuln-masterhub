@@ -35,7 +35,6 @@ kb_aliases:
 - protobuf 堆题 UAF
 - setcontext+61 mprotect shellcode
 - heap 不可执行 ORW
-- 2023 ciscn talkbot
 ---
 
 ## 一句话结论

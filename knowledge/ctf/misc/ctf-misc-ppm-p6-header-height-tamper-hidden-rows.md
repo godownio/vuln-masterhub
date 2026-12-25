@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:51+08:00'
-  notes: 已对照原文核对：flag.pdf 实为 PPM P6、头 284 150 255、文件 157635 字节/头 15 字节/像素数据 157620、157620/3/284=185、改高度为 284 185 后显示隐藏行、flag kashiCTF{iLOVEkashi} 均一致。未验证点：无附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：flag.pdf 实为 PPM P6、头 284 150 255、文件 157635 字节/头 15 字节/像素数据 157620、157620/3/284=185、改高度为 284 185 后显示隐藏行、flag flag{...} 均一致。未验证点：无附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

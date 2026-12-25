@@ -24,7 +24,7 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V684
   verified_at: '2026-11-13T14:23:07+08:00'
-  notes: 已对照原文与全部47图核对：uncompyle6 失败段显示开头 JUMP_ABSOLUTE 4 / JUMP_ABSOLUTE 6 / JUMP_BACK 2（img39/40）、010editor 中 BabyMaze.pyc 0x29 处 73 EE 07 00 00（co_code 长度 0x7EE=2030，内容自 0x2E 起 71 04 71 06 71 02，img41）、len(code.co_code)=2030（img42）、删除 6 字节后程序恢复运行 Welcome To VNCTF2022（img43）、DFS 出路径（img44）；kkkk 失败示例删 4 条指令(8字节)并把 26(0x1A) 改 18(0x12) 后仍报 bad marshal data (invalid reference)/(unknown type code)/Bad code object in .pyc file（img35/37，kkkk.pyc 0x29 处 73 1A 00 00 00、kkkk1 0x2A 处 1A，img34/36）均与原文一致。修正：co_code bytes 对象 0x73 的偏移由 0x20 更正为 0x29（0x20 行第 9 列，长度前缀 0x2A-0x2D）。7 项跳过抽查：PyInstaller 解包、--key 加密、pycdas、自定义 Python VM、TEA 识别对应卡片均存在且为 verified，merge 理由成立；.pyd/Cython 为源码保护创建教程、无 pyd 逆向原语，babypython 源码级干扰行筛选无新增原语，跳过合理；cards.json 跳过理由中卡片 id 拼写由 brutorce 更正为 ctf-misc-pyc-magic-dict-pseudo-zip-des-bruteforce。dedup 判 new 成立（top 相关卡 nested-marshal 为 co_consts 嵌套解码，其余为补头/解密/反汇编，非 co_code 去花）；dup-scan 无本篇 pair。原文未标注受影响版本（Python 3.8 为环境），未设 affected_versions；frontmatter 无 sources/source_url。PoC 未本机复跑。
+  notes: 已对照原文与全部47图核对：uncompyle6 失败段显示开头 JUMP_ABSOLUTE 4 / JUMP_ABSOLUTE 6 / JUMP_BACK 2（img39/40）、010editor 中 BabyMaze.pyc 0x29 处 73 EE 07 00 00（co_code 长度 0x7EE=2030，内容自 0x2E 起 71 04 71 06 71 02，img41）、len(code.co_code)=2030（img42）、删除 6 字节后程序恢复运行 Welcome To （img43）、DFS 出路径（img44）；kkkk 失败示例删 4 条指令(8字节)并把 26(0x1A) 改 18(0x12) 后仍报 bad marshal data (invalid reference)/(unknown type code)/Bad code object in .pyc file（img35/37，kkkk.pyc 0x29 处 73 1A 00 00 00、kkkk1 0x2A 处 1A，img34/36）均与原文一致。修正：co_code bytes 对象 0x73 的偏移由 0x20 更正为 0x29（0x20 行第 9 列，长度前缀 0x2A-0x2D）。7 项跳过抽查：PyInstaller 解包、--key 加密、pycdas、自定义 Python VM、TEA 识别对应卡片均存在且为 verified，merge 理由成立；.pyd/Cython 为源码保护创建教程、无 pyd 逆向原语，babypython 源码级干扰行筛选无新增原语，跳过合理；cards.json 跳过理由中卡片 id 拼写由 brutorce 更正为 ctf-misc-pyc-magic-dict-pseudo-zip-des-bruteforce。dedup 判 new 成立（top 相关卡 nested-marshal 为 co_consts 嵌套解码，其余为补头/解密/反汇编，非 co_code 去花）；dup-scan 无本篇 pair。原文未标注受影响版本（Python 3.8 为环境），未设 affected_versions；frontmatter 无 sources/source_url。PoC 未本机复跑。
 url: /docs/code-analysis/reverse/unpacking/code-analysis-reverse-unpacking-pyc-bytecode-junk-remove-co-code-length/
 draft: false
 kb_aliases:
@@ -40,7 +40,7 @@ kb_aliases:
 
 ## 一句话结论
 
-pyc 加花是在 `co_code` 中插入不影响执行的垃圾指令——如读取越界变量/常量的 `LOAD_*` 后紧跟跳转跳过，或一串 `JUMP_ABSOLUTE` 乱跳——让 uncompyle6/pycdc 等反编译器在解析控制流/引用时失败；去花要用 `marshal.loads` + `dis` 看清字节码，按 Python 版本 `opcode.h` 的编号在十六进制中定位并删除这些字节，**再把 marshal 里 `co_code` bytes 对象的 4 字节长度前缀减去删除的字节数**。只删字节不改长度会得到 `bad marshal data (invalid reference)`；原文 [VNCTF2022] BabyMaze 删除开头 `71 04 71 06 71 02`（6 字节）并把长度 2030→2024 后，pyc 恢复运行与反编译。
+pyc 加花是在 `co_code` 中插入不影响执行的垃圾指令——如读取越界变量/常量的 `LOAD_*` 后紧跟跳转跳过，或一串 `JUMP_ABSOLUTE` 乱跳——让 uncompyle6/pycdc 等反编译器在解析控制流/引用时失败；去花要用 `marshal.loads` + `dis` 看清字节码，按 Python 版本 `opcode.h` 的编号在十六进制中定位并删除这些字节，**再把 marshal 里 `co_code` bytes 对象的 4 字节长度前缀减去删除的字节数**。只删字节不改长度会得到 `bad marshal data (invalid reference)`；原文 [] BabyMaze 删除开头 `71 04 71 06 71 02`（6 字节）并把长度 2030→2024 后，pyc 恢复运行与反编译。
 
 ## 原理
 

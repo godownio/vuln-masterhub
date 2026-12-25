@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:41+08:00'
-  notes: 已对照原文核对：TinyCore 17.0、core.gz/vmlinuz 与官方 MD5 一致而 ISO 整体 MD5 不同、isolinux.bin 偏移 0x6000 处 3 行重复字符串 9d5zYNcj9f1S46vC74aruPgE9b6T3ceX4Qsa2VQAbVnDFfTr、Base64 失败后 Base58 解码得 VishwaCTF{iM4G35_4Re_n0t_th4T_c00L} 均一致。未验证点：无 ISO 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：TinyCore 17.0、core.gz/vmlinuz 与官方 MD5 一致而 ISO 整体 MD5 不同、isolinux.bin 偏移 0x6000 处 3 行重复字符串 9d5zYNcj9f1S46vC74aruPgE9b6T3ceX4Qsa2VQAbVnDFfTr、Base64 失败后 Base58 解码得 flag{...} 均一致。未验证点：无 ISO 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

@@ -18,9 +18,13 @@ tags:
 cve: []
 severity: low
 confidence: high
-status: draft
+status: verified
 created: '2026-11-13'
 updated: '2026-11-13'
+verification:
+  verified_by: verifier-V701
+  verified_at: '2026-11-13T20:20:06+08:00'
+  notes: '已对照原文全文与全部 11 张图核对：Registry 集合/语言分类/PHP 三规则集、VSCode Semgrep Path 与 Scan: Configuration 本地目录、Problem 257/293 树视图、Cloud 76 open/21 high、Locally vs CI/CD、baijiacms 502 findings、p/php 29/45 Pro 限 Team、Settings Pro Engine beta 开关均与卡一致；16→45(29 Pro) 规则数、phpcs 10 规则/89 命中 vs 本地 php 57 规则/257 命中、semgrep ci 1591/513 Pro/502 findings、--metrics auto/on/off 与本地规则无 metrics 等数字均核实无误。dedup 20 候选全 new 无重复链。原文未标 Semgrep 版本，未设置 affected_versions。'
 url: /docs/code-analysis/static/sast/code-analysis-sast-semgrep-offline-rules-pro-engine-privacy/
 draft: false
 kb_aliases:

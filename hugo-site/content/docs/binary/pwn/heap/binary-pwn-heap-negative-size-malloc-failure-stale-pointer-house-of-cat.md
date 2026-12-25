@@ -30,7 +30,6 @@ url: /docs/binary/pwn/heap/binary-pwn-heap-negative-size-malloc-failure-stale-po
 draft: false
 kb_aliases:
 - easy_rw_revenge
-- CISCN 2026
 - 负数 size
 - malloc 失败 UAF
 - 悬垂指针

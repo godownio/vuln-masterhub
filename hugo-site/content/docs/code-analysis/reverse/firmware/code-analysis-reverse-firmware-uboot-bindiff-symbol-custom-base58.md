@@ -22,7 +22,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V246
   verified_at: '2026-11-07T12:58:28+08:00'
-  notes: 已对照原文及25张图核对：U-Boot 去符号+同版本源码 BinDiff 恢复 main_loop、sub_60813F74 对37字节 ^0x72、自定义表 Base58、CyberChef 输出 LILCTF{Ub007_1s_v3ry_ez} 均一致；未验证点：未实际编译/BinDiff，完整58字符表原文截断，需从样本提取。
+  notes: 已对照原文及25张图核对：U-Boot 去符号+同版本源码 BinDiff 恢复 main_loop、sub_60813F74 对37字节 ^0x72、自定义表 Base58、CyberChef 输出 flag 明文均一致；未验证点：未实际编译/BinDiff，完整58字符表原文截断，需从样本提取。
 url: /docs/code-analysis/reverse/firmware/code-analysis-reverse-firmware-uboot-bindiff-symbol-custom-base58/
 draft: false
 kb_aliases:
@@ -43,7 +43,7 @@ kb_aliases:
 - `main_loop` 是 U-Boot 的主循环，通常包含控制台读入、命令解析和循环条件；在反编译中表现为一个持续读取字符、处理回车（13）和退格（8）的循环，容易与普通函数区分。
 - 本题核心函数（文章 `sub_60813F74`）先把一个 38 字节常量 `memcpy` 到栈缓冲，再对前 37 字节执行 `*v2++ ^= 0x72`；之后读取用户输入（回车结束、退格删除、回显 `*`），调用 `sub_60813E3C` 做 Base58 编码，最后 `sub_60864138(a2, "5W2b...")` 与固定串比较；不匹配则主循环继续。
 - 比较串使用的是**自定义 Base58 字母表**，不是 Bitcoin 的标准表；文章给出的表形态为 `0123456789:;<=>?@ABC...XYZ[]^_`...` 一类自定义顺序（完整 58 字符表以二进制中提取的为准）。标准 Base58 解码会因字母表不同而失败。
-- 正确的解密顺序是“先按自定义表 Base58 解码，再逐字节 XOR 0x72”：解码得到的是 XOR 后的字节，XOR 是对称的，再异或一次即得明文。文章用 CyberChef 的 `From Base58`（自定义 alphabet）+ `XOR 0x72` 得到 `LILCTF{Ub007_1s_v3ry_ez}`，可据此确认方向。
+- 正确的解密顺序是“先按自定义表 Base58 解码，再逐字节 XOR 0x72”：解码得到的是 XOR 后的字节，XOR 是对称的，再异或一次即得明文。文章用 CyberChef 的 `From Base58`（自定义 alphabet）+ `XOR 0x72` 得到带 flag 格式的明文（具体 flag 值不抄录），可据此确认方向。
 - 反编译伪代码中 `memcpy(result, ..., 38, dword_608864E4)` 出现 4 个参数，是类型缺失/优化导致的失真；应以汇编的寄存器/栈数据流为准。
 - 成立条件：能判断目标 U-Boot 版本并取得同版本源码；能编译出相近配置的带符号镜像；BinDiff/IDA 可用；目标中有固定比较串。
 

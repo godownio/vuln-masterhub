@@ -28,7 +28,6 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-dns-a-base64-label-dedup-reassemble/
 draft: false
 kb_aliases:
-- 武功山杯 龙鳞石阶
 - DNS 外带 base64
 - 子域编码外带
 - dns.pcapng 分析

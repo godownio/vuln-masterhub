@@ -60,7 +60,7 @@ Canary 校验失败时 `__stack_chk_fail()` 调用 `__fortify_fail("stack smashi
 
 1. 在 main 前断点，记录 `argv[0]` 指针槽地址（如 `0x7fffffffdeb8`）。
 2. 在漏洞函数 `gets` 前断点，记录此时 `rsp`（如 `0x7fffffffdca0`），偏移 = `0x7fffffffdeb8 - 0x7fffffffdca0 = 0x218`。
-3. 找目标地址：本题 .data 中的提示串 `CTF{Here's the flag on server}` 会被后续写入覆盖，改用 .rodata 里的备份 `0x400d21`（`find CTF` 可定位多处副本）。
+3. 找目标地址：本题 .data 中的提示串 `flag{...}` 会被后续写入覆盖，改用 .rodata 里的备份 `0x400d21`（`find CTF` 可定位多处副本）。
 4. 发送 `'a'*0x218 + p64(flag_addr)`；程序继续要求“overwrite the flag”，回车触发返回；canary 校验失败，错误信息打印 `0x400d21` 处字符串。
 5. 若偏移不确定但溢出长度足够，可用 `p64(flag_addr)*200` 大范围覆盖 argv[0] 槽。
 

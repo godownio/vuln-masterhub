@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-webshell-generated-backdoor-base64-zip-in-http-stream/
 draft: false
 kb_aliases:
-- 陇剑杯 ez_web
+- ez_web
 - ViewMore.php d00r.php
 - d00r.php 后门流量
 - base64 加密 zip 流量

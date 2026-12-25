@@ -27,8 +27,10 @@ open_basedir 限制绕过、伪协议、symlink、报错 oracle 与竞态。
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
 | [Apache 2.4.13+ ErrorDocument 表达式 %{file:} 读取任意文件（无视 PHP open_basedir）](web-php-open-basedir-bypass-apache-errordocument-file-read.md) | verified | high | 2026-11-05 |
+| [Apache mod_vhost_alias + Host 头操纵 DOCUMENT_ROOT：auto_prepend_file 的 ini_set(open_basedir) 被放宽，逃逸每用户 PHP 沙盒](web-php-open-basedir-mod-vhost-alias-host-document-root-escape.md) | verified | medium | 2026-12-21 |
 | [Caddy Admin API 127.0.0.1:2019 未授权配置改写：新增 file_server route 读任意文件绕过 PHP open_basedir](web-php-open-basedir-bypass-caddy-admin-api-file-server-read.md) | verified | high | 2026-11-06 |
 | [getimagesize() 报错侧信道读取任意文件：借助宽高/类型回显逐字节推断文件内容](web-php-getimagesize-sidechannel-file-read.md) | verified | medium | 2026-11-08 |
+| [PHP .user.ini 覆盖 open_basedir：FastCGI 逐目录 INI 解析把限制放宽到根目录](web-php-open-basedir-bypass-user-ini-override.md) | verified | medium | 2026-11-15 |
 | [PHP 8.3 curl 扩展 open_basedir 绕过：CURLOPT_PROTOCOLS_STR 设为 all 读取任意文件](web-php-open-basedir-bypass-curl-protocols-all.md) | verified | high | 2026-11-05 |
 | [PHP getcwd() 失败竞态绕过 open_basedir（MAXPATHLEN 溢出 + 目录重命名）](web-php-open-basedir-bypass-getcwd-race.md) | verified | high | 2026-11-05 |
 | [PHP open_basedir 经典绕过：命令函数、glob://、symlink、ini_set 与报错 oracle](web-php-open-basedir-bypass-classic-methods.md) | verified | high | 2026-11-05 |

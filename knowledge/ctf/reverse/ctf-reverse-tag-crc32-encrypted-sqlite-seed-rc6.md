@@ -46,7 +46,7 @@ verification:
 - **DB 解密**：读文件前 16 字节，`crc = crc32(tag + first_16_bytes)`；对数据按 `data[i] ^= ((crc >> ((i * 8) & 0x18)) + i) & 0xff` 解密。`((i*8)&0x18)` 让每 4 字节取 CRC32 的不同字节位置，`+i` 是位置扰动；正确 tag 解密后明文头为 `SQLite format 3`。
 - **seed 提取**：解密后的数据库中，offset `0x80` 取小端 `0xed4d19b8`，offset `0xb4` 取小端 `0x7d510557`，用于初始化 RC6-like。
 - **RC6-like 校验**：`K1="PMDZH"`、`K2="8&GZN*@9Z3zLIbet"`、`TGT="6zQoRVxR2FJKADz7nHNXKWmErDTXYBfWKJ7M578rk2Ks"`；`TGT` 按 Bitcoin 风格 Base58 解码为 32 字节。关系为 `Base58Decode(TGT) == RC6_encrypt(body) XOR repeat(K1)`，所以 `body = RC6_decrypt(Base58Decode(TGT) XOR repeat(K1))`。
-- **结果**：body `GuiHanQu8s9Dp68*G-ZN_#9Z3zLIbet6`，flag `ISCC{GuiHanQu8s9Dp68*G-ZN_#9Z3zLIbet6}`。
+- **结果**：body `GuiHanQu8s9Dp68*G-ZN_#9Z3zLIbet6`，flag `flag{GuiHanQu8s9Dp68*G-ZN_#9Z3zLIbet6}`。
 
 ## 触发条件
 
@@ -62,7 +62,7 @@ verification:
 3. 用 tag 解 DB：读前 16 字节，算 `crc32(tag + header)`，按公式 XOR；断言 `SQLite format 3`。
 4. 从解密 DB 的 `0x80`/`0xb4` 取两个小端 seed；确认 RC6-like 的轮数/常量/S 盒派生。
 5. Base58 解码 `TGT` 得 32 字节密文；先 XOR `repeat(K1)`，再 RC6 解密；必要时用 `K2` 校验。
-6. 拼 `ISCC{...}`；用 native 或重加密复核。
+6. 拼 `flag{...}`；用 native 或重加密复核。
 
 ## PoC
 

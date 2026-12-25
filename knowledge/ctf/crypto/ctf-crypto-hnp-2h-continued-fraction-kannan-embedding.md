@@ -10,7 +10,6 @@ aliases:
 - HNP with Two Holes
 - HNP-2D
 - Honey
-- Crypto CTF 2024 Honey
 - 连分数逼近
 - 二维 hole 降维
 - Kannan embedding

@@ -29,7 +29,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-befunge-vm-gp-dimension-offbyone-global-oob-read/
 draft: false
 kb_aliases:
-- PicoCTF homework
+- homework
 - Befunge VM 越界
 - g 指令越界
 - p 指令越界

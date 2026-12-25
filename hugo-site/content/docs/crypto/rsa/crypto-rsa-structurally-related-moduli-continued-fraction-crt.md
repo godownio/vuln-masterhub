@@ -27,7 +27,7 @@ verification:
 url: /docs/crypto/rsa/crypto-rsa-structurally-related-moduli-continued-fraction-crt/
 draft: false
 kb_aliases:
-- CISCN 2022 东北赛区 math
+- math
 - 结构相似 RSA
 - N1/N2 连分数恢复 a2 k
 - 近似 d 爆破
@@ -125,7 +125,7 @@ for i in range(10):
         print(pt)
 ```
 
-说明：原文在 CISCN 2022 东北赛区 math 题上两条路径均解出 flag；本卡未在本机复跑，长整数常量按题目实际值填入。
+说明：原文在 东北赛区 math 题上两条路径均解出 flag；本卡未在本机复跑，长整数常量按题目实际值填入。
 
 ## 变体与关联
 

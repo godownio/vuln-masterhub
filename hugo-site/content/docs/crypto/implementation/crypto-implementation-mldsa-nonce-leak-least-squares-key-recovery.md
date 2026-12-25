@@ -98,7 +98,7 @@ def recover_s1(samples):
     return recovered
 ```
 
-案例收集 160 个签名后恢复 `s1`，并成功伪造目标签名，得到 `NepCTF{ML_DSA_n0nse_l34k_4tt4ck}`。
+案例收集 160 个签名后恢复 `s1`，并成功伪造目标签名，得到 `flag{...}`。
 
 ## 变体与关联
 

@@ -26,13 +26,20 @@
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [create pods 权限创建 hot pod：指定高权限 ServiceAccount 自动挂载令牌窃取 Secret](cloud-k8s-rbac-create-pods-hot-pod-sa-token-secret.md) | verified | high | 2026-11-15 |
+| [CVE-2018-1002103：Minikube Kubernetes Dashboard 不校验 Host 头遭 DNS 重绑定——恶意网页同源取 CSRF token 并经 appdeploymentfromfile 部署 Pod 实现容器 RCE](cloud-k8s-cve-2018-1002103-minikube-dashboard-dns-rebinding-deploy-rce.md) | verified | high | 2026-12-20 |
+| [CVE-2018-1002105：apiserver 连接升级错误处理后端连接未关闭，exec 权限直通 kubelet 提权](cloud-k8s-cve-2018-1002105-apiserver-kubelet-upgrade-privesc.md) | verified | high | 2026-11-15 |
+| [CVE-2020-8558：kube-proxy 开启 route_localnet 后跨命名空间访问节点 127.0.0.1 服务](cloud-k8s-cve-2020-8558-route-localnet-localhost-access.md) | verified | medium | 2026-11-15 |
 | [EKS OIDC 信任策略只校验 aud + serviceaccounts/token create：创建 SA token 经 AssumeRoleWithWebIdentity 换取 AWS 角色](cloud-k8s-eks-oidc-sa-token-assume-role.md) | verified | high | 2026-11-12 |
 | [EKS Pod 内直读 IMDS 节点 IAM 角色，用 aws eks get-token 换取节点级 Kubernetes 身份](cloud-k8s-eks-node-role-get-token-privesc.md) | verified | high | 2026-11-12 |
 | [etcd 2379 未授权直接读取集群 Secret 与状态](cloud-k8s-k8s-etcd-unauth.md) | verified | high | 2026-11-04 |
 | [Helm Chart.lock 符号链接跟随写入任意文件：恶意 chart 经 cron 脚本实现代码执行（CVE-2025-53547）](cloud-k8s-helm-chart-lock-symlink-follow-cron-rce.md) | verified | medium | 2026-11-07 |
-| [ingress-nginx Admission Webhook 借 mirror 注解与 Ingress UID 注入 nginx 配置，ssl_engine 加载 .so 实现 RCE](cloud-k8s-ingress-nginx-mirror-uid-config-injection.md) | verified | medium | 2026-11-08 |
+| [ingress-nginx Admission Webhook 借 mirror 注解与 Ingress UID 注入 nginx 配置，ssl_engine 加载 .so 实现 RCE](cloud-k8s-ingress-nginx-mirror-uid-config-injection.md) | verified | medium | 2026-12-10 |
 | [ingress-nginx spec.path 双引号逃逸注入任意 nginx 指令（CVE-2026-3288）](cloud-k8s-ingress-nginx-spec-path-quote-config-injection.md) | verified | high | 2026-11-05 |
+| [k0otkit K8s rootkit：劫持 kube-proxy DaemonSet 注入特权容器 + Secret 分离载荷 + memfd 无文件执行，多节点反弹 shell](cloud-k8s-k0otkit-kube-proxy-daemonset-secret-injection-rootkit.md) | verified | medium | 2026-11-16 |
 | [K8s apiserver 匿名访问与 8080 不安全端口利用](cloud-k8s-k8s-apiserver-anonymous-access.md) | verified | high | 2026-11-04 |
+| [k8s DNS 应急响应：开启 CoreDNS log 或 nsenter 进入 CoreDNS 网络命名空间 tcpdump 53 端口，按源 IP 定位发起恶意域名查询的 Pod](defense-incident-response-k8s-coredns-log-nsenter-tcpdump-malicious-dns-pod.md) | verified | high | 2026-12-11 |
+| [K8s Node 本地 kubelet 客户端证书/kubeconfig 收割：以 node 身份调用 API Server 枚举全集群 Pod 并 exec 进入任意容器](cloud-k8s-node-kubelet-cert-api-cluster-exec.md) | verified | high | 2026-11-14 |
 | [K8s Pod 可写挂载宿主机 /var/log + SA 有日志权限：在 /var/log 伪造符号链接，经 kubelet /logs 文件服务器读宿主机任意文件](cloud-k8s-var-log-mount-kubelet-log-symlink-host-file-read.md) | verified | high | 2026-11-13 |
 | [K8s Shadow API Server 持久化：复制 kube-apiserver 起一个 AlwaysAllow + 匿名 insecure 端口的影子控制面，绕过原 API Server 审计](cloud-k8s-shadow-apiserver-anonymous-persistence.md) | verified | medium | 2026-11-13 |
 | [K8s 审计 webhook 未鉴权：向统一审计平台提交伪造的 audit.k8s.io/v1 EventList 注入虚假日志](cloud-k8s-audit-webhook-forged-eventlist.md) | verified | medium | 2026-11-07 |
@@ -42,13 +49,18 @@
 | [K8s 持久化：恶意 Deployment/DaemonSet 由控制器保证副本重建，配合 privileged/hostPID/hostPath 后门 Pod 持续反弹节点 root shell](cloud-k8s-workload-controller-backdoor-persistence-privileged-pod.md) | verified | high | 2026-11-13 |
 | [K8s 服务器检材业务重建：Dashboard Token、PVC 宿主机路径与离线镜像导入](cloud-k8s-forensic-cluster-workload-rebuild.md) | verified | medium | 2026-11-06 |
 | [K8s 污点容忍 + nodeAffinity 将恶意 Pod 调度到 Master 并逃逸](cloud-k8s-taint-toleration-nodeaffinity-master-escape.md) | verified | high | 2026-11-05 |
+| [K8s 环境下 MySQL 的三条到达路径：NodePort 直连、Pod 环境变量发现与节点 docker inspect 凭据读取](cloud-k8s-mysql-exposure-three-paths.md) | verified | medium | 2026-11-15 |
 | [K8s 节点失陷后批量收割 kubelet Pod 目录 ServiceAccount 令牌，组合 RBAC 权限接管集群](cloud-k8s-node-sa-token-harvest-rbac-combination-takeover.md) | verified | high | 2026-11-13 |
 | [Kubeconfig 泄露接管 K8s 集群并创建持久化后门](cloud-k8s-kubeconfig-leak-cluster-takeover.md) | verified | high | 2026-11-05 |
 | [kubectl proxy 绑定 0.0.0.0 导致未授权 K8s API 访问与 Pod 创建](cloud-k8s-kubectl-proxy-exposed-unauth-api.md) | verified | high | 2026-11-05 |
 | [Kubelet 10250/10255 未授权访问获取容器信息与执行命令](cloud-k8s-k8s-kubelet-unauth.md) | verified | high | 2026-11-04 |
 | [Kubernetes Dashboard enable-skip-login 且绑定 cluster-admin 导致未授权接管集群](cloud-k8s-dashboard-skip-login-cluster-admin-takeover.md) | verified | high | 2026-11-05 |
 | [Kyverno Policy apiCall 跨命名空间越权：CVE-2026-22039 用准入控制器 SA 访问任意 K8s API](cloud-k8s-kyverno-policy-apicall-cross-namespace-privesc-cve-2026-22039.md) | verified | high | 2026-11-06 |
+| [Minikube 虚拟机逃逸：VirtualBox/VMware Fusion/xHyve 驱动默认把宿主机用户主目录挂进 Minikube VM，Pod 用 hostPath 把 /Users 挂进容器直接读写宿主机文件](cloud-k8s-minikube-hostpath-host-home-mount-vm-escape.md) | verified | high | 2026-12-20 |
 | [Pod 内 ServiceAccount Token 权限枚举与利用路径判定](cloud-k8s-k8s-pod-sa-token-rbac-enumeration.md) | verified | high | 2026-11-04 |
+| [Pod 内无 kubectl/curl 时手工构造 kube-apiserver 请求：kubectl --v=8 抓包翻译 + CDK kcurl 重放](cloud-k8s-pod-manual-apiserver-http-request-kcurl.md) | verified | high | 2026-11-18 |
+| [RBAC impersonate 权限滥用：伪造 Impersonate-User/Impersonate-Group 头冒充 system:masters 接管集群](cloud-k8s-rbac-impersonate-user-group-cluster-admin.md) | verified | high | 2026-11-15 |
+| [仅有 get secrets 权限：按 ServiceAccount Token 命名规则爆破 Secret 名称](cloud-k8s-rbac-get-secret-token-name-bruteforce.md) | verified | medium | 2026-11-15 |
 | [从 MySQL load_file 读取 Pod 内 ServiceAccount Token，直接 kubectl 接管集群并用 hostPath Pod 逃逸](cloud-k8s-mysql-loadfile-sa-token-kubectl-hostpath-escape.md) | verified | high | 2026-11-08 |
 | [利用 create clusterrolebindings 权限绑定 cluster-admin 接管集群](cloud-k8s-k8s-rbac-clusterrolebinding-privesc.md) | verified | high | 2026-11-04 |
 | [利用 get/list secrets 权限读取 Secret 凭据横向移动](cloud-k8s-k8s-rbac-secret-read.md) | verified | high | 2026-11-04 |

@@ -32,21 +32,21 @@ verification:
 
 ## 一句话结论
 
-两段密文的单词数、标点、换行结构完全一致，说明是同一明文被两次维吉尼亚加密；去掉非字母后逐字符做 `Δ=(c2-c1) mod 26`，差分严格以 41 为周期，结合已知 `texsaw` 前缀恢复密钥短语 `askanditshallbegivenyouseekandyeshallfind` 的不同循环位移，即可解出两段 flag。
+两段密文的单词数、标点、换行结构完全一致，说明是同一明文被两次维吉尼亚加密；去掉非字母后逐字符做 `Δ=(c2-c1) mod 26`，差分严格以 41 为周期，结合已知明文前缀恢复密钥短语 `askanditshallbegivenyouseekandyeshallfind` 的不同循环位移，即可解出两段 flag。
 
 ## 原理
 
 - **维吉尼亚**：`c_i = (p_i + k_i) mod 26`。同一明文用两套密钥流加密时，`c2_i - c1_i = k2_i - k1_i mod 26`，明文被消掉，只剩两套密钥流的差。
 - **周期检测**：若密钥流周期为 `p`，差分序列也以 `p` 为周期。本题对两段正文去空格/标点后做差分，发现严格按 41 个字母循环，说明是周期多表替换且密钥长度 41。
-- **已知前缀恢复密钥片段**：flag 格式为 `texsaw{...}`，两串 flag 密文前缀 `twhsnz` / `brassg` 与明文 `texsaw` 逐位相减，得到 `askand` / `indask`。这两个片段拼起来指向一句 41 字母的英文短语：`askanditshallbegivenyouseekandyeshallfind`（“Ask and it shall be given you; seek and ye shall find”）。
+- **已知前缀恢复密钥片段**：flag 格式为 `flag{...}`，两串 flag 密文前缀 `twhsnz` / `brassg` 与已知明文前缀逐位相减，得到 `askand` / `indask`。这两个片段拼起来指向一句 41 字母的英文短语：`askanditshallbegivenyouseekandyeshallfind`（“Ask and it shall be given you; seek and ye shall find”）。
 - **相位**：不同密文块的起始位置不同，密钥流要循环位移。flag 两块分别用 `rot(key,0)` 和 `rot(key,38)`；正文两块用 `rot(key,15)` 和 `rot(key,12)`（可枚举 41 个相位找可读英文）。
-- **结果**：flag 解密为 `texsaw{luojmfsgmkqltenaemdqlxgtyrfdlzxdmqmxysvdettsxpatcq}`；正文是可读英文。
+- **结果**：flag 解密为 `flag{luojmfsgmkqltenaemdqlxgtyrfdlzxdmqmxysvdettsxpatcq}`；正文是可读英文。
 
 ## 触发条件
 
 - 有两段密文，长度/词数/标点/换行结构高度一致，疑似同一明文。
 - 加密是周期性多表替换（维吉尼亚/博福特/格朗斯费尔德等）。
-- 已知明文前缀或格式（如 `flag{`、`texsaw{`）。
+- 已知明文前缀或格式（如 `flag{`、`flag{`）。
 - 密钥流长度可通过差分周期、Kasiski 或重合指数确定。
 
 ## 利用步骤

@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V168
   verified_at: '2026-11-06T13:34:14+08:00'
-  notes: 已对照原文 2025N1CTF Nothing 全文与 24 张图核对：0x20 短读无输出、leave;ret 迁 BSS、_start/main 逐格下移、_libc_start_main+139 附近 write gadget（偏移 0x2a360）、add edx,eax 控 rdx、分块 ORW 均一致；EXP 未在本机复跑
+  notes: 已对照原文全文与 24 张图核对：0x20 短读无输出、leave;ret 迁 BSS、_start/main 逐格下移、_libc_start_main+139 附近 write gadget（偏移 0x2a360）、add edx,eax 控 rdx、分块 ORW 均一致；EXP 未在本机复跑
 url: /docs/binary/pwn/stack/binary-pwn-stack-bss-pivot-write-gadget-chunked-orw/
 draft: false
 kb_aliases:

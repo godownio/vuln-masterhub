@@ -26,7 +26,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V278
   verified_at: '2026-11-08T00:52:08+08:00'
-  notes: 已对照原文与 img/01 核对：add 读取 size<=0xFF 后 read(0,buf,size) 且 *(buf+read_len)=0，为 off-by-null 写入点；glibc<=2.28 consolidate backward 缺 chunksize(p)!=prevsize 检查、unlink 的 next_chunk(P) 检查因 chunk1 已释放而通过；chunk0(0x100)+chunk1(0x70)+chunk2(0x100)=0x270 unsorted 重叠、0x3ebca0 泄露偏移、fastbin->tcache dup->__free_hook 的 exp 均与原文一致。DASCTF/onebook 作为同原语变体并入正文，未单独成卡。未在本机复跑。dedup 候选 2.35 off-by-null/2.32+ House of Einherjar/2.23 unsafe unlink 均为不同版本与检查点，非同链。
+  notes: 已对照原文与 img/01 核对：add 读取 size<=0xFF 后 read(0,buf,size) 且 *(buf+read_len)=0，为 off-by-null 写入点；glibc<=2.28 consolidate backward 缺 chunksize(p)!=prevsize 检查、unlink 的 next_chunk(P) 检查因 chunk1 已释放而通过；chunk0(0x100)+chunk1(0x70)+chunk2(0x100)=0x270 unsorted 重叠、0x3ebca0 泄露偏移、fastbin->tcache dup->__free_hook 的 exp 均与原文一致。/onebook 作为同原语变体并入正文，未单独成卡。未在本机复跑。dedup 候选 2.35 off-by-null/2.32+ House of Einherjar/2.23 unsafe unlink 均为不同版本与检查点，非同链。
 url: /docs/binary/pwn/heap/binary-pwn-heap-glibc228-offby-null-prev-size-unlink-overlap/
 draft: false
 kb_aliases:
@@ -35,7 +35,7 @@ kb_aliases:
 - prev_size 伪造
 - chunksize vs prev_size
 - glibc 2.27 off-by-null
-- hgame week3 你满了那我就漫出来了
+- week3 你满了那我就漫出来了
 - can_you_find_me
 - onebook
 ---
@@ -76,7 +76,7 @@ kb_aliases:
 
 ## PoC
 
-原文 hgame week3 例题的关键段（libc 2.27，偏移按目标 libc 核对）：
+原文 week3 例题的关键段（libc 2.27，偏移按目标 libc 核对）：
 
 ```python
 add(0, 0xF8, b'a')
@@ -121,7 +121,7 @@ delete(3)                       # free("/bin/sh") -> system("/bin/sh")
 p.interactive()
 ```
 
-> 说明：0x3ebca0 为原文 libc 2.27 的 main_arena 相关偏移；不同 libc 需重算。原文还给出两条例题变体：DASCTF can_you_find_me 用 off-by-null 造 unsorted bin + 覆盖 stdout 低字节泄露 libc 后 tcache poison；CISCN2024 华北 onebook 不限制 size，直接用 unsorted bin 重叠写 `__free_hook`。未在本机复跑。
+> 说明：0x3ebca0 为原文 libc 2.27 的 main_arena 相关偏移；不同 libc 需重算。原文还给出两条例题变体：can_you_find_me 用 off-by-null 造 unsorted bin + 覆盖 stdout 低字节泄露 libc 后 tcache poison；华北 onebook 不限制 size，直接用 unsorted bin 重叠写 `__free_hook`。未在本机复跑。
 
 ## 变体与关联
 

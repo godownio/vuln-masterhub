@@ -29,7 +29,7 @@ verification:
 url: /docs/binary/pwn/format-string/binary-pwn-format-string-rc4-decrypted-message-freehook-system/
 draft: false
 kb_aliases:
-- 安洵杯2023 my_qq
+- my_qq
 - my_qq
 - RC4 密文格式化字符串
 - 加密信道格式化字符串
@@ -39,7 +39,7 @@ kb_aliases:
 
 ## 一句话结论
 
-在安洵杯 2023 `my_qq` 里，服务端把客户端消息先 hex 解码、再 RC4 解密，然后把明文直接当格式化字符串输出；由于 RC4 密钥会从调试连接打印给客户端，攻击者可构造解密后为 `%p` / `%15$s` / `%15$hhn` 的密文，先用 `%p` 泄栈、用密文后附加的指针配合 `%15$s` 任意读（泄 PIE 与 libc），再用 6 次 `%15$hhn` 把 `__free_hook` 写成 `system`，最后发送 `/bin/sh`，让服务端 free 该消息时执行 `system("/bin/sh")` 拿到 shell。
+在 `my_qq` 里，服务端把客户端消息先 hex 解码、再 RC4 解密，然后把明文直接当格式化字符串输出；由于 RC4 密钥会从调试连接打印给客户端，攻击者可构造解密后为 `%p` / `%15$s` / `%15$hhn` 的密文，先用 `%p` 泄栈、用密文后附加的指针配合 `%15$s` 任意读（泄 PIE 与 libc），再用 6 次 `%15$hhn` 把 `__free_hook` 写成 `system`，最后发送 `/bin/sh`，让服务端 free 该消息时执行 `system("/bin/sh")` 拿到 shell。
 
 ## 原理
 

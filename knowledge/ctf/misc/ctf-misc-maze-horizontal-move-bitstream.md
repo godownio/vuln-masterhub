@@ -25,7 +25,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:36+08:00'
-  notes: '已对照原文核对：迷宫仅含 # . > <、701 行×51 列、BFS 从 > 到 <、路径 1089 点、右=0/左=1、跳过入口第一个水平 bit、每 8 位转 ASCII、flag VishwaCTF{p4th_1s_th3_m3ss4g3_00_57d006d5} 均一致。未验证点：无迷宫附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。'
+  notes: '已对照原文核对：迷宫仅含 # . > <、701 行×51 列、BFS 从 > 到 <、路径 1089 点、右=0/左=1、跳过入口第一个水平 bit、每 8 位转 ASCII、flag flag{...} 均一致。未验证点：无迷宫附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。'
 ---
 
 ## 一句话结论

@@ -33,7 +33,6 @@ verification:
 url: /docs/binary/pwn/heap/binary-pwn-heap-protobuf-ez-buf-memcpy-overread-tcache-safelink-got-onegadget/
 draft: false
 kb_aliases:
-- 2024ciscn ez_buf
 - protobuf-c 堆题 ez_buf
 - memcpy 固定长度过读
 - show UAF 泄堆

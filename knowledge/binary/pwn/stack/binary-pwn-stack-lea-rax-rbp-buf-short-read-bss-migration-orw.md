@@ -11,7 +11,7 @@ aliases:
 - 函数自身 read 当读入 gadget
 - saved rbp 覆盖迁栈
 - seccomp ORW 栈迁移
-- HGAME orw
+- orw
 tags:
 - pwn
 - stack
@@ -31,7 +31,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-V351
   verified_at: '2026-11-09T00:41:44+08:00'
-  notes: 已对照原文 HGAME 2023 orw 段与图06-11核对：vuln buf[256]、read 0x130、余 0x28 字节，lea rax,[rbp+buf] 读封装（0x4012CF）、两次 leave;ret 迁 BSS 与原文 EXP 一致；图11 显示 RBP 被覆盖为 0x4047xx。CTF 题无版本，affected_versions 已 clear；PoC 未执行，PoC 中 libc.sym['pop_rsi'] 等 gadget 符号实际需按目标 libc 偏移重标定。
+  notes: 已对照原文与图06-11核对：vuln buf[256]、read 0x130、余 0x28 字节，lea rax,[rbp+buf] 读封装（0x4012CF）、两次 leave;ret 迁 BSS 与原文 EXP 一致；图11 显示 RBP 被覆盖为 0x4047xx。CTF 题无版本，affected_versions 已 clear；PoC 未执行，PoC 中 libc.sym['pop_rsi'] 等 gadget 符号实际需按目标 libc 偏移重标定。
 ---
 
 ## 一句话结论

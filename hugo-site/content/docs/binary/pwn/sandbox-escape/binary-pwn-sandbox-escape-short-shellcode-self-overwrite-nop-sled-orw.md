@@ -25,11 +25,11 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V685
   verified_at: '2026-11-13T14:40:46+08:00'
-  notes: 已对照原文全文与22张截图核对（本卡对应 img/01-06）：图01 seccomp-tools 显示 execve/execveat→KILL、其余 ALLOW；图02 checksec Full RELRO/Canary/NX enabled/PIE；图03 main 为 mmap(0xCAFE0000,0x1000,7,33,-1,0)+read(0,0xCAFE0000,0x10)+sandbox()+MEMORY[0xCAFE0000]()；图04 vmmap 0xcafe0000 rwxp；图05/06 GDB 显示 16 字节 stub（xor eax,eax;xor edi,edi;mov edx,0x1000;mov esi,0xcafe0000;syscall）且 RAX=0/RDI=0/RDX=0x1000，与卡内 layout 一致；exp 中 b'\x90'*0x100 + shellcraft.open/read(3,0xCAFE0500,0x500)/write(1,...) 与原文一致。NOP 滑板吸收 RIP=0xCAFE0010 偏移、open 返回 fd3 等为按 exp 结构的推断，原文未给文字解释与 flag 输出截图，confidence=medium 合理。路径 binary/pwn/sandbox-escape 与既有 tiny-shellcode-read-self-loop-staging、register-reuse-reread-staging 等同类卡一致；dedup 判定其为不同 staging 机制（jmp 回跳 vs NOP 滑板）成立，非重复链。未验证点：未本地复现 hgame2023 题。
+  notes: 已对照原文全文与22张截图核对（本卡对应 img/01-06）：图01 seccomp-tools 显示 execve/execveat→KILL、其余 ALLOW；图02 checksec Full RELRO/Canary/NX enabled/PIE；图03 main 为 mmap(0xCAFE0000,0x1000,7,33,-1,0)+read(0,0xCAFE0000,0x10)+sandbox+MEMORY[0xCAFE0000]；图04 vmmap 0xcafe0000 rwxp；图05/06 GDB 显示 16 字节 stub（xor eax,eax;xor edi,edi;mov edx,0x1000;mov esi,0xcafe0000;syscall）且 RAX=0/RDI=0/RDX=0x1000，与卡内 layout 一致；exp 中 b'\x90'*0x100 + shellcraft.open/read(3,0xCAFE0500,0x500)/write(1,...) 与原文一致。NOP 滑板吸收 RIP=0xCAFE0010 偏移、open 返回 fd3 等为按 exp 结构的推断，原文未给文字解释与 flag 输出截图，confidence=medium 合理。路径 binary/pwn/sandbox-escape 与既有 tiny-shellcode-read-self-loop-staging、register-reuse-reread-staging 等同类卡一致；dedup 判定其为不同 staging 机制（jmp 回跳 vs NOP 滑板）成立，非重复链。未验证点：未本地复现 题。
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-short-shellcode-self-overwrite-nop-sled-orw/
 draft: false
 kb_aliases:
-- hgame2023 simple_shellcode
+- simple_shellcode
 - 0x10 字节 shellcode
 - 首段 read 自我覆盖
 - NOP 滑板吸收 RIP 偏移
@@ -43,7 +43,7 @@ kb_aliases:
 
 ## 原理
 
-- **题面结构（hgame2023-simple_shellcode）**：`mmap((void*)0xCAFE0000, 0x1000, 7, 33, -1, 0)` 在固定地址 0xCAFE0000 建 RWX 段（vmmap 显示 `rwxp`），随后 `read(0, 0xCAFE0000, 0x10)` 只读 16 字节，过 `sandbox()` 后直接 `MEMORY[0xCAFE0000]()` 执行。seccomp 规则只对 `execve`、`execveat` 返回 KILL，其余 ALLOW，所以不能弹 shell，但 open/read/write 都可用。
+- **题面结构（simple_shellcode）**：`mmap((void*)0xCAFE0000, 0x1000, 7, 33, -1, 0)` 在固定地址 0xCAFE0000 建 RWX 段（vmmap 显示 `rwxp`），随后 `read(0, 0xCAFE0000, 0x10)` 只读 16 字节，过 `sandbox` 后直接 `MEMORY[0xCAFE0000]` 执行。seccomp 规则只对 `execve`、`execveat` 返回 KILL，其余 ALLOW，所以不能弹 shell，但 open/read/write 都可用。
 - **首段为什么用 read 而不是直接 ORW**：16 字节放不下 open+read+write 的参数布置；但 16 字节刚好够一次 `read(0, buf, 0x1000)`：
   ```asm
   xor eax, eax        ; 31 c0      rax = 0 (SYS_read)
@@ -59,7 +59,7 @@ kb_aliases:
 
 ## 触发条件
 
-- 首段 shellcode 被写入并执行的缓冲区地址固定且可写可执行（`mmap` 固定地址、无 ASLR 或地址已知）；hgame2023 中为 0xCAFE0000。
+- 首段 shellcode 被写入并执行的缓冲区地址固定且可写可执行（`mmap` 固定地址、无 ASLR 或地址已知）；该环境中为 0xCAFE0000。
 - 首段可读长度恰好能容纳一条“设置 read 参数 + syscall”的短 stub（本例 16 字节；更短的长度需要复用入口寄存器或换更短的指令序列）。
 - seccomp 至少允许 `read`（首段自己就是 read）以及二阶段要用的 `open/read/write`；本例只禁 `execve/execveat`。
 - 攻击者能分两轮发送数据：先发首段，再发第二段。

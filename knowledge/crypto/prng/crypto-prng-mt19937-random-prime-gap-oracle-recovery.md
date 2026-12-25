@@ -6,7 +6,6 @@ domain: crypto
 path: crypto/prng
 technique: mt19937-state-recovery-random-prime-gaps-exception-oracle
 aliases:
-- polarisCTF ez_random
 - getrandbits(988)
 - random_prime 异常 oracle
 - Key Part A/B0/B1

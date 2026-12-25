@@ -111,12 +111,12 @@ def main():
         prefix = re.search(rb"prefix: ([0-9a-f]+)", banner).group(1)
         sock.sendall(b"pow " + solve_pow(prefix) + b"\n")
         for _ in range(20):
-            ready = recv_until(sock, [b"ready", b"All answers", b"d3ctf{"], timeout=20)
-            if b"d3ctf{" in ready or b"All answers" in ready:
+            ready = recv_until(sock, [b"ready", b"All answers", b"flag{"], timeout=20)
+            if b"flag{" in ready or b"All answers" in ready:
                 break
             ans, _ = probe_once()
             sock.sendall(f"answer {ans}\n".encode())
-        print(recv_until(sock, [b"d3ctf{"], timeout=20).decode(errors="replace"))
+        print(recv_until(sock, [b"flag{"], timeout=20).decode(errors="replace"))
 ```
 
 ## 变体与关联

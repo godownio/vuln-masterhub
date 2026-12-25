@@ -63,7 +63,7 @@ kb_aliases:
 3. 取 `stream[:n]` 作为初始状态；对 `t=0..n-1`，用 `stream[t:t+n]` 构造矩阵行、`stream[n+t]` 作为 `b`，建立 `A·mask = b (mod 3)`。
 4. 模 3 高斯消元（主元为 1 或 2，2 的逆为 2）解出 `mask`；用 `mask` 重放前 `2n` 个输出，验证与 `stream` 一致。
 5. 从初始状态模拟推进 `L` 步（gift 消耗的 trit 数），再为 `ct` 生成等长密钥流。
-6. 逐 trit 异或得到 flag 明文 trits；按 `flag_int += d*3^i` 还原整数，再 `to_bytes(...,'big')` 解码；用 `QnQSec{`/`flag{` 前缀校验。
+6. 逐 trit 异或得到 flag 明文 trits；按 `flag_int += d*3^i` 还原整数，再 `to_bytes(...,'big')` 解码；用 `flag{`/`flag{` 前缀校验。
 
 ## PoC
 

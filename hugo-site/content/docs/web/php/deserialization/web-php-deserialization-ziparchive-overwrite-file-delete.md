@@ -22,7 +22,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-V372
   verified_at: '2026-11-09T06:03:40+08:00'
-  notes: 已对照原文'ZipArchive 类删除文件'节：OVERWRITE=8、打开后不写入则文件被删、ByteCTF 2019 EZCMS 用例均与原文一致；本地 PHP 7.3.4 复跑 t3/t6：open 后文件仍在(size 1000)，close/unset+gc 后 file_exists=false，PoC 语义真实；另复跑 t5 确认 ZipArchive 可 serialize/unserialize 且序列化串含 status/statusSys/numFiles/filename/comment；卡把删除定位为需要 gadget 的任意文件删除 sink，属真实破坏面非纯理论；原文未给受影响版本，--clear；无图片、无 sources；dedup recommendation=new(0 duplicate)
+  notes: 已对照原文'ZipArchive 类删除文件'节：OVERWRITE=8、打开后不写入则文件被删、EZCMS 用例均与原文一致；本地 PHP 7.3.4 复跑 t3/t6：open 后文件仍在(size 1000)，close/unset+gc 后 file_exists=false，PoC 语义真实；另复跑 t5 确认 ZipArchive 可 serialize/unserialize 且序列化串含 status/statusSys/numFiles/filename/comment；卡把删除定位为需要 gadget 的任意文件删除 sink，属真实破坏面非纯理论；原文未给受影响版本，--clear；无图片、无 sources；dedup recommendation=new(0 duplicate)
 url: /docs/web/php/deserialization/web-php-deserialization-ziparchive-overwrite-file-delete/
 draft: false
 kb_aliases:
@@ -35,7 +35,7 @@ kb_aliases:
 
 ## 一句话结论
 
-当反序列化链能让攻击者可控的对象执行 `ZipArchive::open($path, ZipArchive::OVERWRITE)`（路径可控）时，`open` 会把目标文件当作新压缩包覆盖；由于后续没有写入任何条目，`ZipArchive` 对象被销毁/关闭时该文件被删除，形成任意文件删除 sink（原文提到 ByteCTF 2019 EZCMS 出现过该用法）。
+当反序列化链能让攻击者可控的对象执行 `ZipArchive::open($path, ZipArchive::OVERWRITE)`（路径可控）时，`open` 会把目标文件当作新压缩包覆盖；由于后续没有写入任何条目，`ZipArchive` 对象被销毁/关闭时该文件被删除，形成任意文件删除 sink（原文提到 EZCMS 出现过该用法）。
 
 ## 原理
 

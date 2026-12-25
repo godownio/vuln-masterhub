@@ -28,7 +28,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-31
   verified_at: '2026-11-08T16:14:04+08:00'
-  notes: 已对照原文与21张图核对：差分初始电平0解码ASCII预览现PK、flag.zip头部6未知字节+每16字节插6字节(44=6+16对齐高亮图证)、跳6留16修复后Bandizip打开、ARCHPR暴力爆破密码12345678耗时26m28s(图为12%进度命中，卡文'约26分钟跑完8位纯数字段'措辞略不准但事实相符)、010 PNG模板passed end of file+尾部base64 cHBhYXNzd20=解码ppaasswd、PixelJihad提取wdflag{f3b32f2151a877cad089c25994e5da4a}、题目'卫星流量也能被截取?'印证alias。与WAV卡为不同链路，dedup无同链候选。未验证点：未本机复跑；frontmatter无sources。
+  notes: 已对照原文与21张图核对：差分初始电平0解码ASCII预览现PK、flag.zip头部6未知字节+每16字节插6字节(44=6+16对齐高亮图证)、跳6留16修复后Bandizip打开、ARCHPR暴力爆破密码12345678耗时26m28s(图为12%进度命中，卡文'约26分钟跑完8位纯数字段'措辞略不准但事实相符)、010 PNG模板passed end of file+尾部base64 cHBhYXNzd20=解码ppaasswd、PixelJihad提取flag{f3b32f2151a877cad089c25994e5da4a}、题目'卫星流量也能被截取?'印证alias。与WAV卡为不同链路，dedup无同链候选。未验证点：未本机复跑；frontmatter无sources。
 ---
 
 ## 一句话结论
@@ -57,7 +57,7 @@ Misc 题中一段看似"二进制转 ASCII"的长 01 字符串实为 ZIP 字节�
 4. 按"跳 6 留 16"循环切分拼接生成新 ZIP，验证可正常打开（内含 secret.png）。
 5. 排除伪加密与已知明文攻击后，用 ARCHPR 暴力爆破（数字密码 12345678，约 26 分钟跑完 8 位纯数字段）。
 6. 用 010 Editor 的 PNG 模板解析 secret.png，模板报错处即 IEND 后的附加 base64，解码得到 PixelJihad 的 key。
-7. 在 PixelJihad 网页工具中载入 secret.png 并输入 key，提取 flag（如 `wdflag{...}`）。
+7. 在 PixelJihad 网页工具中载入 secret.png 并输入 key，提取 flag（如 `flag{...}`）。
 
 ## PoC
 

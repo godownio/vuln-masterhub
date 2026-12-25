@@ -22,11 +22,10 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:19:03+08:00'
-  notes: 已对照原文核对：曲线 y^2+cy=x^3+bx^2+dx+e、a=0、r=-b/3、d=3r^2、e+c^2/4=-r^3、Y=y+c/2、u=(x-r)/Y、m=u(P)/u(G) mod p、flag xmctf{A_s1ngu14r_Curv3_15_n0t_s3cur3!} 均一致。注意点：检测段中“判别式 4a^3+27b^2=0”是短 Weierstrass 形式的通用写法，对本卡含 c/b 项的方程应以 d=3r^2 与 e+c^2/4=-r^3（配方后完全立方）为准，卡片利用步骤已给出正确判据。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：曲线 y^2+cy=x^3+bx^2+dx+e、a=0、r=-b/3、d=3r^2、e+c^2/4=-r^3、Y=y+c/2、u=(x-r)/Y、m=u(P)/u(G) mod p、flag flag{...} 均一致。注意点：检测段中“判别式 4a^3+27b^2=0”是短 Weierstrass 形式的通用写法，对本卡含 c/b 项的方程应以 d=3r^2 与 e+c^2/4=-r^3（配方后完全立方）为准，卡片利用步骤已给出正确判据。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/crypto/ecc/crypto-ecc-singular-cubic-cusp-additive-group/
 draft: false
 kb_aliases:
-- polarisCTF ECC
 - 尖点奇异曲线
 - cusp curve
 - y^2=(x-r)^3
@@ -92,9 +91,9 @@ print(flag)
 ```
 
 ```text
-# 例：polarisCTF ECC
+# 例：奇异曲线 ECC
 # m = u(P)/u(G) mod p
-# flag = b'xmctf{A_s1ngu14r_Curv3_15_n0t_s3cur3!}'
+# flag = b'flag{...}'
 ```
 
 ## 变体与关联

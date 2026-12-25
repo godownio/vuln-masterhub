@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/pwn
 technique: befunge-vm-gp-dimension-offbyone-global-oob
 aliases:
-- PicoCTF homework
+- homework
 - Befunge VM 越界
 - g 指令越界
 - p 指令越界

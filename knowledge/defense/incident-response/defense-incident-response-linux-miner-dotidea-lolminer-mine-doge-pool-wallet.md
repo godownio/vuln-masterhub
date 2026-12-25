@@ -6,7 +6,7 @@ domain: defense
 path: defense/incident-response
 technique: linux-miner-artifact-triage-dotidea-lolminer-doge
 aliases:
-- 陇剑杯 sevrer save
+- sevrer save
 - lolMiner 取证
 - mine_doge.sh
 - .idea 隐藏挖矿

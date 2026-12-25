@@ -100,7 +100,7 @@ jmp     loc_main_continue
 
 ```python
 # 4) 64 位下需要固定格式串：在 .eh_frame 注入 "%s"，再用 lea 引用
-p = AwdPwnPatcher("pwn64")
+p = AwdPwnPatcher("pwn")
 off = p.add_constant_in_ehframe("%s\x00\x00")
 asm_str = f"""
 mov rsi, qword ptr [rbp-0x8]

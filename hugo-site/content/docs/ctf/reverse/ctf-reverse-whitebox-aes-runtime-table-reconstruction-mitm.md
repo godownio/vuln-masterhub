@@ -1,6 +1,6 @@
 ---
 id: ctf-reverse-whitebox-aes-runtime-table-reconstruction-mitm
-title: 白盒 AES 运行时表重建与按列 MITM 逆向：Polaris 混淆外壳下的 10 轮查表
+title: 白盒 AES 运行时表重建与按列 MITM 逆向：控制流混淆外壳下的 10 轮查表
 type: scenario
 domain: ctf
 path: ctf/reverse
@@ -24,12 +24,11 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:26:44+08:00'
-  notes: 已对照原文核对：表尺寸 0x30/0xa000/0x24000/0x1000/0x4000、splitmix64 常数与洗牌/stride/head/源表逻辑、10 轮 SubBytes/9 轮 T0-T3/final 编码、按列 2+2 MITM、flag ISCC{real_whitebox_AES_with_polaris_mir} 均与卡片一致；0x4000 编码层原文 PoC 未消费，卡片已注明。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：表尺寸 0x30/0xa000/0x24000/0x1000/0x4000、splitmix64 常数与洗牌/stride/head/源表逻辑、10 轮 SubBytes/9 轮 T0-T3/final 编码、按列 2+2 MITM、flag{real_whitebox_AES_mitm} 均与卡片一致；0x4000 编码层原文 PoC 未消费，卡片已注明。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-whitebox-aes-runtime-table-reconstruction-mitm/
 draft: false
 kb_aliases:
-- 北极星混淆
-- Polaris
+- 控制流混淆外壳
 - 白盒 AES
 - Chow 方案
 - T-table
@@ -38,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-外层 Polaris 风格控制流混淆不影响白盒查表：先复刻初始化函数里 splitmix64 + 伪随机洗牌的表生成逻辑，离线重建 5 张运行时表，再按“10 轮 SubBytes、9 轮 MixColumns T 表、final 输出编码”逆向，每列用 `(a,b)/(c,d)` 拆分 meet-in-the-middle 把 2^32 降到 2^17，即可恢复明文。
+外层控制流混淆不影响白盒查表：先复刻初始化函数里 splitmix64 + 伪随机洗牌的表生成逻辑，离线重建 5 张运行时表，再按“10 轮 SubBytes、9 轮 MixColumns T 表、final 输出编码”逆向，每列用 `(a,b)/(c,d)` 拆分 meet-in-the-middle 把 2^32 降到 2^17，即可恢复明文。
 
 ## 原理
 

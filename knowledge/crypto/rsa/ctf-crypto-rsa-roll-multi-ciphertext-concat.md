@@ -28,7 +28,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V523
   verified_at: '2026-11-11T13:51:19+08:00'
-  notes: 已对照原文（第 3 题 ROLL，图02 题干 RSA roll! roll! roll!）并独立复算：n=920139713=18443×49891，phi=920071380，逐段解出为可打印 ASCII（49–125），按序拼接得 flag{13212je2ue28fy71w8u87y31r78eu1e2}，与卡片逐段 chr 方案一致。修正：原理中“原文示例解出 b'BJD{...}' 类字符直接 chr”误引了文中共享素数例题的明文，已改为本题复算结果并注明古典题字母表映射的区别。dedup 候选（m>n 商枚举、未知 e、dp 泄露、密文 gcd 等）均为不同题型，非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。复算未用 libnum（环境缺失），以 Crypto.Util.number.long_to_bytes 等价代替。未 commit/finalize/index/embed。
+  notes: 已对照原文（第 3 题 ROLL，图02 题干 RSA roll! roll! roll!）并独立复算：n=920139713=18443×49891，phi=920071380，逐段解出为可打印 ASCII（49–125），按序拼接得 flag{13212je2ue28fy71w8u87y31r78eu1e2}，与卡片逐段 chr 方案一致。修正：原理中“原文示例解出 b'flag{...}' 类字符直接 chr”误引了文中共享素数例题的明文，已改为本题复算结果并注明古典题字母表映射的区别。dedup 候选（m>n 商枚举、未知 e、dp 泄露、密文 gcd 等）均为不同题型，非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。复算未用 libnum（环境缺失），以 Crypto.Util.number.long_to_bytes 等价代替。未 commit/finalize/index/embed。
 ---
 
 ## 一句话结论
@@ -40,7 +40,7 @@ verification:
 - **分段加密**：RSA 单次能加密的明文长度受 n 限制；出题人常把 flag 的每个字符（或其编号）分别加密，得到多个 c 共用同一 `n, e`。
 - **逐段独立解密**：每段 `c_i = m_i^e mod n`，用同一私钥 `d` 解 `m_i = c_i^d mod n` 即可恢复该段；RSA 的确定性保证结果正确。
 - **拼接顺序**：密文列表的顺序就是明文顺序（除非题目另说"rolling"需要按某规则重排）；逐段转字符后顺序拼接。
-- **m 的两种解释**：若 `m_i` 是 0–25 的字母编号，用 `alphabet[m_i]` 映射；若 `m_i` 是可打印 ASCII 码（如 65–122），直接 `chr(m_i)`。本题复算逐段解出的是可打印 ASCII，拼接为 `flag{13212je2ue28fy71w8u87y31r78eu1e2}`；另一古典题解出 8,11,14,21,4,24,14,20 这类 ≤25 的值，才映射为 "iloveyou"（`b'BJD{...}'` 是文中共享素数例题的明文，不属于本卡场景）。
+- **m 的两种解释**：若 `m_i` 是 0–25 的字母编号，用 `alphabet[m_i]` 映射；若 `m_i` 是可打印 ASCII 码（如 65–122），直接 `chr(m_i)`。本题复算逐段解出的是可打印 ASCII，拼接为 `flag{13212je2ue28fy71w8u87y31r78eu1e2}`；另一古典题解出 8,11,14,21,4,24,14,20 这类 ≤25 的值，才映射为 "iloveyou"（`b'flag{...}'` 是文中共享素数例题的明文，不属于本卡场景）。
 - **为什么能分解**：此类题 n 通常很小（几千到几十位），factordb、yafu、sympy 均可秒分解；若 n 大但多组模数，先 gcd。
 
 ## 触发条件

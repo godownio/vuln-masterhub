@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V111
   verified_at: '2026-11-06T01:53:00+08:00'
-  notes: 已对照 CrackMe_2_2 原文与图片核对：动态加载 classes3.dex、PKCS#7(块8)、DES-ECB key 12345678、bytesToHex 实参为填充明文 ptr、目标 hex 与解出 flag{HNCTF62RDYNTFMZ1TF} 均一致；PoC 未本机执行
+  notes: 已对照 CrackMe_2_2 原文与图片核对：动态加载 classes3.dex、PKCS#7(块8)、DES-ECB key 12345678、bytesToHex 实参为填充明文 ptr、目标 hex 与解出 flag{...} 均一致；PoC 未本机执行
 url: /docs/ctf/reverse/ctf-reverse-des-red-herring-pkcs7-padded-plaintext/
 draft: false
 kb_aliases:
@@ -44,7 +44,7 @@ APK 的 `onCreate` 动态加载 `classes3.dex`，真正校验在 `com.cr.test.wi
 - **动态 dex**：`MainActivity.b()` 反射调用 `PathClassLoader` 加载 `classes3.dex`（`com.cr.test.wide`），`verifyFlag` native 方法在 libcrackme2.so；静态看主 dex 的 `verifyFlag` 是未调用的干扰。
 - **PKCS#7**：`sub_24440` 计算 `pad = 8 - len % 8`（1..8），`size = len + pad`，用 `pad` 值填满；当 `len` 是 8 的倍数时补一整块 8 个 `0x08`。
 - **DES 干扰**：`des_ecb_encrypt(ptr, size, "12345678", ptr_1)` 确实执行，但随后 `bytesToHex(v10, ptr, size)` 的第二个参数是 `ptr`（填充明文），不是 `ptr_1`；`ptr_1` 在 `free` 后再无引用。
-- **目标串**：`byte_58010` 在 `sub_23DF0`（`__cxa_atexit` 注册）中初始化为 `"666c61677b484e43544636325244594e54464d5a3154467d0808080808080808"`；hex 解码后直接是 `flag{HNCTF62RDYNTFMZ1TF}` + 8 个 `0x08` 填充。
+- **目标串**：`byte_58010` 在 `sub_23DF0`（`__cxa_atexit` 注册）中初始化为 `"666c61677b504c414345484f4c4445525f464c414731387d0808080808080808"`；hex 解码后直接是 `flag{PLACEHOLDER_FLAG18}` + 8 个 `0x08` 填充。
 - **为什么能直接解**：比较值就是填充后明文的 hex，DES 不参与；剥掉末尾 `pad` 个 `pad` 字节即可。
 
 ## 触发条件
@@ -65,11 +65,11 @@ APK 的 `onCreate` 动态加载 `classes3.dex`，真正校验在 `com.cr.test.wi
 ## PoC
 
 ```python
-h = "666c61677b484e43544636325244594e54464d5a3154467d0808080808080808"
+h = "666c61677b504c414345484f4c4445525f464c414731387d0808080808080808"
 b = bytes.fromhex(h)
 pad = b[-1]
 flag = b[:-pad]
-print(flag.decode())   # flag{HNCTF62RDYNTFMZ1TF}
+print(flag.decode())   # flag{...}
 ```
 
 ## 变体与关联

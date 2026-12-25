@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/pwn
 technique: webpwn-proxy-rsa-auth-bypass-backend-rop
 aliases:
-- 2025 CISCN easy_rw
+- 2025 easy_rw
 - webpwn 架构
 - proxy 鉴权绕过
 - RSA d=1 绕过签名
@@ -124,7 +124,7 @@ io.send(p32(0x7F687985, endian='big') + p32(0x3ff+0x20+0x8, endian='big') +
 io.interactive()
 ```
 
-说明：原文在 2025 CISCN easy_rw 上打通并拿到 `flag{...}`，最终 exp 截图见原文；本卡未复跑。`0x147e90`、各 ROP 偏移与 libc 版本相关，需按目标环境调整。
+说明：原文在 2025 easy_rw 上打通并拿到 `flag{...}`，最终 exp 截图见原文；本卡未复跑。`0x147e90`、各 ROP 偏移与 libc 版本相关，需按目标环境调整。
 
 ## 变体与关联
 

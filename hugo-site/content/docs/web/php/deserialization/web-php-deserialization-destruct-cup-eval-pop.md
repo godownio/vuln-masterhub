@@ -24,7 +24,6 @@ verification:
 url: /docs/web/php/deserialization/web-php-deserialization-destruct-cup-eval-pop/
 draft: false
 kb_aliases:
-- 武功山杯 石能为鼓
 - ping cup POP 链
 - __destruct 调 cp
 - eval 反序列化

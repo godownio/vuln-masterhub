@@ -27,7 +27,6 @@ verification:
 url: /docs/crypto/prng/crypto-prng-conditional-lfsr-sat-onehot-counter/
 draft: false
 kb_aliases:
-- polarisCTF ocean
 - LFSR1/LFSR2
 - 条件更新 LFSR
 - one-hot 计数器

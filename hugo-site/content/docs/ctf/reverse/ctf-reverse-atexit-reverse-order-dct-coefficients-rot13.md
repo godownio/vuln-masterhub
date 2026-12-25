@@ -23,7 +23,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:36+08:00'
-  notes: 已对照原文『你这主函数保真么』段核对：main 空壳、tcf_*/_GLOBAL__sub_I 与 atexit 逆序、Test 长度检查、Test2 rot13、tcf_3 DCT、check 浮点数组、IDCT+rot13 与 DASCTF{Wh0_1s*Ma1n*@nd_FunnY_Dct} 均一致。已修正卡片 caveat：原文 check 数组仅 29 项为换行/截断，实测按此 IDCT 输出乱码，不能复现 flag，需从二进制 .data 重新提取完整数组；已把原『输出长度大于 flag』的错误表述改为按长度不符排查截断/padding。
+  notes: 已对照原文『你这主函数保真么』段核对：main 空壳、tcf_*/_GLOBAL__sub_I 与 atexit 逆序、Test 长度检查、Test2 rot13、tcf_3 DCT、check 浮点数组、IDCT+rot13 与 flag{...} 均一致。已修正卡片 caveat：原文 check 数组仅 29 项为换行/截断，实测按此 IDCT 输出乱码，不能复现 flag，需从二进制 .data 重新提取完整数组；已把原『输出长度大于 flag』的错误表述改为按长度不符排查截断/padding。
 url: /docs/ctf/reverse/ctf-reverse-atexit-reverse-order-dct-coefficients-rot13/
 draft: false
 kb_aliases:
@@ -101,7 +101,7 @@ print(rot13(s))
 
 ```text
 # 该题目标结果示例：
-# DASCTF{Wh0_1s*Ma1n*@nd_FunnY_Dct}
+# flag{...}
 # 注意：文章中的系数数组存在换行/截断（此处仅 29 项，直接运行上面的 check 数组
 # 得到的是乱码，不能复现该 flag），实际长度与数值需从二进制 .data 重新提取；
 # 若 IDCT 输出长度与 flag 不符，优先检查数组是否被截断或含 padding。

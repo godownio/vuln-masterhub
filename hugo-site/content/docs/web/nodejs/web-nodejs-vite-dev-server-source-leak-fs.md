@@ -43,7 +43,7 @@ kb_aliases:
 - **Vite dev server 按需返回源码**：开发模式下浏览器直接加载 `/src/main.tsx`，Vite 把 TS/JSX 转换后返回；源码里的 `import.meta.env.VITE_API_URL`、接口路径、组件逻辑都可读。生产环境应 build 成静态 bundle，不应把 dev server 暴露到公网。
 - **`/@fs/` 访问项目外绝对路径**：Vite 的 `/@fs/` 前缀允许访问文件系统绝对路径（受 `server.fs.allow` 限制）；`?raw` 让模块返回文件原始文本而不是转换后的 JS。
 - **错误信息泄露路径**：Vite overlay 报 `Failed to resolve import "better-sqlite3" from "server/database.js"`，说明 dev server 进程能访问 `server/` 目录，且项目根在 `/app`；于是可拼出 `/@fs//app/server/server.js?raw`。
-- **硬编码秘密**：后端 `server.js` 中 `const JWT_SECRET = 'admin'` 可伪造任意用户 token；`/api/shop/buy-flag` 里 `const FLAG = 'sillyCTF{...}'` 直接暴露 flag。前端 `Shop.tsx` 的 `$10000` 余额检查只是 UI 逻辑，不是安全边界。
+- **硬编码秘密**：后端 `server.js` 中 `const JWT_SECRET = 'admin'` 可伪造任意用户 token；`/api/shop/buy-flag` 里 `const FLAG = 'flag{...}'` 直接暴露 flag。前端 `Shop.tsx` 的 `$10000` 余额检查只是 UI 逻辑，不是安全边界。
 
 ## 触发条件
 

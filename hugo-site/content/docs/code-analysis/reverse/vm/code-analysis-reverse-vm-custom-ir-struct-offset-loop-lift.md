@@ -28,7 +28,7 @@ url: /docs/code-analysis/reverse/vm/code-analysis-reverse-vm-custom-ir-struct-of
 draft: false
 kb_aliases:
 - Syclang IR 分析
-- 2023 SCTF Syclang
+- 2023 Syclang
 - 中间指令分析
 - 自定义 IR 逆向
 - 反编译器中间代码
@@ -37,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-面对题目自带反编译器输出的自定义文本 IR（结构体/数组带字节偏移、`#常量`、临时变量、`<+off>` 栈槽、`::=` 赋值、`@struct.field[0]` 取基址、`IF/GOTO` 循环、`CALL`），只要把“偏移算术=数组下标 × 元素大小”“label+条件 GOTO=循环”“栈槽偏移=变量身份”这三条映射规则机械化套用，就能把数百行 IR 逐段提升为等价 C 伪代码并还原出校验算法；2023 SCTF Syclang 即用该法还原出 24 字节输入的“逆序拷贝→差分→8 轮定点加减→前缀和”加密流程。
+面对题目自带反编译器输出的自定义文本 IR（结构体/数组带字节偏移、`#常量`、临时变量、`<+off>` 栈槽、`::=` 赋值、`@struct.field[0]` 取基址、`IF/GOTO` 循环、`CALL`），只要把“偏移算术=数组下标 × 元素大小”“label+条件 GOTO=循环”“栈槽偏移=变量身份”这三条映射规则机械化套用，就能把数百行 IR 逐段提升为等价 C 伪代码并还原出校验算法；2023 Syclang 即用该法还原出 24 字节输入的“逆序拷贝→差分→8 轮定点加减→前缀和”加密流程。
 
 ## 原理
 

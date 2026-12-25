@@ -13,7 +13,6 @@ tags:
 - transformer
 - model-backdoor
 - trigger-reconstruction
-- aictf
 cve: []
 severity: medium
 confidence: high
@@ -33,16 +32,15 @@ kb_aliases:
 - flag.i 常量提取
 - 逆 Transformer
 - EyeLike 卷积
-- AICTF 2025
 ---
 
 ## 一句话结论
 
-一个 ViT 图像分类模型被植入后门：输出层把原 1000 类 logits 与 5 个“AICTF flag part i”类的 fake logits 拼接，fake logits 由 `Where(‖mystery−flag.i‖≈0, +∞, −∞)` 的阶跃条件控制；`mystery` 又来自输入图像经 EyeLike 单位卷积和 Transformer 编码后的中间张量。由于 `flag.i` 是模型内 Constant，且 Transformer 各层可逆，从 ONNX 图中提取这 5 个常量、逐层反向减去 MLP/Attention 残差、再去掉位置编码并逆 EyeLike 卷积，就能重建出 5 张触发图，拼出完整 flag——不需要梯度或对抗训练。
+一个 ViT 图像分类模型被植入后门：输出层把原 1000 类 logits 与 5 个“flag part i”类的 fake logits 拼接，fake logits 由 `Where(‖mystery−flag.i‖≈0, +∞, −∞)` 的阶跃条件控制；`mystery` 又来自输入图像经 EyeLike 单位卷积和 Transformer 编码后的中间张量。由于 `flag.i` 是模型内 Constant，且 Transformer 各层可逆，从 ONNX 图中提取这 5 个常量、逐层反向减去 MLP/Attention 残差、再去掉位置编码并逆 EyeLike 卷积，就能重建出 5 张触发图，拼出完整 flag——不需要梯度或对抗训练。
 
 ## 原理
 
-- **后门结构**：源码用 `bsdiff4.patch` 把原始 `optimum/vit-base-patch16-224` ONNX 改成后门模型，并把 `id2label` 扩展出 id 1000-1004 的 `AICTF flag part i` 五个类。
+- **后门结构**：源码用 `bsdiff4.patch` 把原始 `optimum/vit-base-patch16-224` ONNX 改成后门模型，并把 `id2label` 扩展出 id 1000-1004 的 `flag part i` 五个类。
 - **输出层**：`logits = Concat(pre_logits, fake_logits)`；`pre_logits` 是原始 ViT 分类头（1000 类），`fake_logits` 是后门新增的 5 维。`Where` 节点的 X=`+9.999999680285692e+37`、Y=`-9.999999680285692e+37`：条件成立时对应 flag 类 softmax 概率≈1，否则≈0。
 - **触发条件**：`check_result = Less(‖mystery − flag.i‖, threshold)`（逐元素差、取绝对值、ReduceMean）；`mystery` 是从 `input.240` 的 `[1,2]` 两片取出的中间张量，`flag.i` 是模型内 shape `[2,197,768]` 的 float32 Constant。
 - **mystery 的来源**：图开头有 `EyeLike` 单位矩阵（768×768）reshape 成 `[768,3,16,16]`，与 `pixel_values` 做 kernel=16、stride=16、cout=768 的 `SillyConv_0/1` 卷积；因为 `768 = 16×16×3`，该卷积等价于把每个 16×16 图像块的像素原样展开到 768 维。SillyConv 输出与原始 `Conv_0` 输出按 batch 维拼接成三份 `[orig, s1, s2]`，再送入 12 层 ViT encoder。
@@ -67,7 +65,7 @@ kb_aliases:
 4. 对每个 `flag.i`，把 `flag.i[0]`、`flag.i[1]` 作为 s1、s2，从最后一层到第一层逆推（见 PoC）。
 5. 逆推后 s1≈s2；减去 position embeddings，取 `[1:]` 的 196 个 patch token，转置为 `[768,196]`，reshape 成 `[768,14,14]`。
 6. 按 EyeLike 卷积的逆映射 reshape 为 `[3,16,16,14,14]`，permute 成 `[3,14,16,14,16]`，再 reshape 成 `[3,224,224]`，得到触发图像。
-7. 把 5 张图分别喂给后门模型，确认对应 `AICTF flag part i` 类被预测；按顺序拼接 5 张图中的文字得到完整 flag。
+7. 把 5 张图分别喂给后门模型，确认对应 `flag part i` 类被预测；按顺序拼接 5 张图中的文字得到完整 flag。
 
 ## PoC
 
@@ -111,7 +109,7 @@ for name in flag_data:
     # 保存/可视化 img，读取图中文字
 ```
 
-原文输出 5 张图，文字依次拼出 `aictf{s0n3t1m35_4dd1t10n_15_4ll_y0u_n33d3}`（按图中 OCR 为准）。
+原文输出 5 张图，文字依次拼出 `flag{...}`（按图中 OCR 为准）。
 
 ## 变体与关联
 

@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:36+08:00'
-  notes: 已对照原文与图06-09核对：modify_content 固定 read 0x200、0x80 chunk 伪造 fd/bk=chunks-0x18/chunks-0x10、free 触发 unsafe unlink、改 chunks[1]=free@got/chunks[2]=puts@got、free@got=puts@plt 泄露、再改 system 并 free sh chunk、远端只允许 system(sh)，实测 ISCC{a521640c-...} 均与卡片一致。原 affected_versions=glibc 2.23 为题目环境版本，按 brief 已 --clear。未验证点：PoC 未本机复跑；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图06-09核对：modify_content 固定 read 0x200、0x80 chunk 伪造 fd/bk=chunks-0x18/chunks-0x10、free 触发 unsafe unlink、改 chunks[1]=free@got/chunks[2]=puts@got、free@got=puts@plt 泄露、再改 system 并 free sh chunk、远端只允许 system(sh)，实测 flag{a521640c-...} 均与卡片一致。原 affected_versions=glibc 2.23 为题目环境版本，按 brief 已 --clear。未验证点：PoC 未本机复跑；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

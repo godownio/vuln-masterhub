@@ -27,7 +27,6 @@ verification:
 url: /docs/crypto/prng/crypto-prng-mt19937-random-prime-gap-oracle-recovery/
 draft: false
 kb_aliases:
-- polarisCTF ez_random
 - getrandbits(988)
 - random_prime 异常 oracle
 - Key Part A/B0/B1

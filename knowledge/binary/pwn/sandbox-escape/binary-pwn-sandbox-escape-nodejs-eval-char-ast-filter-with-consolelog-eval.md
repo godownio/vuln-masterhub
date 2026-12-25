@@ -7,7 +7,6 @@ path: binary/pwn/sandbox-escape
 technique: nodejs-eval-char-ast-filter-with-consolelog-eval-bypass
 aliases:
 - js-without-getattr
-- JailCTF 2024 js-without-getattr
 - with(console)
 - console.log=eval
 - base64 AST 绕过

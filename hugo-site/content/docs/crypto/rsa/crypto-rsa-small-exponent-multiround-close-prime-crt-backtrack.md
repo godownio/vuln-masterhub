@@ -24,7 +24,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V227
   verified_at: '2026-11-07T06:35:42+08:00'
-  notes: 已对照原文 crypto2 代码与 img10 核对：初始 encrypt 1 次 + 循环 25 次共 26 个 N、q=next_prime(p)、isqrt 附近恢复 p/q、GF(p)/GF(q) 求根、CRT、位长过滤、逐轮回溯与 flag DASCTF{903c2394-feaa-4a22-9c4c-1f448f789849} 均一致；已将卡内 25 轮/25 层/25 个模数修正为 26 个模数（初始 1 轮+重复 25 轮）。与 Hastad 广播、dp 复合模数卡为 related，非重复。未验证点：未本机复跑 Sage。
+  notes: 已对照原文 crypto2 代码与 img10 核对：初始 encrypt 1 次 + 循环 25 次共 26 个 N、q=next_prime(p)、isqrt 附近恢复 p/q、GF(p)/GF(q) 求根、CRT、位长过滤、逐轮回溯与 flag flag{...} 均一致；已将卡内 25 轮/25 层/25 个模数修正为 26 个模数（初始 1 轮+重复 25 轮）。与 Hastad 广播、dp 复合模数卡为 related，非重复。未验证点：未本机复跑 Sage。
 url: /docs/crypto/rsa/crypto-rsa-small-exponent-multiround-close-prime-crt-backtrack/
 draft: false
 kb_aliases:
@@ -117,7 +117,7 @@ for m in sorted(c):
     print("Result:", itob(m).decode(errors="ignore"))
 ```
 
-原文运行结果：`DASCTF{903c2394-feaa-4a22-9c4c-1f448f789849}`。
+原文运行结果：`flag{...}`。
 
 ## 变体与关联
 

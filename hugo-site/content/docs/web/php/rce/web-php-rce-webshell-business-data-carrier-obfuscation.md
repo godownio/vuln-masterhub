@@ -36,12 +36,11 @@ kb_aliases:
 - data:// simplexml 马
 - 生成器 WebShell
 - LimitIterator 分页马
-- 伏魔杯 AI 检测 white
 ---
 
 ## 一句话结论
 
-把危险函数名拆成 `sys`+`tem`、命令 Base64 编码后，分散藏进 `array_splice` 数组、`compact()/extract()` 变量、时区字符串、DOMDocument XML、JSON 配置、`php://memory` CSV、`data://` XML、Generator、FilterIterator 日志流、LimitIterator 分页数据等业务结构，运行时再拼接并通过 `($func)($arg)` 调用；文件中不出现完整的敏感函数名或命令，原文 10 种载体均给出完整代码，其中图 02-10 的 9 个样本（哈希各不相同）在伏魔杯 AI WebShell 检测环境中均显示 `white`，而传统分支对抗样本被识别为“任意命令执行”；FilterIterator 变体原文未附检测截图。
+把危险函数名拆成 `sys`+`tem`、命令 Base64 编码后，分散藏进 `array_splice` 数组、`compact()/extract()` 变量、时区字符串、DOMDocument XML、JSON 配置、`php://memory` CSV、`data://` XML、Generator、FilterIterator 日志流、LimitIterator 分页数据等业务结构，运行时再拼接并通过 `($func)($arg)` 调用；文件中不出现完整的敏感函数名或命令，原文 10 种载体均给出完整代码，其中图 02-10 的 9 个样本（哈希各不相同）在某 AI WebShell 检测环境中均显示 `white`，而传统分支对抗样本被识别为“任意命令执行”；FilterIterator 变体原文未附检测截图。
 
 ## 原理
 

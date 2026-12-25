@@ -7,7 +7,6 @@ path: ctf/web
 technique: bot-xss-role-gated-debug-sqli-privilege-escalation
 aliases:
 - ScrapScrap I Revenge
-- ASIS CTF 2025 ScrapScrap
 - XSS to SQLi 提权
 - debug/create_log SQL 注入
 - superbot XSS 改 role

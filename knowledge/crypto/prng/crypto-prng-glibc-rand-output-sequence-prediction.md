@@ -11,7 +11,6 @@ aliases:
 - 31/3 taps
 - 登录密码预测
 - 随机数回显泄露
-- NCTF 最后的一舞
 tags:
 - prng
 - glibc

@@ -24,11 +24,10 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V291
   verified_at: '2026-11-08T08:23:29+08:00'
-  notes: 已对照原文核对：HZNUCTF eznode的merge/clone __proto__污染、isObject放行Object.prototype、{}.shellcode交vm2执行、import()逃逸反弹shell均与原文一致；原文未给vm2版本，未设affected_versions；未本机执行。
+  notes: 已对照原文核对：eznode的merge/clone __proto__污染、isObject放行Object.prototype、{}.shellcode交vm2执行、import逃逸反弹shell均与原文一致；原文未给vm2版本，未设affected_versions；未本机执行。
 url: /docs/web/nodejs/prototype-pollution/web-nodejs-prototype-pollution-json-clone-vm2-shellcode-backdoor/
 draft: false
 kb_aliases:
-- HZNUCTF eznode
 - clone 原型链污染
 - __proto__.shellcode
 - vm2 shellcode 后门

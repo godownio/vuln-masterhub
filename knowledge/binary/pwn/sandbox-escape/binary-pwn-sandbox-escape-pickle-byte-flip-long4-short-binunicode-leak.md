@@ -60,7 +60,7 @@ verification:
    即 `2^2064 + 0x014e8b`，其 `LONG4` 载荷低字节为 `8b 4e 01 00 ...`。
 3. 本地生成同样的 `pickle.dumps((user_data, flag_placeholder))`，找到第一个 `0x8b` 的下标（即 `LONG4` 操作码位置），作为 radiation 下标提交。
 4. 服务把该字节加 1 变成 `0x8c`，反序列化后返回一个大整数；把十进制整数转成 little-endian 字节。
-5. 在字节中定位 `jail{...}` 或目标 flag 格式；若整数长度不对，微调 `user_data` 的高位/长度字段，使第二个 `LONG4` 恰好吞掉 flag 内容。
+5. 在字节中定位 `flag{...}` 或目标 flag 格式；若整数长度不对，微调 `user_data` 的高位/长度字段，使第二个 `LONG4` 恰好吞掉 flag 内容。
 
 ## PoC
 
@@ -88,7 +88,7 @@ print('radiation index =', idx)
 # 本地还原：
 # python -c "from Crypto.Util.number import long_to_bytes; \
 #   print(bytes(reversed(long_to_bytes(<打印出的十进制整数>))))"
-# 输出字节的尾部包含 b'\x01\x8c\x4f' + b'jail{...}'
+# 输出字节的尾部包含 b'\x01\x8c\x4f' + b'flag{...}'
 ```
 
 ## 变体与关联

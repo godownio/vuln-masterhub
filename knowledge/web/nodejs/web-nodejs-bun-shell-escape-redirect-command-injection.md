@@ -12,7 +12,6 @@ aliases:
 - 反引号命令替换绕过
 - 重定向解析 bug
 - script1<file 解析差异
-- HITCON CTF 2024 echo-as-a-service
 tags:
 - web
 - nodejs
@@ -31,9 +30,9 @@ status: verified
 created: '2026-11-07'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-V277
-  verified_at: '2026-11-08T00:04:04+08:00'
-  notes: '已对照原文与3张图：图01 tab payload 直接把整串当命令名（command not found: /readflag），图02 fuzz 输出 !!1<1..!!1<A 与 Is a directory，图03 生成 - : ! ? @ # % + 0-9 A 等文件，均与卡内 two-stage 利用与重定向解析 bug 一致；SPECIAL_CHARS 补丁 diff、HITCON 2024 echo-as-a-service 源码与 sh<flag.sh 命令替换对得上。原文最终输出 hitcon{placeholder}，未本机复跑；affected_versions Bun 1.1.8 为原文明确标记。dedup 无同链重复（opencode raw/bash -lc 等为不同触发条件）。'
+ verified_by: verifier-V277
+ verified_at: '2026-11-08T00:04:04+08:00'
+ notes: '已对照原文与3张图：图01 tab payload 直接把整串当命令名（command not found: /readflag），图02 fuzz 输出 !!1<1..!!1<A 与 Is a directory，图03 生成 - : ! ? @ # % + 0-9 A 等文件，均与卡内 two-stage 利用与重定向解析 bug 一致；SPECIAL_CHARS 补丁 diff、题目源码与 sh<flag.sh 命令替换对得上。原文最终输出 flag{placeholder}，未本机复跑；affected_versions Bun 1.1.8 为原文明确标记。dedup 无同链重复（opencode raw/bash -lc 等为不同触发条件）。'
 ---
 
 ## 一句话结论
@@ -74,12 +73,12 @@ Bun 的 `$` 模板 shell 在插值用户输入时会用 `$.escape` 自动转义�
    await $`echo ${cmd}`;
    ```
    `sh` 读取 `flag.sh` 并执行其中的 `/readflag give me the flag`，输出被 `echo` 返回。
-4. 读取响应中的命令输出（原文最终得到 `hitcon{placeholder}`）。
+4. 读取响应中的命令输出（原文最终得到 `flag{placeholder}`）。
 5. 若目标没有可写的当前目录，可把第一阶段目标改为 `/tmp/<file>` 等可写路径；若命令输出不回显，可用 `<` 重定向把结果写到可读取的文件，再通过应用的文件读取接口取回。
 
 ## PoC
 
-原文 HITCON CTF 2024 `echo-as-a-service` 场景：`index.js` 的 `/echo` 路由执行 `const output = await $\`echo ${msg}\`.text();`，`msg` 来自表单。利用脚本：
+原文某题场景：`index.js` 的 `/echo` 路由执行 `const output = await $\`echo ${msg}\`.text;`，`msg` 来自表单。利用脚本：
 
 ```js
 import { $ } from "bun";
@@ -104,7 +103,7 @@ await $`echo ${cmd}`;
 /readflag       give    me      the     flag
 > bun req.js
 `sh<flag.sh`
-hitcon{placeholder}
+flag{placeholder}
 ```
 
 > 说明：`readflag` 是题目提供的 setuid 程序，要求 4 个参数 `give me the flag`；实际利用可替换为任意命令。未在本机复现。

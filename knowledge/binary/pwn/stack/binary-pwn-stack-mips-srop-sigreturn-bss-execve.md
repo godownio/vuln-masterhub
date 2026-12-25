@@ -59,7 +59,7 @@ verification:
 2. 找 syscall gadget：`lw $v0,0x14($sp); syscall; jr $ra`（0x414080）或等价；确认 gadget 读取 `$v0` 的栈偏移。
 3. 第一次溢出：`cyclic(0x20) + p32(buf) + p32(gadget_syscall) + SigreturnFrame`。frame 设 `sp=buf`、`pc=main`；按 gadget 偏移在 frame 的第 6 个字（offset 0x14）写入 4119，触发 sigreturn 并把栈迁到 .bss、回到 main。
 4. 第二次溢出：payload 以 `/bin/sh\x00` 开头，填充到 0x20 后覆盖 `$fp=buf`，再放 `p32(gadget_syscall) + SigreturnFrame`；frame 设 `a0=binsh`、`a1=0`、`a2=0`、`v0=4011`、`pc=syscall`，并在 offset 0x14 写 4119 触发 sigreturn。
-5. 内核恢复 frame 后执行 `syscall`（v0=4011）即 `execve("/bin/sh",0,0)`；拿到 shell 后 `cat flag.txt`（原文 `CJ{mipppssssshshshshhs_LINZ_IS_HERE}`）。
+5. 内核恢复 frame 后执行 `syscall`（v0=4011）即 `execve("/bin/sh",0,0)`；拿到 shell 后 `cat flag.txt`（原文 `flag{mipppssssshshshshhs_LINZ_IS_HERE}`）。
 
 ## PoC
 

@@ -27,7 +27,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-httpd-path-popen-command-injection/
 draft: false
 kb_aliases:
-- 羊城杯2024 httpd
+- httpd
 - haystack popen
 - 请求路径命令注入
 - 双重 URL 编码绕过

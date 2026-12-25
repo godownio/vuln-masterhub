@@ -28,7 +28,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V115
   verified_at: '2026-11-06T01:48:32+08:00'
-  notes: 已对照原文 Heap Smash v1 核对：启动时 flag 读堆后 free、tcache 元数据占前 0x10、request2size 73-88 映射 0x60 chunk、1-72 为更小 chunk、89+ 为 0x70、A <idx> <size>/R <idx> 命令、73 起始可见 [16B metadata]+athena{...} 均一致；原文有实测 flag，未本机复跑。
+  notes: 已对照原文 Heap Smash v1 核对：启动时 flag 读堆后 free、tcache 元数据占前 0x10、request2size 73-88 映射 0x60 chunk、1-72 为更小 chunk、89+ 为 0x70、A <idx> <size>/R <idx> 命令、73 起始可见 [16B metadata]+flag{...} 均一致；原文有实测 flag，未本机复跑。
 ---
 
 ## 一句话结论
@@ -55,7 +55,7 @@ verification:
 1. 按题目描述确认 flag 在启动时被读入堆并 free。
 2. 用不同请求大小扫描：从 1 开始递增，观察 `R` 返回内容何时出现非零数据。
 3. 找到边界（本题 73）：请求 73–88 复用 0x60 chunk，返回前 0x10 字节 tcache 元数据 + 后续 flag。
-4. 用该大小 `A 0 73` 分配 note，再 `R 0` 读取；按 `athena{...}` 或通用 flag 正则提取。
+4. 用该大小 `A 0 73` 分配 note，再 `R 0` 读取；按 `flag{...}` 或通用 flag 正则提取。
 5. 若 flag 被截断，调整请求大小到该 size class 的最大可用值（0x58），或多次分配/读取。
 6. 若目标 chunk 已被其他分配覆盖，尝试在服务刚启动、尚未进行其他堆操作时立即申请。
 
@@ -73,14 +73,14 @@ with socket.create_connection((HOST, PORT), timeout=5) as sock:
     sock.sendall(b"R 0\n")
     data = sock.recv(4096)
 
-flag = re.search(rb"athena\{[^}\n]+\}", data).group(0)
+flag = re.search(rb"flag\{[^}\n]+\}", data).group(0)
 print(flag.decode())
 ```
 
 原文回显结构：
 
 ```text
-[16 bytes tcache metadata] athena{Tvqi1VFPpL0axzLj} ...
+[16 bytes tcache metadata] flag{Tvqi1VFPpL0axzLj} ...
 ```
 
 未在本机复跑。

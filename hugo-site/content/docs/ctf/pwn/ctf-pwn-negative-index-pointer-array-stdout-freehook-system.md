@@ -29,7 +29,6 @@ url: /docs/ctf/pwn/ctf-pwn-negative-index-pointer-array-stdout-freehook-system/
 draft: false
 kb_aliases:
 - user
-- 上海市大学生网络安全大赛
 - 负下标指针数组
 - edit 缺下界
 - stdout 泄 libc

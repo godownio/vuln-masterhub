@@ -27,7 +27,6 @@ verification:
 url: /docs/crypto/rsa/crypto-rsa-lcg-exponent-leak-power-sums-franklin-reiter/
 draft: false
 kb_aliases:
-- polarisCTF RSA_LCG
 - LCG + RSA
 - d=b-a
 - power sums

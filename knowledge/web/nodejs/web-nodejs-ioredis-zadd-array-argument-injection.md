@@ -10,7 +10,6 @@ aliases:
 - 数组参数扁平化
 - Redis ZADD 多成员注入
 - 用户名数组绕过排行榜
-- corCTF 2024 rock-paper-scissors
 tags:
 - web
 - nodejs

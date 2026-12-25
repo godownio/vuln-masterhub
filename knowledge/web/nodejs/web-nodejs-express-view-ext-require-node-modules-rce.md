@@ -1,6 +1,6 @@
 ---
 id: web-nodejs-express-view-ext-require-node-modules-rce
-title: Express View 按扩展名 require 任意模块：rename 穿越写 node_modules/<ext>/index.js 触发 require 执行（CISCN ezjs）
+title: Express View 按扩展名 require 任意模块：rename 穿越写 node_modules/<ext>/index.js 触发 require 执行（ezjs）
 type: scenario
 domain: web
 path: web/nodejs
@@ -9,7 +9,7 @@ aliases:
 - Express View require 任意模块
 - res.render 扩展名 require RCE
 - node_modules/<ext>/index.js 写入执行
-- CISCN ezjs
+- ezjs
 - __express 命令执行
 tags:
 - nodejs
@@ -65,7 +65,7 @@ Express 的 `View` 构造函数在遇到未知模板扩展名时执行 `var mod 
   `extname(name)` 取到最后一段后缀（如 `.aaa`），去掉点得到 `mod=aaa`，随后 `require('aaa')`。Node 的 CommonJS 解析会在应用的 `node_modules/aaa/` 下找 `package.json` 的 `main` 或 `index.js`；找到后**立即执行模块顶层代码**，再取 `__express` 作为渲染引擎。
 - 因此攻击链需要两件事同时成立：
   1. 应用把用户可控的路径传给 `res.render`（例如 `/render?filename=1.aaa` 用 `path.join(__dirname,'uploads',filename)` 后 `res.render(filePath)`），从而让 `ext` 由攻击者选择；
-  2. 攻击者能在 `node_modules/<ext>/` 下写文件。CISCN ezjs 用「上传 + rename 路径穿越」实现：上传 `1.aaa`（内容是恶意 JS），再请求
+ 2. 攻击者能在 `node_modules/<ext>/` 下写文件。ezjs 用「上传 + rename 路径穿越」实现：上传 `1.aaa`（内容是恶意 JS），再请求
   
      ```
      GET /rename?oldPath=1.aaa&newPath=../node_modules/aaa/index.js
@@ -90,7 +90,7 @@ Express 的 `View` 构造函数在遇到未知模板扩展名时执行 `var mod 
 
 1. 找到把用户输入传给 `res.render` 的路由，确认文件名/扩展名可控；例如 `/render?filename=1.aaa`。
 2. 通过上传接口传一个扩展名为 `.aaa` 的文件，内容先放最小验证代码（`exports.__express = function(){ console.log('PWNED') }` 或顶层写文件）。
-3. 找到能把上传文件移动到 `node_modules/aaa/index.js` 的写入/重命名/解压原语。CISCN ezjs 的 rename 路由允许 `newPath` 含 `..`：
+3. 找到能把上传文件移动到 `node_modules/aaa/index.js` 的写入/重命名/解压原语。ezjs 的 rename 路由允许 `newPath` 含 `..`：
    `GET /rename?oldPath=1.aaa&newPath=../node_modules/aaa/index.js`。
 4. 再次请求 `/render?filename=1.aaa`。若用 `__express` 变体，命令在渲染阶段执行；若用顶层代码变体，命令在 `require` 阶段执行。
 5. 无回显时把命令输出写到 Web 可访问目录（如 `uploads/` 或静态目录）再访问；有回显时可直接 `execSync('id')` 输出到响应。

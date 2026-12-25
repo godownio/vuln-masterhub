@@ -46,7 +46,7 @@ verification:
 - **写内存**：`Deno.openSync('/tmp/self/mem',{write:true})` + `mem.seekSync(addr, Deno.SeekMode.Start)` + `mem.writeSync(shellcode)` 把 shellcode 写到 `Builtins_JsonStringify` 的代码位置；`/proc/self/mem` 按虚拟地址写入，绕过普通页权限（代码段通常只读）。
 - **触发**：调用 `JSON.stringify('pwned')` 进入被覆写的 V8 内建，控制流跳到 shellcode；示例 shellcode 为 `shellcraft.connect('127.0.0.1',3535,'ipv4') + shellcraft.dupsh()`，即反弹/本地连接后把 shell 起在 socket 上。
 - **为什么能逃逸**：Deno 的沙箱主要靠权限检查拦截 API 调用，但一旦允许读写 `/proc/self/mem`（或通过 symlink 绕过路径检查），攻击者就能改写运行时自身的可执行代码，权限模型被完全绕过。
-- **边界**：文章作者明确表示“具体还没研究透怎么绕的”，该 PoC 来自另一支队伍的 WP（代码注释含 `hitcon{the_fix_that_does_not_really_address_the_issue}`）；偏移 `0x401c2c0` 只对特定 Deno 构建有效，文章未在本环境独立复现。本卡 confidence 标 low。
+- **边界**：文章作者明确表示“具体还没研究透怎么绕的”，该 PoC 来自另一支队伍的 WP（代码注释含 `flag{the_fix_that_does_not_really_address_the_issue}`）；偏移 `0x401c2c0` 只对特定 Deno 构建有效，文章未在本环境独立复现。本卡 confidence 标 low。
 
 ## 触发条件
 

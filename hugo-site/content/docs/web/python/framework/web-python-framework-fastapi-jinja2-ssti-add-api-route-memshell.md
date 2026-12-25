@@ -33,7 +33,6 @@ kb_aliases:
 - add_api_route 内存马
 - request.__class__.__init__.__globals__
 - 无回显 SSTI 路由注入
-- 巅峰极客 GoldenHornKing
 ---
 
 ## 一句话结论

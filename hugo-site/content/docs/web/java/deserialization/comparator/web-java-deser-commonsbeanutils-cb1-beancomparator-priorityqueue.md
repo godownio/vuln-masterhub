@@ -20,11 +20,11 @@ confidence: high
 status: verified
 affected_versions: commons-beanutils <= 1.9.2（原文）
 created: '2026-11-05'
-updated: '2026-11-05'
+updated: '2026-11-13'
 verification:
-  verified_by: verifier-V18
-  verified_at: '2026-11-05T02:09:16+08:00'
-  notes: 已对照原文核对：BeanComparator.compare→PropertyUtils.getProperty(o,outputProperties)→TemplatesImpl.getOutputProperties→newTransformer→defineTransletClasses、PriorityQueue size=2 与 queue={templates,null}、commons-beanutils<=1.9.2 均与原文一致；补充边界：无参 BeanComparator 默认 comparator 为 commons-collections 3.x 的 ComparableComparator，目标 classpath 需有该类（beanutils 的传递依赖），卡片“不依赖 Commons Collections”应理解为不依赖 CC gadget 而非完全无 CC 类
+  verified_by: verifier-V702-fix
+  verified_at: '2026-11-13T21:09:35+08:00'
+  notes: 依 12148 复验修正依赖表述：无参 BeanComparator 默认比较器为 CC 3.x ComparableComparator，目标 classpath 仍需该类；原文 PoC 在无 CC 目标会失败。区分'不依赖 CC gadget'与'完全无 CC 类'，并链到新入库的双参 AttrCompare 无 CC 变体卡；原理与结论两处同步。
 url: /docs/web/java/deserialization/comparator/web-java-deser-commonsbeanutils-cb1-beancomparator-priorityqueue/
 draft: false
 kb_aliases:
@@ -37,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-在 commons-beanutils <= 1.9.2 环境中，`PriorityQueue.readObject()` 重建堆时调用 `BeanComparator.compare()`，后者用 `PropertyUtils.getProperty(o, "outputProperties")` 反射调用 `TemplatesImpl.getOutputProperties()`，进而进入 `newTransformer()` 加载恶意字节码，实现不依赖 Commons Collections 的反序列化 RCE。
+在 commons-beanutils <= 1.9.2 环境中，`PriorityQueue.readObject()` 重建堆时调用 `BeanComparator.compare()`，后者用 `PropertyUtils.getProperty(o, "outputProperties")` 反射调用 `TemplatesImpl.getOutputProperties()`，进而进入 `newTransformer()` 加载恶意字节码，构成 CB1 免 CC gadget 的反序列化 RCE（注意：本文无参 `BeanComparator()` 的默认比较器是 commons-collections 3.x 的 `ComparableComparator`，目标 classpath 仍需该类；classpath 完全无 CC 类时须改用双参 `AttrCompare` 构造，见关联卡）。
 
 ## 原理
 
@@ -46,7 +46,7 @@ kb_aliases:
 - `TemplatesImpl.getOutputProperties()` 内部执行 `newTransformer().getOutputProperties()`；`newTransformer()` → `getTransletInstance()` → `defineTransletClasses()` → 加载 `_bytecodes` 中的恶意类并执行静态初始化。
 - `PriorityQueue.readObject()` 读取元素后调用 `heapify()`，`heapify()` → `siftDown()` → `siftDownUsingComparator()` → `comparator.compare(...)`。因此 `BeanComparator` 被放入 `PriorityQueue` 作为 comparator 即可在反序列化时自动触发。
 - 需要 `PriorityQueue.size >= 2` 才会进入 `siftDown` 循环；原文通过反射直接设置 `size=2`，并把 `queue` 设为 `{templates, null}`，使 compare 的第一个参数是恶意 `TemplatesImpl`。
-- 与 CB1 相关的“无 Commons Collections”特点：只依赖 commons-beanutils 与 JDK 内部 Xalan，绕过了对 CC 版本的依赖。
+- 与 CB1 相关的“无 Commons Collections”说法需要区分：它不依赖 CC 的 gadget 链，但无参 `BeanComparator()` 默认比较器是 commons-collections 3.x 的 `ComparableComparator`，目标 classpath 仍需该类（beanutils 的传递依赖）；classpath 完全无 CC 类时应改用双参 `BeanComparator(new AttrCompare())` 等变体（见 [[web-java-deser-commonsbeanutils-cb1-attrompare-no-commonscollections]]）。
 
 ## 触发条件
 

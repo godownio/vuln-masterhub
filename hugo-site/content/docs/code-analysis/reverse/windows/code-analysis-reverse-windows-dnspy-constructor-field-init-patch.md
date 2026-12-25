@@ -43,7 +43,7 @@ kb_aliases:
 ## 原理
 
 - .NET 程序集保留完整元数据与 IL，dnSpy 既能反编译成接近原始源码的 C#，也能在源码级编辑类/方法后重新编译并保存为新的 exe/dll，这等价于在客户端做源码补丁。
-- 示例扫雷（FlareOn5 Ultimate Minesweeper）的胜利判定不是直接比较某个布尔值，而是通过计算属性取得：
+- 示例扫雷题的胜利判定不是直接比较某个布尔值，而是通过计算属性取得：
   ```csharp
   // MainForm.SquareRevealedCallback 中
   if (this.MineField.TotalUnrevealedEmptySquares == 0)

@@ -31,7 +31,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V121
   verified_at: '2026-11-06T04:08:42+08:00'
-  notes: 已对照原文及24张图核对：B.NE→NOP、Arm64Writer、0x15248、loc_1532C返回路径均一致；已修正PoC中误写的0xA flag FRIDA{DONT_CALL_ME}为0xB实际flag FRIDA{NATIVE_HACKER}；原文Memory.protect(基址,0x1000)与目标偏移0x15248不在同一页，PoC按原文保留，未本机执行
+  notes: 已对照原文及24张图核对：B.NE→NOP、Arm64Writer、0x15248、loc_1532C返回路径均一致；已修正PoC中误写的0xA flag flag{DONT_CALL_ME}为0xB实际flag flag{NATIVE_HACKER}；原文Memory.protect(基址,0x1000)与目标偏移0x15248不在同一页，PoC按原文保留，未本机执行
 ---
 
 ## 一句话结论
@@ -95,7 +95,7 @@ setImmediate(main);
 #
 # Patch 后（B.NE -> NOP）：
 # 执行落到 B loc_15250 -> 字符串异或 + __android_log_print
-# logcat: FLAG : FRIDA{NATIVE_HACKER}
+# logcat: FLAG : flag{NATIVE_HACKER}
 ```
 
 ## 变体与关联

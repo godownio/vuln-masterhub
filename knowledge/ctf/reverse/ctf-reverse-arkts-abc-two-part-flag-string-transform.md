@@ -6,7 +6,6 @@ domain: ctf
 path: ctf/reverse
 technique: arkts-abc-two-part-flag-length-offset-index-decrement
 aliases:
-- OHCTF easyre
 - 点击 1000000 次拿到 flag
 - ArkTS 字符串自解码
 - reverseStr 双重反转

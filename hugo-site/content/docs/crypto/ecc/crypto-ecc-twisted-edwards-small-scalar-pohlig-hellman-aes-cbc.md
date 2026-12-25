@@ -23,7 +23,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:16+08:00'
-  notes: 已对照原文 BabyCurve 段核对：a=46,d=20 曲线 range(100) 爆破得 c=35,b=98，p=770311352827455849356512448287 上 a=-35,b=98 的 PH、r 余数类枚举（r+k·L）、sha256(str(r))[:16] AES-CBC 校验与 DASCTF{THe_C0rv!_1s_Aw3s0me@!!} 均一致。原文脚本存在 n = P.order() // factors[-1][0] 的未定义变量/转录错误，卡片按 r+k·L 重写为等价骨架；未在本机 Sage 复跑。
+  notes: 已对照原文 BabyCurve 段核对：a=46,d=20 曲线 range(100) 爆破得 c=35,b=98，p=770311352827455849356512448287 上 a=-35,b=98 的 PH、r 余数类枚举（r+k·L）、sha256(str(r))[:16] AES-CBC 校验与 flag{...} 均一致。原文脚本存在 n = P.order() // factors[-1][0] 的未定义变量/转录错误，卡片按 r+k·L 重写为等价骨架；未在本机 Sage 复跑。
 url: /docs/crypto/ecc/crypto-ecc-twisted-edwards-small-scalar-pohlig-hellman-aes-cbc/
 draft: false
 kb_aliases:
@@ -37,7 +37,7 @@ kb_aliases:
 
 ## 一句话结论
 
-曲线题先用小范围爆破恢复 Twisted Edwards 曲线上的小标量/小参数，再把曲线转到 Weierstrass 形式并对光滑阶做 Pohlig–Hellman，得到私钥 `r` 模“已处理素因子乘积”的余数；由于 `r` 还差一个大因子的整数倍，而 AES-CBC 密钥由 `sha256(str(r))[:16]` 派生，可枚举候选 `r + k·L`，用 PKCS#7 去填充成功且明文以 `DASCTF{` 开头作为判定，恢复 flag。
+曲线题先用小范围爆破恢复 Twisted Edwards 曲线上的小标量/小参数，再把曲线转到 Weierstrass 形式并对光滑阶做 Pohlig–Hellman，得到私钥 `r` 模“已处理素因子乘积”的余数；由于 `r` 还差一个大因子的整数倍，而 AES-CBC 密钥由 `sha256(str(r))[:16]` 派生，可枚举候选 `r + k·L`，用 PKCS#7 去填充成功且明文以 `flag{` 开头作为判定，恢复 flag。
 
 ## 原理
 
@@ -62,7 +62,7 @@ kb_aliases:
 4. 计算未处理部分 `L = n // M`（M 为已处理因子幂之积），对 `k = 0..K` 枚举 `r + k*L`：
    - `key = sha256(str(candidate).encode()).digest()[:16]`；
    - `AES.new(key, AES.MODE_CBC, iv).decrypt(cipher)`；
-   - 尝试 `unpad`，并检查明文是否以 `DASCTF{`、`flag{` 等已知前缀开头；命中即输出。
+   - 尝试 `unpad`，并检查明文是否以 `flag{` 等已知前缀开头；命中即输出。
 5. 若候选顺序/范围不确定，优先用较小 `k`；也可先用 `key` 的哈希或密文长度做快速排除。
 6. 得到 flag 后复核离散对数：`candidate * G == Q`（若适用），确认不是填充碰撞。
 
@@ -104,14 +104,14 @@ for k in range(100000):
         pt = unpad(AES.new(key, AES.MODE_CBC, iv).decrypt(ct), 16)
     except ValueError:
         continue
-    if pt.startswith(b"DASCTF{"):
+    if pt.startswith(b"flag{"):
         print(candidate, pt.decode())
         break
 ```
 
 ```text
 # 输出示例：
-# b'DASCTF{THe_C0rv!_1s_Aw3s0me@!!}'
+# b'flag{...}'
 ```
 
 ## 变体与关联

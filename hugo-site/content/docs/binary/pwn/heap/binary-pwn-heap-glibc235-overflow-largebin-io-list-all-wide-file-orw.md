@@ -31,7 +31,6 @@ url: /docs/binary/pwn/heap/binary-pwn-heap-glibc235-overflow-largebin-io-list-al
 draft: false
 kb_aliases:
 - EzHeap
-- ciscn 2024 EzHeap
 - 无 UAF 堆溢出 largebin
 - _IO_list_all largebin attack
 - wide FILE leave_ret ORW

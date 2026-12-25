@@ -6,7 +6,6 @@ domain: crypto
 path: crypto/prng
 technique: conditional-lfsr-sat-onehot-prefix-counter
 aliases:
-- polarisCTF ocean
 - LFSR1/LFSR2
 - 条件更新 LFSR
 - one-hot 计数器

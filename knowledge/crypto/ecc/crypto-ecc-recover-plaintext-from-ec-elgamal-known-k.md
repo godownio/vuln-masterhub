@@ -9,7 +9,7 @@ aliases:
 - ECC ElGamal 解密
 - 已知私钥 k 解密
 - c1-k*c2
-- HGAME 2022 ECC
+- ECC
 - 坐标分量整除恢复明文
 tags:
 - crypto
@@ -27,7 +27,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V526
   verified_at: '2026-11-11T15:14:34+08:00'
-  notes: 已对照原文与全部5张图核对，并用纯Python自写仿射点加/倍点独立复算：先用原文E29(4,20)示例校验实现（25G=(14,6)、6G=(5,7)、C1=(6,12)、C2=(5,7)、解密得(3,28)，37阶一致）；对HGAME参数计算 m=c1-k*c2 后，按GF(p)域除法 cl*m0^{-1} mod p 与 cr*m1^{-1} mod p 还原出 hgame{Ecc$is!sO@HaRd}，与原文输出一致；验证了普通整数floor除法因乘积在GF(p)内取模而不整除，故已将卡片『整数整除』修正为『域除法（乘坐标模逆元）』，并同步标题、原理、步骤与PoC（knowledge卡与staging草稿）。原文参数b与Sage打印的E系数相差恰好p（模p一致），无矛盾。dedup候选均related非同链；dup-scan无本卡pair。未验证点：Sage脚本本身未执行，PoC现给出显式逆元写法。
+  notes: 已对照原文与全部5张图核对，并用纯Python自写仿射点加/倍点独立复算：先用原文E29(4,20)示例校验实现（25G=(14,6)、6G=(5,7)、C1=(6,12)、C2=(5,7)、解密得(3,28)，37阶一致）；对题给参数计算 m=c1-k*c2 后，按GF(p)域除法 cl*m0^{-1} mod p 与 cr*m1^{-1} mod p 还原出 flag{...}，与原文输出一致；验证了普通整数floor除法因乘积在GF(p)内取模而不整除，故已将卡片『整数整除』修正为『域除法（乘坐标模逆元）』，并同步标题、原理、步骤与PoC（knowledge卡与staging草稿）。原文参数b与Sage打印的E系数相差恰好p（模p一致），无矛盾。dedup候选均related非同链；dup-scan无本卡pair。未验证点：Sage脚本本身未执行，PoC现给出显式逆元写法。
 ---
 
 ## 一句话结论
@@ -38,7 +38,7 @@ verification:
 
 - EC ElGamal 加密：私钥 `k`、公钥 `K=kG`；发送方选随机数 `r`，密文 `c1=m+rK`、`c2=rG`；接收方计算 `c1−k·c2 = m+rK−k(rG) = m+r(kG)−k(rG) = m`。安全性依赖 `k` 保密与 ECDLP 困难。
 - 题目直接打印 `k`（或通过其他漏洞泄露）时，ECDLP 被完全绕过，一次点运算即可恢复明文点 `m`。
-- 明文编码方式：把 flag 从中间切两半，分别 `s2n`（bytes→int）后与明文点 `m` 的 x、y 坐标相乘。注意 `m[0]`/`m[1]` 是 `GF(p)` 元素，乘积在有限域内取模后才是打印出的 `cipher_left/cipher_right`；因此恢复时要按坐标做**域除法**（`cipher_left * m[0]^{-1} mod p`，`cipher_right * m[1]^{-1} mod p`），结果恰为小于 p 的 `s2n` 值，再 `long_to_bytes` 拼接。用普通整数 floor 除法会因模约减而不整除（本卡验证时用等价 Python 纯实现复算：域除法还原出 `hgame{Ecc$is!sO@HaRd}`，与原文一致）。
+- 明文编码方式：把 flag 从中间切两半，分别 `s2n`（bytes→int）后与明文点 `m` 的 x、y 坐标相乘。注意 `m[0]`/`m[1]` 是 `GF(p)` 元素，乘积在有限域内取模后才是打印出的 `cipher_left/cipher_right`；因此恢复时要按坐标做**域除法**（`cipher_left * m[0]^{-1} mod p`，`cipher_right * m[1]^{-1} mod p`），结果恰为小于 p 的 `s2n` 值，再 `long_to_bytes` 拼接。用普通整数 floor 除法会因模约减而不整除（本卡验证时用等价 Python 纯实现复算：域除法还原出 `flag{...}`，与原文一致）。
 - 注意点运算要在 Sage 的 `EllipticCurve(GF(p),[a,b])` 上构造点后做减法与标量乘，不能直接对坐标做整数运算；`c1`、`c2` 的坐标来自输出，需要 `E([x,y])` 还原为曲线点。
 
 ## 触发条件
@@ -79,7 +79,7 @@ mr = int(cipher_right * m[1]^-1)
 print(long_to_bytes(ml) + long_to_bytes(mr))
 ```
 
-本卡验证时已用等价 Python 纯实现（自写仿射点加/倍点）复算：`m=c1−k·c2` 后经 GF(p) 域除法还原出 `hgame{Ecc$is!sO@HaRd}`，与原文输出一致；上述 Sage 脚本本身未在本机执行。原文 solve 脚本中的 `cipher_left//m[0]` 在 Sage 里对 GF(p) 元素即域除法（作者也注明结果需 `int()` 转换），与显式乘逆元等价。
+本卡验证时已用等价 Python 纯实现（自写仿射点加/倍点）复算：`m=c1−k·c2` 后经 GF(p) 域除法还原出 `flag{...}`，与原文输出一致；上述 Sage 脚本本身未在本机执行。原文 solve 脚本中的 `cipher_left//m[0]` 在 Sage 里对 GF(p) 元素即域除法（作者也注明结果需 `int()` 转换），与显式乘逆元等价。
 
 ## 变体与关联
 

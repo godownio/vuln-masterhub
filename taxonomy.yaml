@@ -223,6 +223,9 @@ domains:
               cookie:
                 title: Cookie 与会话
                 description: Cookie 解析、身份伪造、会话固定与签名缺失。
+          latex:
+            title: LaTeX 注入
+            description: LaTeX 编译输入注入、任意文件读取与 write18 命令执行。
   code-analysis:
     title: 代码分析
     description: 代码审计、逆向工程、脱壳、混淆、动态分析与漏洞挖掘。

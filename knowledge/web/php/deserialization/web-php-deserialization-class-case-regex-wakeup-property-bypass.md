@@ -11,7 +11,6 @@ aliases:
 - PHP 类名大小写不敏感
 - 属性数绕过 wakeup
 - easy_eval
-- 天翼杯 easy_eval
 tags:
 - php
 - deserialization

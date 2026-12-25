@@ -31,11 +31,18 @@ XStream 反序列化与 CVE 利用。
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [SpringMVC 配 MarshallingHttpMessageConverter + XStreamMarshaller：@RequestBody 接口收到 Content-Type application/xml 请求体即经 HttpMessageConverter→XStreamMarshaller.doUnmarshal→XStream.unmarshal 触发反序列化 RCE](web-java-deserialization-xstream-springmvc-marshalling-xstreammarshaller-xml-entry/) | verified | high | 2026-12-20 |
+| [XStream 1.4.17 CVE-2021-39149 XML 链修正版：dynamic-proxy 经 DTraceProbe 转发 TemplatesImpl.getOutputProperties 执行字节码](web-java-deserialization-xstream-cve-2021-39149-dynamicproxy-tracing-templatesimpl-rce/) | verified | medium | 2026-11-16 |
 | [XStream 4 类型白名单绕过四特性：属性豁免、层级豁免、final 可改与 transient 不写](web-java-deserialization-xstream-type-permission-bypass/) | verified | high | 2026-11-05 |
+| [XStream CVE-2021-39149 JSON 变体：JettisonMappedXmlDriver 反序列化同一 dynamic-proxy 链执行 TemplatesImpl 字节码](web-java-deserialization-xstream-cve-2021-39149-json-jettison/) | verified | high | 2026-11-16 |
+| [XStream ≤1.4.13（CVE-2020-26217）：map entry 的 NativeString hashCode 经 Base64Data/SequenceInputStream/FilterIterator 反射调用 ProcessBuilder.start](web-java-deserialization-xstream-cve-2020-26217-nashorn-base64data-filteriterator-processbuilder/) | verified | high | 2026-11-15 |
 | [XStream ≤1.4.15（CVE-2021-21344）：PriorityQueue+IndexOrderComparator 经 JAXWS/JAXB Bridge 反射 getter 到 JdbcRowSetImpl JNDI 注入](web-java-deserialization-xstream-cve-2021-21344-priorityqueue-jaxb-jdbcrowset-jndi/) | verified | high | 2026-11-13 |
+| [XStream ≤1.4.15（CVE-2021-21345）：PriorityQueue+IndexOrderComparator 经 JAXB Accessor 反射到 ServerTableEntry.verify 执行命令](web-java-deserialization-xstream-cve-2021-21345-priorityqueue-jaxb-servertableentry-exec/) | verified | high | 2026-11-15 |
 | [XStream ≤1.4.15（CVE-2021-21351）：sorted-set+RdnEntry.compareTo 经 XRTreeFrag/SAX2DTM 到 IncrementalSAXSource_Xerces 反射 setAutoCommit 触发 JdbcRowSetImpl JNDI](web-java-deserialization-xstream-cve-2021-21351-rdnentry-xrtreefrag-jdbcrowset-jndi/) | verified | high | 2026-11-13 |
 | [XStream ≤1.4.16 黑名单漏掉 RegistryImpl_Stub：XML 反序列化触发 JRMP 回连，恶意 Listener 返回 CommonsCollections6 二次反序列化 RCE（CVE-2021-29505）](web-java-deserialization-xstream-cve-2021-29505-registryimpl-stub-jrmp/) | verified | high | 2026-11-11 |
 | [XStream ≤1.4.6（及 1.4.10 未启用安全框架）EventHandler 动态代理链：sorted-set/tree-map 触发 compareTo 反射调用 ProcessBuilder.start](web-java-deserialization-xstream-sortedset-dynamicproxy-eventhandler-processbuilder/) | verified | high | 2026-11-13 |
+| [XStream 对象注入：XPath 只选 User 节点但允许嵌套任意子类，Invoker.readObject 反射调用任意无参方法执行 ProcessBuilder](web-java-deserialization-xstream-nested-custom-readobject-invoker-method-rce/) | verified | high | 2026-12-14 |
+| [XStream（CVE-2020-26259）任意文件删除：Base64Data 链把 is 换成 ReadAllStream$FileStream，close 时删除 tempFile](web-java-deserialization-xstream-cve-2020-26259-readallstream-filestream-file-delete/) | verified | high | 2026-11-15 |
 | [亿赛通 GetValidateLoginUserService：请求体经 CodeDecoder 解密后直接 XStream 1.4.9 fromXML，ttt 头命令执行回显](web-java-deserialization-xstream-esafenet-getvalidateloginuser-service-rce/) | verified | medium | 2026-11-13 |
 | [泛微 e-cology /services/WorkflowServiceXml 未授权 XStream 反序列化：doCreateWorkflowRequest 的 SOAP string 经 XmlUtil.xmlToObject→XStream.fromXML（xstream-1.3）执行任意代码](web-java-deserialization-xstream-weaver-workflowservicexml-unauth-rce/) | verified | high | 2026-11-12 |
 <!-- AUTO-INDEX:END -->

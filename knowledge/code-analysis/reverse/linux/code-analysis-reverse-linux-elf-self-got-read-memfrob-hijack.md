@@ -62,7 +62,7 @@ verification:
 3. **跟踪 GOT 写**：找到 `read` 符号的 GOT 地址与写入点；确认写入的数据来自 `mmap` + `memfrob` 解密后的缓冲区。
 4. **dump 解密数据**：在 `memfrob` 返回后下断点，dump 目标缓冲区；或按 XOR 42 离线解密全星号数据。
 5. **逆向被替换的 read**：分析输入校验/异或逻辑，提取 `flag_enc1..5` 等常量。
-6. **还原 flag**：按 `flag[i] = enc[i] ^ i`（或实际索引规则）计算；验证格式 `HTB{...}`。
+6. **还原 flag**：按 `flag[i] = enc[i] ^ i`（或实际索引规则）计算；验证格式 `flag{...}`。
 7. **动态验证**：用 gdb/LD_PRELOAD 复现 GOT 覆写，观察 `read` 调用是否进入新函数；对比 `/proc/pid/maps` 中 GOT 页权限。
 
 ## PoC

@@ -40,7 +40,7 @@ kb_aliases:
 - __pointer_chk_guard
 - pointer_guard 覆盖
 - glibc 2.34 hook 移除
-- 湖湘杯 house_of_emma
+- house_of_emma
 ---
 
 ## 一句话结论
@@ -64,7 +64,7 @@ glibc 2.34 删除常用 hook 后，若高版本堆题难以做任意地址分配
 - **vtable 检查的宽松点**：`_IO_cookie_jumps` 本身位于 `__libc_IO_vtables` 段，属于合法 vtable；把伪 FILE 的 vtable 设为 `_IO_cookie_jumps + 0x40`（表内偏移）仍能通过 `_IO_vtable_check`，但后续按固定偏移取到的函数项被"平移"到表内其他函数（House of emma 的核心思想：改 vtable 起始位置，使固定偏移命中想要的表项/调用点）。
 - **函数指针加密**：cookie 回调指针在调用前会被 `PTR_DEMANGLE` 处理（循环右移 0x11 再异或 `__pointer_chk_guard`）。要构造可用指针，需知道 guard 的值。攻击者用 largebin attack 把 TLS 中的 `__pointer_chk_guard` 覆写成已知的堆地址，再按 `mangled = ROL(target ^ guard, 0x11)`（原文 `ROL(gadget_addr ^ (heap_base + 0x22a0), 0x11)`）编码目标 gadget。
 - **触发与迁移**：用 largebin attack 把 `stderr` 指针改为堆上伪 FILE；伪造 `_IO_write_base=0`、`_IO_write_ptr=0xffffffffffffffff` 等使 `_IO_flush_all_lockp` 满足"需要溢出刷新"的条件；再修改 top chunk size（原文改为 0x300 并清 inuse）触发 `__malloc_assert`（与 House of kiwi 相同的触发点）。assert 过程中刷新 stderr → 经 cookie 虚表调用到被加密的 gadget；gadget（原文注释 `mov rdx, qword ptr [rdi + 8]; mov qword ptr [rsp], rax; call qword ptr [rdx + 0x20]`）把 `rdi`（伪 FILE 中 `__cookie` 指向的 SROP 区域）转换成 `rdx`，再 call 到 `setcontext+61`，由 `setcontext` 从 SROP 帧恢复寄存器/栈，执行堆上 ROP（ORW 读 flag）。
-- **原文例题 [湖湘杯 2021] house_of_emma**：菜单堆题，`malloc(0x2000)` 后按 opcode 分发 add/delete/show/edit/运算；add 只允许 0x410-0x500 的块，delete 后存在 UAF，主循环无法退出（不能靠返回值触发 IO），因此采用 House of kiwi 的 assert 触发 + House of emma 的 cookie 虚表链。exp 先泄露 libc（unsorted bin 的 `main_arena+1104`）与 heap，再做两次 largebin attack（stderr、guard），构造 fake IO_FILE 与 SROP 帧，最后改 top chunk 触发 `malloc_assert`。
+- **原文例题 house_of_emma**：菜单堆题，`malloc(0x2000)` 后按 opcode 分发 add/delete/show/edit/运算；add 只允许 0x410-0x500 的块，delete 后存在 UAF，主循环无法退出（不能靠返回值触发 IO），因此采用 House of kiwi 的 assert 触发 + House of emma 的 cookie 虚表链。exp 先泄露 libc（unsorted bin 的 `main_arena+1104`）与 heap，再做两次 largebin attack（stderr、guard），构造 fake IO_FILE 与 SROP 帧，最后改 top chunk 触发 `malloc_assert`。
 - **为什么成立**：vtable 检查只验证 `FILE.vtable` 落在合法段，`_IO_cookie_jumps + 0x40` 满足；cookie 回调的函数指针与参数都在攻击者可控的堆内存里；guard 被覆盖后加密不再构成障碍；`setcontext+61` 提供从任意可读结构恢复栈的能力，从而把控制流彻底转到堆上 ROP。
 
 ## 触发条件
@@ -90,7 +90,7 @@ glibc 2.34 删除常用 hook 后，若高版本堆题难以做任意地址分配
 
 ## PoC
 
-原文 exp 关键片段（湖湘杯 2021 house_of_emma，glibc 高版本）：
+原文 exp 关键片段（house_of_emma，glibc 高版本）：
 
 ```python
 def ROL(content, key):

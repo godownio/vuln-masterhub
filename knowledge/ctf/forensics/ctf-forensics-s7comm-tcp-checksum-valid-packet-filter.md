@@ -6,7 +6,6 @@ domain: ctf
 path: ctf/forensics
 technique: s7comm-tcp-checksum-valid-packet-ascii-concat
 aliases:
-- 武功山杯 仙风三宝
 - TCP 校验和过滤
 - S7COMM 报文分析
 - 校验和正确的分组

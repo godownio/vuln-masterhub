@@ -13,7 +13,7 @@ aliases:
 - C7 05 前缀
 - mov dword ptr 立即数
 - IDA Python 扫 flag
-- XCTF re5-packed-movement
+- re5-packed-movement
 tags:
 - reverse
 - obfuscation
@@ -32,7 +32,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V286
   verified_at: '2026-11-08T04:53:27+08:00'
-  notes: 已对照原文与13张图逐项核对：DIE 显示 UPX(3.91)[NRV2E_LE32,brute]、upx -d 脱壳成功、IDA 汇编全 mov、F5 报 stack frame is too big、字符串 Well Done/wrong flag/Guess a flag、angr explore(find=0x8060416) 打印 Solution found 但无输出、aWrongFlag 70 处 xref、0x80493DB 处 C7 05 68 20 06 08 41 00 00 00 (mov ... 41h 'A')、IDAPython 扫描 0x80493DB-0x805F8D6 输出 ALEXCTF{M0Vfusc4t0r_w0rk5_l1ke_m4g1c} 均与原文一致。未验证点：未在本机复跑 UPX/IDA/脚本。frontmatter 无 sources/source_url。dedup 自身命中之外最高 related 为 jz/E8 花指令卡，非同一链。dup-scan 无涉及本卡 pair。
+  notes: 已对照原文与13张图逐项核对：DIE 显示 UPX(3.91)[NRV2E_LE32,brute]、upx -d 脱壳成功、IDA 汇编全 mov、F5 报 stack frame is too big、字符串 Well Done/wrong flag/Guess a flag、angr explore(find=0x8060416) 打印 Solution found 但无输出、aWrongFlag 70 处 xref、0x80493DB 处 C7 05 68 20 06 08 41 00 00 00 (mov ... 41h 'A')、IDAPython 扫描 0x80493DB-0x805F8D6 输出 flag{...} 均与原文一致。未验证点：未在本机复跑 UPX/IDA/脚本。frontmatter 无 sources/source_url。dedup 自身命中之外最高 related 为 jz/E8 花指令卡，非同一链。dup-scan 无涉及本卡 pair。
 ---
 
 ## 一句话结论
@@ -45,7 +45,7 @@ movfuscator 把程序编译成几乎只有 `mov` 指令的 x86 代码，IDA F5 �
 - **混淆的局限性**：movfuscator 生成的是“指令替换”而非真正的密码学保护；程序逻辑越复杂，mov 代码膨胀越严重，因此实际 crackme 通常只做简单的逐字节比较，不会包含大规模加密/解密或强反调试。
 - **关键指令模式**：`C7 05 <disp32> <imm32>` 是 `mov dword ptr [disp32], imm32` 的机器码。movfuscator 会把常量/字符写入内存，因此期望 flag 的每个字符会作为 imm32 的低字节出现，例如 `C7 05 68 20 06 08 41 00 00 00` 表示 `mov dword ptr [0x8062068], 0x41`（`'A'`）。
 - **定位比较块**：程序字符串里有 `wrong flag`、`Well Done` 等提示；查看 `wrong flag` 的交叉引用，通常会落在连续的 mov 比较代码段，期望字符的立即数就在这些 mov 指令中。
-- **提取方法**：在 IDA 的 .text 地址范围内逐字节搜索 6 字节固定前缀 `C7 05 68 20 06 08`（地址部分可能因样本不同而变化，需按实际指令调整），命中后读取第 7 个字节作为字符；文章中脚本扫描 `0x80493DB–0x805F8D6`，输出 `ALEXCTF{M0Vfusc4t0r_w0rk5_l1ke_m4g1c}`。
+- **提取方法**：在 IDA 的 .text 地址范围内逐字节搜索 6 字节固定前缀 `C7 05 68 20 06 08`（地址部分可能因样本不同而变化，需按实际指令调整），命中后读取第 7 个字节作为字符；文章中脚本扫描 `0x80493DB–0x805F8D6`，输出 `flag{...}`。
 - **为什么 angr 容易失败**：movfuscator 代码路径爆炸、状态数巨大，符号执行可能长时间无结果；文章的 angr 脚本虽然打印 `Solution found!`，但没有输出预期字符串，说明直接符号执行不是最稳的路线。
 
 ## 触发条件

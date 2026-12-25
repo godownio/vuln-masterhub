@@ -12,9 +12,13 @@ tags:
 - api
 severity: high
 confidence: high
-status: draft
+status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-22'
+verification:
+  verified_by: verifier-V1546
+  verified_at: '2026-12-22T17:51:24+08:00'
+  notes: 已对照原文全文与图01-05核对：JS 中 api 路径发现 api-doc、导入 Apifox 后见远程文件上传接口参数 fileUrl/path/pathType（图02/03）、fileUrl=file:///etc/passwd 服务端抓取后转存对象存储返回 /base/upload/pub/*.jpg 且 contentType 为 text/plain（图03）、访问该 URL 回显 /etc/passwd（图04）、fileUrl=http://169.254.169.254 元数据请求返回 connect timed out/500（图21，未取得回显，已按规则排除）均与原文一致；卡内无目标域名等真实 IOC；dedup top 候选为其他 SSRF file:// 卡（related），入口/落盘/回读链不同，dedup_review 成立；未设 affected_versions；未执行 PoC。
 url: /docs/web/generic/ssrf/upload-api-fileurl-ssrf-file-read/
 draft: false
 kb_aliases:

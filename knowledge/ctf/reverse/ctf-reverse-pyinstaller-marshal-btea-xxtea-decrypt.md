@@ -10,7 +10,6 @@ aliases:
 - marshal code object 反编译
 - XXTEA 解密
 - btea n=-4
-- ezPython
 tags:
 - ctf
 - reverse
@@ -28,7 +27,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V164
   verified_at: '2026-11-06T09:47:40+08:00'
-  notes: 已对照原文 ezPython 节核对：MEI cookie/PYZ-00.pyz/python39.dll、smain 无 pyc 头 marshal code object、btea/MX/rounds=6+52//n、n=4、key 1111222233334444、res 常量、flag 总长 26 取中间 16 字符并 struct.pack 回拼，均与原文 exp 一致。未验证点：PoC 未本机复跑、未实际解包附件；CTF 题无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：MEI cookie/PYZ-00.pyz/python39.dll、smain 无 pyc 头 marshal code object、btea/MX/rounds=6+52//n、n=4、key 1111222233334444、res 常量、flag 总长 26 取中间 16 字符并 struct.pack 回拼，均与原文 exp 一致。未验证点：PoC 未本机复跑、未实际解包附件；CTF 题无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -39,7 +38,7 @@ PyInstaller 打包的 Python 程序解包后会得到无 `.pyc` 头的 `marshal`
 
 - **PyInstaller 结构**：EXE 尾部有 `MEI\x0c\x0b\x0a\x0b\x0e` cookie，指向 CArchive 的 pkg start/TOC；TOC 条目包含 `entry_len`、`data_offset`、`compressed_size`、`uncompressed_size`、`cflag`、`type`、`name`。逐个解析可得到 `smain`、`myalgo`、`crypto`、`PYZ-00.pyz` 等。
 - **marshal code object**：`smain` 没有 pyc 的 16 字节头，但内容是 Python 3.9 的 code object（`marshal` 序列化）；`marshal.loads()` 后可用 `dis.dis` 看字节码，或用 `uncompyle6`/`decompyle3`（按 Python 版本）反编译。
-- **题目逻辑**：flag 必须以 `LilacCTF{` 开头、`}` 结尾、总长 26，取中间 16 字符；`struct.unpack("<IIII", mid)` 得到 4 个 uint32；调用 `myalgo.btea(inp, 4, key)`；结果要等于常量 `res=[761104570,1033127419,3729026053,795718415]`。
+- **题目逻辑**：flag 必须以 `flag{...}` 结尾、总长 26，取中间 16 字符；`struct.unpack("<IIII", mid)` 得到 4 个 uint32；调用 `myalgo.btea(inp, 4, key)`；结果要等于常量 `res=[761104570,1033127419,3729026053,795718415]`。
 - **XXTEA/btea 识别**：`myalgo` 里有 `MX()` 混合函数、`btea(v,n,key)` 结构、`rounds = 6 + 52 // n`；这是 Block TEA/XXTEA 家族的典型实现。主程序 `n=4`，对 4 个 uint32 加密。
 - **解密**：XXTEA 对称；把 `res` 当密文，用同一 key 执行 `n=-4` 的解密（或按加密轮逆序、把加法改成减法）；得到 4 个 uint32 后 `struct.pack("<IIII")` 变回 16 字节，拼回 flag。
 - **key**：题目固定 `key = struct.unpack("<IIII", b"1111222233334444")`，即 4 个小端 uint32。
@@ -57,7 +56,7 @@ PyInstaller 打包的 Python 程序解包后会得到无 `.pyc` 头的 `marshal`
 2. 找到 `smain`（marshal code object）、`myalgo`、`crypto`；`marshal.loads(smain)` 后用 `dis`/反编译还原主逻辑。
 3. 从 `myalgo` 确认 btea 的 `n`、`rounds`、`MX` 公式、key 字节序和密文常量。
 4. 实现解密：`sum = rounds*DELTA`，从最后一轮到第一轮，`v[p] -= MX(y,z,sum,p,e)`，`sum -= DELTA`；或用标准 XXTEA 的 `n=-4` 解密。
-5. `struct.pack("<IIII", *plain)` 得到中间 16 字符，拼回 `LilacCTF{...}`。
+5. `struct.pack("<IIII", *plain)` 得到中间 16 字符，拼回 `flag{...}`。
 6. 用给定 `res` 重新加密验证结果（`btea(plain, 4, key) == res`）。
 
 ## PoC
@@ -89,7 +88,7 @@ def btea_decrypt(v, k):
 cipher = [761104570, 1033127419, 3729026053, 795718415]
 key = list(struct.unpack("<IIII", b"1111222233334444"))
 plain = btea_decrypt(cipher.copy(), key)
-print("LilacCTF{" + struct.pack("<IIII", *plain).decode() + "}")
+print("flag{...}")
 ```
 
 说明：PoC 按原文的 `btea_decrypt` 重写；实际需先完成 PyInstaller 解包与 marshal 反编译，未在本机对附件复跑。

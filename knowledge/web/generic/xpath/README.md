@@ -28,6 +28,7 @@ XPath 查询拼接注入、认证绕过、节点遍历与盲注数据提取。
 |---|---|---|---|
 | [XPath 布尔盲注逐字符提取 XML 节点数据](web-generic-xpath-blind-boolean-extraction.md) | verified | medium | 2026-11-05 |
 | [XPath 注入闭合谓词实现登录认证绕过与全节点遍历](web-generic-xpath-auth-bypass.md) | verified | high | 2026-11-05 |
+| [登录口 XPath 盲注：SQL 式 payload 不通、命中时回显 ???；用 substring(name(parent::*[position()=1]),pos,1) 逐字符枚举父节点名，再用 //user[1]/*[2] 与 /text() 取子节点名与值](web-generic-xpath-login-blind-parent-name-positional-child-oracle.md) | verified | medium | 2026-12-21 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

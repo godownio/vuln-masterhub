@@ -7,7 +7,7 @@ path: binary/pwn/heap
 technique: tcache-key-clear-counts-overwrite-environ-rop
 aliases:
 - my_heap
-- CISCN 2024 华南赛区 my_heap
+- my_heap
 - tcache counts 覆写
 - tcache_perthread_struct counts 扩容
 - 单 chunk UAF

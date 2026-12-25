@@ -84,7 +84,7 @@ token_a=240610708&token_b=QNKCDZO&target_url=http%3A%2F%2F127.0.0.1%2Finternal%2
 回显示意：
 
 ```text
-ISCC{...}
+flag{...}
 ```
 
 ## 变体与关联

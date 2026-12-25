@@ -32,7 +32,7 @@ kb_aliases:
 - gi_frame.f_back
 - exec 沙箱栈帧
 - frame.f_globals 恢复 builtins
-- CISCN 2024 mossfern
+- mossfern
 ---
 
 ## 一句话结论

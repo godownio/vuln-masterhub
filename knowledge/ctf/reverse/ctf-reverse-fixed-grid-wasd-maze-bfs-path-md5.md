@@ -28,7 +28,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V267
   verified_at: '2026-11-07T18:43:19+08:00'
-  notes: 已对照原文与全部17张图核对：迷宫题地图（10×10、1 墙/0 通路）、起点(1,1)、终点(WIDTH-2,HEIGHT-2)=(8,8)、w/a/s/d 映射与碰撞规则、对完整路径 MD5 得 polis{...} 均与原文代码一致。已本地复算卡片 BFS PoC：输出 sssdddssaaassddddddd（20 步），MD5=538cc457b229b25d6bdbf7bae9ef357b，与原文示例路径和 flag 完全一致。dedup：与像素低4位迷宫（ctf-reverse-pixel-low-nibble-direction-maze-bfs）、水平移动 bit 流迷宫（ctf-misc-maze-horizontal-move-bitstream）地图来源/方向映射/flag 生成均不同，非同一链，保留。原文无 CVE、无受影响版本，affected_versions 未设置。未验证点：未运行原二进制，仅按原文 Python/地图语义复算。
+  notes: 已对照原文与全部17张图核对：迷宫题地图（10×10、1 墙/0 通路）、起点(1,1)、终点(WIDTH-2,HEIGHT-2)=(8,8)、w/a/s/d 映射与碰撞规则、对完整路径 MD5 得 flag{...} 均与原文代码一致。已本地复算卡片 BFS PoC：输出 sssdddssaaassddddddd（20 步），MD5=538cc457b229b25d6bdbf7bae9ef357b，与原文示例路径和 flag 完全一致。dedup：与像素低4位迷宫（ctf-reverse-pixel-low-nibble-direction-maze-bfs）、水平移动 bit 流迷宫（ctf-misc-maze-horizontal-move-bitstream）地图来源/方向映射/flag 生成均不同，非同一链，保留。原文无 CVE、无受影响版本，affected_versions 未设置。未验证点：未运行原二进制，仅按原文 Python/地图语义复算。
 ---
 
 ## 一句话结论
@@ -39,7 +39,7 @@ verification:
 
 - 程序逻辑是“输入方向序列 → 逐步模拟移动 → 到达终点 → 对路径做哈希/编码”。地图、起点、终点与移动规则都在二进制/源码中，不依赖隐藏状态，属于纯可逆的约束题。
 - 地图通常以二维 int/byte 数组存放（本例 10×10，`1` 为墙、`0` 为通路），终点固定为 `(WIDTH-2, HEIGHT-2)` 一类的右下角坐标；移动函数只做边界检查与墙壁检查，非法移动被忽略或直接失败。
-- 路径的含义由程序定义：每成功移动一步就把方向字符追加到字符串，最后对整串做 MD5 得到 flag 内容（本例 `polis{md5(path)}`）。因此不能只证明“存在一条到终点的路”，必须得到与程序哈希一致的路径串。
+- 路径的含义由程序定义：每成功移动一步就把方向字符追加到字符串，最后对整串做 MD5 得到 flag 内容（本例 `flag{md5(path)}`）。因此不能只证明“存在一条到终点的路”，必须得到与程序哈希一致的路径串。
 - BFS 在无权网格上第一次到达终点即为最短路径；若程序只校验路径能否到终点（不限定最短），多条路径都可能通过，但常见实现哈希的是具体输入串，需以程序校验逻辑为准，必要时枚举所有解或利用题目给出的唯一性。
 
 ## 触发条件
@@ -54,7 +54,7 @@ verification:
 2. 确认移动映射与判定：`w` 对应 `y-1`、`s` 对应 `y+1`、`a` 对应 `x-1`、`d` 对应 `x+1`；越界与 `maze[ny][nx] != 0` 的移动被拒绝。
 3. 提取地图：可直接把反编译出的数组抄成脚本，或从二进制 `.data` 段 dump 出来；注意行列顺序（本例 `maze[y][x]`）。
 4. 按程序相同规则建图并 BFS：从起点出发，按 `w/a/s/d` 顺序扩展并记录 visited，第一次到终点即最短路径（多解时按程序哈希的实际输入或额外校验确认）。
-5. 对方向串做程序使用的哈希/格式化（本例 `md5(path).hexdigest()` 填入 `polis{...}`）。
+5. 对方向串做程序使用的哈希/格式化（本例 `md5(path).hexdigest()` 填入 `flag{...}`）。
 6. 用原程序跑一遍该路径验证输出一致；若不一致，检查方向映射、起点终点、地图行列是否转置。
 
 ## PoC
@@ -94,7 +94,7 @@ while q:
             q.append(((nx, ny), path + ch))
 ```
 
-本例 BFS 输出与程序一致：路径 `sssdddssaaassddddddd`（20 步），MD5 为 `538cc457b229b25d6bdbf7bae9ef357b`，最终 flag 为 `polis{538cc457b229b25d6bdbf7bae9ef357b}`。
+本例 BFS 输出与程序一致：路径 `sssdddssaaassddddddd`（20 步），MD5 为 `538cc457b229b25d6bdbf7bae9ef357b`，最终 flag 为 `flag{538cc457b229b25d6bdbf7bae9ef357b}`。
 
 ## 变体与关联
 

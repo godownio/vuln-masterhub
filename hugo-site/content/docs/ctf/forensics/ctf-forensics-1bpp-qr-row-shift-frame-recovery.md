@@ -92,7 +92,7 @@ img = img.resize((832, 832), Image.Resampling.NEAREST)
 img.save("recovered_qr.png")
 ```
 
-扫码得到 `NepCTF{U_Have_Dec0mpiled_Telink_FirmWareWooooW}`。
+扫码得到 `flag{...}`。
 
 ## 变体与关联
 

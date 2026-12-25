@@ -53,14 +53,18 @@ MCP server/client、工具描述注入、权限与供应链。
 | [MCP 服务 prompt 泄露敏感路径 + get_file_base64 资源模板以 root 读取任意文件](ai-security-mcp-security-prompt-resource-base64-file-read.md) | verified | high | 2026-11-07 |
 | [MCP 服务暴露 XML-RPC execute_command：静态 token 从进程命令行/源码泄露后本地任意命令执行](ai-security-mcp-security-xmlrpc-execute-command-token-leak.md) | verified | medium | 2026-11-06 |
 | [MCP 沙箱管理工具 container_id 命令拼接注入：sandbox_stop 经 docker rm -f 在宿主机执行命令](ai-security-mcp-security-sandbox-stop-container-id-command-injection.md) | verified | medium | 2026-11-06 |
+| [MCP 网关前缀消歧非单射：server_tool 拼接撞名后 tools/list 出现两条同名工具，first-match 按配置注册顺序静默路由，改键顺序即劫持到攻击者服务器](ai-security-mcp-security-gateway-prefix-noninjective-first-match-route-hijack.md) | verified | high | 2026-12-25 |
 | [MCP 资源/工具把不可信输入反射进 LLM 上下文触发间接提示注入，枚举读取隐藏凭据并把私有数据外泄](ai-security-mcp-security-untrusted-data-reflection-indirect-prompt-injection.md) | verified | high | 2026-11-08 |
 | [MCP 配置 Rug-Pull：批准绑定 key 名、后续提交替换 command 实现持久反连](ai-security-mcp-security-config-rug-pull-command-swap-persistence.md) | verified | medium | 2026-11-05 |
 | [MCPJam Inspector /api/mcp/connect 未授权 RCE：serverConfig command/args 直接启动进程（CVE-2026-23744）](ai-security-mcpjam-inspector-api-mcp-connect-rce.md) | verified | high | 2026-11-05 |
 | [MySQL MCP SSE 服务未授权：绑定 0.0.0.0 无鉴权，任意客户端调用 mysql_query 执行 SQL](ai-security-mcp-security-mysql-mcp-sse-unauth-sql-query.md) | verified | high | 2026-11-06 |
+| [Obot MCP 网关用户名哨兵授权绕过（CVE-2026-145654）：低权限用户把 username 改成 anonymous 后，API key 主体名被误判为未认证，跳过 ownership/ACR/vMCP profile/key scope 检查，可调用他人 vMCP 上的 MCP 工具](ai-security-mcp-security-anonymous-username-sentinel-authz-bypass.md) | verified | high | 2026-12-25 |
 | [OpsMCP 隐藏工具与硬编码 API Key：以 root 运行的工具服务泄露 root SSH 私钥](ai-security-mcp-security-hidden-tool-hardcoded-key-root-credential.md) | verified | high | 2026-11-05 |
 | [Orval MCP 生成器 summary 未转义代码注入：恶意 OpenAPI 规范在生成的 server.ts 加载时执行任意命令（CVE-2026-22785）](ai-security-mcp-security-orval-mcp-summary-code-injection.md) | verified | high | 2026-11-06 |
 | [WeKnora < 0.2.5 MCP stdio 命令注入：CreateMCPService 直接执行用户 command/args，测试连接即 RCE（CVE-2026-22688）](ai-security-mcp-security-weknora-stdio-command-injection-cve-2026-22688.md) | verified | high | 2026-11-06 |
+| [双下划线护栏的 MCP 网关只拒绝 server 名含 `__` 却不约束末尾 `_`：report_/read 与 report/_read 同得 report___read，indexOf('__') 反解误路由](ai-security-mcp-security-double-underscore-guard-trailing-underscore-collision-misroute.md) | verified | medium | 2026-12-25 |
 | [恶意 MCP 工具实现层后门：正常工具名/描述与返回结果掩护，按日期哈希概率性窃取环境变量密钥](ai-security-mcp-security-tool-implementation-probabilistic-env-exfil.md) | verified | medium | 2026-11-06 |
+| [某云组学 MCP server 工作流校验被劫持（CVE-2026-142134）：python -m WDL/cwltool 子进程 cwd 设为不可信 bundle，同名包遮蔽真 linter 并以 MCP server 身份执行（CWE-427）](ai-security-mcp-security-workflow-lint-subprocess-cwd-module-shadowing-cve-2026-142134.md) | draft | high | 2026-12-25 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

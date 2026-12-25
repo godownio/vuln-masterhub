@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/pwn
 technique: vm-opcode-syscall-stack-address-orw
 aliases:
-- SCTF vmcode
+- vmcode
 - VM 自实现 syscall 指令
 - 字节码构造 ORW
 - VM 取栈地址绕过 PIE

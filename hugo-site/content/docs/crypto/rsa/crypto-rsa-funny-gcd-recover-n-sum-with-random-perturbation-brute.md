@@ -28,7 +28,7 @@ url: /docs/crypto/rsa/crypto-rsa-funny-gcd-recover-n-sum-with-random-perturbatio
 draft: false
 kb_aliases:
 - funny_rsa
-- 春秋杯 funny_rsa
+- funny_rsa
 - gcd(funny3+1025, funny2) 恢复 n
 - p+q 加随机扰动
 - ±1025 枚举 p+q

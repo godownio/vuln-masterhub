@@ -27,7 +27,6 @@ url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-nodejs-eval-char-
 draft: false
 kb_aliases:
 - js-without-getattr
-- JailCTF 2024 js-without-getattr
 - with(console)
 - console.log=eval
 - base64 AST 绕过

@@ -28,7 +28,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V548
   verified_at: '2026-11-11T21:52:10+08:00'
-  notes: 已对照原文（xz.aliyun.com/news/13070，2024 L3HCTF Reverse WP 中 hhhc 题）与全部6张图核对：图01 IDA 伪代码显示 CryptAcquireContext/CryptCreateHash/CryptHashData/CryptDeriveKey(0x660E, calg=AES_128)/CryptEncrypt 与 XTEA 逆运算；图02 CALG_AES_128=0x0000660e；图03 内存中 TEA 派生数据；图04 HCL 两台 MSR36-20 直连；图05 右键链路菜单含启动 Wireshark；图06 Wireshark PPP PAP Authenticate-Request，Peer-ID=hustpppoe114514、Password 字段为明文 L3HCTF{ppPOe_mus7_s@v3_plain7ex7_pswdDdD}，证明 PAP 明文抓包链已打通，与卡片一句话结论/原理/步骤/PoC一致。卡内用户名 hustpppoe114514 与原文一致，cipher 以 $c$3$<cipher> 占位合理；原文密文为 $c$3$3PbDU2m2/... 可核对。CTF 无组件版本，不设 affected_versions。dedup 报告 top 候选均 new、无同一利用链；与路由器取证/密码学识别卡为不同场景。未验证点：未在本机搭 HCL 复现；frontmatter 无 sources/source_url（全库惯例）。卡片未修改。
+  notes: 已对照原文（xz.aliyun.com/news/13070，2024 某 CTF 逆向题）与全部6张图核对：图01 IDA 伪代码显示 CryptAcquireContext/CryptCreateHash/CryptHashData/CryptDeriveKey(0x660E, calg=AES_128)/CryptEncrypt 与 XTEA 逆运算；图02 CALG_AES_128=0x0000660e；图03 内存中 TEA 派生数据；图04 HCL 两台 MSR36-20 直连；图05 右键链路菜单含启动 Wireshark；图06 Wireshark PPP PAP Authenticate-Request，Peer-ID=hustpppoe114514、Password 字段为明文 flag{...}，证明 PAP 明文抓包链已打通，与卡片一句话结论/原理/步骤/PoC一致。卡内用户名 hustpppoe114514 与原文一致，cipher 以 $c$3$<cipher> 占位合理；原文密文为 $c$3$3PbDU2m2/... 可核对。CTF 无组件版本，不设 affected_versions。dedup 报告 top 候选均 new、无同一利用链；与路由器取证/密码学识别卡为不同场景。未验证点：未在本机搭 HCL 复现；frontmatter 无 sources/source_url（全库惯例）。卡片未修改。
 ---
 
 ## 一句话结论

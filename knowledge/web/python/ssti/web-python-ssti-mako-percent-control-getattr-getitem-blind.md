@@ -10,7 +10,6 @@ aliases:
 - '% if 控制行盲注'
 - getattr 绕过点号
 - __getitem__ 截取字符
-- LitCTF ezssti
 tags:
 - ssti
 - python

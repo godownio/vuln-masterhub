@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:27:04+08:00'
-  notes: '已对照原文核对：enc[11]^0x5A 得 Flag: ISCC{、enc_key 解出 R U F R'' D2、第一关 k1c7+FNV1a32 MASK 0xA5A5A5A5/EXPECT 0xD9BDB554 答案 IXMEHAVZ、第二关 9 位拆 5 数五元方程 8/55/32/19/32=855321932、seed=atoi(pw2)^(h*0x9E3779B1) 生成 4×4 迷宫路径 RDRDRD、flag ISCC{IXMEHAVZ855321932RDRDRD} 均与卡片一致；原文未展开第一关 FNV 前像恢复，卡片已注明。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。'
+  notes: '已对照原文核对：enc[11]^0x5A 得 Flag: flag{、enc_key 解出 R U F R'' D2、第一关 k1c7+FNV1a32 MASK 0xA5A5A5A5/EXPECT 0xD9BDB554 答案 IXMEHAVZ、第二关 9 位拆 5 数五元方程 8/55/32/19/32=855321932、seed=atoi(pw2)^(h*0x9E3779B1) 生成 4×4 迷宫路径 RDRDRD、flag flag{IXMEHAVZ855321932RDRDRD} 均与卡片一致；原文未展开第一关 FNV 前像恢复，卡片已注明。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。'
 ---
 
 ## 一句话结论
@@ -38,12 +38,12 @@ verification:
 
 ## 原理
 
-- **XOR 隐藏字符串**：程序把明文字符串逐字节 `^ 0x5A` 存成数组；例如 `enc[11]={0x1C,0x36,0x3B,0x3D,0x60,0x7A,0x13,0x09,0x19,0x19,0x21}` 解出 `Flag: ISCC{`。密钥数组 `enc_key[i]` 同样解出魔方公式 `R U F R' D2`。
+- **XOR 隐藏字符串**：程序把明文字符串逐字节 `^ 0x5A` 存成数组；例如 `enc[11]={0x1C,0x36,0x3B,0x3D,0x60,0x7A,0x13,0x09,0x19,0x19,0x21}` 解出 `Flag: flag{`。密钥数组 `enc_key[i]` 同样解出魔方公式 `R U F R' D2`。
 - **第一关：可逆置换 + 哈希校验**：输入长度 8、可打印字符；`cipher=k1c7(input,key)` 是自定义魔方置换，`h=fnv1a32(cipher)`，校验 `(h ^ 0xA5A5A5A5) == 0xD9BDB554`。FNV1a32 本身不可逆，但 `k1c7` 若可逆，可先对候选明文正向计算；原文直接给出第一关答案 `IXMEHAVZ`，未展开从哈希目标反推的过程（8 个可打印字符空间 95^8，纯爆破不可行）。
 - **哈希作为后续 KDF**：第一关通过后保存 `g_stage1_hash=h`，调用 `d4n7(h)` 生成第二关的系数 `g_a[0..4]` 与目标值。后续关卡参数依赖前关结果，不能独立求解。
 - **第二关：五元线性方程组**：9 位数字拆成 `x1=x[0]`、`x2=x[1]*10+x[2]`、`x3=x[3]*10+x[4]`、`x4=x[5]*10+x[6]`、`x5=x[7]*10+x[8]`；五个方程形如 `g_a[0]*x1 + x2 + x5 = b1`、`x1 + g_a[1]*x2 + x3 = b2`、……，解出 `(8,55,32,19,32)`，拼接为 `855321932`。
 - **第三关：seed 派生迷宫**：`seed = atoi(password2) ^ (g_stage1_hash * 0x9E3779B1u)`（`0x9E3779B1` 是黄金比例 32 位常量），`b5k8(seed)` 用确定性 PRNG 生成 4×4 迷宫；从 (0,0) 到 (3,3)，字符 L/R/U/D，路径 `RDRDRD`。
-- **最终输出**：`h5b5()` 依次打印 XOR 隐藏的 `Flag: ISCC{`、三段密码和 `}`。
+- **最终输出**：`h5b5()` 依次打印 XOR 隐藏的 `Flag: flag{`、三段密码和 `}`。
 
 ## 触发条件
 
@@ -58,7 +58,7 @@ verification:
 3. 记录第一关计算出的 `h`，复刻 `d4n7(h)` 得到第二关系数与目标。
 4. 第二关：按 9 位数字拆分规则建 5 个线性方程，用高斯消元/z3 求解；把解按 x1..x5 拼成 9 位数字。
 5. 第三关：按 `seed = atoi(pw2) ^ (h * 0x9E3779B1)` 复刻 PRNG，生成迷宫；BFS/DFS 求 (0,0)→(3,3) 的合法路径。
-6. 拼接 `ISCC{pw1+pw2+pw3}`，用原程序验证。
+6. 拼接 `flag{pw1+pw2+pw3}`，用原程序验证。
 
 ## PoC
 
@@ -67,7 +67,7 @@ def xor_str(enc, k=0x5A):
     return bytes(b ^ k for b in enc).decode()
 
 print(xor_str([0x1C,0x36,0x3B,0x3D,0x60,0x7A,0x13,0x09,0x19,0x19,0x21]))
-# "Flag: ISCC{"
+# "Flag: flag{"
 
 def fnv1a32(data: bytes) -> int:
     h = 0x811C9DC5
@@ -101,7 +101,7 @@ def solve_stage2(g, b):
 
 # 原文样本：解为 8,55,32,19,32 -> "855321932"
 # 第三关：seed 派生迷宫后 BFS/DFS，路径为 RDRDRD
-# flag: ISCC{IXMEHAVZ855321932RDRDRD}
+# flag: flag{IXMEHAVZ855321932RDRDRD}
 ```
 
 ## 变体与关联

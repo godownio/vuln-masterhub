@@ -1,6 +1,6 @@
 ---
 id: ctf-reverse-mips-rc4-custom-base64-ereere
-title: MIPS CTF 逆向 ereere：字符串定位换表 Base64 与标准 RC4，按加密顺序逆解出 flag
+title: MIPS 逆向：字符串定位换表 Base64 与标准 RC4，按加密顺序逆解出 flag
 type: scenario
 domain: ctf
 path: ctf/reverse
@@ -26,7 +26,6 @@ verification:
 url: /docs/ctf/reverse/ctf-reverse-mips-rc4-custom-base64-ereere/
 draft: false
 kb_aliases:
-- 攻防世界 ereere
 - MIPS 逆向
 - 换表 Base64 逆向
 - 标准 RC4 识别
@@ -37,7 +36,7 @@ kb_aliases:
 
 ## 一句话结论
 
-攻防世界 `ereere` 是一个 MIPS 程序：`shift+F12` 可见明文的“please input your flag:”、密文 `ScDZC1cNDZaxnh/2eW1UdqaCiJ0ijRIExlvVEgP43rpxoxbYePBhpwHDPJ==` 和自定义 Base64 字母表；跟进交叉引用可见主流程为“输入 → 标准 RC4（密钥 `flag{123321321123badbeef012}`）→ 换表 Base64 → 与密文比较”。按相反顺序先用自定义字母表做 Base64 解码，再用同一密钥和标准 RC4 解密，即得 `flag{RC_f0ur_And_Base_s1xty_f0ur_Encrypt_!}`。
+某题是一个 MIPS 程序：`shift+F12` 可见明文的“please input your flag:”、密文 `ScDZC1cNDZaxnh/2eW1UdqaCiJ0ijRIExlvVEgP43rpxoxbYePBhpwHDPJ==` 和自定义 Base64 字母表；跟进交叉引用可见主流程为“输入 → 标准 RC4（密钥 `flag{123321321123badbeef012}`）→ 换表 Base64 → 与密文比较”。按相反顺序先用自定义字母表做 Base64 解码，再用同一密钥和标准 RC4 解密，即得 `flag{RC_f0ur_And_Base_s1xty_f0ur_Encrypt_!}`。
 
 ## 原理
 

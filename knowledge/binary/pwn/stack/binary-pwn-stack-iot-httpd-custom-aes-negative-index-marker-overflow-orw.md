@@ -6,7 +6,7 @@ domain: binary
 path: binary/pwn/stack
 technique: iot-httpd-custom-aes-negative-index-marker-overflow-orw
 aliases:
-- 羊城杯 hello_iot3
+- hello_iot3
 - YCB2025
 - httpd libmicrohttpd
 - 自定义 S 盒 AES

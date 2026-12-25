@@ -28,7 +28,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V228
   verified_at: '2026-11-07T07:06:41+08:00'
-  notes: 已对照原文与图01–02核对：前端/doneTest提交{startPoint,typed,seed}，后端校验typed与seed但按客户端time计算WPM；保留typed/seed、线性压缩time后重放，原文返回watctf{this_works_in_more_places_than_you_think}（截图532.86 WPM，>500阈值）与卡一致。未验证点：未在本机复跑脚本；frontmatter无sources/source_url；无版本。
+  notes: 已对照原文与图01–02核对：前端/doneTest提交{startPoint,typed,seed}，后端校验typed与seed但按客户端time计算WPM；保留typed/seed、线性压缩time后重放，原文返回flag{...}（截图532.86 WPM，>500阈值）与卡一致。未验证点：未在本机复跑脚本；frontmatter无sources/source_url；无版本。
 ---
 
 ## 一句话结论
@@ -40,7 +40,7 @@ verification:
 - **前端采集、后端判定**：页面记录每个按键的 key 与时间戳 `time`，随机 `seed` 决定要打的目标文本；完成后 `fetch("/doneTest", {startPoint, typed, seed})`。
 - **后端做了一部分校验**：服务端会检查 `typed` 的字符序列是否与 seed 对应的文本一致（所以不能随便提交任意内容），并根据首尾时间戳/字符数计算 WPM；超过 500 即发放奖励。
 - **时间戳仍由客户端提供**：服务端没有自己的开始/结束计时，也没有把提交与一次性 nonce/会话绑定；`typed[i].time` 完全可改。
-- **攻击**：抓取一次合法完成的请求，保留 `typed` 的 key 序列与 `seed`（内容校验仍通过），只把每个 `time` 重写为 `start_time + i * interval`，使总时长对应目标 WPM（原文 650）。重放后服务端按伪造时间戳计算出高 WPM，返回 `watctf{this_works_in_more_places_than_you_think}`。
+- **攻击**：抓取一次合法完成的请求，保留 `typed` 的 key 序列与 `seed`（内容校验仍通过），只把每个 `time` 重写为 `start_time + i * interval`，使总时长对应目标 WPM（原文 650）。重放后服务端按伪造时间戳计算出高 WPM，返回 `flag{...}`。
 - **根因**：服务端把客户端上报的“性能度量/时间元数据”当作权威事实，只校验内容一致性，缺少服务端计时、提交签名与防重放。
 
 ## 触发条件
@@ -89,7 +89,7 @@ with open('typed_fast.json', 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
 ```
 
-把 `typed_fast.json` 作为 `/doneTest` 的请求体重放；原文返回 `watctf{this_works_in_more_places_than_you_think}`。
+把 `typed_fast.json` 作为 `/doneTest` 的请求体重放；原文返回 `flag{...}`。
 
 ## 变体与关联
 

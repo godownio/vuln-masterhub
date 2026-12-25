@@ -24,7 +24,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-T2-3W6
   verified_at: '2026-11-09T00:36:10+08:00'
-  notes: 已对照原文核对（2023 巅峰极客 BabyURL）：MyObjectInputStream 类名黑名单封 URLHelper/URLVisiter/CC、SignedObject 构造时序列化 content 且 getObject 内部新建原生 ObjectInputStream、POJONode.toString 经 InternalNodeMapper/ObjectMapper.writeValueAsString 调 getter、BAVE.readObject 调 val.toString、生成端用 javassist 删 BaseJsonNode.writeReplace、url:file:// 绕过 file 前缀校验、/file 路由回显 /tmp/file 均与正文一致；本次核对未读取图片，仅依据正文；未验证点为自研类 readObject 的具体代码只在正文转述而截图未读，且原文自评此链只是有机会成功、PoC 仅在作者本机跑通；原文只写 Spring Boot 2.7.3 与 Java 1.8 的目标环境，未标注受影响版本区间，故未填 affected_versions
+  notes: 已对照原文核对（2023 BabyURL）：MyObjectInputStream 类名黑名单封 URLHelper/URLVisiter/CC、SignedObject 构造时序列化 content 且 getObject 内部新建原生 ObjectInputStream、POJONode.toString 经 InternalNodeMapper/ObjectMapper.writeValueAsString 调 getter、BAVE.readObject 调 val.toString、生成端用 javassist 删 BaseJsonNode.writeReplace、url:file:// 绕过 file 前缀校验、/file 路由回显 /tmp/file 均与正文一致；本次核对未读取图片，仅依据正文；未验证点为自研类 readObject 的具体代码只在正文转述而截图未读，且原文自评此链只是有机会成功、PoC 仅在作者本机跑通；原文只写 Spring Boot 2.7.3 与 Java 1.8 的目标环境，未标注受影响版本区间，故未填 affected_versions
 url: /docs/web/java/deserialization/web-java-deser-bave-pojonode-signedobject-business-class-readobject-ssrf-filewrite/
 draft: false
 kb_aliases:

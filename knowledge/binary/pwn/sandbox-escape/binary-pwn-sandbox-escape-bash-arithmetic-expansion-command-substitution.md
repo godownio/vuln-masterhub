@@ -76,7 +76,7 @@ flag.txt
 run")
 
 Enter math > a[$(cat flag.txt)]
-./blind.sh: line 3: jail{blind-calc_9c701e8c09f6cc0edd6}: syntax error: invalid arithmetic operator (error token is "{blind-calc_9c701e8c09f6cc0edd6}")
+./blind.sh: line 3: flag{blind-calc_9c701e8c09f6cc0edd6}: syntax error: invalid arithmetic operator (error token is "{blind-calc_9c701e8c09f6cc0edd6}")
 ```
 
 ```text

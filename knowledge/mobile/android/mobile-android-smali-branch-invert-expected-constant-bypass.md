@@ -28,7 +28,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V575
   verified_at: '2026-11-12T11:10:08+08:00'
-  notes: 已对照原文与全部13张图核对：图04 Manifest debuggable=true；图05 aapt 启动 Activity com.moible.r15.main；图06 jadx 定位 main.this.info.getText()=="66.666s"；图07 getit 方法；图08 原始 smali const-string v2,"66.666s" + if-ne v0,v2,:cond_1；图09 原指令截图；图10 改为 if-eq v0,v2,:cond_1；图11 check-cast 后插入 const-string v5,"66.666s"，再 invoke-virtual {v4,v5}, Lcom/moible/r15/main;->getit；图12 应用显示 NSSCTF{1a74ee530fafa690dcddd0ce38260755}。卡片 PoC 的类名/寄存器结构与截图一致（类名做了占位替换）。已修正原理：if-ne 为不相等跳走，改 if-eq 后原本不相等（校验失败）的输入落入成功分支；比较的是引用而非内容。dedup 首候选为卡片自身，其余候选（VIP/实名/货币 smali 改包）场景与改法不同，无同链重复；dup-scan 无涉及本卡 pair。原文未标 APK/组件版本，未设 affected_versions；PoC 未在本机复跑。
+  notes: 已对照原文与全部13张图核对：图04 Manifest debuggable=true；图05 aapt 启动 Activity com.moible.r15.main；图06 jadx 定位 main.this.info.getText()=="66.666s"；图07 getit 方法；图08 原始 smali const-string v2,"66.666s" + if-ne v0,v2,:cond_1；图09 原指令截图；图10 改为 if-eq v0,v2,:cond_1；图11 check-cast 后插入 const-string v5,"66.666s"，再 invoke-virtual {v4,v5}, Lcom/moible/r15/main;->getit；图12 应用显示 flag{...}。卡片 PoC 的类名/寄存器结构与截图一致（类名做了占位替换）。已修正原理：if-ne 为不相等跳走，改 if-eq 后原本不相等（校验失败）的输入落入成功分支；比较的是引用而非内容。dedup 首候选为卡片自身，其余候选（VIP/实名/货币 smali 改包）场景与改法不同，无同链重复；dup-scan 无涉及本卡 pair。原文未标 APK/组件版本，未设 affected_versions；PoC 未在本机复跑。
 ---
 
 ## 一句话结论

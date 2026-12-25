@@ -27,11 +27,11 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V690
   verified_at: '2026-11-13T16:27:56+08:00'
-  notes: 已对照原文与截图核对；强网杯 seccomp dump(图12：fstat/alarm/read/mmap/exit_group，stat KILL)与 fstat(5)=i386 open(5) 号碰撞、retf 单槽打包 CS=0x23、add rsi 0x13+0x2300000000、32位 open 后 push 0x33;push 0x40000037;retf、cmp/jz 自环均与 exp 一致。修正 oracle 描述：未命中是 push 0;ret 跳 0 崩溃，并非 exit_group 正常退出。未复跑PoC
+  notes: 已对照原文与截图核对；seccomp dump(图12：fstat/alarm/read/mmap/exit_group，stat KILL)与 fstat(5)=i386 open(5) 号碰撞、retf 单槽打包 CS=0x23、add rsi 0x13+0x2300000000、32位 open 后 push 0x33;push 0x40000037;retf、cmp/jz 自环均与 exp 一致。修正 oracle 描述：未命中是 push 0;ret 跳 0 崩溃，并非 exit_group 正常退出。未复跑PoC
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-read-mmap-fstat-retf-i386-open-bruteforce/
 draft: false
 kb_aliases:
-- 2021 强网杯初赛 shellcode
+- 2021 shellcode
 - 只有 read 和 mmap
 - fstat 号碰撞 32 位 open
 - retf 打包 CS 0x23

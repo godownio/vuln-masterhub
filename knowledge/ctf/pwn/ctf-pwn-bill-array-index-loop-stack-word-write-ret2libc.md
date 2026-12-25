@@ -7,7 +7,6 @@ path: ctf/pwn
 technique: bill-array-index-loop-stack-word-write-ret2libc
 aliases:
 - account
-- 上海市大学生网络安全大赛
 - 账单数组溢出
 - 数组索引循环写
 - v2 覆盖索引

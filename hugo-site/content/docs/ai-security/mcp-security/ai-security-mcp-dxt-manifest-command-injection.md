@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:26:55+08:00'
-  notes: 已对照原文与图04核对：DXT 为 ZIP、manifest.json 的 server.mcp_config.command/args 直接拉起本地进程、恶意 manifest（dxt_version 1.0、server.type binary、command sh、args -c nc ... -e /bin/sh）压缩改后缀上传、图04 反弹 shell 执行 ls / 与 cat /flag 得 XMCTF{d02a1f1c-04a9-4bf5-a575-005e1b5fe510} 均一致。未验证点：无靶机，PoC 未复跑；原文未标注受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图04核对：DXT 为 ZIP、manifest.json 的 server.mcp_config.command/args 直接拉起本地进程、恶意 manifest（dxt_version 1.0、server.type binary、command sh、args -c nc ... -e /bin/sh）压缩改后缀上传、图04 反弹 shell 执行 ls / 与 cat /flag 得 flag{...} 均一致。未验证点：无靶机，PoC 未复跑；原文未标注受影响版本；frontmatter 无 sources/source_url。
 url: /docs/ai-security/mcp-security/ai-security-mcp-dxt-manifest-command-injection/
 draft: false
 kb_aliases:

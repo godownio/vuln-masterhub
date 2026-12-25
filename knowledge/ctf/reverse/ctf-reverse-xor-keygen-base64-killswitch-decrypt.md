@@ -30,7 +30,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V217
   verified_at: '2026-11-07T04:33:24+08:00'
-  notes: 已对照原文 The Payload 题5/10与图18-24核对：IDA 中密钥循环 target[n]=7*n+66 (n<0x20)，Base64 KXgmYHMADxsV8uHiuPPB3w== 经循环 XOR 解出 k1v7-echosim.net，flag HTB{Eternal_Companions_Reunited_Again}；按 (7n+66)%256 复算密钥与明文均一致。未验证点：未运行样本，仅静态复算。
+  notes: 已对照原文 The Payload 题5/10与图18-24核对：IDA 中密钥循环 target[n]=7*n+66 (n<0x20)，Base64 KXgmYHMADxsV8uHiuPPB3w== 经循环 XOR 解出 k1v7-echosim.net，flag flag{Eternal_Companions_Reunited_Again}；按 (7n+66)%256 复算密钥与明文均一致。未验证点：未运行样本，仅静态复算。
 ---
 
 ## 一句话结论
@@ -42,7 +42,7 @@ verification:
 - 逆向代码中的密钥生成分支：`target._Mypair._Myval2._Bx._Buf[n0x20] = 7 * n0x20 + 66; ++n0x20; while (n0x20 < 0x20);`，即生成 32 字节密钥，第 n 字节为 `7n + 66`。C++ 中该值写入 char 会按字节回绕，Python 复现时对 256 取模即可。
 - 加密/解密是对称的：配置先 Base64 编码，再用该 32 字节密钥循环异或（密钥按位置 `i % 32` 重复）。样本中的 Base64 串 `KXgmYHMADxsV8uHiuPPB3w==` 解码后为 16 字节密文，与密钥前 16 字节异或即得到可打印域名。
 - 该方法成立的前提是密钥生成算法在二进制中是固定常量/确定性循环，且解密逻辑使用同一密钥；若样本使用机器相关种子或非对称加密，则不能直接复现。
-- 文章还展示了另一种调用路径：`ScanAndSpread` 中通过 `call qword ptr [rax+60h]` 等间接调用执行解密后的 payload；本题只需静态解出域名并在 Docker 中屏蔽该 killswitch 域名即可取 flag（HTB{Eternal_Companions_Reunited_Again}）。
+- 文章还展示了另一种调用路径：`ScanAndSpread` 中通过 `call qword ptr [rax+60h]` 等间接调用执行解密后的 payload；本题只需静态解出域名并在 Docker 中屏蔽该 killswitch 域名即可取 flag（flag{Eternal_Companions_Reunited_Again}）。
 - 关键点：识别“密钥生成循环”比盯着 Base64 串更有效；先恢复密钥，再尝试对样本中所有 Base64/高熵字符串做解密验证。
 
 ## 触发条件

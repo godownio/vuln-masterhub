@@ -37,7 +37,6 @@ kb_aliases:
 - gs:0x14 覆盖
 - tcbhead_t stack_guard
 - babystack 2018
-- gyctf_2020_bfnote
 ---
 
 # 一句话结论
@@ -49,7 +48,7 @@ kb_aliases:
 - **Canary 的来源与校验**：开启栈保护后，函数序言执行 `mov rax, qword ptr fs:[0x28]; mov [rbp-8], rax`，把 TLS 中的 `stack_guard` 拷到栈上；返回前执行 `mov rdx, [rbp-8]; xor rdx, qword ptr fs:[0x28]; jz ...; call __stack_chk_fail`。校验的是"栈上副本"与"TLS 原值"是否相等。
 - **TLS 位于线程栈顶端**：`pthread_create` 为线程分配栈（mmap 或缓存），栈向下增长；glibc 在栈的高地址初始化 TCB（`tcbhead_t`），`fs`（i386 为 `gs`）指向该结构，`stack_guard` 在 x86-64 的 `+0x28`、i386 的 `+0x14`。从当前栈帧继续向高地址写，越过保存的 rbp/返回地址后最终会写到 TCB 区域。
 - **同值覆盖**：普通栈溢出必须在 Canary 槽写入"原 Canary"才能通过校验；但若溢出长度足以继续写到 TLS，把 `stack_guard` 改成与填充值相同（例如全 `'a'`，x64 `0x6161616161616161`、i386 `0x61616161`），则比较时栈上是 `'a'*8`、TLS 也是 `'a'*8`，异或为 0，校验通过。
-- **距离与布局**：示例中当前栈帧到 TCB 约 `0x7b8`（小于一页），因此"至少一页"的溢出即可覆盖；具体偏移取决于缓冲区位置、线程栈大小和 glibc 版本。i386 用 `gs:0x14`，布局类似；`gyctf_2020_bfnote` 的 exp 里出现 `1024*130`（notebook size）与 `0x216FC`（title size）两个尺寸参数，原文未展开其与 TLS 距离的精确推导，按原文记录。
+- **距离与布局**：示例中当前栈帧到 TCB 约 `0x7b8`（小于一页），因此"至少一页"的溢出即可覆盖；具体偏移取决于缓冲区位置、线程栈大小和 glibc 版本。i386 用 `gs:0x14`，布局类似；该题的 exp 里出现 `1024*130`（notebook size）与 `0x216FC`（title size）两个尺寸参数，原文未展开其与 TLS 距离的精确推导，按原文记录。
 - **副作用**：向 TLS 方向写会顺带覆盖 `tcb`、`dtv`、`self`、`multiple_threads` 等字段，线程退出/`pthread_join` 或后续 TLS 访问可能崩溃。因此利用通常在同一个线程内立即完成 ROP（泄露 libc + `system`/one_gadget），在回到线程清理路径前拿到 shell；必要时像 `__thread` 缓冲覆盖那样把 `tcb`/`dtv`/`self` 写回合法地址。
 - **与 `__thread` 缓冲覆盖的区别**：本卡是"栈溢出本身写穿到 TLS"；另一种是程序提供了可写 `__thread` 缓冲区（如 `read(0, tls_buf, len)`），直接写 TLS 再配合栈溢出（见 [[binary-pwn-stack-tls-stack-guard-overwrite-canary-rop]]）。两者最终都改 `stack_guard`，但入口和偏移计算不同。
 
@@ -69,8 +68,8 @@ kb_aliases:
 3. 构造 payload：从缓冲区填充到 Canary 槽（填充值 X）→ Canary 槽写 X → 覆盖 saved_rbp/返回地址（ROP 起点）→ 继续用 X 填充直到写入 `fs:0x28`/`gs:0x14` 的 `stack_guard`。关键是溢出总长度越过返回地址后仍继续写到 TLS，且写入 `stack_guard` 的值与栈上 Canary 槽相同。
 4. 在 ROP 中完成信息泄露与 `system("/bin/sh")`/ORW；若线程会返回 `pthread_join`，优先在 ROP 内直接退出或把 `tcb/dtv/self` 等字段恢复。
 5. 用两个典型题验证思路：
-   - `starctf2018_babystack`（x64）：线程栈 `s[4104]`，发送约 `0x950` 字节覆盖到 TLS，ROP 调 `puts` 泄露 libc，再 `read` 写 one_gadget 并触发。
-   - `gyctf_2020_bfnote`（i386）：main 中 `s[50]` 允许 `read 1536`，满足大溢出前提；exp 再以 notebook/title 尺寸（`1024*130`、`0x216FC`）配合栈迁移到 bss、伪造 `.rel.plt` 把 `read` 解析为 `system`（原文未给出 `0x216FC` 与 `gs:0x14` 距离的推导，该例题按原文记录）。
+   - 示例一（x64）：线程栈 `s[4104]`，发送约 `0x950` 字节覆盖到 TLS，ROP 调 `puts` 泄露 libc，再 `read` 写 one_gadget 并触发。
+   - 示例二（i386）：main 中 `s[50]` 允许 `read 1536`，满足大溢出前提；exp 再以 notebook/title 尺寸（`1024*130`、`0x216FC`）配合栈迁移到 bss、伪造 `.rel.plt` 把 `read` 解析为 `system`（原文未给出 `0x216FC` 与 `gs:0x14` 距离的推导，该例题按原文记录）。
 
 # PoC
 

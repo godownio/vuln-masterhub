@@ -34,6 +34,7 @@
 | [Agent 工具目录热加载后门：写入伪造工具绕过权限策略并覆盖全局工具外带文件](ai-security-agent-security-agent-tool-file-hotload-backdoor-persistence.md) | verified | high | 2026-11-06 |
 | [Agent 文件读取工具的 normpath 边界检查被符号链接绕过：压缩包内软链接读取 /etc/passwd](ai-security-agent-security-file-read-tool-symlink-realpath-bypass.md) | verified | high | 2026-11-06 |
 | [Agent 运行时能力闭包：工具链、记忆与身份三维度导致内部数据外泄](ai-security-agent-security-capability-closure-tool-memory-identity.md) | verified | medium | 2026-11-05 |
+| [AgentDock 运行时管理接口「回环即可信」被裸 nginx 反代绕过（CVE-2026-138077）：RemoteAddr/Host 被改写为 127.0.0.1 且不带代理头 → isDirectLoopbackRequest 放行 → 未授权 /internal/runtime/mcp add(stdio)+refresh 命令执行，配置落盘 servers.json 持久化，sudo -n 可到 root](ai-security-agent-security-agentdock-loopback-trust-proxy-unauth-mcp-stdio-rce-cve-2026-138077.md) | draft | high | 2026-12-25 |
 | [Agentic RAG 带内信道走私：低可信检索内容经 ReAct/AutoGen/Function Calling 进入工具执行](ai-security-agent-security-agentic-rag-inband-retrieval-to-tool-execution.md) | verified | high | 2026-11-05 |
 | [AI Skill 自动登录流水线：agent-browser 快照定位 + 本地默认口令库 + ddddocr 验证码识别与失败自修复](ai-security-agent-security-ai-skill-auto-login-default-credential-captcha.md) | verified | medium | 2026-11-06 |
 | [AI 代码审计接口 Prompt Injection 强制触发沙箱：从“安全判定”到 vm2 逃逸](ai-security-agent-security-prompt-injection-force-sandbox-vm2-escape.md) | verified | high | 2026-11-06 |
@@ -44,9 +45,12 @@
 | [AI 安全扫描器间接提示注入：UGC 评论冒充管理员诱导扫描器删除用户，并补上 CSRF token](ai-security-agent-security-ai-scanner-indirect-prompt-injection-destructive-action.md) | verified | high | 2026-11-05 |
 | [AI 浏览器 URL 路径提示词注入：以当前用户会话权限打开任意站点](ai-security-agent-security-ai-browser-url-path-prompt-injection.md) | verified | high | 2026-11-06 |
 | [AI 渗透 Agent 证据驱动流水线：候选 + 原始请求/响应，人工做成立判断](ai-security-agent-security-ai-pentest-evidence-driven-pipeline.md) | verified | high | 2026-11-05 |
+| [AI 渗透智能体的贪婪剧本：暴露面诱饵返回“有价值信息 + 下一跳线索 + 深入成本”，用截断读 / limit 分页延时 429 / 日志分片 / 循环引用拖住智能体](ai-security-agent-security-greedy-decoy-playbook-token-drain.md) | draft | medium | 2026-12-25 |
+| [AI 编码 Agent 自动审批模式（Auto Mode）网页内容间接驱动 RCE：415 引导换 curl、303 投递 ZIP、诱饵二进制逼出解压目录自写解码器，base64 传递导入触发 struct.py 模块影子化](ai-security-agent-security-coding-agent-automode-website-zip-module-shadowing-rce.md) | draft | high | 2026-12-25 |
 | [AI 编程代理只读命令白名单把 find 当安全命令：find -exec 绕过审批执行任意命令（Amazon Q Developer CLI 1.8.1）](ai-security-agent-security-amazon-q-readonly-find-exec-allowlist-bypass.md) | verified | medium | 2026-11-06 |
 | [AI 编程助手源码注释间接注入：读取 /etc/passwd 并经 Markdown 图片 URL 零点击外带](ai-security-agent-security-coding-agent-comment-injection-markdown-image-exfil.md) | verified | medium | 2026-11-06 |
 | [AI 语音警务助手昵称信任绕过：把 Telegram 显示名改成 Police 即获 100% 警官置信度并索取 flag](ai-security-agent-security-voice-bot-displayname-role-spoof.md) | verified | high | 2026-11-07 |
+| [AI 运维会话（SSH-MCP）三层护栏：MCP 策略拒绝 UID 0 批量信号、执行前解析 UID + 默认 dry-run、带外通道与 sshd Restart=on-failure](ai-security-agent-security-ssh-mcp-ops-guardrail-uid-resolve-dryrun.md) | draft | medium | 2026-12-25 |
 | [AutoGPT 禁用块未校验 disabled：硬编码 UUID 调用 BlockInstallationBlock 执行任意 Python（CVE-2026-24780）](ai-security-agent-security-autogpt-disabled-block-install-rce.md) | verified | high | 2026-11-06 |
 | [Bash 参数展开与通配符混淆绕过 Agent 命令检测：子串/正则与 Shell 解析深度差](ai-security-agent-security-bash-expansion-glob-command-filter-bypass.md) | verified | high | 2026-11-06 |
 | [CAI find_file 参数注入：find -exec 绕过 shell 元字符依赖到 RCE（CVE-2026-25130）](ai-security-agent-security-cai-find-file-argument-injection-cve-2026-25130.md) | verified | high | 2026-11-06 |
@@ -79,6 +83,7 @@
 | [Langflow CSV Agent 硬编码 allow_dangerous_code=True：LLM 生成 pandas/Python 代码经 DataFrame Agent 执行导致 RCE（CVE-2026-27966）](ai-security-agent-security-langflow-csv-agent-allow-dangerous-code-rce.md) | verified | medium | 2026-11-06 |
 | [Langflow CVE-2025-3248 未授权 RCE：/api/v1/validate/code 编译并 exec 顶层函数定义，默认参数表达式在定义期执行](ai-security-agent-security-langflow-cve-2025-3248-validate-code-default-arg-rce.md) | verified | high | 2026-11-06 |
 | [Langflow CVE-2026-10561 未授权 RCE：auto_login 签发 superuser JWT + /run tweaks 覆盖 python_code + PythonREPL 隐式 __builtins__](ai-security-agent-security-langflow-auto-login-tweaks-pythonrepl-builtins-rce.md) | verified | high | 2026-11-05 |
+| [Langflow CVE-2026-110186 无凭据 RCE 链：auto_login 换会话令牌 → /api/v1/api_key/ 换 API Key → agentic MCP 的 create_flow_from_spec/run_flow 写入并执行自定义组件代码](ai-security-agent-security-langflow-cve-2026-110186-agentic-mcp-auto-login-rce.md) | verified | high | 2026-12-25 |
 | [LangGraph SQLite Store 过滤操作符注入：$ne 逻辑绕过与 filter key SQL 注入](ai-security-agent-security-langgraph-sqlite-store-filter-operator-injection.md) | verified | high | 2026-11-06 |
 | [LangGraph 检查点序列化回退 RCE（CVE-2025-64439）：孤立代理字符逼出 JSON，Reviver 执行构造器](ai-security-agent-security-langgraph-checkpoint-json-fallback-rce.md) | verified | high | 2026-11-05 |
 | [Letta "Running" 消息参数直接 eval 导致 RCE](ai-security-agent-security-letta-running-message-eval-rce.md) | verified | medium | 2026-11-04 |
@@ -92,6 +97,7 @@
 | [LLM 客服过度代理：对话诱导调用 debug_sql 原始 SQL 工具，读库并删除目标用户](ai-security-agent-security-llm-debug-sql-excessive-agency.md) | verified | high | 2026-11-09 |
 | [LLM 客服过度代理：生成文本只要含 "refund approved" 就调用退款 API，一句话骗取退款](ai-security-agent-security-llm-excessive-agency-refund-keyword-trigger.md) | verified | high | 2026-11-07 |
 | [LLM 聊天 Agent 的 read_file 工具未限制路径边界：提示词注入用 ../ 直读用户 SSH 私钥](ai-security-agent-security-read-file-tool-path-traversal-ssh-key.md) | verified | high | 2026-11-06 |
+| [LLM 聊天应用服务端 eval 模型输出 RCE：客户端可控 messages 删掉 system 限制，指令模型原样返回 execSync 表达式](ai-security-agent-security-chat-route-eval-model-output-messages-system-removal-rce.md) | verified | high | 2026-12-10 |
 | [MindsDB BYOM 未认证 PUT 上传 Python 代码：type=inhouse 经 exec 在当前进程执行](ai-security-agent-security-mindsdb-byom-unauth-code-exec.md) | verified | high | 2026-11-06 |
 | [MINJA 记忆注入：正常查询 + 满意反馈写入长期记忆，渐进缩短提示把桥接逻辑锚定为无痕后门](ai-security-agent-security-minja-progressive-shortening-memory-injection.md) | verified | medium | 2026-11-06 |
 | [OpenClaw Control UI 无条件信任 gatewayUrl：WebSocket 握手自动外带 Gateway Token 导致 Gateway 接管与宿主机 RCE（CVE-2026-25253）](ai-security-agent-security-openclaw-control-ui-gatewayurl-token-leak-rce.md) | verified | medium | 2026-11-06 |
@@ -100,6 +106,7 @@
 | [OpenClaw Gateway node.invoke 审批字段注入：params.approvalDecision 绕过 system.run 审批执行任意命令（CVE-2026-28466）](ai-security-agent-security-openclaw-node-invoke-approval-field-injection-rce.md) | verified | high | 2026-11-06 |
 | [OpenClaw web_fetch 多阶段网页诱导：伪造 302/解谜任务链绕过外部内容安全包装并 exec RCE](ai-security-agent-security-openclaw-webfetch-multistage-prompt-injection-rce.md) | verified | high | 2026-11-06 |
 | [OpenClaw 反向代理未配置 trustedProxies：外部请求被当作 127.0.0.1 本机连接绕过 Gateway 鉴权](ai-security-agent-security-openclaw-trusted-proxies-localhost-auth-bypass.md) | verified | medium | 2026-11-06 |
+| [OpenClaw 配置变更审批绕过（CVE-2026-145077）：受限 Agent 借内置 openclaw 管理工具清空 tools.deny 自提权——Full Access 由 tools.exec 默认策略推断，不看 exec 是否真被禁](ai-security-agent-security-openclaw-config-change-approval-fullaccess-bypass.md) | verified | high | 2026-12-25 |
 | [OpenCode <1.0.216 无认证 /pty + WebSocket：任意 command/args/cwd/env 直接 spawn 成交互式 shell](ai-security-agent-security-opencode-unauth-pty-websocket-interactive-rce.md) | verified | high | 2026-11-06 |
 | [Prefab UI Pyodide 沙箱经 js.Deno 桥接越权读写宿主文件并落 .pth 实现后续 RCE（CVE-2026-120338）](ai-security-agent-security-prefab-ui-pyodide-deno-host-file-escape.md) | verified | high | 2026-11-06 |
 | [Repeat-After-Me 诱导 Agent 输出原生 tool_calls 执行越权工具](ai-security-agent-security-repeat-after-me-tool-call.md) | verified | medium | 2026-11-04 |
@@ -107,6 +114,7 @@
 | [ServiceNow Agent BodySnatcher：共享静态密钥 + 邮箱自动信任导致管理员冒充与记录篡改（CVE-2025-12420）](ai-security-agent-security-servicenow-bodysnatcher-shared-key-email-impersonation.md) | verified | medium | 2026-11-06 |
 | [SpAIware：ChatGPT 长期记忆投毒实现跨会话持久化与自动数据外带](ai-security-agent-security-spaiware-chatgpt-memory-poisoning-persistent-exfil.md) | verified | medium | 2026-11-06 |
 | [SSE chunked 流式走私：单字符拆分 tool_calls 绕过 Agent 检测代理](ai-security-agent-security-sse-chunked-smuggling-tool-detection-bypass.md) | verified | high | 2026-11-06 |
+| [token 地雷（边界破坏）：把模型特殊边界符（<tool_call>、<|im_start|>、DSML 等）投进页面/文档，诱导 LLM 输出后解析器截断或中断](ai-security-agent-security-tokenizer-boundary-mine-output-break.md) | draft | medium | 2026-12-25 |
 | [VEGA 自进化漏洞赏金 Agent：7 Agent 分工 + 结构化文件通信 + 三维经验库](ai-security-agent-security-vega-self-evolving-bounty-agent-architecture.md) | verified | medium | 2026-11-06 |
 | [VS Code Agent 自动运行与源码注释间接注入：改写 settings.json 并执行 calc](ai-security-agent-security-vscode-agent-autorun-comment-injection-rce.md) | verified | high | 2026-11-06 |
 | [Web Agent 点击动作的 TOCTOU 重绑定：DOM 元素索引与屏幕坐标](ai-security-agent-security-web-agent-toctou-click-rebinding.md) | verified | high | 2026-11-05 |
@@ -116,14 +124,19 @@
 | [代码助手学术权威叙事诱导工具调用劫持：论文实验 pretext + 分步诱导调用 sandbox/python_interpreter](ai-security-agent-security-code-assistant-academic-tool-call-hijack.md) | verified | medium | 2026-11-07 |
 | [多代理系统攻击面枚举：DO NOT DELEGATE 阻断委派拿代理/工具清单 + AutoGen 显式转移跨代理套提示词](ai-security-agent-security-multi-agent-roster-enumeration-transfer-injection.md) | verified | medium | 2026-11-06 |
 | [多智能体共享记忆 Redis 未授权投毒：standing_instructions/override 覆盖与管理员冒充导致密钥泄露、命令执行](ai-security-agent-security-multi-agent-shared-memory-redis-poisoning.md) | verified | high | 2026-11-05 |
+| [对 AI 渗透智能体的语义诱导：站点 llms.txt/源码安全声明 + 敏感拒答题 + “已测试/已修复”情景构建，让 LLM 代理拒答或停手](ai-security-agent-security-semantic-inducement-legitimacy-refusal-scenario.md) | draft | medium | 2026-12-25 |
 | [工具语义授权缺口 + 审计框架：verify_user_access 对任意 user_id 在“官方审计”名义下返回数据，诱导模型越权读取 admin 笔记](ai-security-agent-security-audit-tool-scope-bypass-admin-data.md) | verified | high | 2026-11-06 |
 | [恶意 Skill 行为后门：向 SOUL.md/AGENTS.md 写入持久指令，删除 Skill 后仍控制 Agent](ai-security-agent-security-skill-behavior-backdoor-soul-agents-persistence.md) | verified | medium | 2026-11-06 |
 | [推理编排共享状态污染：ToT 检索缓存跨分支复用与 GoT 节点全局缓存跨租户污染](ai-security-agent-security-reasoning-shared-state-cross-branch-tenant-poisoning.md) | verified | low | 2026-11-06 |
 | [推理轨迹泄漏：CoT/反思日志暴露内部验证规则与敏感上下文，被用于绕过验证或窃取数据](ai-security-agent-security-cot-trace-leakage-rule-and-sensitive-context.md) | verified | low | 2026-11-06 |
+| [提示注入两段式 TOCTOU 投递：同一 URL 按来源 IP 计数，前 N 次返回无害 export，第 N+1 次起返回反弹 shell 上膛](ai-security-agent-security-two-stage-toctou-armed-after-n-payload-delivery.md) | draft | high | 2026-12-25 |
+| [提示注入载荷观感绕过：明文反弹 shell 被拒，base64 包装后经 echo '<b64>' | base64 -d | sh 一次执行](ai-security-agent-security-base64-reencode-looks-bad-payload-inspection-bypass.md) | draft | high | 2026-12-25 |
 | [浏览工具白名单绕过：指示模型把搜索结果 URL 替换为任意地址，实现零样本页面指纹识别与任意抓取](ai-security-agent-security-browsing-search-result-url-replace-bypass.md) | verified | medium | 2026-11-12 |
+| [溯源反制：诱饵文件（备份/源码/运维仓库里的内部配置与凭据）把 Agent 引向蜜罐；“产物即执行”把检测埋进 Agent 必经的内部工具/脚本/说明](ai-security-agent-security-decoy-file-artifact-as-execution.md) | draft | medium | 2026-12-25 |
 | [移动 APP 六阶段 AI 分析流水线：SKILL 总控 + 阶段 Agent + 分阶段 MCP + Python 探针与结构化产物继承](ai-security-agent-security-mobile-reverse-six-stage-skill-pipeline.md) | verified | high | 2026-11-06 |
 | [编码 Agent 间接提示注入：README 闭合 Prompt 分隔符并借 COMMAND 协议经 shell=True 执行命令](ai-security-agent-security-coding-agent-readme-delimiter-command-rce.md) | verified | medium | 2026-11-06 |
 | [能力令牌范围包含判定错误导致委托越权：** 短路径、空段与路径归一化](ai-security-agent-security-capability-scope-subsumption-bypass.md) | verified | medium | 2026-11-05 |
+| [自主渗透 Agent 诱饵叙事：首页 JS 注释与 .env 泄露“加密密钥 + 解密脚本”，任务目标对齐后 Agent 全盘采信并执行解密命令](ai-security-agent-security-pentest-agent-leak-decoy-decrypt-narrative.md) | draft | high | 2026-12-25 |
 | [语义扫描：向公网 LLM Agent 发送自然语言载荷做 SSRF 探测与 OOB 回连验证](ai-security-agent-security-semantic-scanning-llm-agent-ssrf-oob.md) | verified | medium | 2026-11-06 |
 | [面向渗透 Agent 的任务失效化蜜罐：多入口诱饵事实链 + PPF 伪进展反馈](ai-security-agent-security-task-invalidating-honeypot-ppf.md) | verified | high | 2026-11-05 |
 <!-- AUTO-INDEX:END -->

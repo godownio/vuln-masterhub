@@ -80,7 +80,7 @@ freq = Counter(text)
 
 inv = {cnt: ch for ch, cnt in freq.items()}
 msg = "".join(inv[n] for n in nums)
-print(f"DawgCTF{{{msg}}}")
+print(f"flag{{{msg}}}")
 ```
 
 ## 变体与关联

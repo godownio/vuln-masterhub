@@ -31,7 +31,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:24:32+08:00'
-  notes: 已对照原文核对：Flag Shop 四元参数顺序（商品/候选 flag/账号/密码）、admin/FlagShopAdmin2026、PT_LOAD 映射、R_AARCH64_RELATIVE(1027)、JNIEnv vtable +0x538、短/长 Java String 布局、导入桩列表、fakeflag1 校准、realflag 结果 ISCC{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!} 均与卡片一致。未验证点：Unicorn PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：Flag Shop 四元参数顺序（商品/候选 flag/账号/密码）、admin/FlagShopAdmin2026、PT_LOAD 映射、R_AARCH64_RELATIVE(1027)、JNIEnv vtable +0x538、短/长 Java String 布局、导入桩列表、fakeflag1 校准、realflag 结果 flag{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!} 均与卡片一致。未验证点：Unicorn PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -46,7 +46,7 @@ verification:
 - **导入函数打桩**：`.rela.plt` 中每个符号分配一个 stub 地址，stub 写入 `ret` 指令；执行到 stub 时在 code hook 里按符号名实现 `strlen/strcmp/strncmp/memcmp/memcpy/memset/malloc/realloc/free/__system_property_get/strstr/getpid/syscall/abort/__stack_chk_fail` 等，并模拟返回值。
 - **重定位**：`.rela.dyn` 中的 `R_AARCH64_RELATIVE`（type 1027）可直接把 `r_addend` 写到 `r_offset`；其余动态符号按导入桩处理。`PT_LOAD` 段要按页对齐映射，`p_memsz > p_filesz` 的 BSS 部分补零。
 - **参数语义**：四个参数实际是商品编号、候选 flag、管理员账号、管理员密码；顺序错位会让 native 读到错误字符串，表现为“环境坏了”。本题管理员为 `admin`，密码在初始化路径写入，正确值 `FlagShopAdmin2026`（容易少看最后一个 `6`）。
-- **用 fake 商品校准**：`fakeflag1` + `ISCC{fakeflagfake}` + `admin/FlagShopAdmin2026` 应进入正常路径；确认 oracle 可信后，再换 `realflag` + 目标密文跑出结果。本题最终 flag 为 `ISCC{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!}`。
+- **用 fake 商品校准**：`fakeflag1` + `flag{fakeflagfake}` + `admin/FlagShopAdmin2026` 应进入正常路径；确认 oracle 可信后，再换 `realflag` + 目标密文跑出结果。本题最终 flag 为 `flag{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!}`。
 
 ## 触发条件
 
@@ -63,7 +63,7 @@ verification:
 4. 写 `place_args`：四个 Java String 指针指向伪造的 String 结构；短串用 `[len<<1]+bytes`，长串用 `[1][len][ptr]`。
 5. 注册 code hook：命中导入 stub 时按符号名实现；命中 JNI 返回桩时读取返回值/输出字符串并记录；命中字符串构造等特定地址时跳过或修正。
 6. 先跑 fake 样本确认 oracle 正常；再换 `realflag` 输入，读取输出/比较结果；必要时 hook 比较函数直接取期望值。
-7. 用输出或密文反推 flag；本题 realflag 直接跑出 `ISCC{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!}`。
+7. 用输出或密文反推 flag；本题 realflag 直接跑出 `flag{7H15_1$_r431_f146_4nd_17_h45n'7_501d_0u7?!}`。
 
 ## PoC
 
@@ -132,7 +132,7 @@ for slot, rel in enumerate(rela.iter_relocations()):
     mu.mem_write(rel["r_offset"], struct.pack("<Q", imports[sym]))
 
 # 5) 四个 Java String 参数
-args = ("fakeflag1", "ISCC{fakeflagfake}", "admin", "FlagShopAdmin2026")
+args = ("fakeflag1", "flag{fakeflagfake}", "admin", "FlagShopAdmin2026")
 for i, s in enumerate(args):
     jstring(BUF + i * 0x100, s)
 

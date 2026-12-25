@@ -11,7 +11,6 @@ aliases:
 - bctrl 劫持
 - mtctr r9 bctrl
 - addi r9 r31 0x1C
-- 数字中国 pwn起源
 tags:
 - pwn
 - powerpc

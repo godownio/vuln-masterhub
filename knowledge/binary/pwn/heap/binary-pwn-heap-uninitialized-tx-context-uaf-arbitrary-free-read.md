@@ -12,7 +12,7 @@ aliases:
 - EXEC 任意 free
 - ABORT 任意读
 - CLONE 共享 value UAF
-- 2026 CISCN 半决赛 minidb
+- 2026 minidb
 tags:
 - pwn
 - heap

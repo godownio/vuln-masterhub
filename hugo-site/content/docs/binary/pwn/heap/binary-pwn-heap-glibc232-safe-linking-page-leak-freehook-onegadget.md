@@ -18,9 +18,14 @@ cve: []
 severity: high
 confidence: high
 affected_versions: glibc >= 2.32（safe-linking 生效；示例为 2.32-0ubuntu3_amd64，__free_hook 在 2.34+ 已移除）
-status: draft
+status: verified
 created: '2026-11-13'
 updated: '2026-11-13'
+verification:
+  verified_by: verifier-V698
+  verified_at: '2026-11-13T20:13:13+08:00'
+  notes: 已对照原文与全部11张截图核对：图01-04 glibc-all-in-one clone/update_list/download 2.31-0ubuntu9.9 与 download_old 2.32-0ubuntu3、libs 目录含两版本；图05 ldd 与 patchelf --set-interpreter/--replace-needed 后指向本地 libc-2.32.so；图06 .debug 目录；图07 tcachebins 0x90 [1] 单块 fd=0x5555559872a0 页号与 x/32gx；图08 tcache 0x90 [7] 链在 0x555555701xxx 同页 + unsortedbin fd=main_arena+96、低字节0x00；图09 vmmap libc-2.32 基址；图10 毒化后 0x90 链含 __free_hook 且 unsorted FD=main_arena+113（0x11 修正）与卡内 0x1e3c11 推算一致；图11 whoami 回显 k（shell）。卡内 safe-linking 公式、空 bin fd=页号、同页重编码前提、0x90>global_max_fast 与 unsorted 泄 libc、edit('\x11') 绕低字节截断、one_gadget 0xdf54f 均与原文 exp 一致。affected_versions glibc>=2.32（safe-linking 生效，示例 2.32-0ubuntu3_amd64，2.34+ __free_hook 已移除）与原文“glibc2.32以后 safe-linking”及示例版本相符。dedup：与 binary-pwn-heap-safe-linking-self-xor-heap-address 为 related——该卡用同页双 free 两次 fd 自异或恢复精确 chunk 地址且不涉 libc/free_hook，本卡为空 bin 单读页号+unsorted 泄 libc+__free_hook one_gadget 完整链，非同一链，dedup_review 成立；dup-scan.json 无涉及本篇 pair。未验证点：未本机复跑，0x1e3c11/0xdf54f 为示例 libc
+    偏移，换版本需重算；无 sources/source_url。
 url: /docs/binary/pwn/heap/binary-pwn-heap-glibc232-safe-linking-page-leak-freehook-onegadget/
 draft: false
 kb_aliases:
@@ -29,7 +34,7 @@ kb_aliases:
 - tcache fd 重新编码
 - 空 tcache bin 泄露堆地址
 - __free_hook one_gadget
-- HGAME 2023 safenote
+- safenote
 ---
 
 ## 一句话结论
@@ -64,7 +69,7 @@ glibc 2.32+ 用 safe-linking 把 tcache/fastbin 的 `fd` 编码为 `(fd字段地
 
 ## PoC
 
-原文给出完整 exp（HGAME 2023 week3 safenote，libc 2.32），核心片段：
+原文给出完整 exp（libc 2.32），核心片段：
 
 ```python
 for i in range(7):

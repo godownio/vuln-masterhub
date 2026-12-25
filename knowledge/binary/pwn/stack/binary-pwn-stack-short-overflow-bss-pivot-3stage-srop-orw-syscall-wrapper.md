@@ -11,7 +11,6 @@ aliases:
 - syscall 包装器传参重排
 - SigreturnFrame 调用 syscall 函数
 - open/read/write SROP 链
-- 安洵杯 pwn2 SROP
 tags:
 - binary
 - pwn
@@ -32,7 +31,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V620
   verified_at: '2026-11-12T21:54:21+08:00'
-  notes: 已对照原文与全部14张图核对：两段读入（BSS 0x404060/0x1000、栈 v1 0x2A+0x10 溢出）、两级 0x10 栈迁移至 BSS、0x401193 mov rax,0xf / 0x40118A 裸 syscall / 0x401060 PLT _syscall 包装器、frame.rsp 0x404198/0x4042a0、三段 open/read/write 与 seccomp 放行 rt_sigreturn、gdb 中 flag{null} 输出截图均一致；包装器寄存器重排（mov rax,rdi/mov rdi,rsi/mov rsi,rdx/mov rdx,rcx）与图04逐条吻合。dedup 判定与 ctf-pwn-signal-handler-rt-sigframe-srop-orw、binary-pwn-stack-x64-srop-sigreturn-frame-execve 为不同链（触发条件/环境/PoC 不同），dup-scan 无本卡 pair。未验证点：未本地复跑；第三帧 rsp 卡内取 0，原文完整 exp 末段为 0x404088（解析片段为 0），write 完成后 rsp 不影响 flag 输出，换题需按 gdb 重标定。例题1（2023 江西省赛 pwn2）按与既有单帧/双帧 SROP execve 卡同链跳过，判断合理。
+  notes: 已对照原文与全部14张图核对：两段读入（BSS 0x404060/0x1000、栈 v1 0x2A+0x10 溢出）、两级 0x10 栈迁移至 BSS、0x401193 mov rax,0xf / 0x40118A 裸 syscall / 0x401060 PLT _syscall 包装器、frame.rsp 0x404198/0x4042a0、三段 open/read/write 与 seccomp 放行 rt_sigreturn、gdb 中 flag{null} 输出截图均一致；包装器寄存器重排（mov rax,rdi/mov rdi,rsi/mov rsi,rdx/mov rdx,rcx）与图04逐条吻合。dedup 判定与 ctf-pwn-signal-handler-rt-sigframe-srop-orw、binary-pwn-stack-x64-srop-sigreturn-frame-execve 为不同链（触发条件/环境/PoC 不同），dup-scan 无本卡 pair。未验证点：未本地复跑；第三帧 rsp 卡内取 0，原文完整 exp 末段为 0x404088（解析片段为 0），write 完成后 rsp 不影响 flag 输出，换题需按 gdb 重标定。例题1 按与既有单帧/双帧 SROP execve 卡同链跳过，判断合理。
 ---
 
 ## 一句话结论

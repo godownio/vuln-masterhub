@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:16:07+08:00'
-  notes: 已对照原文与图08-10核对：/backup/app.py.bak 暴露 build_doc() 含 flag 字段，/backup/index.php.bak 提示 /preview；doc.get(flag) 与 chr(102/108/97/103) 拼 flag 的 payload 在页面回显 ISCC{enterprise_red_doc_preview}（图10），与卡片一致；[117] 索引随环境变化已注明。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图08-10核对：/backup/app.py.bak 暴露 build_doc() 含 flag 字段，/backup/index.php.bak 提示 /preview；doc.get(flag) 与 chr(102/108/97/103) 拼 flag 的 payload 在页面回显 flag{enterprise_red_doc_preview}（图10），与卡片一致；[117] 索引随环境变化已注明。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

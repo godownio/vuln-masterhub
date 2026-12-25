@@ -28,7 +28,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V604
   verified_at: '2026-11-12T18:33:57+08:00'
-  notes: '已对照原文与20图核对：正文明确 flag.txt 与 key.jpg，key.jpg 作密钥文件挂载 flag.txt 得磁盘、盘内有流量包；图18 VeraCrypt 主界面显示 H: 已挂载 A:\下载\黑客的秘密\附件1\flag.txt，24.8MiB AES Normal，左栏可见 attack 目录与 attack.zip；图19 010 打开流量数据可见 flag 片段（文件内多处 flag 字符串）；图20 CyberChef From Base64 得 DASCTF{y0u_f1nd_th3_hAckkkkkk!!!!!!}，与正文“取中间部分拼接后base64解码”一致。affected_versions 留空正确（CTF题）。dedup 报告判 new，related 的 AES-XTS 手动扇区解密、内存取主密钥、隐藏卷/嵌套容器前提均不同，非同链，保留。未验证点：keyfile 选择与挂载操作仅有结果截图，无 VeraCrypt 密钥文件对话框截图；未实际挂载复现。'
+  notes: '已对照原文与20图核对：正文明确 flag.txt 与 key.jpg，key.jpg 作密钥文件挂载 flag.txt 得磁盘、盘内有流量包；图18 VeraCrypt 主界面显示 H: 已挂载 A:\下载\黑客的秘密\附件1\flag.txt，24.8MiB AES Normal，左栏可见 attack 目录与 attack.zip；图19 010 打开流量数据可见 flag 片段（文件内多处 flag 字符串）；图20 CyberChef From Base64 得 flag{...}，与正文“取中间部分拼接后base64解码”一致。affected_versions 留空正确（CTF题）。dedup 报告判 new，related 的 AES-XTS 手动扇区解密、内存取主密钥、隐藏卷/嵌套容器前提均不同，非同链，保留。未验证点：keyfile 选择与挂载操作仅有结果截图，无 VeraCrypt 密钥文件对话框截图；未实际挂载复现。'
 ---
 
 ## 一句话结论

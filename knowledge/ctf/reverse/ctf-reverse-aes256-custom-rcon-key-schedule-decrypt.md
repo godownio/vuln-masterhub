@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V156
   verified_at: '2026-11-06T07:40:12+08:00'
-  notes: 已对照原文re2与图22-46核对：自定义Rcon [0x9C,0x10,0x13,0x15,0x19,0x01,0x31]、AES-256的Nk=8/Nr=14/60字扩展与i%8==0/4分支、标准S-box与逆轮函数、CBC首块用IV异或、PKCS#7去填充、KEY/IV/CT与原文一致；外层RC4解.mydata/.hello亦与图40-44一致。PoC已用原文KEY/IV/CT本机复跑，解出dart{c3d4f5cc-8aab-46ce-a188-2fc453f3b288}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
+  notes: 已对照原文re2与图22-46核对：自定义Rcon [0x9C,0x10,0x13,0x15,0x19,0x01,0x31]、AES-256的Nk=8/Nr=14/60字扩展与i%8==0/4分支、标准S-box与逆轮函数、CBC首块用IV异或、PKCS#7去填充、KEY/IV/CT与原文一致；外层RC4解.mydata/.hello亦与图40-44一致。PoC已用原文KEY/IV/CT本机复跑，解出flag{c3d4f5cc-8aab-46ce-a188-2fc453f3b288}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
 ---
 
 ## 一句话结论

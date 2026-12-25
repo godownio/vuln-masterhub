@@ -11,7 +11,6 @@ aliases:
 - JNDI 本地工厂 JDBC
 - Reference 属性转 JDBC
 - DriverManager 二次入口
-- 阿里CTF MHGA
 tags:
 - java
 - jndi

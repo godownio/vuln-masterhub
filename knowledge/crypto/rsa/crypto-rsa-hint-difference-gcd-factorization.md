@@ -89,7 +89,7 @@ print(long_to_bytes(pow(c, d, n)).decode())
 原文在 18 组 hint 中由第 12、17 组差值得到 309 位因子 p，解密出：
 
 ```text
-ISCTF{M0dIFi3D_f3RM47_7H30r3m_I5_fUn_8U7_h4rD3r!}
+flag{...}
 ```
 
 ## 变体与关联

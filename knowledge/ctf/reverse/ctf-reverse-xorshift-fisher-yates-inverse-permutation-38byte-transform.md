@@ -32,7 +32,7 @@ verification:
 
 ## 一句话结论
 
-程序用固定 seed 的 xorshift32 做 Fisher-Yates 洗牌生成 256 字节置换及逆表，再用一个 38 轮、16 字节状态的自定义变换 `t()` 把 `.rodata` 中 38 字节参考串变成真正的 flag；因为 `t()` 每轮只做 ROR8、查逆表、加减和状态更新，按反编译逐条复刻即可直接算出 `KCTF{aN0Th3r_r3_I_h0PE_y0U_eNj0YED_IT}`，关键是注意 `xmmword` 在 IDA 显示顺序与内存顺序相反。
+程序用固定 seed 的 xorshift32 做 Fisher-Yates 洗牌生成 256 字节置换及逆表，再用一个 38 轮、16 字节状态的自定义变换 `t()` 把 `.rodata` 中 38 字节参考串变成真正的 flag；因为 `t()` 每轮只做 ROR8、查逆表、加减和状态更新，按反编译逐条复刻即可直接算出 `flag{...}`，关键是注意 `xmmword` 在 IDA 显示顺序与内存顺序相反。
 
 ## 原理
 
@@ -44,7 +44,7 @@ verification:
   - 用常量 `0x6A124DE908B17733` 的第 `(idx&7)` 字节、`v10/v4/v12` 混合，`ROR8` 后索引 `inv` 表；
   - `v14 = (inv[table_index] - v13) & 0xFF` 作为输出；
   - 更新 `i[idx&0xF]`、`i[(idx+3)&0xF]`，以及 `v5/v4/v8/v10/v6/v7` 等滚动变量。
-- **端序坑**：IDA 显示 `xmmword_2180 = 6A124DE908B177332F910ED35CA71942h`，但 SSE `movdqu` 的内存顺序是低 qword 在前；按显示顺序初始化会得到一半乱码，按反序 `42 19 A7 5C D3 0E 91 2F 33 77 B1 08 E9 4D 12 6A` 才得到完整可打印 `KCTF{...}`。
+- **端序坑**：IDA 显示 `xmmword_2180 = 6A124DE908B177332F910ED35CA71942h`，但 SSE `movdqu` 的内存顺序是低 qword 在前；按显示顺序初始化会得到一半乱码，按反序 `42 19 A7 5C D3 0E 91 2F 33 77 B1 08 E9 4D 12 6A` 才得到完整可打印 `flag{...}`。
 - **为什么可行**：`t()` 是确定性变换，无随机/无外部输入；只要复刻状态更新和常量/端序，就能直接算出目标串。
 
 ## 触发条件
@@ -60,7 +60,7 @@ verification:
 2. 从 `.rodata` 读出 `x_r0`（12 字节）、`x_r1`（13 字节）、`x_r2`（13 字节），拼接为 38 字节参考串。
 3. 实现 xorshift32：`x ^= x<<13; x ^= x>>17; x ^= x<<5`（32 位掩码）；从 seed `0xF5A4ADA5`、`pos=255..0` 做 Fisher-Yates，得到 `perm`；再 `inv[perm[i]]=i`。
 4. 按反编译实现 `t_transform(ref, inv, i_init)`：逐轮 ROR8、查表、输出、状态更新；`i_init` 用 **内存反序**（`42 19 A7 5C D3 0E 91 2F 33 77 B1 08 E9 4D 12 6A`）。
-5. 输出 38 字节，检查 `KCTF{`/`}` 和可打印性；若乱码，尝试 IDA 显示顺序/反序、`idx` 边界、`&0xF` 索引。
+5. 输出 38 字节，检查 `flag{...}` 和可打印性；若乱码，尝试 IDA 显示顺序/反序、`idx` 边界、`&0xF` 索引。
 6. 用程序本地运行复验；或动态调试 dump `v6` 直接得到 flag。
 
 ## PoC
@@ -102,7 +102,7 @@ inv = build_inv()
 
 - **xorshift 变体**：移位常量 13/17/5、seed、32/64 位；按反编译调整。
 - **Fisher-Yates 方向**：从 255 到 0、`j=state%(pos+1)`；方向/取模写错会得到不同置换。
-- **端序**：`xmmword`/`movdqu` 的内存顺序与 IDA 显示顺序可能相反；用可打印性/`KCTF{` 判定。
+- **端序**：`xmmword`/`movdqu` 的内存顺序与 IDA 显示顺序可能相反；用可打印性/`flag{` 判定。
 - **关联**：[[ctf-reverse-fnv1a-decoy-29byte-transform-inverse]]（同场比赛的另一逐字节变换）、[[ctf-reverse-byte-pair-add-rol8-buffer-rotate-inverse]]（可逆变换 + 诱饵串）、[[crypto-prng-mt19937-buggy-randbelow-z3-shuffle]]（洗牌逆向）。
 
 ## 检测与防御

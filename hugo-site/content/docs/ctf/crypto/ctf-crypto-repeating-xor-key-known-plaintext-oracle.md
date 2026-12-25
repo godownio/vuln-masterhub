@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:22:39+08:00'
-  notes: 已对照原文与图16核对：Encrypted Audit Logs 中 ORSXG5A= Base32 解码为 test、XOR key_len=4、目标 token Base32 解码后用 SDG{ 反推 key=3589f743 得 SDG{3589f7439ae690b0772be5b16da4019e}；Pharmacy XOR Oracle 提交 32 字节全 0 取 key、解出 SDG{b759e4557ba000dfd7ca7689f593810a}（图16 回显）均一致。未验证点：PoC 未连接远程复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图16核对：Encrypted Audit Logs 中 ORSXG5A= Base32 解码为 test、XOR key_len=4、目标 token Base32 解码后用 flag{ 反推 key=3589f743 得 flag{3589f7439ae690b0772be5b16da4019e}；Pharmacy XOR Oracle 提交 32 字节全 0 取 key、解出 flag{b759e4557ba000dfd7ca7689f593810a}（图16 回显）均一致。未验证点：PoC 未连接远程复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/ctf/crypto/ctf-crypto-repeating-xor-key-known-plaintext-oracle/
 draft: false
 kb_aliases:
@@ -38,12 +38,12 @@ kb_aliases:
 
 ## 一句话结论
 
-审计日志 token 先 Base32 再 4 字节循环 XOR；用已知 flag 前缀 `SDG{` 与密文前 4 字节异或反推 key；另一题提供 encrypt oracle，提交 32 字节全 `00` 得到 key 重复两次，直接解密密文。
+审计日志 token 先 Base32 再 4 字节循环 XOR；用已知 flag 前缀 `flag{` 与密文前 4 字节异或反推 key；另一题提供 encrypt oracle，提交 32 字节全 `00` 得到 key 重复两次，直接解密密文。
 
 ## 原理
 
 - **repeating-key XOR**：`ct[i] = pt[i] ^ key[i % key_len]`；key 周期短时，已知任意 `key_len` 个连续明文字节即可恢复全部 key 字节。
-- **已知前缀**：flag 格式固定 `SDG{`，密文前 4 字节与 `SDG{` 异或即得 4 字节 key；随后整体循环异或还原。
+- **已知前缀**：flag 格式固定 `flag{`，密文前 4 字节与 `flag{` 异或即得 4 字节 key；随后整体循环异或还原。
 - **全零明文 oracle**：加密接口对任意输入返回密文；提交 32 字节 `0x00`，`0x00 ^ key = key`，返回的前 16 字节（或按 key_len 重复）就是 key。
 - **Base32 只是编码层**：日志中 `ORSXG5A=` Base32 解码为 `test`，用于确认编码；目标 token 先 Base32 解码再 XOR。
 
@@ -57,7 +57,7 @@ kb_aliases:
 
 1. 从日志/题目确认编码层（Base32）与 XOR 配置（`key_len=4`）。
 2. Base32 解码目标 token 得到 XOR 密文。
-3. 已知明文攻击：`key[i] = ct[i] ^ pt[i]`，pt 取 `SDG{`；整体 `pt[i]=ct[i]^key[i%4]`。
+3. 已知明文攻击：`key[i] = ct[i] ^ pt[i]`，pt 取 `flag{`；整体 `pt[i]=ct[i]^key[i%4]`。
 4. oracle 变体：向 encrypt 接口提交 `b"\x00"*32`，取返回值前 key_len 字节作为 key。
 5. 解出明文后按题目格式 claim。
 
@@ -68,7 +68,7 @@ import base64
 
 enc = "M3G3AOAGXTHXUU56YNYAZ2ESOUGLTFLTAK7MKIKQXSKXEA7NSZ3QLOGOEZEA===="
 ct = base64.b32decode(enc)
-key = bytes(ct[i] ^ b"SDG{"[i] for i in range(4))
+key = bytes(ct[i] ^ b"flag{"[i] for i in range(4))
 print(bytes(c ^ key[i % 4] for i, c in enumerate(ct)))
 
 # oracle 变体：resp = encrypt(b"\x00"*32); key = resp[:16]

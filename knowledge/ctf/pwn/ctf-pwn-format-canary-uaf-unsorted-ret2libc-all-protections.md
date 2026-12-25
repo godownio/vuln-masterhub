@@ -31,7 +31,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:22:20+08:00'
-  notes: 已对照原文与结果核对：fgets(name,6)/printf(name) 用 %7$p 泄 canary、forge 0x84(0x90)、free 前 7 填 tcache 再 free slot7 进 unsorted、show 的 %s 泄 fd、libc_base+0x1ecbe0、use_slingring spell[0x40]/fgets 0x100 偏移 0x38、ret/pop rdi/binsh/system 链、实测 ISCC{ff9e0a07-...} 均与卡片一致。原 affected_versions=glibc 2.31 为题目 libc 环境版本，按 brief 已 --clear。未验证点：PoC 未本机复跑；frontmatter 无 sources/source_url。
+  notes: 已对照原文与结果核对：fgets(name,6)/printf(name) 用 %7$p 泄 canary、forge 0x84(0x90)、free 前 7 填 tcache 再 free slot7 进 unsorted、show 的 %s 泄 fd、libc_base+0x1ecbe0、use_slingring spell[0x40]/fgets 0x100 偏移 0x38、ret/pop rdi/binsh/system 链、实测 flag{ff9e0a07-...} 均与卡片一致。原 affected_versions=glibc 2.31 为题目 libc 环境版本，按 brief 已 --clear。未验证点：PoC 未本机复跑；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

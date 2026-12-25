@@ -27,7 +27,6 @@ url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-nfkc-ast-name-dec
 draft: false
 kb_aliases:
 - no nonsense
-- JailCTF 2024 no nonsense
 - AST Name 检查绕过
 - 装饰器链无括号调用
 - \r 换行绕过 input

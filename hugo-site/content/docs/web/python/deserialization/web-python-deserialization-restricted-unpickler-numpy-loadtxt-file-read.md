@@ -44,7 +44,7 @@ kb_aliases:
 - 该沙箱的检查是 `module == 'numpy' and '__' not in name`，它约束的是“名字长相”，不是“函数行为”。`numpy.loadtxt`、`numpy.fromfile`、`numpy.genfromtxt` 等名字既属于 numpy 又不含双下划线，因此全部放行。
 - `numpy.loadtxt('flag.txt')` 会打开并解析目标文件：
   - 若文件内容是数字，返回 ndarray，服务端 `print(load())` 直接把内容打印出来；
-  - 若文件内容是非数字文本（常见 flag 形式），numpy 抛出的 `ValueError` 会带出无法转换的那一行原文，例如 `could not convert string 'jail{...}' to float64`，未捕获异常的回显同样泄露内容。
+  - 若文件内容是非数字文本（常见 flag 形式），numpy 抛出的 `ValueError` 会带出无法转换的那一行原文，例如 `could not convert string 'flag{...}' to float64`，未捕获异常的回显同样泄露内容。
 - `numpy.fromfile(path, dtype='S1')` 用字节类型读取整个文件，不受“必须是数字”的限制；`numpy.load` 还能反序列化 `.npy` 中的对象数组（目标机存在攻击者可控文件时进一步升级）。
 - 因此“只允许一个模块”并不等于安全：只要该模块内存在任何能触达文件系统、网络或解释器的函数，白名单就被绕过。
 

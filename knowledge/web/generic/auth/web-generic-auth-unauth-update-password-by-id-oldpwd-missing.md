@@ -24,9 +24,13 @@ tags:
 cve: []
 severity: high
 confidence: high
-status: draft
+status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-12'
+verification:
+  verified_by: V1092
+  verified_at: '2026-12-12T22:18:39+08:00'
+  notes: 已对照原文与截图20-23核对：update_student_security 与 update_teacher_password 直接取请求 id/email/password，无登录态、归属与旧密码校验，DAO 用 PreparedStatement 仅防注入不防越权，实测修改成功（图21-22）；本卡为前波由本文提炼的既有卡，本次重登记核验通过，未复跑PoC
 ---
 
 ## 一句话结论

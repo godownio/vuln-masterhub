@@ -30,7 +30,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V575
   verified_at: '2026-11-12T11:10:10+08:00'
-  notes: '已对照原文与全部13张图核对：图01 smali .locals/.param；图02 Android Killer 插入 const-string v0,"yi jin da xue+LoadingActivity" + invoke-static Lcom/android/killer/Log;->LogStr + const/4 v5；图03 ddms/logcat 回显；图13 adb logcat | find "myobject_soso:" 输出 10-23 18:53:31.999 10631 10631 D myobject_soso:: flag是 NSSCTF{1a74ee530fafa690dcddd...}。卡片模板 const-string v4,"myobject_soso:" + invoke-static {v4,v3}, Log;->d + move-result v4 与原文‘不报错模板’一致；已修正 move-result 说明（Dalvik 允许丢弃返回值，但 move-result 必须紧跟带返回值的 invoke）。dedup 首候选为卡片自身，其余候选无 Log 插桩卡，无同链重复；dup-scan 无涉及本卡 pair。原文未标 APK/组件版本，未设 affected_versions；PoC 未在本机复跑。'
+  notes: '已对照原文与全部13张图核对：图01 smali .locals/.param；图02 Android Killer 插入 const-string v0,"yi jin da xue+LoadingActivity" + invoke-static Lcom/android/killer/Log;->LogStr + const/4 v5；图03 ddms/logcat 回显；图13 adb logcat | find "myobject_soso:" 输出 10-23 18:53:31.999 10631 10631 D myobject_soso:: flag是 flag{...}。卡片模板 const-string v4,"myobject_soso:" + invoke-static {v4,v3}, Log;->d + move-result v4 与原文‘不报错模板’一致；已修正 move-result 说明（Dalvik 允许丢弃返回值，但 move-result 必须紧跟带返回值的 invoke）。dedup 首候选为卡片自身，其余候选无 Log 插桩卡，无同链重复；dup-scan 无涉及本卡 pair。原文未标 APK/组件版本，未设 affected_versions；PoC 未在本机复跑。'
 ---
 
 ## 一句话结论
@@ -80,7 +80,7 @@ move-result v4
 
 ```bash
 adb logcat | find "myobject_soso:"
-# 10-23 18:53:31.999 10631 10631 D myobject_soso:: flag是 NSSCTF{...}
+# 10-23 18:53:31.999 10631 10631 D myobject_soso:: flag是 flag{...}
 ```
 
 说明：原文在 Android Killer 中插入 `LogStr`/`Log.d` 插桩后，经 logcat 过滤成功打印出 flag；本库未复跑。注意不同编译工具对 `move-result` 与 `.locals` 的要求略有差异。

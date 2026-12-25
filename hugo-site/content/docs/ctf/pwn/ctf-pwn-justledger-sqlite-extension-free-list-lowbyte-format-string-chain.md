@@ -73,7 +73,7 @@ justledger 用三层隔离服务把 flag 藏在 vault：先用 SQLite 扩展 `le
 4. `SELECT ledger_fire();` 跳到 poll 转发函数，连接切换到 broker 协议。
 5. broker：创建 window/route/slice，用 `off=0x100,len=0x400` 越界读泄露 route/slice tag，反推 secret S 与 broker_base；用 `off=0x100,len=0x100` 越界写把 route 的 E/digest 改成 `broker_base+0x2120` 的编码；发 `0x7e` 跳到 poll 转发函数，连接切换到 vault 协议。
 6. vault：发 `0x91` + `"AAAA" + ".%p"*8`，恢复 secret、flag_fd、canary、PIE、libc；发 `0xa7` + `0x200` 字节 ROP（canary 用泄露值），执行 `read(flag_fd, buf, 0x200)` + `write(1, buf, 0x200)`。
-7. 从返回字节中匹配 `DASCTF{...}`/`flag{...}`。
+7. 从返回字节中匹配 `flag{...}`/`flag{...}`。
 
 ## PoC
 

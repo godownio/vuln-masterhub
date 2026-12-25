@@ -11,7 +11,6 @@ aliases:
 - p/q 泄漏
 - 高精度有理泄漏
 - RSA 近似开方分解
-- HECTF babyRSA
 tags:
 - crypto
 - rsa

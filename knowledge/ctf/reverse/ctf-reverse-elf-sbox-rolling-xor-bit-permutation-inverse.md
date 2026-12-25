@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:22:42+08:00'
-  notes: 已对照原文核对：长度 37、256 字节置换 S-box、state=0x37*len+0x42=0x35 的前缀异或链、bit map [5,2,7,0,6,1,4,3]、目标数组与三层逆变换、flag SDG{544f9da43e2c8f5ffc05f80a84d6a039} 均一致。未验证点：无 ELF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：长度 37、256 字节置换 S-box、state=0x37*len+0x42=0x35 的前缀异或链、bit map [5,2,7,0,6,1,4,3]、目标数组与三层逆变换、flag flag{544f9da43e2c8f5ffc05f80a84d6a039} 均一致。未验证点：无 ELF 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -48,7 +48,7 @@ strip ELF 校验输入长度 37，依次做 256 字节 S-box 替换、`state=0x3
 - 二进制 strip 但有 `Wrong.`/`Correct!`/长度校验等字符串。
 - 反汇编可见 S-box 查表、`xor` 链、bit 测试/移位组合。
 - 存在固定目标数组与 `memcmp`。
-- 输入长度/格式可推断（如 37 字节 `SDG{32hex}`）。
+- 输入长度/格式可推断（如 37 字节 `flag{32hex}`）。
 
 ## 利用步骤
 

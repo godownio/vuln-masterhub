@@ -29,7 +29,6 @@ verification:
 url: /docs/ai-security/supply-chain/ai-security-supply-chain-textgenwebui-lora-adapter-torchscript-items-filewrite/
 draft: false
 kb_aliases:
-- VCTF2025 ez_train
 - training.py adapter_model.bin
 - LoRA 训练 torch.load
 - weights_only=True 绕过

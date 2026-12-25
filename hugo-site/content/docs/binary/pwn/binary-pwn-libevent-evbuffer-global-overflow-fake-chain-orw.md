@@ -30,7 +30,6 @@ url: /docs/binary/pwn/binary-pwn-libevent-evbuffer-global-overflow-fake-chain-or
 draft: false
 kb_aliases:
 - webpwn evbuffer
-- SUCTF webpwn
 - libevent 伪造 bufferevent
 - evbuffer_add_reference cleanup 链
 - conn_state 全局溢出

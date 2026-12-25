@@ -6,8 +6,6 @@ domain: ctf
 path: ctf/misc
 technique: base-model-completion-target-word-induction
 aliases:
-- 小型大语言模型星球
-- Hackergame2023
 - TinyStories-33M
 - you are smart
 - Accept* Faccept
@@ -20,7 +18,6 @@ tags:
 - completion
 - prompt-engineering
 - tokenizer
-- hackergame
 cve: []
 severity: low
 confidence: high

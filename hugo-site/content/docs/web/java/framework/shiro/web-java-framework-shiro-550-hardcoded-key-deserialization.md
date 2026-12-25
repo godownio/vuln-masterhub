@@ -19,8 +19,8 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-04'
-updated: '2026-11-05'
-affected_versions: Apache Shiro <= 1.2.4
+updated: '2026-11-18'
+affected_versions: <= 1.2.4（原文明确）
 verification:
   verified_by: verifier-V8
   verified_at: '2026-11-05T00:41:02+08:00'
@@ -44,6 +44,7 @@ Apache Shiro <= 1.2.4 的 `CookieRememberMeManager` 使用硬编码 AES 密钥�
 - 登录勾选 RememberMe 时，Shiro 将用户信息序列化 → AES 加密 → Base64 编码，写入 `rememberMe` Cookie；Cookie 结构是 `base64(IV + ciphertext)`。
 - 服务端收到请求后反向执行 Base64 解码 → 用密钥 AES 解密 → Java 反序列化。反序列化本身就会触发 gadget 链。
 - 问题在于默认/示例配置中的 AES 密钥是硬编码的（常见为 `kPH+bIxk5D2deZiIxcaaaA==`），所有部署相同。攻击者知道密钥即可自行构造合法密文。
+- **框架自带默认 key 也要进字典**：实战中不少开源框架/脚手架会在配置里写死默认 cipherKey，例如 RuoYi 4.5.x 的 `zSyK5Kp6PZAAjlT+eeNMlg==`（2026-12-10 依两篇实战文章备忘）；爆破/检测时应把常见框架默认 key 一并加入候选，避免只试 Shiro 原生默认值。
 - 即使服务端修改了密钥，若密钥落在常见字典中，也可以用工具爆破；爆破成功后的利用方式与硬编码相同。
 - 无回显时，可用 URLDNS/JRMP 等出口把执行结果或连接带出（DNS 查询、JRMP 回调），不影响反序列化本身。
 

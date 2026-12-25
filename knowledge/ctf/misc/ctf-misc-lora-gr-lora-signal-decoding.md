@@ -30,7 +30,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V550
   verified_at: '2026-11-11T22:50:28+08:00'
-  notes: '已对照原文与全部23张图核对：图01 LoRa Receiver 原始参数 Sample rate 375000/Center 500788875/BW 125000/SF8；图05 频谱 500.512.5 MHz BW 375kHz；图07 修正后 Center/Channel 500500500；图10 CyberChef 解出 N1pWelcome, Be A RWCTFer! rwctf{Gr33t_Fr0m_LoR4_...}；图11 WAV File Source 报 RuntimeError: not a valid wav file；图12 文件名 486_375MHz-1MSps-1MHz；图13 频谱中心约 375M；图14 流程图 File Source(complex64)→Throttle 1M→LoRa Receiver(SR 1M/Center 375M/BW 250k/SF11)；图15 LoRa 包结构 Preamble/Header/CRC/Payload。已按截图核对卡内参数与 scipy complex64 脚本，并对 raw 帧数据做了去前3字节+后2字节的抽取一致性检查（如 68 30 60 ff ff ff ff... → ffffffff c4c06dfa...）。修正两处表述：① 文件名提示中 ''带宽 1 MHz 段'' 改为采样带宽 1 MHz 且实际信号 BW 约 250k（避免误设 BW=1MHz）；② ''CBR 与 SF 组合决定符号率'' 改为 Rs=BW/2^SF、CR 影响载荷时长。dedup：top 候选为 NBFM Morse、WAV 8FSK、SSTV、音频单频 FFT 等不同解调方式，无同链；dup-scan.json 未涉及本卡。原文未标注软件版本，affected_versions 保持空。未验证点：未在 GNU Radio 环境实际重跑解调（仅按截图核参）。'
+  notes: '已对照原文与全部23张图核对：图01 LoRa Receiver 原始参数 Sample rate 375000/Center 500788875/BW 125000/SF8；图05 频谱 500.512.5 MHz BW 375kHz；图07 修正后 Center/Channel 500500500；图10 CyberChef 解出 Welcome to the challenge! flag{...}；图11 WAV File Source 报 RuntimeError: not a valid wav file；图12 文件名 486_375MHz-1MSps-1MHz；图13 频谱中心约 375M；图14 流程图 File Source(complex64)→Throttle 1M→LoRa Receiver(SR 1M/Center 375M/BW 250k/SF11)；图15 LoRa 包结构 Preamble/Header/CRC/Payload。已按截图核对卡内参数与 scipy complex64 脚本，并对 raw 帧数据做了去前3字节+后2字节的抽取一致性检查（如 68 30 60 ff ff ff ff... → ffffffff c4c06dfa...）。修正两处表述：① 文件名提示中 ''带宽 1 MHz 段'' 改为采样带宽 1 MHz 且实际信号 BW 约 250k（避免误设 BW=1MHz）；② ''CBR 与 SF 组合决定符号率'' 改为 Rs=BW/2^SF、CR 影响载荷时长。dedup：top 候选为 NBFM Morse、WAV 8FSK、SSTV、音频单频 FFT 等不同解调方式，无同链；dup-scan.json 未涉及本卡。原文未标注软件版本，affected_versions 保持空。未验证点：未在 GNU Radio 环境实际重跑解调（仅按截图核参）。'
 ---
 
 ## 一句话结论
@@ -97,7 +97,7 @@ Spreading factor:   11
 
 ```text
 4e 31 70 57 65 6c 63 6f 6d 65 2c 20 42 65 20 41 20 52 57 43 54 46 65 72 21 ...
-# ASCII: N1pWelcome, Be A RWCTFer! rwctf{...}
+# ASCII: Welcome to the challenge! flag{...}
 ```
 
 ## 变体与关联

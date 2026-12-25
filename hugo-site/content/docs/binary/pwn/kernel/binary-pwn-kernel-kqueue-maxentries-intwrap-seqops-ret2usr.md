@@ -28,7 +28,7 @@ verification:
 url: /docs/binary/pwn/kernel/binary-pwn-kernel-kqueue-maxentries-intwrap-seqops-ret2usr/
 draft: false
 kb_aliases:
-- 强网杯2021 notebook
+- notebook
 - kqueue 堆溢出
 - max_entries 整数溢出
 - seq_operations 堆喷

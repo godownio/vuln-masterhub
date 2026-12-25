@@ -27,9 +27,9 @@ cve: []
 severity: critical
 confidence: high
 status: verified
-affected_versions: 泛微 e-cology 9.0（原文标题标注）
+affected_versions: 泛微 e-cology 7.0/8.0/8.1/9.0（原文明确列出）
 created: '2026-11-12'
-updated: '2026-11-12'
+updated: '2026-12-14'
 verification:
   verified_by: verifier-V566
   verified_at: '2026-11-12T09:18:42+08:00'

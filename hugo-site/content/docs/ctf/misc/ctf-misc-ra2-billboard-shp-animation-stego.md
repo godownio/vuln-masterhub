@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V168
   verified_at: '2026-11-06T09:48:33+08:00'
-  notes: 已对照原文2.1与SHP头截图核对：文件头宽高帧数、24字节帧头字段、ImageShaper/unitdes.pal/rules.ini注册、SUSCTF 2022 ra2解题路径一致；未验证点：工具链操作未本机复现。
+  notes: 已对照原文2.1与SHP头截图核对：文件头宽高帧数、24字节帧头字段、ImageShaper/unitdes.pal/rules.ini注册、ra2解题路径一致；未验证点：工具链操作未本机复现。
 url: /docs/ctf/misc/ctf-misc-ra2-billboard-shp-animation-stego/
 draft: false
 kb_aliases:
@@ -70,7 +70,7 @@ kb_aliases:
 
 解题侧：
 
-1. 用地图编辑器打开附件地图，搜索/浏览广告牌对象，直接看其 SHP 或触发内容；SUSCTF 2022 的 `ra2` 题即此思路。
+1. 用地图编辑器打开附件地图，搜索/浏览广告牌对象，直接看其 SHP 或触发内容；的 `ra2` 题即此思路。
 2. 若没有地图编辑器，进游戏跑图，靠近广告牌查看；也可用修改器开全图/移除战争迷雾。
 3. 用 XCC Mixer 从 mix 包提取 SHP，逐帧导出，检查是否有文字/二维码/flag。
 4. 若 SHP 被加密/改名，按文件头 `02-07` 的宽高帧数特征在资源包里搜候选。

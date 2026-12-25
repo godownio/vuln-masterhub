@@ -7,7 +7,6 @@ path: ctf/web
 technique: shell-arithmetic-expansion-no-alnum-payload
 aliases:
 - 百万美元的诱惑
-- LitCTF2024 web
 - $((~$(()))) 构造 -1
 - 无字母数字 命令替换 算术展开
 - 12.php 拼接

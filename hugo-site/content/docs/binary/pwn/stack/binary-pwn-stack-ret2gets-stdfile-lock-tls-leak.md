@@ -25,7 +25,7 @@ affected_versions: glibc 2.30–2.36；glibc 2.37–2.39
 verification:
   verified_by: verifier-T1-16
   verified_at: '2026-11-08T07:58:30+08:00'
-  notes: 已对照原文与15张图核对：图2 rdi=0x7ffff7e1ba80(_IO_stdfile_0_lock)、图4/rbp+0x88 的 mov rdi,[rbp+88] 与 mov [rdi]=0、图5/6 解锁路径与 __lll_lock_wait_private 不改 rdi、图7 glibc2.29 用 rdx+lea rdi 的对照、图9 覆盖后 0xffffffff41414141(TLS owner 0x7ffff7fb8740)、图10/11/12 两次 gets 变体 cnt 0x41414140→0x41414100→0x414140ff、图13/14 printf(NULL) 后 rdi=_IO_2_1_stdout_、图15 LitCTF 远程 getshell 成功，均与卡内叙述一致。版本：原文写『上述exp在 2.35 上进行了测试，应该适用于 2.30-2.36』并在 exp 注释标 2.37-2.39 双 gets 变体（更高版本未尝试），区间有依据，已把 affected_versions 规整为 glibc 2.30–2.36；glibc 2.37–2.39 并去掉原文没有的括号注释。未验证点：2.30–2.32 与 2.37/2.38/2.39 原文未实测，属推断；TLS→libc 偏移 0x28c0 仅对应原作者 libc。
+  notes: 已对照原文与15张图核对：图2 rdi=0x7ffff7e1ba80(_IO_stdfile_0_lock)、图4/rbp+0x88 的 mov rdi,[rbp+88] 与 mov [rdi]=0、图5/6 解锁路径与 __lll_lock_wait_private 不改 rdi、图7 glibc2.29 用 rdx+lea rdi 的对照、图9 覆盖后 0xffffffff41414141(TLS owner 0x7ffff7fb8740)、图10/11/12 两次 gets 变体 cnt 0x41414140→0x41414100→0x414140ff、图13/14 printf(NULL) 后 rdi=_IO_2_1_stdout_、图15 远程 getshell 成功，均与卡内叙述一致。版本：原文写『上述exp在 2.35 上进行了测试，应该适用于 2.30-2.36』并在 exp 注释标 2.37-2.39 双 gets 变体（更高版本未尝试），区间有依据，已把 affected_versions 规整为 glibc 2.30–2.36；glibc 2.37–2.39 并去掉原文没有的括号注释。未验证点：2.30–2.32 与 2.37/2.38/2.39 原文未实测，属推断；TLS→libc 偏移 0x28c0 仅对应原作者 libc。
 url: /docs/binary/pwn/stack/binary-pwn-stack-ret2gets-stdfile-lock-tls-leak/
 draft: false
 kb_aliases:

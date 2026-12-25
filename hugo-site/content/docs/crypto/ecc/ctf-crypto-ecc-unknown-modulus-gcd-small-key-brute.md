@@ -33,7 +33,7 @@ kb_aliases:
 - k1p k2p gcd
 - 小私钥爆破
 - cipher_left cipher_right
-- 春秋杯 ezzzecc
+- ezzzecc
 - ElGamal 型 ECC 解密
 ---
 

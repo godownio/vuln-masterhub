@@ -33,7 +33,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:34+08:00'
-  notes: 已对照原文核对：cw=javaHash(package)^raw_size^MAGIC_MASK 派生 TEA key、FNV1a64(swap_bits(sequence))、DEX K1.MAGIC_MASK/HarpMelodyManager 频率序列、appview_cache.db CRC32 流取 seed1@0x80/seed2@0xB4、RC6 44 子密钥/20 轮、Base58→XOR(K1)→RC6、实测 flag ISCC{JiuSiQuwkMV*Hrmc&B?N=fYW&%u} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：cw=javaHash(package)^raw_size^MAGIC_MASK 派生 TEA key、FNV1a64(swap_bits(sequence))、DEX K1.MAGIC_MASK/HarpMelodyManager 频率序列、appview_cache.db CRC32 流取 seed1@0x80/seed2@0xB4、RC6 44 子密钥/20 轮、Base58→XOR(K1)→RC6、实测 flag flag{JiuSiQuwkMV*Hrmc&B?N=fYW&%u} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -61,7 +61,7 @@ APK 的 `cw` 参数由包名、原始媒体大小、DEX 中的 `MAGIC_MASK` 与�
 3. 解析 `classes*.dex`：读 `K1.MAGIC_MASK` 静态字段；从 `HarpMelodyManager` 的构造器 `const-string` 中提取 `(code, freq)` 并按频率升序拼接序列。
 4. 计算 `cw`：`java_hashcode(package) ^ raw_size ^ magic_mask` 生成 key，`fnv1a64(swap_adjacent_bits(sequence))` 生成输入，TEA 32 轮后拼 `cw:<hex>:<crc32>`。
 5. 读 DB，按 `crc32(cw + salt)` 流解密，取 `seed1`/`seed2`。
-6. 生成 RC6 子密钥，`base58_decode(target)` → 截 32 字节 → XOR `K1` → 两块 RC6 解密 → 拼 `ISCC{...}`。
+6. 生成 RC6 子密钥，`base58_decode(target)` → 截 32 字节 → XOR `K1` → 两块 RC6 解密 → 拼 `flag{...}`。
 7. 用 `printable_inner`（32 字节且全可打印）判定候选，若不对则枚举媒体大小候选/序列顺序。
 
 ## PoC
@@ -92,6 +92,6 @@ def derive_db_seeds(db, cw):
 
 ## 检测与防御
 
-- **CTF 验证**：先确认 `cw` 的 CRC 与 DB 解密出的 seed 能生成可打印明文，再用 `printable_inner` 与 `ISCC{}` 格式判定。
+- **CTF 验证**：先确认 `cw` 的 CRC 与 DB 解密出的 seed 能生成可打印明文，再用 `printable_inner` 与 `flag{}` 格式判定。
 - **防御**：不要把密钥派生所需的全部材料放在客户端；assets DB 加密密钥不应由可预测的包名/文件大小派生；native 常量做混淆并做完整性校验。
 - **检测信号**：APK 内同时存在自定义 Base58 表、RC6 常量、CRC 流解密代码与 assets 数据库。

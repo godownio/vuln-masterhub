@@ -12,7 +12,6 @@ aliases:
 - 夜神模拟器脱壳
 - 当前ACTIVITY 写出DEX
 - dump classes.dex
-- XYCTF2024 Trustme
 - 第一代壳脱壳
 - jadx 脱壳后分析
 tags:
@@ -35,12 +34,12 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V282
   verified_at: '2026-11-08T05:03:52+08:00'
-  notes: 已对照原文与21张截图核对：Xposed 89/Android 7.1.2、ProxyApplication attachBaseContext 中 DexClassLoader 替换 mClassLoader、反射大师当前ACTIVITY写出DEX到 /data/user/0/com.swdd.trustme/files/dump、adb pull 8226032 字节、jadx 真实 MainActivity/MoveSQLiteUtil、mydb.db ^0xFF 与 XYCTF flag 均一致；未验证点：反射大师内部 Hook 实现细节与工具安装包版本原文未给出。
+  notes: 已对照原文与21张截图核对：Xposed 89/Android 7.1.2、ProxyApplication attachBaseContext 中 DexClassLoader 替换 mClassLoader、反射大师当前ACTIVITY写出DEX到 /data/user/0/com.swdd.trustme/files/dump、adb pull 8226032 字节、jadx 真实 MainActivity/MoveSQLiteUtil、mydb.db ^0xFF 与 flag 均一致；未验证点：反射大师内部 Hook 实现细节与工具安装包版本原文未给出。
 ---
 
 ## 一句话结论
 
-在已 root 的夜神模拟器（Android 7.1.2）上安装并激活 Xposed 与「反射大师」模块后，启动加壳 APP，点悬浮红色六芒星 →「当前ACTIVITY」→ 长按「写出DEX」→ 确定，即可把当前 Activity 所在 ClassLoader 的真实 DEX 从内存写到 `/data/user/0/<包名>/files/dump`；`adb pull` 后用 jadx 打开 `classes.dex` 即可看到被第一代壳隐藏的真实入口与业务逻辑（原文以 XYCTF2024 Trustme 为例，脱壳后再用 SQL 注入万能钥匙或对 `mydb.db` 异或 0xFF 取 flag）。
+在已 root 的夜神模拟器（Android 7.1.2）上安装并激活 Xposed 与「反射大师」模块后，启动加壳 APP，点悬浮红色六芒星 →「当前ACTIVITY」→ 长按「写出DEX」→ 确定，即可把当前 Activity 所在 ClassLoader 的真实 DEX 从内存写到 `/data/user/0/<包名>/files/dump`；`adb pull` 后用 jadx 打开 `classes.dex` 即可看到被第一代壳隐藏的真实入口与业务逻辑（原文以某题为例，脱壳后再用 SQL 注入万能钥匙或对 `mydb.db` 异或 0xFF 取 flag）。
 
 ## 原理
 
@@ -48,7 +47,7 @@ verification:
 - **反射大师的工作方式**：它是一个 Xposed 模块，运行在目标 APP 进程内，Hook 运行时/反射相关逻辑，能枚举当前 Activity 及其 ClassLoader，并把 ClassLoader 中已加载的 DEX 从内存导出。因此不需要逆壳的解密算法，直接在“解密后已加载”的时刻 dump。
 - **为什么需要 Xposed 激活**：模块必须在 Xposed 中勾选并重启模拟器/设备后才生效；原文环境为夜神 7.0.3.5（Android 7.1.2，x86）、Xposed 框架 89，激活状态显示绿色对勾。
 - **适用范围**：适用于没有检测反射大师、没有魔改的简单第一代壳；若壳带反调试/反 Xposed、VMP 或检测工具特征，dump 可能失败。工具对 Android 版本有要求（原文为 Android 7.1.2）。
-- **例子后半段（非脱壳必需）**：真实 `MainActivity` 的 `MoveSQLiteUtil.move()` 把 `assets/mydb.db` 复制到 `/data/data/<包名>/databases/`，并对每个字节 `^ 0xFF`；`onClick` 直接拼接 `SELECT * FROM User WHERE username = '<输入>' AND password = '<输入>'`，存在 SQL 注入万能钥匙；`onCreate` 还查询 `username='flag'` 的密码。数据库文件在 jadx 中打开会卡死，改后缀后用 010 Editor 的「工具 → 十六进制运算 → 二进制异或」（操作数 FF、整个文件）还原，可见 `XYCTF{...}`。
+- **例子后半段（非脱壳必需）**：真实 `MainActivity` 的 `MoveSQLiteUtil.move()` 把 `assets/mydb.db` 复制到 `/data/data/<包名>/databases/`，并对每个字节 `^ 0xFF`；`onClick` 直接拼接 `SELECT * FROM User WHERE username = '<输入>' AND password = '<输入>'`，存在 SQL 注入万能钥匙；`onCreate` 还查询 `username='flag'` 的密码。数据库文件在 jadx 中打开会卡死，改后缀后用 010 Editor 的「工具 → 十六进制运算 → 二进制异或」（操作数 FF、整个文件）还原，可见 `flag{...}`。
 
 ## 触发条件
 

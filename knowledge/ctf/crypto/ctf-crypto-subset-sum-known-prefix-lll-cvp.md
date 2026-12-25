@@ -32,7 +32,7 @@ verification:
 
 ## 一句话结论
 
-`enc = Σ pubkey[i]·bit[i] mod p` 且明文二进制位是 0/1、flag 的固定前缀 `LitCTF{` 与后缀 `}` 已知时，把已知位的贡献从 `enc` 中扣除，剩余未知位构成标准子集和；用「单位阵 + 加权向量」构造格并把常数项配成 `1/2` 的 CVP 嵌入后 `LLL`，即可直接读出 64 位 0/1 解。
+`enc = Σ pubkey[i]·bit[i] mod p` 且明文二进制位是 0/1、flag 的固定前缀 `flag{...}` 已知时，把已知位的贡献从 `enc` 中扣除，剩余未知位构成标准子集和；用「单位阵 + 加权向量」构造格并把常数项配成 `1/2` 的 CVP 嵌入后 `LLL`，即可直接读出 64 位 0/1 解。
 
 ## 原理
 
@@ -71,7 +71,7 @@ w = pubkey[8 * 7 - 1:-8]                          # 去掉已知前缀/后缀后
 n = len(w)
 N = ceil(sqrt(n))
 
-front = bin(bytes_to_long(b'LitCTF{'))[2:]
+front = bin(bytes_to_long(b'flag{'))[2:]
 end = bin(bytes_to_long(b'}'))[2:]
 sum_front = sum(pubkey[i] * int(front[i]) for i in range(len(front)))
 sum_end = sum(pubkey[i + 127 - 7] * int(end[i]) for i in range(len(end)))
@@ -88,7 +88,7 @@ for k in range(70):
             bits = [(v + sign * QQ(1, 2)) for v in M[i][:n]]
             if set(bits).issubset({0, 1}):
                 bs = ''.join(str(int(b)) for b in bits)
-                print('LitCTF{' + ''.join(chr(int(bs[j:j+8], 2)) for j in range(0, len(bs), 8)) + '}')
+                print('flag{...}')
 ```
 
 ## 变体与关联

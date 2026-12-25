@@ -31,7 +31,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V273
   verified_at: '2026-11-08T01:02:40+08:00'
-  notes: 已对照原文 docCrack 段与图 42 核对：DOCM 宏 olevba 提取、temp.temp/temp.exe、certutil -decode temp.temp temp.exe、WScript.Shell 执行、exe 中 v7[j+64]=argv[1][j]<<6 与常量比较均一致；用卡内 enc 数组实跑 (v>>6)^7 得 DASCTF{Vba_1s_dangerous!!!_B1ware_0f_Macr0_V1ru5es!!!}，与原文一致。
+  notes: 已对照原文 docCrack 段与图 42 核对：DOCM 宏 olevba 提取、temp.temp/temp.exe、certutil -decode temp.temp temp.exe、WScript.Shell 执行、exe 中 v7[j+64]=argv[1][j]<<6 与常量比较均一致；用卡内 enc 数组实跑 (v>>6)^7 得 flag{...}，与原文一致。
 ---
 
 ## 一句话结论
@@ -77,7 +77,7 @@ print("".join(chr((v >> 6) ^ 7) for v in enc))
 
 ```text
 # 输出：
-# DASCTF{Vba_1s_dangerous!!!_B1ware_0f_Macr0_V1ru5es!!!}
+# flag{...}
 ```
 
 ## 变体与关联

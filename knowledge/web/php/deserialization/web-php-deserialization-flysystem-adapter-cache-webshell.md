@@ -27,8 +27,8 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-07'
-updated: '2026-11-08'
-affected_versions: thinkphp<6.0.9
+updated: '2026-11-15'
+affected_versions: thinkphp<=6.0.12（CVE-2021-36564 官方影响 <6.0.9；6.0.12 LTS vendor 仍含 league/flysystem-cached-adapter，原文 10977 实证链可用，需应用自身可控 unserialize 入口）
 verification:
   verified_by: verifier-T2-W5
   verified_at: '2026-11-08T14:34:37+08:00'
@@ -46,18 +46,18 @@ ThinkPHP 6.0.8 依赖的 `league/flysystem-cached-adapter` 中，`League\Flysyst
 - **`has()` 决定走 write 还是 update**：`save()` 里 `if ($this->adapter->has($this->file))` 为真则 `update`，否则 `write`；`Local::has()` 是 `file_exists(applyPathPrefix($path))`，把 `$file` 设成不存在的文件名（如 `huahua.php`）就保证进入 `write()`。
 - **路径可控性**：`Local::applyPathPrefix()` 是 `return $this->getPathPrefix() . ltrim($path, '\\/');`，只去掉路径开头的斜杠；`$pathPrefix`（在 `AbstractAdapter` 中）与 `$file` 都可控。默认 `pathPrefix` 为空时文件写进当前工作目录（ThinkPHP 项目里通常是 `public/`），不需要额外设置即可拿到可直接访问的 WebShell；需要穿目录时把 `pathPrefix` 或 `$file` 写进 `../`。
 - **sink 是 `file_put_contents`**：`Local::write($path, $contents, Config $config)` 调用 `$this->ensureDirectory(dirname($location))` 后 `file_put_contents($location, $contents, $this->writeFlags)`，无过滤、无扩展名限制。
-- **为什么版本边界是 `<6.0.9`**：这条链依赖 `league/flysystem-cached-adapter` 与 ThinkPHP 的 `think\filesystem` 集成；6.0.9 之后该组件/相关类被调整，`AbstractCache` 的析构行为不再是可用的入口。
+- **版本边界**：CVE-2021-36564 官方影响范围为 ThinkPHP `<6.0.9`；但该链本体位于 vendor 的 `league/flysystem-cached-adapter`，只要该组件存在即可复用。原文（10977）在 6.0.12 LTS 上以 `composer create-project topthink/think tp6 6.0.12` 确认 vendor 仍包含 `AbstractCache`/`Adapter`/`Local`，并在自建的 `unserialize($_GET)` 入口打通、蚁剑连接成功，因此实际可用上限至少到 6.0.12 LTS（前提是应用自身存在可控反序列化入口）。
 
 ## 触发条件
 
-- 目标为 ThinkPHP 6.0.8 及更低版本（组件 `league/flysystem-cached-adapter` 存在，含 `AbstractCache` 与 `Adapter`）。
+- 目标 ThinkPHP ≤6.0.12（或其 vendor 中存在 `league/flysystem-cached-adapter`，含 `AbstractCache` 与 `Adapter`；CVE-2021-36564 官方范围 `<6.0.9`，原文 10977 实证 6.0.12 LTS 仍可用）。
 - 存在可控的 `unserialize` 入口（控制器参数、Cookie、缓存、Session 反序列化等），且未限制 `allowed_classes`。
 - Web 进程对目标目录有写权限，且写入目录可被 HTTP 访问（默认 `public/`）。
 - `$this->adapter` 可用 `League\Flysystem\Adapter\Local`（同时具备 `has()` 与 `write()`）。
 
 ## 利用步骤
 
-1. 确认版本：`composer.lock` 中 `topthink/framework` 与 `league/flysystem-cached-adapter` 版本，目标需 <6.0.9。
+1. 确认组件：`composer.lock` 中存在 `league/flysystem-cached-adapter`（CVE-2021-36564 官方范围 `<6.0.9`；6.0.12 LTS 仍自带该组件，需以组件是否存在为准）。
 2. 生成 payload：构造 `Adapter`，设 `autosave=false`、`adapter=new Local()`、`file='huahua.php'`、`cache=['huahua'=>'<?php eval($_GET[1]);?>']`，`serialize` 后 `urlencode`。
 3. 把 payload 投递到 `unserialize` 入口，观察响应是否正常返回（无 fatal）说明链走通。
 4. 请求写入的文件（如 `/huahua.php?1=phpinfo();`）验证代码执行。
@@ -103,7 +103,7 @@ echo urlencode(serialize(new Adapter()));
 
 ## 检测与防御
 
-- 升级 ThinkPHP 到 6.0.9+，移除不必要的 `league/flysystem-cached-adapter`。
+- 升级 ThinkPHP 并确认 `composer.lock` 中不再包含 `league/flysystem-cached-adapter`（CVE-2021-36564 官方修复线为 6.0.9，但 6.0.12 LTS 仍自带该组件，不能仅凭框架版本号判断）。
 - 对不可信输入禁用对象反序列化（`unserialize(..., ['allowed_classes' => false])`），或改用 JSON；必须反序列化时用白名单并禁止 `League\Flysystem\*`。
 - Web 目录与缓存目录权限分离，`public/` 不允许运行期写入；上传/缓存目录禁止 PHP 解析。
 - 检测：反序列化请求中出现 `League\Flysystem\Cached\Storage`、`League\Flysystem\Adapter\Local`；`public/` 下出现内容以 `[{` 开头的 `.php` 文件；随后对该文件的访问日志。

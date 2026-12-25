@@ -21,7 +21,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V15
   verified_at: '2026-11-05T01:53:01+08:00'
-  notes: 已对照原文与图02核对：mmark 以 <{{run.py}} 代码块形式包含 run.py，输出 XML 的 <sourcecode type="py"> 中回显 app.__module__ = "random_string"；原文实测裸 {{run.py}} 报错，卡已注明。原文为 2025 强网杯 RealWorld 靶场，未声明组件版本。PoC 未在本机执行；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图02核对：mmark 以 <{{run.py}} 代码块形式包含 run.py，输出 XML 的 <sourcecode type="py"> 中回显 app.__module__ = "random_string"；原文实测裸 {{run.py}} 报错，卡已注明。原文为 2025 RealWorld 靶场，未声明组件版本。PoC 未在本机执行；frontmatter 无 sources/source_url。
 url: /docs/web/generic/file-inclusion/web-generic-file-inclusion-mmark-include-directive-file-read/
 draft: false
 kb_aliases:

@@ -18,8 +18,8 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-10'
-updated: '2026-11-10'
-affected_versions: 3.9.8（原文审计版本；原文称 3.9.9 未修复这些点）
+updated: '2026-11-13'
+affected_versions: nginxWebUi 3.6.5、3.9.8（两篇原文各自实测；原文称 3.9.9 未修复这些点）
 verification:
   verified_by: verifier-V474
   verified_at: '2026-11-10T17:41:07+08:00'

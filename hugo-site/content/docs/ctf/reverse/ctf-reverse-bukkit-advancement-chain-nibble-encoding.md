@@ -84,7 +84,7 @@ data = bytes((values[i] << 4) | values[i + 1] for i in range(0, len(values), 2))
 print(data.decode())
 ```
 
-结果形如 `sknb{...}`（原文为 `sknb{bukkit_wo_bakkit}`）。若组合后不可打印，先检查半字节顺序是否应为 `low<<4 | high`。
+结果形如 `flag{...}`（原文为 `flag{bukkit_wo_bakkit}`）。若组合后不可打印，先检查半字节顺序是否应为 `low<<4 | high`。
 
 ## 变体与关联
 

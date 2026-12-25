@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/pwn
 technique: httpd-request-path-popen-command-injection
 aliases:
-- 羊城杯2024 httpd
+- httpd
 - haystack popen
 - 请求路径命令注入
 - 双重 URL 编码绕过

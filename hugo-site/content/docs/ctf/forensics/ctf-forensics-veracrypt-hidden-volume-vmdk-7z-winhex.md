@@ -23,7 +23,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V570
   verified_at: '2026-11-12T09:27:08+08:00'
-  notes: '已对照 12973 原文与图 03-07 核对：010 在 encrypt.vmdk 搜到 rctf{unseCure_quick_form4t_vo1ume，7z 提取 0.fat（图 04 显示为 FAT32 分区 7340032 字节），VeraCrypt 主密码 rctf 进外层得 password.txt（Password 2: RCTF2019），备用密码进隐藏卷，WinHex 读 G: 得 _and_corrupted_1nner_v0lume}；与 truecrypt-memory-key-mount 不同链，未复跑。'
+  notes: '已对照 12973 原文与图 03-07 核对：010 在 encrypt.vmdk 搜到 flag 前缀片段 `flag{...`，7z 提取 0.fat（图 04 显示为 FAT32 分区 7340032 字节），VeraCrypt 主密码进外层得 password.txt（Password 2:），备用密码进隐藏卷，WinHex 读 G: 得 flag 后半段 `...}`；与 truecrypt-memory-key-mount 不同链，未复跑。'
 url: /docs/ctf/forensics/ctf-forensics-veracrypt-hidden-volume-vmdk-7z-winhex/
 draft: false
 kb_aliases:
@@ -54,9 +54,9 @@ VeraCrypt/TrueCrypt 容器支持「外层卷 + 隐藏卷」：用主密码挂载
 
 ## 利用步骤
 
-1. 用十六进制编辑器（010）在 vmdk 中搜索已知 flag 前缀（如 `rctf{`），可先命中位于未加密区域/分区内的明文片段。
+1. 用十六进制编辑器（010）在 vmdk 中搜索已知 flag 前缀（如 `flag{`），可先命中位于未加密区域/分区内的明文片段。
 2. 用 7z 打开 `encrypt.vmdk`，提取其中的 `0.fat` 分区镜像。
-3. VeraCrypt 选择该文件挂载，输入主密码（题面常见 `rctf` 等），进入外层文件系统，查找图片/`password.txt` 等线索，得到备用密码。
+3. VeraCrypt 选择该文件挂载，输入主密码（题面常见简短口令等），进入外层文件系统，查找图片/`password.txt` 等线索，得到备用密码。
 4. 卸载后重新挂载同一容器，改用备用密码，VeraCrypt 识别为「隐藏」类型卷。
 5. 若隐藏分区提示无法直接访问，用 WinHex 打开该虚拟驱动器（忽略报错），搜索明文关键字/flag 片段，得到剩余部分。
 
@@ -65,7 +65,7 @@ VeraCrypt/TrueCrypt 容器支持「外层卷 + 隐藏卷」：用主密码挂载
 ```
 7z l encrypt.vmdk            # 列出分区，提取 0.fat
 7z e encrypt.vmdk 0.fat
-# VeraCrypt: 挂载 0.fat，密码 rctf -> 外层；密码 RCTF2019 -> 隐藏卷
+# VeraCrypt: 挂载 0.fat，密码 <外层口令> -> 外层；密码 <隐藏卷口令> -> 隐藏卷
 # WinHex: Open Drive G:（隐藏卷虚拟盘），搜索 "_and_" / flag 后缀
 ```
 

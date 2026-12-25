@@ -1,6 +1,6 @@
 ---
 id: ctf-pwn-webpwn-proxy-config-overwrite-heap-leak-backdoor-orw
-title: 2025 CISCN easy_rw：proxy 配置覆盖令 RSA d=1 + 哈希 NUL 截断绕过认证，后端 2.31 堆泄露与 backdoor 栈溢出 ORW
+title: 2025 easy_rw：proxy 配置覆盖令 RSA d=1 + 哈希 NUL 截断绕过认证，后端 2.31 堆泄露与 backdoor 栈溢出 ORW
 type: scenario
 domain: ctf
 path: ctf/pwn
@@ -30,7 +30,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-webpwn-proxy-config-overwrite-heap-leak-backdoor-orw/
 draft: false
 kb_aliases:
-- 2025 CISCN easy_rw
+- 2025 easy_rw
 - webpwn easy_rw
 - proxy 配置覆盖
 - RSA d=1

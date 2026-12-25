@@ -26,7 +26,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:52+08:00'
-  notes: 已对照原文与图23核对：题面限制 1<=i<=n-1 但 checker 未拦 i=n、发送 ? n (1<<k) 返回 0/1、32 次查询按位恢复 A_n、! ans 提交、12 组后返回 kashiCTF{d8b4ea850c6d4d34f74f66f60efd2904e0WKz30Pmp}} 均一致。未验证点：无远程环境，PoC 未复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图23核对：题面限制 1<=i<=n-1 但 checker 未拦 i=n、发送 ? n (1<<k) 返回 0/1、32 次查询按位恢复 A_n、! ans 提交、12 组后返回 flag{...}} 均一致。未验证点：无远程环境，PoC 未复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

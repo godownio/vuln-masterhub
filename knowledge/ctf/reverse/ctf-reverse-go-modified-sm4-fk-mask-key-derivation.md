@@ -11,7 +11,6 @@ aliases:
 - FK ^ MASK
 - SM4 key schedule 变体
 - 种子派生 key
-- HECTF meddddgo
 tags:
 - ctf
 - reverse

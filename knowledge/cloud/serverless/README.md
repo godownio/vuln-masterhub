@@ -26,7 +26,11 @@
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [AWS Lambda S3 触发器事件注入：可控 object key 进入 os.system，上传特殊文件名即执行命令](cloud-serverless-lambda-s3-event-key-command-injection.md) | verified | high | 2026-11-15 |
+| [AWS Lambda 绑定 VPC 后内网探测：/tmp 运行 kscan/fscan 扫同 VPC 的 EC2 并外带结果](cloud-serverless-lambda-vpc-internal-scan.md) | verified | medium | 2026-11-15 |
 | [SQS 消息属性注入 → Lambda 消费拼 SQL 的二次注入（含 event 参数枚举与 CLI v2 payload 编码）](cloud-serverless-sqs-lambda-second-order-sqli.md) | verified | high | 2026-11-08 |
+| [云函数 API 网关 WebSocket 消息中转反弹 shell：websocat 桥接 TCP，双端 ConnectionID 用数据库配对](cloud-serverless-apigw-websocket-reverse-shell-relay.md) | verified | medium | 2026-11-17 |
+| [云函数反连 VPS 搭 SOCKS5 隧道：本地 SOCKS5 代理触发函数、Forward Server 双向 socket 承载 TCP 长连接](cloud-serverless-scf-socks5-vps-reverse-bridge.md) | verified | medium | 2026-11-17 |
 | [用云函数当出口 IP 池：mitmproxy 插件把整条流量改写成 POST 到函数 URL，靠云厂商 NAT 出口绕过 IP 封禁与限速](cloud-serverless-function-url-mitmproxy-egress-ip-rotation.md) | verified | high | 2026-11-09 |
 <!-- AUTO-INDEX:END -->
 

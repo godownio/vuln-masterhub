@@ -33,7 +33,6 @@ kb_aliases:
 - YouTube 元数据排序
 - LLaVA 视觉检索
 - 逐帧文本提取
-- AICTF 2025
 ---
 
 ## 一句话结论

@@ -6,7 +6,7 @@ domain: binary
 path: binary/pwn/heap
 technique: aes-selfimpl-key-corrupt-tcache-lowbyte-unlink-booklist-environ-rop
 aliases:
-- 强网杯2024 PWN1-heap
+- PWN1-heap
 - AES 密钥篡改
 - safe_malloc 限制 0x1000
 - Booklist 指针 unlink

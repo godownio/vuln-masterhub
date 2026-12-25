@@ -38,7 +38,7 @@ kb_aliases:
 
 ## 一句话结论
 
-目标用 TEA 加密网页提交的 `input`，但把标准 TEA 的常数 delta `0x9E3779B9` 换成了运行时 `GetTickCount()`；调试发现该环境返回的 TickCount 固定为 `0x68547369`，因此可以按 48 轮、4 个 32 位密钥字、每轮 `v28 -= TickCount` 的逆运算，从硬编码的 8 个密文 dword 还原明文，得到 `NepCTF{...}`。识别点是 TEA 典型的 `(v<<4) ^ (v>>5)`、`v + key[...]`、`+delta` 结构与 32/48 轮循环。
+目标用 TEA 加密网页提交的 `input`，但把标准 TEA 的常数 delta `0x9E3779B9` 换成了运行时 `GetTickCount()`；调试发现该环境返回的 TickCount 固定为 `0x68547369`，因此可以按 48 轮、4 个 32 位密钥字、每轮 `v28 -= TickCount` 的逆运算，从硬编码的 8 个密文 dword 还原明文，得到 `flag{...}`。识别点是 TEA 典型的 `(v<<4) ^ (v>>5)`、`v + key[...]`、`+delta` 结构与 32/48 轮循环。
 
 ## 原理
 
@@ -78,7 +78,7 @@ kb_aliases:
 2. 找到 delta 来源（`GetTickCount`/`time`/全局变量），动态调试确认运行时值；原文为 `0x68547369`。
 3. 提取 4 个 32 位密钥字、轮数（48）、密文 dword 序列与字节序（小端）。
 4. 按加密的逆序写解密：`sum = delta * rounds`，每轮先逆 `v1` 再逆 `v0`，`sum -= delta`；注意 key 下标/移位与原文一致。
-5. 解密后按小端拼接字节，检查 `NepCTF{...}` 格式；若乱码，检查字节序/轮数/key 顺序/delta 符号。
+5. 解密后按小端拼接字节，检查 `flag{...}` 格式；若乱码，检查字节序/轮数/key 顺序/delta 符号。
 6. 用加密函数正向验证：对解密明文重新加密应得到原密文，确认逆运算正确。
 
 ## PoC
@@ -108,11 +108,11 @@ int main(void) {
         dec(&a, &b, 0x68547369);
         enc[2*s] = a; enc[2*s+1] = b;
     }
-    printf("NepCTF{%.32s}\n", (char *)enc);
+    printf("flag{...}\n", (char *)enc);
 }
 ```
 
-原文输出 `NepCTF{a4747f82be106d3f8c4d747c744d7ee5}`；本卡未复跑。
+原文输出 `flag{...}`；本卡未复跑。
 
 ## 变体与关联
 

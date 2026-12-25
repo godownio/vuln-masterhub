@@ -7,7 +7,6 @@ path: ctf/reverse
 technique: custom-sbox-stream-cipher-ror-keystream
 aliases:
 - EasyRE
-- 上海市大学生网络安全大赛
 - 魔改 RC4
 - S 盒流密码
 - ROR3 密钥流

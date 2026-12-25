@@ -22,7 +22,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V16
   verified_at: '2026-11-05T01:55:48+08:00'
-  notes: 已对照原文与9张图片核对：DASCTF2024 const_python，pickle关键字黑名单下用builtins.getattr/setattr、types.CodeType、_codecs.encode(latin-1)替换admin/__code__读取/flag，图11为实打成功回显。原文payload误写ctypes CodeType，卡内已按types修正并说明；CodeType字段顺序仅适用Python3.8，3.11+有差异已注明；原文仅演示文件读取，RCE为标注的延伸用法。PoC未本机执行；frontmatter无sources/source_url。
+  notes: 已对照原文与9张图片核对：const_python，pickle关键字黑名单下用builtins.getattr/setattr、types.CodeType、_codecs.encode(latin-1)替换admin/__code__读取/flag，图11为实打成功回显。原文payload误写ctypes CodeType，卡内已按types修正并说明；CodeType字段顺序仅适用Python3.8，3.11+有差异已注明；原文仅演示文件读取，RCE为标注的延伸用法。PoC未本机执行；frontmatter无sources/source_url。
 url: /docs/web/python/deserialization/web-python-deserialization-pickle-codetype-function-hijack/
 draft: false
 kb_aliases:
@@ -159,7 +159,7 @@ curl -XPOST http://target/ppicklee --data-urlencode "data=$(base64 -w0 payload.b
 curl -XPOST http://target/admin
 ```
 
-文章环境返回 `DASCTF{...}`，说明 `admin()` 已被替换为读取 `/flag` 的函数。
+文章环境返回 `flag{...}`，说明 `admin()` 已被替换为读取 `/flag` 的函数。
 
 ## 变体与关联
 

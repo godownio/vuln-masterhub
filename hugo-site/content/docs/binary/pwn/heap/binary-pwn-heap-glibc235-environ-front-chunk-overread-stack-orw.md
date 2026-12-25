@@ -36,7 +36,7 @@ kb_aliases:
 - printf 越界读栈
 - tcache 毒化栈帧
 - glibc 2.35 堆题 ORW
-- ciscn2024 ezheap
+- ezheap 235
 ---
 
 ## 一句话结论

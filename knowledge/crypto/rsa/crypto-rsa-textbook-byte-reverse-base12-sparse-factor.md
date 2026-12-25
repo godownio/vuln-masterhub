@@ -6,7 +6,6 @@ domain: crypto
 path: crypto/rsa
 technique: textbook-rsa-byte-reverse-base12-sparse-polynomial-factorization
 aliases:
-- polarisCTF Whisper Line
 - APK JNI libu.so
 - 0xA7 XOR 模数
 - 输出字节反转
@@ -41,7 +40,7 @@ Android 客户端用 JNI 实现 textbook RSA（模数由 256 字节常量异或 
 
 ## 原理
 
-- **JNI 加密逻辑**：`Java_com_example_polarisctf_Z_x` 中有一段 0x100 字节常量与 `0xA7` 异或后构造 `BigInteger`，即 RSA 模数 `n`；指数固定 `65537`；明文按 `BigInteger(1, plaintext)` 解释，若 `>=n` 先取模，再 `m^e mod n`。
+- **JNI 加密逻辑**：`Java_com_example_app_Z_x` 中有一段 0x100 字节常量与 `0xA7` 异或后构造 `BigInteger`，即 RSA 模数 `n`；指数固定 `65537`；明文按 `BigInteger(1, plaintext)` 解释，若 `>=n` 先取模，再 `m^e mod n`。
 - **输出反转**：`toByteArray` 后去掉前导零字节，再对字节数组原地反转，最后转小写十六进制。因此解密时要先把密文十六进制转字节、反转、再按大端转整数。
 - **PCAP 协议**：Java 层发送 `HELLO <name>`、`MSG <to> <cipherhex>`，整行 ASCII 再转十六进制写入 socket；按 TCP 流重组、整体 hex 解码后取 `MSG` 第三字段即密文。
 - **12 进制稀疏结构**：设 `x=12`，把因子写成多项式：`p = x^285 + a(x)`（`deg a` 只有 39，系数很小），`q = x^285 + b(x)`（`b` 最高次 `x^280`）。展开
@@ -101,7 +100,7 @@ print(pt)
 
 ```text
 # 对话中 flag 分片拼接示例
-# xmctf{Th3_L0ud3st_Wh1sp3r_1s_1n_th3_PC4P_ju5t_RSA_4nd_4_L1ttl3_R3v3rs3}
+# flag{...}
 ```
 
 ## 变体与关联

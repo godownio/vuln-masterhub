@@ -28,7 +28,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V125
   verified_at: '2026-11-06T04:08:05+08:00'
-  notes: 已对照原文核对：docx 解压 customXml/item1.xml、XML 注释 Base64（c2lsbHlDVEZ7... 解出 SillyCTF{cartman_homework_solutions}）与原文一致；未实际运行 PoC。
+  notes: 已对照原文核对：docx 解压 customXml/item1.xml、XML 注释 Base64（c2lsbHlDVEZ7... 解出 flag{...}）与原文一致；未实际运行 PoC。
 ---
 
 ## 一句话结论

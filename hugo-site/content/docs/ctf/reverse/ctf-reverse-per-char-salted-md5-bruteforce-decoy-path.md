@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V161
   verified_at: '2026-11-06T10:01:18+08:00'
-  notes: 已对照原文与图 02/04/06 核对：真分支 salt=KnightCTF_2026_s@lt、%s%zu%c 逐字符 MD5、23 个 hash（v16==23）、KCTF{ 前缀；假分支 GoogleCTF{/G00gleCTF_s@lt_2026/13 个 hash 均一致。卡片 PoC 只列 1 个 hash 作示例，需从 .rodata 完整提取；未复跑。
+  notes: 已对照原文与图 02/04/06 核对：真分支 salt=real_salt_2026、%s%zu%c 逐字符 MD5、23 个 hash（v16==23）、flag{ 前缀；假分支 decoy{/fake_salt_2026/13 个 hash 均一致。卡片 PoC 只列 1 个 hash 作示例，需从 .rodata 完整提取；未复跑。
 url: /docs/ctf/reverse/ctf-reverse-per-char-salted-md5-bruteforce-decoy-path/
 draft: false
 kb_aliases:
@@ -39,8 +39,8 @@ kb_aliases:
 ## 原理
 
 - **逐字符独立哈希**：第 `i` 个字符的校验只依赖 `salt`、`i` 和 `c`，不依赖其他位置，因此不需要笛卡尔积；对每个 `i` 枚举字符集（`string.ascii_letters + digits + punctuation + " _"`），计算 `MD5(f"{salt}{i}{c}")`，命中即恢复该字符。
-- **decoy 分支**：程序可能先检查另一个前缀（如 `GoogleCTF{`）和另一套 salt/hash 表，命中后只输出一句“decoy flag”或假 flag，并不进入真正的成功路径；必须用交叉引用/输出字符串定位真正的 `Success! Real flag accepted.` 分支。
-- **本题**：假分支使用 `salt="G00gleCTF_s@lt_2026"`、13 个字符、前缀 `GoogleCTF{`，解出 `n0T_tH3_r1GhT_0N3`；真分支使用 `salt="KnightCTF_2026_s@lt"`、23 个哈希、前缀 `KCTF{`，解出 `_L0TS_oF_bRuTE_foRCE_:P`。
+- **decoy 分支**：程序可能先检查另一个前缀（如 `decoy{`）和另一套 salt/hash 表，命中后只输出一句“decoy flag”或假 flag，并不进入真正的成功路径；必须用交叉引用/输出字符串定位真正的 `Success! Real flag accepted.` 分支。
+- **本题**：假分支使用 `salt="fake_salt_2026"`、13 个字符、前缀 `decoy{`，解出 `n0T_tH3_r1GhT_0N3`；真分支使用 `salt="real_salt_2026"`、23 个哈希、前缀 `flag{`，解出 `_L0TS_oF_bRuTE_foRCE_:P`。
 - **为什么可行**：MD5 是确定性函数，salt 和 index 已知，字符集只有约 100 个候选；每个位置最多 100 次 MD5，23 个位置几毫秒完成。
 - **边界**：若哈希还包含位置之外的滚动状态、或 salt 不是明文常量，按字符独立爆破会失败；需要先恢复 salt/状态或改用动态调试。
 
@@ -56,7 +56,7 @@ kb_aliases:
 1. 定位所有校验分支，按成功输出字符串区分真/假；记录每个分支的前缀、salt、长度、哈希表地址。
 2. 对真分支，确认哈希拼接格式（`salt + str(i) + c`）和字符集。
 3. 逐位置枚举字符，计算 MD5 并与 `hashes[i]` 比较；命中后拼接。
-4. 用 `KCTF{...}` 格式和长度校验结果；若某位置找不到，扩大字符集（空格、`!`、`~`、UTF-8 多字节）。
+4. 用 `flag{...}` 格式和长度校验结果；若某位置找不到，扩大字符集（空格、`!`、`~`、UTF-8 多字节）。
 5. 对假分支同样爆破，确认它是 decoy（输出假 flag），不要误交。
 6. 必要时用 GDB/IDA 动态断在 `strcmp` 处，直接读期望哈希/输入。
 
@@ -65,7 +65,7 @@ kb_aliases:
 ```python
 import hashlib, string
 
-salt = "KnightCTF_2026_s@lt"
+salt = "real_salt_2026"
 hashes = [
     "781011edfb2127ee5ff82b06bb1d2959",
     # ... 共 23 项，按 .rodata 顺序
@@ -80,7 +80,7 @@ for i, h in enumerate(hashes):
             break
     else:
         raise RuntimeError(f"not found at {i}")
-print("KCTF{" + "".join(out) + "}")
+print("flag{...}")
 ```
 
 说明：PoC 按原文的 `salt + i + c` 逐字符 MD5 逻辑重写；哈希表需从二进制完整提取。未在本机对附件复跑。

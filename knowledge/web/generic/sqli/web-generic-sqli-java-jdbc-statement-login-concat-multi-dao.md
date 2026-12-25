@@ -25,9 +25,13 @@ tags:
 cve: []
 severity: high
 confidence: high
-status: draft
+status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-12'
+verification:
+  verified_by: V1092
+  verified_at: '2026-12-12T22:18:37+08:00'
+  notes: 已对照原文与截图09-17核对：check_login 参数未过滤，StudentD/TeacherD 的 checkAccount/findWithId/findWithName/deleteStudent 六处均用 Statement 字符串拼接，admin 单引号 or 1=1# 登录成功（图12-14），报错回显与原文一致；本卡为前波由本文提炼的既有卡，本次重登记核验通过，未复跑PoC
 ---
 
 ## 一句话结论

@@ -24,7 +24,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V607
   verified_at: '2026-11-12T18:42:34+08:00'
-  notes: 已对照原文羊城杯2020 a_piece_of_java 全文与图05/06-10核对：serialkiller.conf 白名单 gdufs\..*/java\.lang\..*、/hello Cookie data、InfoInvocationHandler.invoke→checkAllInfo→DatabaseInfo.connect→DriverManager.getConnection、password 注入 autoDeserialize=true&queryInterceptors=ServerStatusDiffInterceptor、恶意 MySQL 3309 返回 CC 载荷，截图确认拿 flag；PoC 与原文一致。affected_versions 原为题目依赖/环境版本（MySQL Connector/J 8.0.19），原文未给受影响区间，已按简报清除。未在本机复跑 PoC。
+  notes: 已对照原文 a_piece_of_java 全文与图05/06-10核对：serialkiller.conf 白名单 gdufs\..*/java\.lang\..*、/hello Cookie data、InfoInvocationHandler.invoke→checkAllInfo→DatabaseInfo.connect→DriverManager.getConnection、password 注入 autoDeserialize=true&queryInterceptors=ServerStatusDiffInterceptor、恶意 MySQL 3309 返回 CC 载荷，截图确认拿 flag；PoC 与原文一致。affected_versions 原为题目依赖/环境版本（MySQL Connector/J 8.0.19），原文未给受影响区间，已按简报清除。未在本机复跑 PoC。
 url: /docs/web/java/deserialization/web-java-deser-serialkiller-whitelist-business-proxy-mysql-autodeserialize/
 draft: false
 kb_aliases:

@@ -85,7 +85,7 @@ curl "https://target/proxy?url=https%3A%2F%2Fchallenge01-470f711.s3.us-east-1.am
 响应：
 
 ```text
-The flag is: WIZ_CTF{...}
+The flag is: flag{...}
 ```
 
 对比：直接 `aws s3 cp s3://bucket/private/flag.txt ./` 返回：

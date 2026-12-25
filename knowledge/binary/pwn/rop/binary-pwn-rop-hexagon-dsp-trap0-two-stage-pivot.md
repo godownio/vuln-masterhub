@@ -127,7 +127,7 @@ io.send(bytes(stage1) + bytes(mini) + bytes(big))
 print(io.recvall(timeout=3).replace(b"\x00", b"").decode(errors="ignore"))
 ```
 
-案例输出：`NepCTF{0d39788f-2afa-0378-4712-807381ceed12}`。
+案例输出：`flag{...}`。
 
 ## 变体与关联
 

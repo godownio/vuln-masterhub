@@ -120,7 +120,7 @@ try {
 - 变体（隐式转换）：返回普通对象并重写 `toString`/`valueOf`/`toJSON`/`Symbol.toPrimitive`，由宿主的字符串拼接、数值运算、`JSON.stringify` 触发——与 Proxy 同属“宿主隐式调用沙箱代码”这一根因。
 - 变体（结合 WAF 绕过）：陷阱内部不写敏感字面量，改用 `'Process'.toLowerCase()`、`String.fromCharCode`、`Reflect.ownKeys` 子串定位等，可在关键字正则过滤下完成同一逃逸。
 - 关联：[[binary-pwn-sandbox-escape-nodejs-vm-object-create-null-callee-caller]] 是同一原语在 `toString` 触发点下的版本，本卡补充“宿主只做属性读取/异常字符串化”时的 Proxy 触发面。
-- 关联：[[binary-pwn-sandbox-escape-nodejs-vm-waf-reflect-ownkeys-bypass]] 用 throw Proxy + `e.message` 触发并叠加 WAF 绕过，是本卡技巧在 NKCTF 题目中的完整链。
+- 关联：[[binary-pwn-sandbox-escape-nodejs-vm-waf-reflect-ownkeys-bypass]] 用 throw Proxy + `e.message` 触发并叠加 WAF 绕过，是本卡技巧在某 CTF 题目中的完整链。
 - 关联：[[binary-pwn-sandbox-escape-nodejs-vm-constructor-constructor]] 是上下文有原型时的 `this.constructor.constructor` 逃逸，触发条件不同。
 - 关联：[[binary-pwn-sandbox-escape-vm2-cross-realm-implicit-call]] 从 vm2 角度系统总结了 Proxy trap/隐式调用这类跨 realm 边界问题。
 

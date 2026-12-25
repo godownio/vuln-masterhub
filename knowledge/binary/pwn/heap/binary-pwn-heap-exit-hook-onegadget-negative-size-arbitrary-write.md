@@ -12,7 +12,6 @@ aliases:
 - libc 2.23 exit_hook 偏移
 - libc 2.27 exit_hook 偏移
 - ezheap exit_hook
-- hctf2018_the_end
 tags:
 - pwn
 - glibc
@@ -38,7 +37,7 @@ verification:
 
 ## 一句话结论
 
-glibc < 2.34 中 `exit()` → `__run_exit_handlers` → `_dl_fini` 会调用 `_rtld_global` 里的 `_dl_rtld_lock_recursive` / `_dl_rtld_unlock_recursive` 函数指针；只要有一次任意写，把这两个指针改成 one_gadget，程序正常退出时就会跳转到 one_gadget 拿 shell。原文给出 libc 2.23/2.27 的固定偏移，并用两道题演示两种写原语：负 `size` 的 `malloc` 把返回地址映射到 libc 附近以泄露基址后 8 字节任意写（ezheap），以及已知 libc 基址下 4 轮“8 字节地址 + 1 字节值”的逐字节写（hctf2018_the_end）。
+glibc < 2.34 中 `exit()` → `__run_exit_handlers` → `_dl_fini` 会调用 `_rtld_global` 里的 `_dl_rtld_lock_recursive` / `_dl_rtld_unlock_recursive` 函数指针；只要有一次任意写，把这两个指针改成 one_gadget，程序正常退出时就会跳转到 one_gadget 拿 shell。原文给出 libc 2.23/2.27 的固定偏移，并用两道题演示两种写原语：负 `size` 的 `malloc` 把返回地址映射到 libc 附近以泄露基址后 8 字节任意写（ezheap），以及已知 libc 基址下 4 轮“8 字节地址 + 1 字节值”的逐字节写（第二题）。
 
 ## 原理
 
@@ -50,7 +49,7 @@ glibc < 2.34 中 `exit()` → `__run_exit_handlers` → `_dl_fini` 会调用 `_r
   不同发行版/补丁级需重新在 gdb 中用 `p &_rtld_global` 与 `x/20gx &_rtld_global+偏移` 核对。
 - **负 size 的堆利用（ezheap）**：程序把用户输入的有符号 `int size` 直接交给 `malloc(size)`；输入负值会在转换成 `size_t` 后变成巨大请求，触发 `mmap` 式大块映射，返回地址落在 libc 附近而不是普通堆区。程序随后打印该地址，攻击者用泄露值加上固定差值得到 libc 基址/exit_hook 地址。
 - **题目还提供 8 字节任意写**：主逻辑读入 8 字节目标地址，再读入 8 字节数据写入，最后 `exit(0)`；因此可直接把 `exit_hook` 指针写成 one_gadget，无需改返回地址或走 IO 链。
-- **4 字节写题目（hctf2018_the_end）**：程序先泄露 `&sleep` 并给出 libc，再循环 4 次，每次读 8 字节地址 + 1 字节值；把 one_gadget 的 4 个字节依次写到 `exit_hook` 的连续 4 个地址上，最后 `exit(1337)` 触发。
+- **4 字节写题目（第二题）**：程序先泄露 `&sleep` 并给出 libc，再循环 4 次，每次读 8 字节地址 + 1 字节值；把 one_gadget 的 4 个字节依次写到 `exit_hook` 的连续 4 个地址上，最后 `exit(1337)` 触发。
 - **为什么选择一行 hook 而非 IO 链**：低版本 libc 的 `_IO_FILE` 利用受 vtable 检查/结构约束较多，而 `_rtld_global` 指针只做间接调用、不需要伪造复杂对象；一次写即可在程序正常退出时稳定触发，适合“只给任意写、没有其他原语”的题。
 
 ## 触发条件
@@ -71,7 +70,7 @@ glibc < 2.34 中 `exit()` → `__run_exit_handlers` → `_dl_fini` 会调用 `_r
 4. 计算 `exit_hook = libc_base + 0x619f60 + 8`（按目标 libc 版本选择偏移）与 one_gadget（原文 `heap_addr + 0xe585f`，等价于 libc 基址 + one_gadget 偏移）。
 5. 程序读入地址时写 `exit_hook`，读入数据时写 one_gadget 的 8 字节；随后 `exit(0)` 触发 `_dl_fini` → one_gadget。
 
-**hctf2018_the_end（4 字节逐字节写）**
+**4 字节逐字节写**
 
 1. 接收 `here is a gift %p` 泄露的 `&sleep`，减去 libc 中 `sleep` 偏移（原文 `-0xcc2b0`）得到 libc 基址。
 2. 计算 `target_addr = libc_base + 0x5f0040 + 3848`（libc 2.23 的 exit_hook）。

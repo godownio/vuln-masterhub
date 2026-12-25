@@ -25,12 +25,11 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-19
   verified_at: '2026-11-08T09:01:32+08:00'
-  notes: 已对照原文核对：img11/13 确认 vm_close 先 _InterlockedDecrement(ref) 再做 owner 比对、img08 确认 dele 仅在 ref==0 时 kfree；拆分 munmap 触发两次 close 的多减一逻辑与原文一致；img15 显示人工输入 page 地址 0xffffea00000dba00 后打出 d3ctf flag，非纯理论链。保留理由：缺的是 struct page* 泄露这一前提（原文自述 KASLR 开启时难以利用），final harm 已由截图证明，非仅原语。未验证点：无自动 leak，exp 非自包含；标题 page-table 实指伪造 pages 指针数组，措辞易误解
+  notes: 已对照原文核对：img11/13 确认 vm_close 先 _InterlockedDecrement(ref) 再做 owner 比对、img08 确认 dele 仅在 ref==0 时 kfree；拆分 munmap 触发两次 close 的多减一逻辑与原文一致；img15 显示人工输入 page 地址 0xffffea00000dba00 后打出 flag，非纯理论链。保留理由：缺的是 struct page* 泄露这一前提（原文自述 KASLR 开启时难以利用），final harm 已由截图证明，非仅原语。未验证点：无自动 leak，exp 非自包含；标题 page-table 实指伪造 pages 指针数组，措辞易误解
 url: /docs/binary/pwn/kernel/binary-pwn-kernel-d3kshrm-vm-close-refcount-uaf-page-table-hijack/
 draft: false
 kb_aliases:
 - d3kshrm
-- D3CTF d3kshrm
 - vm_close 引用计数多减
 - munmap 拆分触发两次 vm_close
 - ChunkManager UAF

@@ -108,7 +108,7 @@ pt = AES.new(key, AES.MODE_ECB).decrypt(ct)
 print(pt.decode("utf-8", "ignore"))
 ```
 
-案例明文中的 flag 为 `DASCTF{23w89c2n2g-8cr57t6bv92-213vf3vb9-13cyn23vb}`。
+案例明文中的 flag 为 `flag{...}`。
 
 ## 变体与关联
 

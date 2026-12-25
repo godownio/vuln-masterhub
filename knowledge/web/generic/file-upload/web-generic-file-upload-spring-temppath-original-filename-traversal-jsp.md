@@ -97,6 +97,8 @@ Content-Type: application/json
 - 关联：[[web-generic-file-upload-multipart-filename-traversal-ssh-key]]（同类 multipart filename 穿越，落点改为 SSH 公钥）、[[web-generic-file-upload-roothub-custompath-traversal-no-extension]]、[[web-generic-file-upload-langflow-v2-filename-traversal-arbitrary-write]]、[[web-generic-file-upload-single-replace-dotdot-bypass]]（过滤绕过）。
 - 边界：取 basename、白名单后缀、保存路径规范化并校验前缀、上传目录与 Web 目录跨文件系统、进程低权限且目标目录不可写时，利用失败。
 
+- 变体（白名单 upload + 目录参数）：另一 Java 框架把 `upload` 方法加入拦截器「无需登录」白名单，保存目录由 `CreateFileSavePath(filepath)` 用请求参数 `filepath` 拼到 Web 根 `.../files` 后 `mkdirs`，再拼 URL 解码后的原始文件名 `transferTo`——目录参数与文件名两处都可 `../` 穿越，未登录即可写 Web 根 getshell（2026-12-10 另一审计案例，与文件名前缀穿越同链）。
+
 ## 检测与防御
 
 - 检测：multipart `filename` 中出现 `../`、`..\`、绝对路径、编码后的 `%2e%2e`；上传保存路径落在配置的上传目录之外；Web 目录出现新增 `.jsp/.jspx` 文件；上传响应 URL 包含穿越片段。

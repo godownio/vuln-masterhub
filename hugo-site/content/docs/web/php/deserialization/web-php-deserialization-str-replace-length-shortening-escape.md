@@ -1,6 +1,6 @@
 ---
 id: web-php-deserialization-str-replace-length-shortening-escape
-title: PHP 序列化字符逃逸：str_replace 把 8 字符 amgoinvc 换成 4 字符 iscc，导致属性边界错位并伪造 admin123
+title: PHP 序列化字符逃逸：str_replace 把 8 字符 amgoinvc 换成 4 字符 flag，导致属性边界错位并伪造 admin123
 type: scenario
 domain: web
 path: web/php/deserialization
@@ -22,14 +22,14 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:15:48+08:00'
-  notes: 已对照原文核对：p2 中 key=bnhpjowd 逐字符减 1 得 amgoinvc，str_replace 成长度 4 的 iscc；x=amgoinvc×4 缩短 16 字节恰好吞掉 ";s:1:\"y\";s:23:\"，p 伪造 y=admin123，与原文构造和 PoC 一致。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：p2 中 key=bnhpjowd 逐字符减 1 得 amgoinvc，str_replace 成长度 4 的；x=amgoinvc×4 缩短 16 字节恰好吞掉 ";s:1:\"y\";s:23:\"，p 伪造 y=admin123，与原文构造和 PoC 一致。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
 url: /docs/web/php/deserialization/web-php-deserialization-str-replace-length-shortening-escape/
 draft: false
 kb_aliases:
 - 字符逃逸
 - 序列化替换逃逸
 - str_replace 变短
-- amgoinvc iscc
+- amgoinvc flag
 - 属性边界错位
 - 数字古墓
 - PHP 序列化长度不一致
@@ -46,11 +46,11 @@ kb_aliases:
   ```php
   $obj = new nameA($input, $passwd);
   $ser = serialize($obj);
-  $result = str_replace('amgoinvc', 'iscc', $ser);
+  $result = str_replace('amgoinvc', 'flag', $ser);
   unserialize($result);
   ```
-  其中 `amgoinvc` 长度 8，`iscc` 长度 4；每替换一次，实际字符串缩短 4 字节，但 `s:<长度>` 中的数字不会自动更新。
-- 设 `x = amgoinvc` 重复 4 次（32 字节），序列化后 `x` 声明长度为 32。替换后 `x` 实际只剩 `iscciscciscciscc`（16 字节），解析器仍按 32 字节读取，于是会继续吞掉后面的 `";s:1:"y";s:23:"`（正好 16 字节）。
+  其中 `amgoinvc` 长度 8，`flag` 长度 4；每替换一次，实际字符串缩短 4 字节，但 `s:<长度>` 中的数字不会自动更新。
+- 设 `x = amgoinvc` 重复 4 次（32 字节），序列化后 `x` 声明长度为 32。替换后 `x` 实际只剩 `flagflagflagflag`（16 字节），解析器仍按 32 字节读取，于是会继续吞掉后面的 `";s:1:"y";s:23:"`（正好 16 字节）。
 - 攻击者把 `y`（`$passwd`）设为 `";s:1:"y";s:8:"admin123";}`。解析器读完 `x` 的 32 字节后，期望一个闭合引号，正好遇到 `y` 内容开头的 `"`；期望分号，遇到 `;`；随后剩余内容 `s:1:"y";s:8:"admin123";}` 被解析成新的属性 `y=admin123` 并结束对象。
 - 这样原本的 `x` 值被截断、原本的 `y` 序列化结构被“吃掉”，但解析器最终构造出的对象中 `y === 'admin123'`，`nameA::__wakeup()` 中的判断成立，执行 `include('relic_manifest.php')` 并输出文件名。
 - 根因是“对序列化后的文本做改变长度的替换”，让声明长度与实际内容脱钩；替换函数、正则替换、HTML 转义、截断等任何改变长度的后处理都可能造成同类逃逸。
@@ -97,7 +97,7 @@ class nameA {
 }
 $obj = new nameA(str_repeat('amgoinvc', 4), '";s:1:"y";s:8:"admin123";}');
 $ser = serialize($obj);
-$out = str_replace('amgoinvc', 'iscc', $ser);
+$out = str_replace('amgoinvc', 'flag', $ser);
 var_dump($out);
 unserialize($out); // 期望输出 wakeup hit
 ```

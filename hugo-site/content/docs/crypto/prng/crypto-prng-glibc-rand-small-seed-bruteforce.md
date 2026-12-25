@@ -62,7 +62,7 @@ kb_aliases:
 2. 找到比较逻辑（如 `if (rand() != check[i])`）与 `check` 数组；提取所有目标值。
 3. 按 glibc 算法实现 `first_random_output(seed)`：31 个初始状态、31/3 反馈、`>>1`。
 4. 对每个目标值枚举 seed 范围（0–255 或更宽），记录匹配的 seed；若多个 seed 命中，用第二个输出/上下文消歧。
-5. 把命中的 seed 转成 ASCII 字符，按 `check` 数组顺序拼接；检查 `HTB{...}`/`flag{...}` 格式。
+5. 把命中的 seed 转成 ASCII 字符，按 `check` 数组顺序拼接；检查 `flag{...}`/`flag{...}` 格式。
 6. 若程序直接接受 seed 作为输入而非比较输出，可反向用目标字符构造输入序列。
 
 ## PoC
@@ -98,7 +98,7 @@ flag = "".join(
     chr(next(s for s in range(256) if first_random_output(s) == target))
     for target in checks
 )
-print(flag)  # HTB{r4nd_1s_v3ry_pr3d1ct4bl3}
+print(flag)  # flag{r4nd_1s_v3ry_pr3d1ct4bl3}
 ```
 
 ## 变体与关联

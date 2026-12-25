@@ -33,7 +33,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:24:30+08:00'
-  notes: 已对照原文核对：ContentProvider URI/keys/fragment、Receiver auth(token ISCC2026)→getkey(part=3)、deep link securevault://secret/unlock?token=RC4_KEY_PART4、自定义 Base64 反序表、SecureValidator.c 的 ISCC{}/magic 12/inner 24/7-5-5-7 分段、native Part1 签名 SHA-256/Part2 自定义 Base64+fragment2 异或/Part3 LFSR/Part4 RC4-like+总 SHA-256、四段 e5JXv2T|_qrGM|_iJ5n|_bD24iR 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：ContentProvider URI/keys/fragment、Receiver auth(token DEMO2026)→getkey(part=3)、deep link securevault://secret/unlock?token=RC4_KEY_PART4、自定义 Base64 反序表、SecureValidator.c 的 flag{}/magic 12/inner 24/7-5-5-7 分段、native Part1 签名 SHA-256/Part2 自定义 Base64+fragment2 异或/Part3 LFSR/Part4 RC4-like+总 SHA-256、四段 e5JXv2T|_qrGM|_iJ5n|_bD24iR 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -44,12 +44,12 @@ APK 把 flag 拆成 4 段，分别由导出的 ContentProvider、两步广播和
 
 - **三个隐藏入口**：Manifest 中 Provider authority 为 `com.example.gnd.secret.provider`，查询路径 `/keys/fragment`；Receiver action 为 `com.example.gnd.SECRET_ACTION`；Activity 注册 deep link `securevault://secret/unlock`。三者都没有对调用者身份做额外检查，知道 URI/action 的任意应用都能触发。
 - **Provider 的一次性状态**：查询 URI 会生成并缓存 `fragment2`，内容依赖 Provider 内部计数器；每查一次状态就变，正确链路里只能查询一次，否则后续 native 比较的片段不一致。
-- **Receiver 两步状态机**：先发 `code=auth, token=ISCC2026` 置认证标志，再发 `code=getkey, part=3` 才会生成 `fragment3`；直接发 `getkey` 会被忽略。
+- **Receiver 两步状态机**：先发 `code=auth, token=DEMO2026` 置认证标志，再发 `code=getkey, part=3` 才会生成 `fragment3`；直接发 `getkey` 会被忽略。
 - **Deep Link 参数**：`securevault://secret/unlock?token=RC4_KEY_PART4` 启动 `SecretActivity`，从 Intent 取 token，格式校验后写入 `fragment4`；token 错误时 Activity 仍启动，但写入无效值，导致第四段对不上。
 - **自定义 Base64**：字母表为 `ZYXWVUTSRQPONMLKJIHGFEDCBAzyxwvutsrqponmlkjihgfedcba9876543210+/`，即大写反序、小写反序、数字反序、`+/` 不变。编码/解码结构与标准 Base64 完全一致，只是字符表不同；直接用标准表解码会得到错误字节。
-- **Java 层分段**：`SecureValidator.c()` 要求 flag 以 `ISCC{` 开头、`}` 结尾，取 `inner = flag[5:-1]`；`inner.length() == nativeGetMagicNumber() * 2`，magic 返回 12，所以 inner 长 24；切成 `7 / 5 / 5 / 7` 四段。前三段分别进 `nativeVerifyPart1/2/3`，第四段进 `nativeVerifyPart4`；`nativeComputeChainToken()` 把前三段的中间结果串成第四段的前置状态。
+- **Java 层分段**：`SecureValidator.c()` 要求 flag 以 `flag{` 开头、`}` 结尾，取 `inner = flag[5:-1]`；`inner.length() == nativeGetMagicNumber() * 2`，magic 返回 12，所以 inner 长 24；切成 `7 / 5 / 5 / 7` 四段。前三段分别进 `nativeVerifyPart1/2/3`，第四段进 `nativeVerifyPart4`；`nativeComputeChainToken()` 把前三段的中间结果串成第四段的前置状态。
 - **native 链**：Part1 通过 JNI 回调取当前 APK 签名，算 SHA-256 与 so 内硬编码值比较，因此重打包签名变化会直接失败；Part2 把输入按自定义 Base64 解码后与 `fragment2` 逐字节异或，再比对预设常量；Part3 对 `fragment3` 关联数据做 LFSR 变换后比对；Part4 用 chain token 与 `fragment4` 初始化 256 字节 S 盒，生成 RC4 风格密钥流约束第四段前几个字节，最后用整 flag 的 SHA-256 闭环。
-- **结果**：四段为 `e5JXv2T | _qrGM | _iJ5n | _bD24iR`，拼接得 `ISCC{e5JXv2T_qrGM_iJ5n_bD24iR}`。
+- **结果**：四段为 `e5JXv2T | _qrGM | _iJ5n | _bD24iR`，拼接得 `flag{e5JXv2T_qrGM_iJ5n_bD24iR}`。
 
 ## 触发条件
 
@@ -63,18 +63,18 @@ APK 把 flag 拆成 4 段，分别由导出的 ContentProvider、两步广播和
 1. 用 `apktool d` 或 jadx 读 Manifest，列出 `exported=true` 的 Provider/Receiver/Activity 及其 authority、action、intent-filter。
 2. 用 `adb shell content query --uri content://com.example.gnd.secret.provider/keys/fragment` 触发 Provider，只查一次并记录返回值。
 3. 先发认证广播，再发取 key 广播：
-   `adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code auth --es token ISCC2026`
+   `adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code auth --es token DEMO2026`
    `adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code getkey --es part 3`
 4. 用 `adb shell am start -a android.intent.action.VIEW -d "securevault://secret/unlock?token=RC4_KEY_PART4"` 触发 deep link，写入第四段。
 5. 对拿到的片段按自定义表映射回标准 Base64 再解码；若代码中片段是 hex/原始字节，按实际类型处理。
 6. 按 `7/5/5/7` 切分并在本地复现 native 校验；Part1 受签名绑定，必须用原包签名计算，不能重打包后再算。
-7. 拼接 `ISCC{...}`，用总 SHA-256 或 native 校验复核。
+7. 拼接 `flag{...}`，用总 SHA-256 或 native 校验复核。
 
 ## PoC
 
 ```bash
 adb shell content query --uri content://com.example.gnd.secret.provider/keys/fragment
-adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code auth --es token ISCC2026
+adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code auth --es token DEMO2026
 adb shell am broadcast -a com.example.gnd.SECRET_ACTION --es code getkey --es part 3
 adb shell am start -a android.intent.action.VIEW -d "securevault://secret/unlock?token=RC4_KEY_PART4"
 ```
@@ -91,7 +91,7 @@ def decode_custom(s: str) -> bytes:
 
 # 三通道拿到的片段按代码确认是否为自定义 Base64 文本；
 # 本题最终四段：e5JXv2T | _qrGM | _iJ5n | _bD24iR
-flag = "ISCC{" + "e5JXv2T" + "_qrGM" + "_iJ5n" + "_bD24iR" + "}"
+flag = "flag{" + "e5JXv2T" + "_qrGM" + "_iJ5n" + "_bD24iR" + "}"
 print(flag)
 ```
 

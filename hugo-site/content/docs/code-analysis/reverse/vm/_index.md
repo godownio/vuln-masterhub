@@ -33,7 +33,10 @@ VMProtect/Themida 等 VM 保护的分析与还原。
 |---|---|---|---|
 | [Unity IL2CPP + Compute Shader 自定义 VM：DXBC 还原 32 寄存器字节码并逆出三轮加密](code-analysis-reverse-vm-unity-compute-shader-bytecode-il2cpp/) | verified | high | 2026-11-06 |
 | [VMProtect 虚拟化保护识别与行为分析优先策略：.vmp 段、高熵与稀疏导入表](code-analysis-reverse-vm-vmprotect-identification-behavior-analysis/) | verified | medium | 2026-11-05 |
+| [栈式 VM 保护代码逆向流程：由 VStartVM/VMDispatcher 定位 bytecode，动态调试同步 VM stack 逐 opcode 记录伪代码并写 interpreter](code-analysis-reverse-vm-stack-dispatcher-reverse-workflow/) | verified | medium | 2026-12-18 |
+| [编译后 YARA 规则逆向：go:embed 定位 arena 文件 + YARA 3.10 结构解析与栈式 VM opcode 反编译](code-analysis-reverse-vm-yara-compiled-rules-bytecode-decompile/) | verified | high | 2026-11-15 |
 | [自定义 ISA/VM 字节码逆向：Binary Ninja 加载器 + 架构插件三回调还原反编译视图](code-analysis-reverse-vm-binary-ninja-custom-isa-architecture-plugin/) | verified | high | 2026-11-11 |
+| [自定义 VM 字节码逆向：在 Ghidra Processor 中用 SLEIGH 为指令补 P-code 语义（pcodeop/contextreg/export），让反编译器生成可读伪 C](code-analysis-reverse-vm-ghidra-sleigh-processor-pcode-lift/) | verified | high | 2026-11-16 |
 | [自定义反编译器 IR 中间代码语义还原：结构体偏移、临时变量与循环模式机械化提升为 C 伪代码](code-analysis-reverse-vm-custom-ir-struct-offset-loop-lift/) | verified | high | 2026-11-12 |
 <!-- AUTO-INDEX:END -->
 

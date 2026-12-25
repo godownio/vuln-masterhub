@@ -79,7 +79,7 @@ kb_aliases:
 - **与脚本化符号执行对比**：angr/Triton/Z3 脚本需要手工搭建加载、路径与约束；Ponce 直接在 IDA 动态调试会话里交互操作，适合快速人工分析单个校验点。
 - **与约束求解卡对比**：`[[ctf-reverse-z3-constraint-equation-solve]]` 手工把校验翻译成方程；本卡由 Ponce 从指令流自动构建约束。
 - **与动态污点卡对比**：`[[code-analysis-dynamic-tracing-timeplayer-symbolic-taint-driver-controlcode]]` 在离线指令流上做符号化污点分析，本卡在真实调试会话中做。
-- **实战扩展**：对多字节输入可逐字节/逐块求解；对加密+比较分离的程序，可先用 Ponce 解小块再拼接（见 `[[ctf-reverse-n1ctf-addtion-plus-blockwise-symbolic-execution]]`）。
+- **实战扩展**：对多字节输入可逐字节/逐块求解；对加密+比较分离的程序，可先用 Ponce 解小块再拼接（见 `[[ctf-reverse-addtion-plus-blockwise-symbolic-execution]]`）。
 
 ## 检测与防御
 

@@ -6,7 +6,6 @@ domain: web
 path: web/php/rce
 technique: eval-quoted-function-name-input-helper-bypass
 aliases:
-- 武功山杯 萍水相逢
 - ThinkPHP6 eval 绕过
 - '''phpinfo''() 绕过'
 - input() 助手函数

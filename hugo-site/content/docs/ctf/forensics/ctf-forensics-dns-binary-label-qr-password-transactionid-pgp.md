@@ -29,7 +29,7 @@ verification:
 url: /docs/ctf/forensics/ctf-forensics-dns-binary-label-qr-password-transactionid-pgp/
 draft: false
 kb_aliases:
-- CISCN 2024 DNS
+- DNS
 - DNS 二进制子域名
 - dns.id 分流
 - 二维码得到压缩包密码

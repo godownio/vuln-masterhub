@@ -6,7 +6,6 @@ domain: crypto
 path: crypto/rsa
 technique: lcg-rsa-exponent-leak-power-sums-franklin-reiter
 aliases:
-- polarisCTF RSA_LCG
 - LCG + RSA
 - d=b-a
 - power sums

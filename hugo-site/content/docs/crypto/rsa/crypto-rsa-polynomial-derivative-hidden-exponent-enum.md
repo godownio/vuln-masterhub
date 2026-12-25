@@ -21,11 +21,10 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:19:07+08:00'
-  notes: 已对照原文核对：f(x)=x^3-a x^2+b x-c-kn、f'(x)=3x^2-2ax+b、x1 约 511 bit 与 a/b 约 120 bit 的量级差、T=3x1^2-deriv1_num、a=T//(2x1)+1、b 回代、c=x1^3-a x1^2+b x1-kn、枚举 8-bit 素数 k、k=173 与 flag xmctf{e6d787beb9230217e692e130f718cdeb} 均一致。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：f(x)=x^3-a x^2+b x-c-kn、f'(x)=3x^2-2ax+b、x1 约 511 bit 与 a/b 约 120 bit 的量级差、T=3x1^2-deriv1_num、a=T//(2x1)+1、b 回代、c=x1^3-a x1^2+b x1-kn、枚举 8-bit 素数 k、k=173 与 flag flag{...} 均一致。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/crypto/rsa/crypto-rsa-polynomial-derivative-hidden-exponent-enum/
 draft: false
 kb_aliases:
-- polarisCTF 神秘学
 - RSA 三次多项式
 - 导数泄露
 - 隐藏指数 c
@@ -60,7 +59,7 @@ kb_aliases:
 1. 由 `T = 3*x1*x1 - deriv1_num`，计算 `a = T // (2*x1) + 1`，再回代 `b = deriv1_num - 3*x1*x1 + 2*a*x1`。
 2. 验证 `3*x1^2 - 2*a*x1 + b == deriv1_num`；若不等，在 `a` 附近枚举 ±1 修正。
 3. 对 `k` 取 8-bit 素数（`primerange(2,256)`），计算 `c = x1^3 - a*x1^2 + b*x1 - k*n`。
-4. 计算 `m = pow(cipher, c, n)`，转字节并检查是否以 `flag{`/`xmctf{` 等前缀开头。
+4. 计算 `m = pow(cipher, c, n)`，转字节并检查是否以 `flag{` 等前缀开头。
 5. 命中后输出明文；若多个候选，增加前缀长度或检查可打印性。
 
 ## PoC
@@ -79,13 +78,13 @@ for k in primerange(2, 256):
     c = x1 ** 3 - a * x1 ** 2 + b * x1 - k * n
     m = pow(cipher, c, n)
     msg = m.to_bytes((m.bit_length() + 7) // 8, "big")
-    if msg.lower().startswith(b"xmctf{"):
+    if msg.lower().startswith(b"flag{"):
         print(k, msg.decode())
         break
 ```
 
 ```text
-# 例：k=173，明文 xmctf{e6d787beb9230217e692e130f718cdeb}
+# 例：k=173，明文 flag{...}
 ```
 
 ## 变体与关联

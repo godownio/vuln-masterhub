@@ -27,7 +27,7 @@ affected_versions: Tenda AC15 V15.03.05.19（US_AC15V1.0BR_V15.03.05.19_multi_TD
 verification:
   verified_by: verifier-V570
   verified_at: '2026-11-12T09:31:52+08:00'
-  notes: 已对照 12949 原文与全部 29 张截图核对：图 01 NVD 页确认 CVE-2023-27021 描述 AC10 US_AC10V4.0si_V16.03.10.13_cn（formSetFirewallCfg），原文在 AC15 V15.03.05.19_multi_TD01 上复现；图 10 反编译显示 websGetVar(firewallEn) 后 strlen>=4 即 strcpy 到 int v3[2]（其相邻为 v4[64]/v5[2]/v6[64]），图 22 cyclic -l 0x6161616e 得偏移 52，图 24 vmmap 确认 <explored> 基址 0xff58c000，图 25/26 确认 0x40cb8 mov r0,sp;blx r3 与 0x18298 pop {r3,pc}，图 27-29 确认 telnet 4444/5555 反弹拿 shell。已修正：一句话结论原写'strcpy 到栈上 64 字节缓冲区'与图 10 不符，改为 int v3[2] 缓冲区。affected_versions 已按原文（AC15 复现版本）与图 01（AC10）set-versions。与 CVE-2018-18708 同设备卡为不同 CVE/接口/偏移，并列保留。未复跑 PoC（文中目标为公网 IP，仅静态核对）。
+  notes: 已对照 12949 原文与全部 29 张截图核对：图 01 NVD 页确认 CVE-2023-27021 描述 AC10 US_AC10V4.0si_V16.03.10.13_cn（formSetFirewallCfg），原文在 AC15 V15.03.05.19_multi_TD01 上复现；图 10 反编译显示 websGetVar(firewallEn) 后 strlen>=4 即 strcpy 到 int v3[2]（其相邻为 v4[64]/v5[2]/v6[64]），图 22 cyclic -l 0x6161616e 得偏移 52，图 24 vmmap 确认 <explored> 基址 0xff58c000，图 25/26 确认 0x40cb8 mov r0,sp;blx r3 与 0x18298 pop {r3,pc}，图 27-29 确认 telnet 4444/5555 反弹拿 shell。已修正：一句话结论原写'strcpy 到栈上 64 字节缓冲区'与图 10 不符，改为 int v3[2] 缓冲区。affected_versions 已按原文（AC15 复现版本）与图 01（AC10）set-versions。与 CVE-2018-18727 同设备卡为不同 CVE/接口/偏移，并列保留。未复跑 PoC（文中目标为公网 IP，仅静态核对）。
 url: /docs/binary/pwn/stack/binary-pwn-stack-tenda-ac15-setfirewallcfg-firewallen-strcpy-arm-rop/
 draft: false
 kb_aliases:
@@ -96,7 +96,7 @@ requests.post(url + "/goform/SetFirewallCfg", headers=header, data={"firewallEn"
 
 ## 变体与关联
 
-- 同设备同类漏洞：Tenda AC15 `setMacFilterCfg` 的 `deviceList` 参数 strcpy 溢出（CVE-2018-18708），偏移 176，gadget 与 libc base 相同（0x18298/0x40cb8、0xff58c000）——同一 httpd、同一利用方法、不同接口/参数。
+- 同设备同类漏洞：Tenda AC15 `setMacFilterCfg` 的 `deviceList` 参数 strcpy 溢出（CVE-2018-18727），偏移 176，gadget 与 libc base 相同（0x18298/0x40cb8、0xff58c000）——同一 httpd、同一利用方法、不同接口/参数。
 - Tenda 其他型号（AC7/AC9/AC10/AC18）也有 formSetFirewallCfg 类漏洞（CVE-2023-27021 的 NVD 描述即 AC10 US_AC10V4.0si_V16.03.10.13_cn）。
 - 固件模拟（qemu-arm-static chroot、br0 建网桥、webroot 复制、patch 网络等待循环）与 gdb-multiarch/pwndbg 远程调试流程有专门卡；ARM ret2libc 的 gadget 选择随 libc 版本变化，需按实际固件重算。
 - 路由器无 bash 时用 telnet 双端口管道反弹；也可 `system("wget ... | sh")` 落地后门。

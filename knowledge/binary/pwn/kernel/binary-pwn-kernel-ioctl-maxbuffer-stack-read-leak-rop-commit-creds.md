@@ -9,8 +9,6 @@ aliases:
 - ioctl 修改 MaxBuffer
 - 内核栈任意读泄露
 - sread 越界读 canary
-- easy_kernel
-- K3RN3L4RMY eazy_kernel
 - kernel ROP commit_creds
 - KPTI trampoline 提权
 tags:
@@ -34,7 +32,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V333
   verified_at: '2026-11-08T18:25:01+08:00'
-  notes: 已对照原文与44/44张图核对：img04 init_func proc_create(pwn_device)；img08 swrite 的 MaxBuffer 检查与 [rsp+0x80] canary；img10 MaxBuffer=0x40 且被 swrite/sioctl 引用；img11 sioctl cmd16 打印/cmd32 MaxBuffer=v3；img16 launch.sh nokaslr+-s；img29 泄漏第14项=canary、第18项=0xffffffff8123e347；img30 偏移 0x23e347；img32 swrite mov [rsp+0x80],rax；img42 prepare_kernel_cred=0xffffffff810881c0、commit_creds=0xffffffff81087e80；img43 KPTI trampoline=swapgs_restore_regs_and_return_to_usermode+22；img44 ctf uid=1000 在 KASLR 开启(base 0xffffffffb6000000)下 400 bytes written 后 uid=0，完整闭环成立。未验证点：未在本机复跑；gadget/符号偏移仅适配该 CTF 内核(easy_kernel, Linux 5.4.0)，非真实产品版本，原文未标受影响版本已 --clear；卡中“先 write 500 字节”为原文崩溃演示的示意(该演示实际 write sizeof(buffer))，不影响原理与最终 exp。卡内无 sources/source_url/文章 ID/长段摘录，path binary/pwn/kernel 合法。
+  notes: 已对照原文与44/44张图核对：img04 init_func proc_create(pwn_device)；img08 swrite 的 MaxBuffer 检查与 [rsp+0x80] canary；img10 MaxBuffer=0x40 且被 swrite/sioctl 引用；img11 sioctl cmd16 打印/cmd32 MaxBuffer=v3；img16 launch.sh nokaslr+-s；img29 泄漏第14项=canary、第18项=0xffffffff8123e347；img30 偏移 0x23e347；img32 swrite mov [rsp+0x80],rax；img42 prepare_kernel_cred=0xffffffff810881c0、commit_creds=0xffffffff81087e80；img43 KPTI trampoline=swapgs_restore_regs_and_return_to_usermode+22；img44 ctf uid=1000 在 KASLR 开启(base 0xffffffffb6000000)下 400 bytes written 后 uid=0，完整闭环成立。未验证点：未在本机复跑；gadget/符号偏移仅适配该 CTF 内核(Linux 5.4.0)，非真实产品版本，原文未标受影响版本已 --clear；卡中“先 write 500 字节”为原文崩溃演示的示意(该演示实际 write sizeof(buffer))，不影响原理与最终 exp。卡内无 sources/source_url/文章 ID/长段摘录，path binary/pwn/kernel 合法。
 ---
 
 ## 一句话结论
@@ -124,7 +122,7 @@ int main(){
 - 变体（边界变量）：把上限放在全局变量、模块参数或 ioctl 可写字段中，均可用同一“先改上限再溢出”思路；也可用整数截断/符号混淆直接绕过长度检查。
 - 变体（泄露源）：`read` 拷贝长度可控、`printk` 格式化串、`/proc/kallsyms` 可读、dmesg 等都可作为 canary/KASLR 泄露点。
 - 变体（提权目标）：`commit_creds(init_cred)`、修改 `task_struct->cred`、`call_usermodehelper`/`run_cmd` 执行命令等。
-- 关联：[[binary-pwn-kernel-qwb-core-stack-overflow-rop]]（另一内核栈溢出的 canary 泄露 + kernel ROP，本卡差异在 ioctl 可写全局 MaxBuffer 与 sread 任意长度栈读）；[[binary-pwn-kernel-stack-overflow-struct-function-pointer-run-cmd]]（栈溢出覆盖结构体函数指针）；[[binary-pwn-kernel-ret2dir-physmap-spray-rop-commit-creds]]（内核 ROP 栈构造）。
+- 关联：[[binary-pwn-kernel-core-stack-overflow-rop]]（另一内核栈溢出的 canary 泄露 + kernel ROP，本卡差异在 ioctl 可写全局 MaxBuffer 与 sread 任意长度栈读）；[[binary-pwn-kernel-stack-overflow-struct-function-pointer-run-cmd]]（栈溢出覆盖结构体函数指针）；[[binary-pwn-kernel-ret2dir-physmap-spray-rop-commit-creds]]（内核 ROP 栈构造）。
 - 边界：`MaxBuffer` 只读/被限制范围、`sread` 拷贝长度固定、canary/KASLR 无泄露、SMEP/SMAP/KPTI 未适配 gadget 时该链不成立。
 
 ## 检测与防御

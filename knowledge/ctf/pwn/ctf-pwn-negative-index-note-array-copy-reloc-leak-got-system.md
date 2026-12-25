@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:37+08:00'
-  notes: 已对照原文核对：get_note 只查 idx<=9、notes 步长 0x30、view(-1) 读 copy relocation FILE* 泄露 _IO_2_1_stdin_、create(-5) 把 content[16:24] 写到 puts@got=system、view(-5) 触发 system(sh)、scanf/read 同步坑与远端 libc 偏移 0x1ec980/0x52290，实测 ISCC{87c822a8-...} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：get_note 只查 idx<=9、notes 步长 0x30、view(-1) 读 copy relocation FILE* 泄露 _IO_2_1_stdin_、create(-5) 把 content[16:24] 写到 puts@got=system、view(-5) 触发 system(sh)、scanf/read 同步坑与远端 libc 偏移 0x1ec980/0x52290，实测 flag{87c822a8-...} 均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

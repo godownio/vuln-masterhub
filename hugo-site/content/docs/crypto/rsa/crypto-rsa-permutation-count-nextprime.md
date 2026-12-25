@@ -1,6 +1,6 @@
 ---
 id: crypto-rsa-permutation-count-nextprime
-title: WKCTF2024 fl@g：排列组合计数生成 p 的 RSA——用容斥公式算 real_n 后 nextprime 解 n
+title: fl@g：排列组合计数生成 p 的 RSA——用容斥公式算 real_n 后 nextprime 解 n
 type: scenario
 domain: crypto
 path: crypto/rsa
@@ -26,7 +26,7 @@ verification:
 url: /docs/crypto/rsa/crypto-rsa-permutation-count-nextprime/
 draft: false
 kb_aliases:
-- WKCTF2024 fl@g
+- fl@g
 - myprime 排列组合
 - nextprime(real_n)
 - 组合数学 RSA

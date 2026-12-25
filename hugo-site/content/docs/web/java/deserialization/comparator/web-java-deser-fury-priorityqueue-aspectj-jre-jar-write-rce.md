@@ -38,7 +38,6 @@ kb_aliases:
 - aspectjweaver 写文件
 - dnsns.jar 加载触发
 - ascii jar
-- 阿里CTF Fury
 ---
 
 ## 一句话结论

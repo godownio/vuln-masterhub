@@ -30,7 +30,6 @@ verification:
 url: /docs/binary/pwn/rop/binary-pwn-rop-bss-stdout-pointer-magic-gadget-leak-orw/
 draft: false
 kb_aliases:
-- 鹏程杯 silent
 - bss stdout 指针改写
 - stdout 指针加偏移
 - add dword ptr [rbp-0x3d], ebx
@@ -42,7 +41,7 @@ kb_aliases:
 
 # 一句话结论
 
-非 PIE、Full RELRO 且没有任何输出函数的 64 位栈溢出题里，GOT 虽然只读，但 `.bss` 中的 `stdout` 等全局变量仍保存着 libc 内的 `FILE*` 地址（`_IO_2_1_stdout_`）；用 ret2csu 设置 `rbx/rbp` 后借 `add dword ptr [rbp - 0x3d], ebx ; nop ; ret` 给该指针低 32 位加一个固定的 libc 内差值，把它改造成 libc 的 `write` 函数（文章调试器截图确认 `0x601020` 由 `_IO_2_1_stdout_` 变为 `write`），再以 `rdi=1、rsi=read@got、rdx=n` 调用即可输出 GOT 内容、泄露 libc，随后按常规 open/read/write ORW 读 flag（文章案例：2023 鹏程杯 silent，libc 2.27）。
+非 PIE、Full RELRO 且没有任何输出函数的 64 位栈溢出题里，GOT 虽然只读，但 `.bss` 中的 `stdout` 等全局变量仍保存着 libc 内的 `FILE*` 地址（`_IO_2_1_stdout_`）；用 ret2csu 设置 `rbx/rbp` 后借 `add dword ptr [rbp - 0x3d], ebx ; nop ; ret` 给该指针低 32 位加一个固定的 libc 内差值，把它改造成 libc 的 `write` 函数（文章调试器截图确认 `0x601020` 由 `_IO_2_1_stdout_` 变为 `write`），再以 `rdi=1、rsi=read@got、rdx=n` 调用即可输出 GOT 内容、泄露 libc，随后按常规 open/read/write ORW 读 flag（文章案例：某 CTF 题，libc 2.27）。
 
 # 原理
 

@@ -31,7 +31,6 @@ kb_aliases:
 - JetEngine createTemplate
 - Class::method 静态调用
 - sun.reflect.misc.ReflectUtil
-- 蓝桥杯 ezjava
 - 字符串拼接绕黑名单
 - 嵌套 SpEL 内存马
 ---

@@ -23,7 +23,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W1
   verified_at: '2026-11-08T11:43:22+08:00'
-  notes: 已对照原文核对：JNI 命名规则导出表定位（IDA Exports 中 Java_com_testjava_jack_pingan2_cyberpeace_CheckString，原文图一致）、GetStringUTFChars→malloc/memcpy→strcmp 目标串 f72c5a36569418a20907b55be5bf95ad、两段自逆置换均与本篇原文一致。核对时修正了逆运算顺序：代码先做前后半段交换再做两两交换，故脚本必须先撤销两两交换再撤销半段交换；修正后实跑得 flag{90705bb55efb59da7fc2a5636549812a}，回代正向变换可复现目标串。未验证点：未载入真实 .so 样本复现 IDA 流程。
+  notes: 已对照原文核对：JNI 命名规则导出表定位（IDA Exports 中 Java_com_example_pkg_CheckString，原文图一致）、GetStringUTFChars→malloc/memcpy→strcmp 目标串 f72c5a36569418a20907b55be5bf95ad、两段自逆置换均与本篇原文一致。核对时修正了逆运算顺序：代码先做前后半段交换再做两两交换，故脚本必须先撤销两两交换再撤销半段交换；修正后实跑得 flag{90705bb55efb59da7fc2a5636549812a}，回代正向变换可复现目标串。未验证点：未载入真实 .so 样本复现 IDA 流程。
 url: /docs/mobile/android/mobile-android-jni-native-strcmp-target-inverse/
 draft: false
 kb_aliases:
@@ -65,7 +65,7 @@ kb_aliases:
 
 ```c
 /* IDA 中该导出函数的骨架（地址与变量名随样本变化） */
-_BOOL8 Java_com_testjava_jack_pingan2_cyberpeace_CheckString(JNIEnv *a1, jobject a2, jstring a3)
+_BOOL8 Java_com_example_pkg_CheckString(JNIEnv *a1, jobject a2, jstring a3)
 {
     const char *s   = a1->functions->GetStringUTFChars(a1, a3, 0);
     size_t      len = strlen(s);
@@ -102,7 +102,7 @@ print("flag{" + "".join(s) + "}")
 ```bash
 # 定位导出函数（IDA 之外的等价做法）
 unzip -o target.apk 'lib/*' -d apk_libs
-readelf -sW apk_libs/lib/arm64-v8a/libcyberpeace.so | grep -i 'Java_'
+readelf -sW apk_libs/lib/arm64-v8a/libnative.so | grep -i 'Java_'
 ```
 
 ## 变体与关联

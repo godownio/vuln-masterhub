@@ -57,7 +57,7 @@ verification:
 3. 对每个 `(x,y)` 取 `bit=(k >> (17*x+y)) & 1`，输出 `#`/空格；必要时放大/翻转。
 4. 调整偏移/方向，直到读出可读文字（本题 `password is 4thHHLY`）。
 5. 把读出的密码用于下一层（SilentEye/音频/压缩包），得到 flag。
-6. 本题最终 `sdpcsec{get_to_the_upper_and_to_the_Tupper}`（图片 05 显示）。
+6. 本题最终 `flag{get_to_the_upper_and_to_the_Tupper}`（图片 05 显示）。
 
 ## PoC
 

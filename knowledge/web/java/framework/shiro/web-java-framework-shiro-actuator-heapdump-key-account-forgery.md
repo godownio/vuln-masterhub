@@ -29,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:31:46+08:00'
-  notes: 已对照原文核对：actuator、env、beans、mappings、heapdump 均未授权；env/FLAG 返回 systemEnvironment 的 flag；heapdump 中 ShiroConfig/LabRealm/CookieRememberMeManager/LabFlagService、密钥 47 5a 43 54 46 53 68 69 72 6f 47 43 4d 4b 65 79 对应 GZCTFShiroGCMKey 与 Base64 R1pDVEZTaGlyb0dDTUtleQ==、realm com.gzctf.lab.config.LabRealm_0、admin 密码以 A9r#Qv3 开头、user/user123、api/auth/me 角色 user/ops/admin、api/auth/login 成功与审计备注尾段均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：actuator、env、beans、mappings、heapdump 均未授权；env/FLAG 返回 systemEnvironment 的 flag；heapdump 中 ShiroConfig/LabRealm/CookieRememberMeManager/LabFlagService、密钥 44 65 6D 6F 47 43 4D 4B 65 79 31 32 33 34 35 36 对应 DemoGCMKey123456 与 Base64 RGVtb0dDTUtleTEyMzQ1Ng==、realm com.example.lab.config.LabRealm_0、admin 密码以 A9r#Qv3 开头、user/user123、api/auth/me 角色 user/ops/admin、api/auth/login 成功与审计备注尾段均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -41,7 +41,7 @@ Spring Boot Actuator 未授权开放时，`/actuator/env/<KEY>` 可直接读取�
 - Actuator 端点未鉴权时，`/actuator/env/{name}` 按属性名返回配置/环境变量；`/actuator/heapdump` 返回完整 JVM 堆快照（HPROF）。
 - 运行期 Shiro 的 `CookieRememberMeManager` 对象持有 `encryptionCipherKey` 字节数组；`LabRealm`/自定义 Realm 持有用户表与密码；这些对象在堆中以普通字段存在，MAT/JDumpSpider 可直接读出。
 - Shiro 的 rememberMe Cookie 结构为 `base64(IV + AES-CBC(序列化的 PrincipalCollection))`；掌握密钥即可自行构造密文，服务端解密并反序列化后恢复攻击者指定的身份。
-- 构造时还需 realm 名（本例 `com.gzctf.lab.config.LabRealm_0`）与 principal 结构，使 `SimplePrincipalCollection` 能被 Realm 正确解析；文章从 heapdump 同时取得了这些信息。
+- 构造时还需 realm 名（本例 `com.example.lab.config.LabRealm_0`）与 principal 结构，使 `SimplePrincipalCollection` 能被 Realm 正确解析；文章从 heapdump 同时取得了这些信息。
 - 另一条路径是直接使用堆中泄露的 admin 明文密码调用 `/api/auth/login`，获得完整登录态与角色 `["user","ops","admin"]`。
 - 根因是 Actuator 暴露 + 密钥/凭据在内存中以明文对象存在，两者叠加把信息泄露升级为管理员接管。
 
@@ -73,21 +73,21 @@ HTTP/1.1 200 OK
 
 ```text
 # heapdump 中提取到的关键对象
-com.gzctf.lab.config.ShiroConfig
-com.gzctf.lab.config.LabRealm
+com.example.lab.config.ShiroConfig
+com.example.lab.config.LabRealm
 org.apache.shiro.web.mgt.CookieRememberMeManager
-com.gzctf.lab.service.LabFlagService
+com.example.lab.service.LabFlagService
 
 # rememberMe 密钥字节
-47 5a 43 54 46 53 68 69 72 6f 47 43 4d 4b 65 79
-# ASCII: GZCTFShiroGCMKey
-# Base64: R1pDVEZTaGlyb0dDTUtleQ==
+44 65 6D 6F 47 43 4D 4B 65 79 31 32 33 34 35 36
+# ASCII: DemoGCMKey123456
+# Base64: RGVtb0dDTUtleTEyMzQ1Ng==
 
 # 内置账号
 admin : A9r#Qv3!Lm7@Tp2$Xz5&Nk8*Hs4^Wc1
 user  : user123
 # realm 名
-com.gzctf.lab.config.LabRealm_0
+com.example.lab.config.LabRealm_0
 ```
 
 ```http

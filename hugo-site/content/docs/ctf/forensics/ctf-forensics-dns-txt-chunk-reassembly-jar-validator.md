@@ -60,7 +60,7 @@ DNS TXT 记录以“两位编号 + Base64 分片”的形式存放附件：按�
 3. 提取 `assets/file.dat` 等可疑文件，用 `file` 确认是否为 Java class；用 CFR/Procyon/JADX 反编译。
 4. 还原 `validate()` 的 key 派生与逐字符变换；提取目标字符串。
 5. 写 DFS/回溯：对每个位置枚举可打印字符，计算变换值并匹配目标串前缀，直到恢复完整输入。
-6. 用 flag 格式（如 `DawgCTF{...}`）过滤候选，提交。
+6. 用 flag 格式（如 `flag{...}`）过滤候选，提交。
 
 ## PoC
 
@@ -104,7 +104,7 @@ def dfs(pos, idx):
     return out
 
 for s in dfs(0, 0):
-    if s.startswith("DawgCTF{") and s.endswith("}"):
+    if s.startswith("flag{...}"):
         print(s)
 ```
 

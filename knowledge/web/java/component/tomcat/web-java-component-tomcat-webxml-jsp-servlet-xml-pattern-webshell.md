@@ -27,9 +27,9 @@ status: verified
 created: '2026-11-07'
 updated: '2026-11-08'
 verification:
-  verified_by: verifier-V276
-  verified_at: '2026-11-08T00:55:31+08:00'
-  notes: 已对照原文与 8 张图核对：img02 读 conf/tomcat-users.xml（admin/manager-gui）、img03 上传 poc.xml 到 uploads、img04 覆盖前 .xml 被浏览器按 XML 解析报错、img05 覆盖后 /myapp/uploads/lll.xml?pwd=111&i=cat ... 回显 DASCTF flag，链路完整证明。已修正 one-liner 穿越层级与 6 级一致、把『仅拒绝 .jsp』改为原文可证的『只放行 .xml』、并把 conf/web.xml 生效条件改为『重启或上下文重载（原文未说明）』。dup-scan pair 0（vs 14879 的 WEB-INF/web.xml + jsp-file 卡，duplicate, cosine 0.9715）裁决为并列保留：写不同 web.xml、前置写权限/落盘目录/PoC 均不同，且 14878 走通的 conf 路径在 14879 卡中标注为未走通，属互补而非同一链，不删除。
+ verified_by: verifier-V276
+ verified_at: '2026-11-08T00:55:31+08:00'
+ notes: 已对照原文与 8 张图核对：img02 读 conf/tomcat-users.xml（admin/manager-gui）、img03 上传 poc.xml 到 uploads、img04 覆盖前 .xml 被浏览器按 XML 解析报错、img05 覆盖后 /myapp/uploads/lll.xml?pwd=111&i=cat ... 回显 flag，链路完整证明。已修正 one-liner 穿越层级与 6 级一致、把『仅拒绝 .jsp』改为原文可证的『只放行 .xml』、并把 conf/web.xml 生效条件改为『重启或上下文重载（原文未说明）』。dup-scan pair 0（vs 14879 的 WEB-INF/web.xml + jsp-file 卡，duplicate, cosine 0.9715）裁决为并列保留：写不同 web.xml、前置写权限/落盘目录/PoC 均不同，且 14878 走通的 conf 路径在 14879 卡中标注为未走通，属互补而非同一链，不删除。
 ---
 
 ## 一句话结论

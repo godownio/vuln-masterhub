@@ -7,7 +7,7 @@ path: binary/pwn/heap
 technique: no-show-fastbin-overlap-unsorted-pointer-stdout-partial-overwrite-bruteforce-malloc-hook
 affected_versions: glibc 2.23
 aliases:
-- de1ctf_2019_weapon
+- weapon
 - 无 show fastbin 堆题
 - fastbin 重叠 unsorted 块
 - main_arena 写进 fastbin fd

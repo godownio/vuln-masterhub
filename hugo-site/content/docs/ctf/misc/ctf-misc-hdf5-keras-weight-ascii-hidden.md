@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:08:39+08:00'
-  notes: 已对照原文核对：model.h5 为 HDF5、secret_layer Dense(26)、kernel 路径与形状 (128,26)、第一行 ×1000 还原 ASCII、flag texsaw{w3ight5_t3ll_t4l3s} 均一致。未验证点：无模型附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：model.h5 为 HDF5、secret_layer Dense(26)、kernel 路径与形状 (128,26)、第一行 ×1000 还原 ASCII、flag flag{w3ight5_t3ll_t4l3s} 均一致。未验证点：无模型附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/misc/ctf-misc-hdf5-keras-weight-ascii-hidden/
 draft: false
 kb_aliases:
@@ -36,7 +36,7 @@ kb_aliases:
 
 ## 一句话结论
 
-`model.h5` 是 HDF5 容器；模型里有一个名字异常的 `secret_layer`（Dense 26），其 `kernel` 第一行的浮点权重乘以 1000 正好是 ASCII 码，逐项还原即得 `texsaw{w3ight5_t3ll_t4l3s}`。
+`model.h5` 是 HDF5 容器；模型里有一个名字异常的 `secret_layer`（Dense 26），其 `kernel` 第一行的浮点权重乘以 1000 正好是 ASCII 码，逐项还原即得 `flag{w3ight5_t3ll_t4l3s}`。
 
 ## 原理
 
@@ -44,7 +44,7 @@ kb_aliases:
 - **异常层**：模型结构为 `Input(28x28) -> Flatten -> Dense(128,relu) -> Dense(26,linear,secret_layer) -> Dense(64,relu) -> Dense(10,softmax)`；`secret_layer` 的输出维度 26 与 flag 长度同量级，名字也明显异常。
 - **隐藏数据**：`model_weights/secret_layer/sequential/secret_layer/kernel` 形状 `(128,26)`；第一行前几个值为 `0.116, 0.101, 0.120, 0.115, 0.097`，乘 1000 得到 `116,101,120,115,97`，即 `t,e,x,s,a`。
 - **为什么能还原**：权重本应是训练得到的连续浮点，但这里被出题人按 `ASCII/1000` 写入；取整后即可恢复字符。其他层/偏置可能仍是正常权重，作为掩护。
-- **结果**：`texsaw{w3ight5_t3ll_t4l3s}`。
+- **结果**：`flag{w3ight5_t3ll_t4l3s}`。
 
 ## 触发条件
 
@@ -76,7 +76,7 @@ with h5py.File("model.h5", "r") as f:
     kernel = f["model_weights/secret_layer/sequential/secret_layer/kernel"][()]
     row0 = kernel[0]
     flag = "".join(chr(int(round(x * 1000))) for x in row0)
-    print(flag)  # texsaw{w3ight5_t3ll_t4l3s}
+    print(flag)  # flag{w3ight5_t3ll_t4l3s}
 ```
 
 ## 变体与关联

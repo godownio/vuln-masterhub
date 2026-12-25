@@ -12,7 +12,7 @@ aliases:
 - rt_sigreturn frame 伪造
 - read 返回值置 rax=15
 - syscall chain
-- 春秋杯 smallest
+- smallest
 tags:
 - binary
 - pwn

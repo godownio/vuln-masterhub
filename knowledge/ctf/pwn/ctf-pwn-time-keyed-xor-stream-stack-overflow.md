@@ -45,7 +45,7 @@ i386 程序把用户输入用“当前分钟”派生的 4 字节递增 XOR 流�
 - **ROP**：i386 参数在栈上；payload 布局 `[A*68][system@plt][main]["/bin/sh"]`，`system` 返回后回 `main` 保持稳定；`/bin/sh` 用二进制里现成字符串 `0x0804a018`。
 - **时序**：泄露 key 和发送 exploit 必须在同一分钟；脚本比较两次的 `Currently the time is:` 行，不同就重试。
 - **回显**：程序会先 write 回前 `0x28` 字节；等回显结束再发 `cat flag...`，避免命令被当作输入吞掉。
-- **结果**：`texsaw{7h4nk_u_f0r_y0ur_71m3}`。
+- **结果**：`flag{7h4nk_u_f0r_y0ur_71m3}`。
 
 ## 触发条件
 

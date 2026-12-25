@@ -38,7 +38,7 @@ verification:
 
 ## 原理
 
-- **`realloc` 是三种原语的合成体**：`realloc(NULL, n)` = `malloc(n)`；`realloc(p, 0)` = `free(p)` 并返回 NULL（不会 UAF，指针被清）；`realloc(p, n)` 在 `malloc_usable_size(p) >= n` 时原地返回同一指针，否则 `malloc` 新块 + `memcpy` + `free` 旧块。
+- **`realloc` 是三种原语的合成体**：`realloc(NULL, n)` = `malloc(n)`；`realloc(p, 0)` = `free(p)` 并返回 NULL——若调用方直接写回（`p = realloc(p, 0)`）则指针被置空、无 UAF，但本题 `set_info` 是 `if (v4) { a1->data_ptr = v4; }` 条件回写，返回 NULL 时 `a1->data_ptr` 保留为悬空指针，再次以 `size = 0` 调用即对同一块重复 free，这正是 double free 的入口；`realloc(p, n)` 在 `malloc_usable_size(p) >= n` 时原地返回同一指针，否则 `malloc` 新块 + `memcpy` + `free` 旧块。
 - **关键在于「谁来 free」不可见**：程序只暴露一个 `realloc` 调用点，但攻击者传入 `size = 0` 就等价于拿到 `free`；传入 `ptr = NULL`（新初始化）就等价于拿到 `malloc`。于是缺 add/free 的题并不缺原语。
 - **泄 libc**：申请一个大于 `0x410` 的块（如 `0x1110`），使其超过 tcache 上限、`free` 后进入 unsorted bin；再用 `size = 0` 把它 `free` 掉，`fd/bk` 指向 `main_arena`；第三次调用（题目有打印结构体的功能）读出该块内容，减偏移得 `libc_base`（本例 `0x3ebca0`）。
 - **必须重新初始化**：`free` 掉大块后 `main_arena` 的 bin 链上留着指针，直接再申请会因为 `r12` 相加落到非法地址而崩；所以泄完 libc 要重新触发一次初始化函数，拿到新结构体再用。

@@ -46,7 +46,7 @@ PyInstaller 打包的 ELF 木马把 Python 逻辑与 AES-GCM 密钥一起带在�
 - **key 的来源**：木马启动命令为 `./out --aes-key <Base64>`，密钥在进程命令行/样本参数中；Base64 解码得到 32 字节，对应 AES-256-GCM。拿到样本或命令行即可离线解密。
 - **帧格式**：回连 TCP 会话中每个消息前有 4 字节长度，随后是加密数据包；样本中长度值为小端（如 `1f000000` = 31 = 12 字节 nonce + 3 字节密文 + 16 字节 tag），因此单帧为 `[4 字节长度][12 字节 nonce][ciphertext][16 字节 GCM tag]`。按该结构切分，nonce 作 IV、密文+tag 作 GCM 输入即可解密。
 - **为什么可行**：AES-GCM 同时提供机密性与完整性，但 nonce 与 tag 均随包传输，密钥又在样本/命令行中；对称加密无法在密钥泄露后保护历史流量。协议长度字段使 TCP 流可稳定分帧，不依赖应用层分隔符。
-- **结果**：解密得到 `pwd`、`/var/tmp`、`ls`、`out`、`echo Congratulations`、`echo <长串>`、`echo bye` 等命令与回显；长串再经 Base58+Base64 解码得到 `dart{...}` 形式的 flag。
+- **结果**：解密得到 `pwd`、`/var/tmp`、`ls`、`out`、`echo Congratulations`、`echo <长串>`、`echo bye` 等命令与回显；长串再经 Base58+Base64 解码得到 `flag{...}` 形式的 flag。
 
 ## 触发条件
 

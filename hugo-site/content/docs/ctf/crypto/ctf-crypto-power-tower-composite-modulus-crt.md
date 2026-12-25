@@ -30,7 +30,6 @@ kb_aliases:
 - 2^(2^t) mod n
 - 欧拉降幂
 - 三素数 CRT
-- ISCTF Power tower
 ---
 
 ## 一句话结论
@@ -94,7 +93,7 @@ print(long_to_bytes(c ^ l))
 输出：
 
 ```text
-ISCTF{Euler_1s_v3ry|useful!!!!!}
+flag{...}
 ```
 
 ## 变体与关联

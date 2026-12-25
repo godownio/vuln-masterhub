@@ -31,6 +31,7 @@ verification:
   verified_by: verifier-V278
   verified_at: '2026-11-08T00:49:40+08:00'
   notes: 已对照原文与 img/08 核对：/js/player/dmplayer/dmku/index.php?ac=edit 无需登录，cid 无引号拼入两条 UPDATE 并用 mysqli::query 执行，PoC cid=(SELECT 1 FROM (SELECT SLEEP(6)) x) --&text=1&color=1 有 6 秒延迟截图；text/color 单引号上下文亦可注入。未复跑目标。dedup 候选 SeaCMS admin_members 注入为后台不同入口，非同链。
+  additional_notes: 2026-12-12 依文章 16690 补录 ac=del 分支同根因注入（cid 拼接 DELETE 语句，时间盲注实证），并入本卡变体。
 ---
 
 ## 一句话结论
@@ -106,7 +107,7 @@ cid=1&text=1',color=(SELECT SLEEP(6))-- -&color=1
 ## 变体与关联
 
 - 变体：`cid` 处可用 `IF(...,SLEEP(6),0)`、报错注入（`extractvalue`/`updatexml`，若未被过滤）、`UNION`（需适配 UPDATE 语句结构）；`text`/`color` 可做字符串型注入。
-- 变体：同文件其他 `ac` 分支/其他 dmku 接口可能复用未过滤参数；可继续审计 `dmplayer` 目录。
+- 变体：同文件 `ac=del` 分支已实证——`删除_弹幕数据($id)` 把 `$_GET[id]` 直接拼进 `DELETE FROM sea_danmaku_report WHERE cid={$id}`（`type=list` 时再拼 `sea_danmaku_list`），`GET /js/player/dmplayer/dmku/index.php?ac=del&id=(select(1)from(select(sleep(1)))x)&type=list` 即时间盲注；其余 `ac` 分支可继续按同法审计。
 - 关联：[[web-generic-sqli-seacms-admin-members-multi-param]]（SeaCMS 后台 SQLi）、[[web-generic-sqli-seacms-admin-datarelate-execute-none-query]]（SeaCMS 后台任意 SQL 执行）；同篇 SeaCMS 卡见 admin_ping 代码执行、admin_safe 任意文件下载。
 - 注意：原文仅实测时间盲注（SLEEP），未展示数据枚举/写文件结果；利用深度取决于 DB 权限。
 

@@ -10,7 +10,7 @@ aliases:
 - AAA 函数复现
 - 查表法白盒 DFA
 - 半字节查表白盒 AES
-- 强网杯 dotdot
+- dotdot
 tags:
 - crypto
 - aes
@@ -29,7 +29,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V589
   verified_at: '2026-11-12T14:24:15+08:00'
-  notes: 已对照原文与7张截图核对：img02 C# AAA 源码(v11/v12/v13 半字节表+table4[9])与卡内表结构/索引描述一致；img04 phoenixAES 实际输出 EA9F6BE2DF5C358495648BEAB9FCFF81（文中代码注释另有 13111D... 旧 trace，卡内已注明以实际跑出为准）；img07 aes_keyschedule 逆扩展 K00=51574232303233486170707947616D65(QWB2023HappyGame)；img05 CyberChef AES-ECB/NoPadding 用该 key 解 6193317bf896e000a527b7374ae303a8 得 WelcomeToQWB2023；img06 RC4 以该口令解出 .NET 序列化 license 数据。故障注入点 i==8 查表前 v16[ss]=1、16 组故障+1 正常密文喂 phoenixAES、R9 模型均与原文一致。修正1处：PoC 骨架注释原写『1 正常 + 16 故障密文』但该循环只产 16 个故障密文，已改为需另跑一次无注入 AAA 获正常密文（知识库与 staging 同步）。dedup：与 crypto-side-channel-whitebox-aes-dfa-round8-fault(动态调试注入)、crypto-side-channel-whitebox-aes-table-fingerprint-frida-dfa(Frida 自动采样)同属白盒 AES DFA 大链，但故障获取路径不同——本卡为源码级查表 Python 复现、无需调试器，且给出 AAA/change_index/v11-v12-v13 具体结构与半字节二级索引变体；按 append_scenario 保留为第三种取故障路径，理由成立；全局 dup-scan 无本卡 pair。原文未标注软件版本，affected_versions 保持空。
+  notes: 已对照原文与7张截图核对：img02 C# AAA 源码(v11/v12/v13 半字节表+table4[9])与卡内表结构/索引描述一致；img04 phoenixAES 实际输出 EA9F6BE2DF5C358495648BEAB9FCFF81（文中代码注释另有 13111D... 旧 trace，卡内已注明以实际跑出为准）；img07 aes_keyschedule 逆扩展 K00=4B657932303233486170707947616D65(Key2023HappyGame)；img05 CyberChef AES-ECB/NoPadding 用该 key 解 6193317bf896e000a527b7374ae303a8 得 WelcomeToKey2023；img06 RC4 以该口令解出 .NET 序列化 license 数据。故障注入点 i==8 查表前 v16[ss]=1、16 组故障+1 正常密文喂 phoenixAES、R9 模型均与原文一致。修正1处：PoC 骨架注释原写『1 正常 + 16 故障密文』但该循环只产 16 个故障密文，已改为需另跑一次无注入 AAA 获正常密文（知识库与 staging 同步）。dedup：与 crypto-side-channel-whitebox-aes-dfa-round8-fault(动态调试注入)、crypto-side-channel-whitebox-aes-table-fingerprint-frida-dfa(Frida 自动采样)同属白盒 AES DFA 大链，但故障获取路径不同——本卡为源码级查表 Python 复现、无需调试器，且给出 AAA/change_index/v11-v12-v13 具体结构与半字节二级索引变体；按 append_scenario 保留为第三种取故障路径，理由成立；全局 dup-scan 无本卡 pair。原文未标注软件版本，affected_versions 保持空。
 ---
 
 ## 一句话结论
@@ -58,8 +58,8 @@ verification:
 3. 生成正常密文：取固定明文（如 16 个递增字节），运行复现函数记录输出。
 4. 逐个 `ss=0..15` 注入故障：在第 `i==8` 次迭代查表前令 `v16[ss]=1`，运行完整轮序列，记录 16 个故障密文。
 5. 按 phoenixAES tracefile 格式写 1 行正常密文 + 16 行故障密文（每行 16 字节 hex），运行 `phoenixAES.crack_file('tracefile')` 得到第 10 轮轮密钥（本例截图输出 `EA9F6BE2DF5C358495648BEAB9FCFF81`；文中另有一组注释值来自不同 trace，需以实际跑出的结果为准）。
-6. 运行 `aes_keyschedule <K10> 10`，取 `K00` 作为主密钥（本例 `K00 = 51574232303233486170707947616D65`，即 ASCII `QWB2023HappyGame`）。
-7. 用主密钥按 AES-ECB/NoPadding 解密题目密文；若解密结果仍是某种编码/密钥（本例得到 RC4 口令 `WelcomeToQWB2023`），按题目分层继续解密。
+6. 运行 `aes_keyschedule <K10> 10`，取 `K00` 作为主密钥（本例 `K00 = 4B657932303233486170707947616D65`，即 ASCII `Key2023HappyGame`）。
+7. 用主密钥按 AES-ECB/NoPadding 解密题目密文；若解密结果仍是某种编码/密钥（本例得到 RC4 口令 `WelcomeToKey2023`），按题目分层继续解密。
 
 ## PoC
 

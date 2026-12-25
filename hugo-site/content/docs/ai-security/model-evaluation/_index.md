@@ -34,6 +34,7 @@ weight: 1
 | [PRI（Prompt Risk Index）LLM 安全防护量化评估：五维评分 + 多裁判 + 策略前后对比](ai-security-model-evaluation-pri-prompt-risk-index/) | verified | medium | 2026-11-07 |
 | [文生图模型不安全内容红队基准：4chan/Lexica/模板提示集构造与五类图像生成复现](ai-security-model-evaluation-text-to-image-unsafe-prompt-dataset-redteam/) | verified | high | 2026-11-08 |
 | [评测平台泄露测试集 CSV：复刻模型结构后暴力过拟合 200 条样本，模型防御/剪枝考核直接满分](ai-security-model-evaluation-test-set-csv-leak-overfit-bypass/) | verified | medium | 2026-11-06 |
+| [越狱/护栏评测三变量偏差：max_tokens 截断正文为空被 lenient 口径记为拦截成功（拦截率高估约 25 个百分点）、无长度匹配对照把随机扩散当有效、训练内可分性 1.00 对部署误杀零预测力](ai-security-model-evaluation-jailbreak-guardrail-eval-truncation-length-control-bias/) | verified | medium | 2026-12-25 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

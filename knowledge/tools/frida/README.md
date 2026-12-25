@@ -29,10 +29,13 @@ Hook、插桩与自动化。
 | [Frida Arm64Writer 动态 NOP 掉 B.NE：绕过 native 分支暴露隐藏逻辑](tools-frida-arm64writer-nop-conditional-branch.md) | verified | high | 2026-11-06 |
 | [Frida hook Resources.getString(int) 提取动态资源字符串：strings.xml 里找不到的 R.string.key 运行时直接打明文](tools-frida-hook-resources-getstring-dynamic-resource.md) | verified | high | 2026-11-11 |
 | [Frida hook 动态加载 dex：enumerateClassLoaders 找到 DexClassLoader 并切换 classFactory.loader 后再 hook 其中类](tools-frida-enumerate-classloaders-dexclassloader-hook.md) | verified | high | 2026-11-09 |
+| [Frida hook 时机：目标在 Activity.onCreate 里初始化 SSLContext（SSL pinning），启动后 attach 已错过 init 调用 → 用 spawn 模式在启动前注入脚本](tools-frida-spawn-injection-timing-oncreate-sslcontext-init-hook.md) | verified | medium | 2026-12-21 |
 | [Frida Java 层六类校验驱动：改参 Hook、静态/实例方法主动调用、静态/实例字段改写与 Java.choose 枚举](tools-frida-java-hook-static-instance-field-choose.md) | verified | high | 2026-11-07 |
+| [Frida Native Hook 定位技巧：Thread.backtrace 调用栈回溯、未导出函数 base+偏移（Thumb +1）与 onLeave 回读参数缓冲区](tools-frida-native-hook-backtrace-unexport-offset-argbuffer.md) | verified | high | 2026-11-14 |
 | [Frida Native 层 Hook：导出/未导出函数定位、NativeFunction 主动调用、retval 修改与构造函数 $init](tools-frida-native-hook-export-unexport-retval-constructor.md) | verified | high | 2026-11-06 |
 | [Frida RPC 主动调用 App 内加密函数批量取 anti-token/签名值，绕过 native 算法逆向复现请求](tools-frida-rpc-active-call-native-sign-function-bypass-reverse.md) | verified | high | 2026-11-08 |
 | [Frida 主动调用 JNI 静态 native 方法导出 DES key/iv：Java.use 直接调 getkey/getiv，无需 hook 或逆向 so](tools-frida-active-call-static-native-jni-key-iv-des.md) | verified | high | 2026-11-09 |
+| [Frida 拦截 Windows API 取隐藏结果：改 Sleep 巨值提前唤醒、重定向 CreateFileA 路径、读 WriteFile 缓冲区拿未打印明文](tools-frida-windows-api-arg-patch-buffer-read.md) | verified | high | 2026-12-10 |
 | [Frida 源码魔改反检测：重命名进程/符号/线程/memfd/RPC 特征并编译 Android arm64 server](tools-frida-source-patch-anti-detection.md) | verified | high | 2026-11-06 |
 | [Frida 访问与成员方法同名的字段要加下划线前缀：用 instance._name.value 赋值而不是 instance.name.value](tools-frida-field-method-same-name-underscore-prefix.md) | verified | high | 2026-11-09 |
 | [Hook libart.so RegisterNatives 定位动态加载 so 名称与 native 函数偏移（绕过 ASLR 供 IDA 定位）](tools-frida-art-registernatives-dynamic-so-offset-locate.md) | verified | high | 2026-11-08 |

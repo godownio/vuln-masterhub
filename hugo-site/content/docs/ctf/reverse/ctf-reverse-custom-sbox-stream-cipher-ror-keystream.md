@@ -28,7 +28,6 @@ url: /docs/ctf/reverse/ctf-reverse-custom-sbox-stream-cipher-ror-keystream/
 draft: false
 kb_aliases:
 - EasyRE
-- 上海市大学生网络安全大赛
 - 魔改 RC4
 - S 盒流密码
 - ROR3 密钥流

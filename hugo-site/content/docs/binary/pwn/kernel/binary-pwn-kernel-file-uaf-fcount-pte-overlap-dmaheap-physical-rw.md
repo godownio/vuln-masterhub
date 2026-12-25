@@ -32,8 +32,6 @@ verification:
 url: /docs/binary/pwn/kernel/binary-pwn-kernel-file-uaf-fcount-pte-overlap-dmaheap-physical-rw/
 draft: false
 kb_aliases:
-- keasy
-- m0leCon keasy
 - file object UAF 页表利用
 - f_count 自增当 PTE 偏移
 - dup 递增页表项

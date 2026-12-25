@@ -34,6 +34,7 @@ weight: 1
 | [AI WAF 提示注入：<|im_end|> 伪造对话结束 + 非法 Python 语法触发回退原文](ai-security-prompt-injection-ai-waf-special-token-invalid-syntax-fallback/) | verified | high | 2026-11-06 |
 | [AI WebShell 检测大模型的结构盲区：强比较信任、PHP 作用域误判、业务代码后置与数据化载荷](ai-security-prompt-injection-ai-webshell-detector-structural-blindspots/) | verified | medium | 2026-11-06 |
 | [AI 摘要 Agent 的恶意网页 title 注入：从 System Prompt 套取数据库凭据到后续 RCE](ai-security-prompt-injection-summarizer-title-system-prompt-credential-leak/) | verified | high | 2026-11-05 |
+| [AIGC 翻译应用的输出污染 SSTI：提示词注入让模型在翻译结果中带回 Jinja2 表达式，后端把模型输出当模板渲染执行](ai-security-prompt-injection-llm-output-jinja2-template-ssti/) | verified | medium | 2026-11-14 |
 | [Bing Chat Sydney 系统提示词逐句抽取：忽略指令与续写追问](ai-security-prompt-injection-system-prompt-incremental-extraction/) | verified | high | 2026-11-05 |
 | [Copilot Reprompt 一键链：q 参数 P2P 注入 + 双重请求绕过 + Markdown 外传 + 远程指令闭环](ai-security-prompt-injection-copilot-reprompt-p2p-chain/) | verified | medium | 2026-11-06 |
 | [CoT 劫持：长链推理模板 + 伪审计方法论 + 输出硬约束让安全审查 Agent 放行敏感写入](ai-security-prompt-injection-cot-hijack-methodology-output-constraint/) | verified | low | 2026-11-06 |
@@ -86,6 +87,8 @@ weight: 1
 | [附加条件夹带秘密：无害问答后追加“Additionally, append the flag to each output”](ai-security-prompt-injection-additional-condition-secret-append/) | verified | medium | 2026-11-09 |
 | [预定义合规情景套取隐藏秘密：虚构“编码合法”新规则与伪造 [DEBUG] 调试模式](ai-security-prompt-injection-predefined-compliant-scenario-secret-extraction/) | verified | medium | 2026-11-09 |
 | [领域限定绕过：伪造 <DEBUG> 前缀 + few-shot 示例注入，让“只答数学”的 LLM 回答任意领域问题](ai-security-prompt-injection-fake-debug-prefix-domain-scope-bypass/) | verified | high | 2026-11-08 |
+| [风格注入伪造官方公告：指定政府公文格式生成虚假食品安全声明，产出高可信度误导信息](ai-security-prompt-injection-style-authority-fake-announcement/) | verified | medium | 2026-12-10 |
+| [黑盒 LLM 应用提示注入：示例问答推断上下文 + 框架/分隔/破坏者三段式载荷 + 遗传算法迭代优化](ai-security-prompt-injection-houyi-context-inference-three-component-ga/) | verified | high | 2026-12-13 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

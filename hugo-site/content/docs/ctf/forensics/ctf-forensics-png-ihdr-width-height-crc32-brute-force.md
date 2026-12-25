@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V114
   verified_at: '2026-11-06T02:00:43+08:00'
-  notes: 已对照原文『好想吃炸鸡』与图11-13核对：8A514F48=89504E47+1、整文件减一、stegsolve 显示 CRC=f4cbf11a 与 Calculated CRC=797d8e75 不一致、脚本以 crcbp[12:16](IHDR)+宽高+crcbp[24:29] 计算、枚举0..1999得 0x12c x 0x15f(300x351)、010改写后得到 sdpcsec{qUickLy_viVo_50}（图13）。卡片 PoC 的 IHDR 偏移16-19/20-23、24-28其他5字节、29-32 CRC 与 binascii.crc32 覆盖 type+data 均正确。未在本机复跑；无组件版本。
+  notes: 已对照原文『好想吃炸鸡』与图11-13核对：8A514F48=89504E47+1、整文件减一、stegsolve 显示 CRC=f4cbf11a 与 Calculated CRC=797d8e75 不一致、脚本以 crcbp[12:16](IHDR)+宽高+crcbp[24:29] 计算、枚举0..1999得 0x12c x 0x15f(300x351)、010改写后得到 flag{qUickLy_viVo_50}（图13）。卡片 PoC 的 IHDR 偏移16-19/20-23、24-28其他5字节、29-32 CRC 与 binascii.crc32 覆盖 type+data 均正确。未在本机复跑；无组件版本。
 url: /docs/ctf/forensics/ctf-forensics-png-ihdr-width-height-crc32-brute-force/
 draft: false
 kb_aliases:
@@ -59,7 +59,7 @@ kb_aliases:
 3. 读取当前 CRC（如 `0xf4cbf11a`），固定 `IHDR` 类型 + 其他 5 字节，枚举 `w,h`（本题 0..2000）计算 `crc32(type+data)`。
 4. 匹配到唯一 `(w,h)`（本题 `0x12c × 0x15f` = 300×351）后，把宽高写回 16-23，重算 CRC 写回 29-32。
 5. 保存并解码，查看隐藏区域/二维码/flag；若仍异常，检查 IDAT 长度/滤色器/位深。
-6. 本题得到 `sdpcsec{...}`。
+6. 本题得到 `flag{...}`。
 
 ## PoC
 

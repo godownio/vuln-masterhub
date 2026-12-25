@@ -28,7 +28,6 @@ verification:
 url: /docs/ctf/reverse/ctf-reverse-arkts-abc-two-part-flag-string-transform/
 draft: false
 kb_aliases:
-- OHCTF easyre
 - 点击 1000000 次拿到 flag
 - ArkTS 字符串自解码
 - reverseStr 双重反转

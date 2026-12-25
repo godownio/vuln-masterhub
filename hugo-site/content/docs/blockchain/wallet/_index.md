@@ -31,8 +31,13 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Clef 交易签名的 calldata 校验只在传入可选 ABI 方法签名时进行：不传方法签名即跳过 4+k×32 检查，恶意 DApp 用短地址/畸形 calldata 欺骗签名者](blockchain-wallet-clef-optional-abi-selector-calldata-validation-skip-short-address/) | verified | medium | 2026-12-17 |
+| [Clef 签名器加密备份的 master seed 以明文存于 secrets.dat：拿到数据目录（secrets.dat + credentials.json）即可派生密钥解密账户口令](blockchain-wallet-clef-secrets-dat-plaintext-master-seed-backup-decrypt/) | verified | medium | 2026-12-17 |
+| [IOTA WOTS 签名漏洞：normalized bundle hash 首个 tryte 为 M（十进制 13）时第 0 块私钥零次哈希直接出现在签名里，沿海绵哈希链迭代还原整把私钥后重签转账盗走地址资金](blockchain-wallet-iota-wots-normalized-bundle-m-tryte-private-key-recovery/) | verified | medium | 2026-12-18 |
 | [Safe 多签代理 delegatecall 存储槽劫持：篡改 operation=1 + sstore(0) 替换 masterCopy 后 sweep 资产](blockchain-wallet-safe-delegatecall-slot0-mastercopy-hijack/) | verified | high | 2026-11-06 |
 | [以太坊 CREATE2 未来地址授权钓鱼：诱骗受害者 approve 尚未部署的合约，随后部署恶意合约 transferFrom 盗取代币](blockchain-wallet-create2-counterfactual-address-approval-phishing/) | verified | high | 2026-11-08 |
+| [以太坊节点 JSON-RPC 未鉴权暴露 + 解锁窗口「偷渡」：扫描端口调 eth_accounts 找账户，持续轮询 eth_sendTransaction，等用户解锁钱包的免密窗口转走全部余额](blockchain-wallet-ethereum-rpc-unauth-unlock-window-sendtransaction-theft/) | verified | high | 2026-12-21 |
+| [以太坊链上交易签名 r 相同（ECDSA nonce 复用）恢复账户私钥：web3 取签名比对 r，ethereumjs-tx hash(false) 算未签名交易摘要 z，k=(z1-z2)/(s1-s2)、d=(s1*k-z1)/r mod n](blockchain-wallet-ethereum-tx-ecdsa-nonce-reuse-r-collision-private-key-recovery/) | verified | high | 2026-12-20 |
 | [公链钱包节点 RPC /v1/wallets/export 未鉴权：仅凭 wallet_id 导出加密 keystore 并离线破解口令](blockchain-wallet-node-rpc-export-unauth-keystore-disclosure/) | verified | medium | 2026-11-12 |
 <!-- AUTO-INDEX:END -->
 

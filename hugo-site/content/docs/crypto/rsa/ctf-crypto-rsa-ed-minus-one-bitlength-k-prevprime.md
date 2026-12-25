@@ -22,7 +22,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V523
   verified_at: '2026-11-11T13:51:38+08:00'
-  notes: '已对照原文（第 6 题 位数之谜，图04 源码 q=nextPrime(p)）并独立复算：bit_length(e*d)=2064，phi 为 2048 位，k=61610（16 位，落在 [2^15,2^16)），对 S=(ed-1)/k 开方后 prevprime/nextprime 得 p、q 各 1024 位且 (p-1)(q-1)==S，解密得 b''NCTF{70u2_nn47h_14_v3ry_gOO0000000d}''。修正：1) 原文注释与卡片原写 #flag{...} 漏 NCTF 前缀，已按复算明文改为 b''NCTF{...}'' 并注明；2) PoC 的 sympy.prevprime(gmpy2.iroot(S,2)[0]) 在 sympy 1.13.1 上因 mpz 转 float 报 OverflowError，已改为 int() 包裹并在步骤注明（复算通过）。dedup 候选（hidden e、连续素数链、十进制逆序 nextprime、结构化素数等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。'
+  notes: '已对照原文（第 6 题 位数之谜，图04 源码 q=nextPrime(p)）并独立复算：bit_length(e*d)=2064，phi 为 2048 位，k=61610（16 位，落在 [2^15,2^16)），对 S=(ed-1)/k 开方后 prevprime/nextprime 得 p、q 各 1024 位且 (p-1)(q-1)==S，解密得 b''flag{...}''。修正：1) 原文注释与卡片原写 #flag{...} 漏 前缀，已按复算明文改为 b''flag{...}'' 并注明；2) PoC 的 sympy.prevprime(gmpy2.iroot(S,2)[0]) 在 sympy 1.13.1 上因 mpz 转 float 报 OverflowError，已改为 int 包裹并在步骤注明（复算通过）。dedup 候选（hidden e、连续素数链、十进制逆序 nextprime、结构化素数等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。'
 url: /docs/crypto/rsa/ctf-crypto-rsa-ed-minus-one-bitlength-k-prevprime/
 draft: false
 kb_aliases:
@@ -82,7 +82,7 @@ for k in range(2**15, 2**16):
 
 n = p * q
 print(long_to_bytes(pow(c, d, n)))
-# b'NCTF{70u2_nn47h_14_v3ry_gOO0000000d}'（原文注释漏了 NCTF 前缀，复算明文以 b'NCTF{...}' 为准）
+# b'flag{...}'（原文注释漏了前缀，复算明文以 b'flag{...}' 为准）
 ```
 
 ## 变体与关联

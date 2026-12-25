@@ -13,7 +13,6 @@ aliases:
 - x'...' 96 位特征
 - salt 匹配数据库头
 - WCDB 密钥
-- 平航杯2026
 tags:
 - forensics
 - windows

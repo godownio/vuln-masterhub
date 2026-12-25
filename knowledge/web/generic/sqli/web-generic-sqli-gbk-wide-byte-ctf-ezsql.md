@@ -10,7 +10,6 @@ aliases:
 - '%bf%27 注入'
 - GBK 宽字符绕过
 - sqlmap unmagicquotes
-- LitCTF ezsql
 tags:
 - sqli
 - gbk

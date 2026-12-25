@@ -130,7 +130,7 @@ def dec2(cipher):
     return bytes(out)
 
 print(dec2(dec1()).decode())
-# NepCTF{Y0u_c4n_M0dDing_LOVE2D_g@mE_By_l0vely_iNjector!}
+# flag{...}
 ```
 
 ```bash
@@ -144,7 +144,7 @@ python3 luajit_decompile.py dumped.luajit > out.lua
 
 - **dump 方式变体**：改 `dump_all_bool`、patch 命令行判断、hook `Lovely::init` 参数、或直接读内存中的字节码；不同 lovely-injector 版本参数名/偏移不同。
 - **字节码版本**：LuaJIT 字节码格式与 LuaJIT 版本相关，反编译工具要与目标版本匹配；否则会失败/乱码。
-- **同系列 Misc**：SpeedMino 的 `calcData` 是 RC4 变体，先用 55 个空格初始化，再对密文迭代 2600 次；可直接用上面的 `calcData` 逻辑解出 `NepCTF{You_ARE_SpeedMino_GRAND-MASTER_ROUNDS!_TGLKZ}`。
+- **同系列 Misc**：SpeedMino 的 `calcData` 是 RC4 变体，先用 55 个空格初始化，再对密文迭代 2600 次；可直接用上面的 `calcData` 逻辑解出 `flag{...}`。
 - **关联**：`[[ctf-reverse-android-native-luajit-xor-keystream-cancel]]`（LuaJIT 字节码/keystream 逆向）、`[[ctf-reverse-godot-pck-gdc-decompile-patch-repack]]`（其他游戏引擎解包/反编译）、`[[pentest-c2-dll-sideload-export-forwarding-host-whitelist]]`（DLL 劫持/注入基础）。
 - **边界**：若注入字节码被加密/签名，dump 出来仍是密文；需要先还原解密；若游戏有反调试/完整性校验，需先绕过。
 

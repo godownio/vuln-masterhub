@@ -25,12 +25,12 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:32:02+08:00'
-  notes: 已对照原文与图04核对：Chrome DevTools Memory → Heap snapshot → Take snapshot、搜索 vishwactf{、图04 高亮 VishwaCTF{h34p_5n4p5h0t_1s_D3ep_M3m0ry} 均一致；卡片补充了保存 .heapsnapshot 后 grep 的方法。未验证点：未本机抓取堆快照复现；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图04核对：Chrome DevTools Memory → Heap snapshot → Take snapshot、搜索 flag{、图04 高亮 flag{...} 均一致；卡片补充了保存 .heapsnapshot 后 grep 的方法。未验证点：未本机抓取堆快照复现；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
 
-网页把敏感字符串（如 flag）留在 JavaScript 堆对象中时，用 Chrome DevTools 的 Memory → Heap snapshot 抓取堆快照并保存，再在快照文本中搜索 `VishwaCTF{` 等前缀，即可直接找到泄漏的 flag。
+网页把敏感字符串（如 flag）留在 JavaScript 堆对象中时，用 Chrome DevTools 的 Memory → Heap snapshot 抓取堆快照并保存，再在快照文本中搜索 `flag{` 等前缀，即可直接找到泄漏的 flag。
 
 ## 原理
 
@@ -49,15 +49,15 @@ verification:
 
 1. 用 Chrome 打开题目页，等待加载完成。
 2. F12 → Memory → Heap snapshot → Take snapshot。
-3. 在快照搜索框输入 flag 前缀（如 `VishwaCTF{`），或保存快照后用 `grep -a` 搜索。
+3. 在快照搜索框输入 flag 前缀（如 `flag{`），或保存快照后用 `grep -a` 搜索。
 4. 找到完整字符串，提交 flag。
 
 ## PoC
 
 ```text
-DevTools: F12 -> Memory -> Heap snapshot -> Take snapshot -> 搜索 "VishwaCTF{"
+DevTools: F12 -> Memory -> Heap snapshot -> Take snapshot -> 搜索 "flag{"
 或保存 .heapsnapshot 后：
-grep -ao 'VishwaCTF{[^}]*}' heap.heapsnapshot
+grep -ao 'flag{...}]*}' heap.heapsnapshot
 ```
 
 ## 变体与关联

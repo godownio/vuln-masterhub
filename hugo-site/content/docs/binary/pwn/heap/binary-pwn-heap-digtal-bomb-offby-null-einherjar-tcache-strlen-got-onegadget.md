@@ -1,6 +1,6 @@
 ---
 id: binary-pwn-heap-digtal-bomb-offby-null-einherjar-tcache-strlen-got-onegadget
-title: 湾区杯2025 digtal_bomb：猜数范围逻辑绕过进入堆菜单，off-by-null + House of Einherjar 造重叠泄露 libc，tcache 投毒 strlen GOT 打 one_gadget
+title: digtal_bomb：猜数范围逻辑绕过进入堆菜单，off-by-null + House of Einherjar 造重叠泄露 libc，tcache 投毒 strlen GOT 打 one_gadget
 type: scenario
 domain: binary
 path: binary/pwn/heap
@@ -31,7 +31,6 @@ url: /docs/binary/pwn/heap/binary-pwn-heap-digtal-bomb-offby-null-einherjar-tcac
 draft: false
 kb_aliases:
 - digtal_bomb
-- 湾区杯2025
 - 炸弹猜数绕过
 - 猜数范围逻辑漏洞
 - off-by-null 进堆菜单

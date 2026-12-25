@@ -46,10 +46,10 @@ verification:
 - **DES 结构指纹**：64 位分组、64 位密钥（56 位有效 + 8 位奇偶校验）；加密为 IP → 16 轮 Feistel（E 扩展 32→48、与 48 位子密钥异或、8 个 S 盒各 6→4 位、P 置换 32→32、与 L 异或）→ FP（IP⁻¹）。密钥编排 PC1（64→56）→ 左右 28 位循环左移（移位表 1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1）→ PC2（56→48）。
 - **常量/表识别**：`S_Box[8][4][16]` 的 S1 首行 `14,4,13,1,2,15,11,8...`、IP 表 `58,50,42,34,26,18,10,2...`、IP⁻¹ `40,8,48,16...`、PC1 `57,49,41,33,25,17,9...`、PC2 `14,17,11,24,1,5...`、E 表 `32,1,2,3,4,5,4,5...`、P 表 `16,7,20,21...` 任一命中即可定位；IDA FindCrypt 插件对 DES 表也有签名。
 - **OpenSSL API 识别**：导入 `DES_string_to_key`、`DES_set_key_checked`、`DES_set_key`、`DES_ncbc_encrypt`、`DES_ecb_encrypt`、`DES_ede3_cbc_encrypt` 等即可确认；`DES_string_to_key(str, key_out)` 把任意字符串扩展/折叠成 8 字节 key（不是直接截断），`DES_set_key_checked` 会拒绝奇偶校验错误或弱密钥并返回非零，程序通常在返回值非零时走失败分支。
-- **key 陷阱（实例）**：羊城杯 babyre 的反编译看起来是 `DES_string_to_key("this is my key", v6)`，但 `v6` 不是最终 key；原文在 `DES_set_key_checked` 前断点，从寄存器/栈读到真实 8 字节 key `AD 52 F2 4C E3 2C 20 D6`。仅按字面字符串解密会失败。
+- **key 陷阱（实例）**：babyre 的反编译看起来是 `DES_string_to_key("this is my key", v6)`，但 `v6` 不是最终 key；原文在 `DES_set_key_checked` 前断点，从寄存器/栈读到真实 8 字节 key `AD 52 F2 4C E3 2C 20 D6`。仅按字面字符串解密会失败。
 - **模式/IV 陷阱（实例）**：反编译显示 `memset(v7,0,8)` 后 `DES_ncbc_encrypt(s, v9, 60, key_schedule, v7, 1)`，IV 为 8 字节零；原文对同一密文分别用 ECB 与 CBC（Python 里以 key 作 IV）解密，把可用结果拼接得到 16 字节输入。实际应以函数参数中的 IV/模式为准，同时试 ECB/CBC，用可打印字符/`flag{` 之类已知格式验证。
 - **3DES（DESede）**：加密 `C = E_k3(D_k2(E_k1(M)))`，解密按 `D_k1(E_k2(D_k3(C)))`；密钥长度 168 位（3×56），常见双密钥 `k1=k3`（DES-EDE2，16 字节 key 材料）；三密钥都相同时退化为单 DES。程序里可看到同一块数据连续调用 3 次 DES（`DES(Out,In,k1,enc)` → `DES(Out,Out,k2,dec)` → `DES(Out,Out,k1,enc)`），或调用 `DES_ede3_*`。
-- **key 材料长度陷阱（实例）**：强网杯 just re 的 3DES 包装 `MakeKey` 原文片段为 `memset(deskey,0,16); memcpy(deskey, Key, len>16?16:len); MakeSubKey(&SubKey[1], &deskey[8]);`，静态看像只取前 16 字节且只给一个子密钥表赋值；但原文实际用在线 3DES 工具以完整 24 字符 `AFSAFCEDYCXCXACNDFKDCQXC` 作 key 才解出 `0dcc509a6f75849b`。核对结论：密文 `507C...A4E8` 用 24 字节 key 按 DES-EDE3 ECB 解出 ASCII `0dcc509a6f75849b` + 8 字节 PKCS#7 填充；改用前 16 字节 `AFSAFCEDYCXCXACN` 解出的是乱码，说明原文贴出的 MakeKey 片段不完整（静态阅读会误判），3DES key 长度必须以实际调用/工具结果验证，不能只看 `memset` 长度。
+- **key 材料长度陷阱（实例）**：just re 的 3DES 包装 `MakeKey` 原文片段为 `memset(deskey,0,16); memcpy(deskey, Key, len>16?16:len); MakeSubKey(&SubKey[1], &deskey[8]);`，静态看像只取前 16 字节且只给一个子密钥表赋值；但原文实际用在线 3DES 工具以完整 24 字符 `AFSAFCEDYCXCXACNDFKDCQXC` 作 key 才解出 `0dcc509a6f75849b`。核对结论：密文 `507C...A4E8` 用 24 字节 key 按 DES-EDE3 ECB 解出 ASCII `0dcc509a6f75849b` + 8 字节 PKCS#7 填充；改用前 16 字节 `AFSAFCEDYCXCXACN` 解出的是乱码，说明原文贴出的 MakeKey 片段不完整（静态阅读会误判），3DES key 长度必须以实际调用/工具结果验证，不能只看 `memset` 长度。
 - **SMC/反调试配套**：just re 在主函数校验通过后用 `WriteProcessMemory(GetCurrentProcess(), sub_4018A0, &xmmword_405018, 0x60, 0)` 把计算出的 96 字节写入 `sub_4018A0`，下一次调用才执行真实校验体；同时用 `__rdtsc` 计算耗时，超过 `0xFFFFFF` 就写 0 使程序崩溃。绕过：在写入后/调用前断点，NOP 掉 rdtsc 与异常的写检查，运行到 `retn`，用 OD/x64dbg dump 出被补丁的函数体再反编译。
 - **配套约束求解**：just re 的输入校验是 8 个 32 位方程 `(a[i] + y*0x1010101) ^ (i+0x10+x) == b[i]`，用 z3 解出 `y=0x25, x=0x13242208`，组合成前 10 个十六进制字符 `1324220819`，再与 3DES 解出的后半段拼接。
 
@@ -71,7 +71,7 @@ verification:
 
 ## PoC
 
-单 DES（羊城杯 babyre 形态）：
+单 DES：
 
 ```python
 from Crypto.Cipher import DES
@@ -82,7 +82,7 @@ print(DES.new(key, DES.MODE_CBC, key).decrypt(ct))   # 前 8 字节乱码，后 
 # 原文以 key 作 IV 试解，实际以程序 IV 参数为准；取 ECB 前 8 字节 + CBC 后 8 字节拼出 th1s1sth3n1c3k3y
 ```
 
-3DES（强网杯 just re 形态，24 字节三密钥）：
+3DES：
 
 ```python
 from Crypto.Cipher import DES3
@@ -107,7 +107,7 @@ SMC 绕过（just re）：
 - **通用加密识别**：算法常量/S 盒/轮数识别的总览见 [[code-analysis-reverse-crypto-encoding-identification-decrypt]]；本卡补充 DES/3DES 的 OpenSSL API、key 派生/长度与 ECB/CBC 试解细节。
 - **SMC 与反调试**：两层 SMC + 改 eax 绕反调试 + NOP 花指令见 [[ctf-reverse-double-layer-smc-antidebug-junk-tea-key-xor-caesar]]；RWX 页自解密代码块见 [[ctf-reverse-elf-rwx-selfdecrypt-staged-transform]]；`WriteProcessMemory` 运行时补丁属于同类自修改代码手法。
 - **3DES 其他案例**：[[code-analysis-reverse-obfuscation-3des-192-ecb-key-from-username-zero-padded]]（3DES-192 ECB key 由用户名零填充）、[[code-analysis-reverse-firmware-audiocodes-hardcoded-des3-password-decrypt]]（固件硬编码 3DES key）。
-- **约束求解**：z3 解混淆校验方程见 [[ctf-reverse-htc-matrix-permutation-xor-conditional-breakpoint-z3]]。
+- **约束求解**：z3 解混淆校验方程见 [[ctf-reverse-matrix-permutation-xor-conditional-breakpoint-z3]]。
 
 ## 检测与防御
 

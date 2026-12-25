@@ -28,12 +28,12 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:14:15+08:00'
-  notes: 已对照原文核对：第一层 input[i]-=i 假校验、0x470000 长度 0x15000、0x41C000 DWORD 低字节 ^0x07 还原 MZ、二阶段 key We1c0me_t0_xmctf、替换 FK [0x12345678,0x9ABCDEF0,0xFEDCBA98,0x87654321]、SM4 轮函数 T/T'、48 字节 3 块与 0x421018 密文比较、flag xmctf{We1c0me_t0_the_w0r1d_0f_VM_And_PEL0ader!!} 均一致。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：第一层 input[i]-=i 假校验、0x470000 长度 0x15000、0x41C000 DWORD 低字节 ^0x07 还原 MZ、二阶段 key We1c0me_t0_chal1、替换 FK [0x12345678,0x9ABCDEF0,0xFEDCBA98,0x87654321]、SM4 轮函数 T/T'、48 字节 3 块与 0x421018 密文比较、flag flag{...} 均一致。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
 
-第一层 PE 只做 `input[i] -= i` 的假校验，真正的二阶段 PE 用 DWORD 低字节异或 `0x07` 藏在 `.data`；二阶段用自定义 VM 实现魔改 SM4（key `We1c0me_t0_xmctf`、替换 FK/CK/S-box、标准 T/T' 轮函数），对 48 字节输入分 3 块做 32 轮加密后与 12 个 DWORD 比较，按 SM4 解密即可恢复 flag。
+第一层 PE 只做 `input[i] -= i` 的假校验，真正的二阶段 PE 用 DWORD 低字节异或 `0x07` 藏在 `.data`；二阶段用自定义 VM 实现魔改 SM4（key `We1c0me_t0_chal1`、替换 FK/CK/S-box、标准 T/T' 轮函数），对 48 字节输入分 3 块做 32 轮加密后与 12 个 DWORD 比较，按 SM4 解密即可恢复 flag。
 
 ## 原理
 

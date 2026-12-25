@@ -19,11 +19,12 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-05'
+updated: '2026-11-14'
 verification:
   verified_by: verifier-V76
   verified_at: '2026-11-05T16:34:27+08:00'
   notes: 已对照原文与 img/01-10 核对：img/04 确认 /administrator 为 Joomla 后台；img/05 的 /api/index.php/v1/config/application?public=true 返回 dbtype=mysqli、host=localhost、user=root、password=cyberstrike@2025、db=joomla_db；img/06-09 Navicat 直连 3306、mysql.password 表读到 KK@2025、RDP administrator 登录并读 flag。原文未标注 Joomla 版本，未设置 affected_versions（正文 4.0.0-4.2.7/4.2.8 为 CVE 公开信息）。PoC 未执行。frontmatter 无 sources/source_url。
+affected_versions: Joomla 4.0.0-4.2.7
 url: /docs/web/php/web-php-joomla-api-config-application-public-db-credential-leak/
 draft: false
 kb_aliases:

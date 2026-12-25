@@ -7,7 +7,6 @@ path: binary/pwn
 technique: libevent-evbuffer-global-overflow-fake-cleanup-chain
 aliases:
 - webpwn evbuffer
-- SUCTF webpwn
 - libevent 伪造 bufferevent
 - evbuffer_add_reference cleanup 链
 - conn_state 全局溢出

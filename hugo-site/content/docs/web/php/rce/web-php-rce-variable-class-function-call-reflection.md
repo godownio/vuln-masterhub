@@ -21,14 +21,13 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V16
   verified_at: '2026-11-05T01:57:37+08:00'
-  notes: 已对照原文核对（原文无图片）：CTFshow web109 eval("echo new $v1($v2());") 中 v1=ReflectionClass、v2=system('tac fl36dg.txt')，命令在参数求值阶段先执行，随后对返回值再次调用可能报错。卡内对该语义、ReflectionClass::__toString 触发点及拓展的 ReflectionMethod/ReflectionFunction 用法描述与原文一致，confidence medium 合适。PoC 未本机执行；frontmatter无sources/source_url。
+  notes: 已对照原文核对（原文无图片）：eval("echo new $v1($v2);") 中 v1=ReflectionClass、v2=system('tac fl36dg.txt')，命令在参数求值阶段先执行，随后对返回值再次调用可能报错。卡内对该语义、ReflectionClass::__toString 触发点及拓展的 ReflectionMethod/ReflectionFunction 用法描述与原文一致，confidence medium 合适。PoC 未本机执行；frontmatter无sources/source_url。
 url: /docs/web/php/rce/web-php-rce-variable-class-function-call-reflection/
 draft: false
 kb_aliases:
 - new $v1($v2()) RCE
 - 可变类名可变函数
 - ReflectionClass __toString
-- CTFshow web109
 - 反射类任意方法调用
 - ReflectionFunction invoke
 ---

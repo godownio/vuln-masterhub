@@ -117,7 +117,7 @@ for r in range(2**14, 2**15):
         except ZeroDivisionError:
             continue
         m = power_mod(c, d, P * Q)
-        if b'NSSCTF' in long_to_bytes(int(m)):
+        if b'flag{' in long_to_bytes(int(m)):
             print(long_to_bytes(int(m)))
             break
 ```

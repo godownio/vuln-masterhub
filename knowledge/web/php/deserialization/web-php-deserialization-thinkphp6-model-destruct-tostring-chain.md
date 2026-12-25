@@ -1,6 +1,6 @@
 ---
 id: web-php-deserialization-thinkphp6-model-destruct-tostring-chain
-title: ThinkPHP 6 (<6.0.12) Model 链：__destruct lazySave→save→updateData→checkAllowFields→db 拼接触发 __toString
+title: ThinkPHP 6 (≤6.0.12) Model 链：__destruct lazySave→save→updateData→checkAllowFields→db 拼接触发 __toString
 type: scenario
 domain: web
 path: web/php/deserialization
@@ -25,17 +25,17 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-07'
-updated: '2026-11-08'
-affected_versions: ThinkPHP < 6.0.12
+updated: '2026-11-15'
+affected_versions: thinkphp<=6.0.12
 verification:
-  verified_by: verifier-T2-W3
-  verified_at: '2026-11-08T12:42:31+08:00'
-  notes: 已对照原文核对；__destruct(lazySave)->save(isEmpty/trigger BeforeWrite, exists)->updateData(force=getChangedData, checkAllowFields)->db 拼接 name/table . suffix 触发 __toString，条件与原文一致；影响范围按原文标注 thinkphp<6.0.12；未执行 PHP payload
+  verified_by: verifier-V812
+  verified_at: '2026-11-15T11:11:31+08:00'
+  notes: V812 版本口径修正：原卡按旧文标注 <6.0.12 且称『6.0.12 起该链被修』，与 11030（ThinkPHP V6.0.12LTS 反序列化分析，Model::__destruct→save→updateData→checkAllowFields→db 完整可达并给出 EXP）及库内 6.0.12 getJsonValue 专卡矛盾；6.0.12 实际修复点是 getValue 的 instanceof \Closure 检查（挡直接字符串回调），前缀链未移除，需配合 json+jsonAssoc 走 getJsonValue。已改为 thinkphp<=6.0.12 并同步修正标题/触发条件/步骤/边界/防御表述；调用链与 PoC 未改。未执行 PHP payload。
 ---
 
 ## 一句话结论
 
-ThinkPHP 6.0.12 之前，`think\Model` 的 `__destruct()` 在 `$this->lazySave` 为真时会调用 `save()`；`save()` 在 `$this->exists = true` 时走 `updateData()`，后者在 `$this->withEvent = false`、`$this->force = true`、`$this->data` 非空时继续执行 `checkAllowFields()`，而 `checkAllowFields()` 在 `field` 与 `schema` 为空时调 `db()`，`db()` 里的 `$this->name . $this->suffix` / `$this->table . $this->suffix` 是**字符串拼接**——只要把 `$this->table` 或 `$this->name` 设成任意对象（如 `new think\model\Pivot()`），就会触发该对象的 `__toString()`，从而把反序列化入口接进任意 `__toString` gadget。`Model` 是抽象类不能直接实例化，实际 payload 用其子类 `Pivot`。
+ThinkPHP 6（≤6.0.12）中，`think\Model` 的 `__destruct()` 在 `$this->lazySave` 为真时会调用 `save()`；`save()` 在 `$this->exists = true` 时走 `updateData()`，后者在 `$this->withEvent = false`、`$this->force = true`、`$this->data` 非空时继续执行 `checkAllowFields()`，而 `checkAllowFields()` 在 `field` 与 `schema` 为空时调 `db()`，`db()` 里的 `$this->name . $this->suffix` / `$this->table . $this->suffix` 是**字符串拼接**——只要把 `$this->table` 或 `$this->name` 设成任意对象（如 `new think\model\Pivot()`），就会触发该对象的 `__toString()`，从而把反序列化入口接进任意 `__toString` gadget。`Model` 是抽象类不能直接实例化，实际 payload 用其子类 `Pivot`。
 
 ## 原理
 
@@ -53,7 +53,7 @@ ThinkPHP 6.0.12 之前，`think\Model` 的 `__destruct()` 在 `$this->lazySave` 
 
 ## 触发条件
 
-- 目标为 ThinkPHP 6.x，且版本低于 6.0.12（原文影响范围 `thinkphp<6.0.12`）；
+- 目标为 ThinkPHP 6.x，版本 ≤6.0.12（6.0.12 仍可达本前缀链；其 `getValue` 增加的 `instanceof \Closure` 检查只挡旧卡的直接字符串回调，需配合 `json`+`jsonAssoc` 走 `getJsonValue` 后段，见 [[web-php-deserialization-thinkphp6-0612-json-getjsonvalue-withattr-bypass]]）；
 - 存在可控的 `unserialize` 入口（控制器/Session/缓存/队列等；原文用一个 `unserialize($input)` 的演示控制器）；
 - `think\model\Pivot` 与 `think\Model` 的 trait/属性结构未被裁剪，`table`/`name`/`suffix`/`data`/`exists`/`force`/`lazySave`/`withEvent` 等属性名与版本一致；
 - 存在可用的 `__toString` 后链（否则只能触发到字符串转换，无法进一步利用）；
@@ -61,7 +61,7 @@ ThinkPHP 6.0.12 之前，`think\Model` 的 `__destruct()` 在 `$this->lazySave` 
 
 ## 利用步骤
 
-1. 确认版本：读取 `composer.lock`/`vendor/topthink/framework/` 版本，或触发错误页版本号；目标需 < 6.0.12。
+1. 确认版本：读取 `composer.lock`/`vendor/topthink/framework/` 版本，或触发错误页版本号；目标需 ≤6.0.12。
 2. 按源码确认属性名与访问级别（私有属性在序列化串里要写成 `\0类名\0属性名`，或干脆用同类子类 `Pivot` 实例来包裹，让 PHP 反序列化按类作用域写回）。
 3. 构造 `think\model\Pivot` 实例，设置：
    - `data = ['任意键' => '任意值']`（非空即可，实际值给后链用）；
@@ -135,9 +135,9 @@ __destruct()  // lazySave=true
 - 变体：`withEvent = true` 时走 `onBeforeWrite`/事件类分支，可换用事件对象控制返回值，但风险大（`false === $result` 会中断链）。
 - 关联：[[web-php-deserialization-thinkphp6-conversion-toarray-withattr-callback-rce]]（本卡的后链：`__toString → toJson → toArray → getAttr → getValue → withAttr` 回调执行命令，两卡拼接成完整 RCE）。
 - 关联：[[web-php-framework-thinkphp-invokefunction-file-put-contents-webshell]]、[[web-php-framework-thinkphp-5x-invokefunction-captcha-rce]]（同为 ThinkPHP 生态的 RCE，但入口是模板/方法调用而非反序列化）。
-- 边界：6.0.12 起该链被修（`lazySave`/`checkAllowFields` 等调用路径受限），需按版本核对；`Model` 抽象类不能直接实例化，必须用 `Pivot` 等具体子类；`db()` 在真实环境可能先尝试连接数据库而抛异常，需保证 `table` 对象在拼接之前不被更早的失败路径打断。
+- 边界：6.0.12 未修复本前缀链（`__destruct→save→updateData→checkAllowFields→db` 仍可达）；6.0.12 的修复点是 `getValue` 拒绝非 `\Closure` 的字符串回调，需改用 `getJsonValue` 路径继续；6.0.13+ 未逐版本验证。`Model` 抽象类不能直接实例化，必须用 `Pivot` 等具体子类；`db()` 在真实环境可能先尝试连接数据库而抛异常，需保证 `table` 对象在拼接之前不被更早的失败路径打断。
 
 ## 检测与防御
 
 - 检测：`unserialize` 入参出现 `think\model\Pivot`/`think\Model` 类名；序列化串中出现 `lazySave`/`withEvent`/`force`/`exists` 组合；运行时监控 `__destruct` 后进入 `save`/`db` 的调用栈。
-- 防御：升级到 6.0.12+；对 `unserialize` 使用 `allowed_classes` 白名单（禁止 `think\*` 模型类）；避免把用户输入直接 `unserialize`；启用 WAF 对 `O:` 序列化对象的类名检测。
+- 防御：升级到官方最新版本（注意 6.0.12 仍可利用本前缀链，需同时修复 `getJsonValue` 路径）；对 `unserialize` 使用 `allowed_classes` 白名单（禁止 `think\*` 模型类）；避免把用户输入直接 `unserialize`；启用 WAF 对 `O:` 序列化对象的类名检测。

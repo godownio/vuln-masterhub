@@ -12,7 +12,6 @@ aliases:
 - 内嵌资源释放
 - 凯撒 +20 + XOR GEEK
 - 玩就行了
-- 2024极客大挑战
 tags:
 - reverse
 - unity

@@ -38,7 +38,7 @@ kb_aliases:
 
 ## 原理
 
-- 正常路径 `buildExpectedHash()` 返回 `md5('ctfshow:'.$channelKey.':verify'.$secret_salt)`；salt 未知，攻击者无法直接算出。
+- 正常路径 `buildExpectedHash()` 返回 `md5('app:'.$channelKey.':verify'.$secret_salt)`；salt 未知，攻击者无法直接算出。
 - 异常路径：`getExpectedHash()` 捕获异常后调用 `pickErrorCode()`，返回 `ERROR_CODES` 中的错误码；其中 `VERIFY_FAILED = 2025`。若让 `channelKey` 触发 `LENGTH_ERROR`（长度 ≥64 或包含控制字符），`buildExpectedHash` 抛 `RuntimeException(..., LENGTH_ERROR)`，但被内层 `catch` 转成 `VERIFY_FAILED`，最终 `$expected` 是整数 2025。
 - 比较语句 `md5($accessKey) == $expected`：
   - `md5()` 返回 32 位十六进制字符串；

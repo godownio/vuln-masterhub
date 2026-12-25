@@ -32,7 +32,6 @@ kb_aliases:
 - Error XSS
 - Exception XSS
 - unserialize echo XSS
-- BJDCTF xss之光
 - 反序列化打 XSS
 ---
 

@@ -31,7 +31,7 @@ url: /docs/binary/pwn/rop/binary-pwn-rop-full-relro-bss-got-pointer-copy-low2-re
 draft: false
 kb_aliases:
 - FULL RELRO 下的低位覆盖
-- 巅峰极客 linkmap
+- linkmap
 - sub_400606 指针搬运
 - 0x601040 read 改 write
 - GOT 复制到 BSS
@@ -41,7 +41,7 @@ kb_aliases:
 
 ## 一句话结论
 
-在 FULL RELRO（GOT 只读）、没有导入任何输出函数、只有 `read(0, buf, 0x100)` 栈溢出的 64 位非 PIE 题中，可先用程序自带的“指针搬运”函数 `sub_400606` 把 `read@GOT` 里的 `read` 真实地址复制到可写 BSS 指针 `0x601040`，再用一次 `read` 向其低 2 字节写入 `write` 的低 16 位偏移（read/write 在同一 64KB 窗口，基址低 16 位有 16 种可能，1/16 命中），随后经 ret2csu 的 `call [r12]` 调用被改造成 `write` 的指针，`write(1, read@got, n)` 输出 GOT、泄露 libc，最后转常规 ret2libc 拿 shell（2023 巅峰极客 linkmap）。
+在 FULL RELRO（GOT 只读）、没有导入任何输出函数、只有 `read(0, buf, 0x100)` 栈溢出的 64 位非 PIE 题中，可先用程序自带的“指针搬运”函数 `sub_400606` 把 `read@GOT` 里的 `read` 真实地址复制到可写 BSS 指针 `0x601040`，再用一次 `read` 向其低 2 字节写入 `write` 的低 16 位偏移（read/write 在同一 64KB 窗口，基址低 16 位有 16 种可能，1/16 命中），随后经 ret2csu 的 `call [r12]` 调用被改造成 `write` 的指针，`write(1, read@got, n)` 输出 GOT、泄露 libc，最后转常规 ret2libc 拿 shell（2023 linkmap）。
 
 ## 原理
 

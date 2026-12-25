@@ -22,7 +22,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-T1-34
   verified_at: '2026-11-08T18:02:31+08:00'
-  notes: 已对照原文与图核对：img05错误思路(%15$hn/%45$hhn分开写失败)、img06正确payload(%p*13+顺序%hn+%45$hhn)、img08返回地址改为后门成功、img10强网题getshell均佐证；与循环版卡(劫持printf返回地址造多次fmt循环)机制不同，单次调用双写差异成立；第二题强网拟态链与既有循环版卡同一链未重复成卡正确
+  notes: 已对照原文与图核对：img05错误思路(%15$hn/%45$hhn分开写失败)、img06正确payload(%p*13+顺序%hn+%45$hhn)、img08返回地址改为后门成功、img10 某题 getshell 均佐证；与循环版卡(劫持printf返回地址造多次fmt循环)机制不同，单次调用双写差异成立；第二题（拟态题链）与既有循环版卡同一链未重复成卡正确
 url: /docs/binary/pwn/format-string/binary-pwn-format-string-single-shot-dual-write-hhn-low-byte-trampoline/
 draft: false
 kb_aliases:

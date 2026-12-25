@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/web
 technique: go-rbac-map-order-error-reset-permission-bypass
 aliases:
-- CISCN 决赛 AWDP RBAC
+- AWDP RBAC
 - Go map 遍历顺序绕过
 - RBAC 权限累积
 - change_return 门控
@@ -54,7 +54,7 @@ verification:
 
 ## 触发条件
 
-- 目标为该 Go/Gin RBAC 服务（CISCN 决赛 AWDP 题目环境或相同代码）。
+- 目标为该 Go/Gin RBAC 服务。
 - `/execSysFunc` 可访问，JSON 可同时提交 `File`、`Flag`、`FuncName`、`Param`。
 - `rbac:change_read` 初始为 1（允许授予 `:read`），`rbac:change_return` 初始为 0（需要通过 `File:["return"]` 特例打开）。
 - `FuncName` 可传入不存在的函数名，使 `execCommand` 返回错误且不触发 `initRBAC()`。

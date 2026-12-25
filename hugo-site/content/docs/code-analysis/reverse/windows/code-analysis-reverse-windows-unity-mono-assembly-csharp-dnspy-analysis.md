@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V165
   verified_at: '2026-11-06T10:02:52+08:00'
-  notes: 已对照 content.md 与 15 张图核对：Mono 的 Data/Managed/Assembly-CSharp.dll 识别、dnSpy 定位关键方法、BJD 的 SHA1 1001 + MD5 大写前 20、SCTF 的 Encoding.Unicode key/iv + Base64 + DES、FlareOn5 的 GetKey 种子/32 字节异或均一致。本机用原文密文与 key 验证 DES 解密得到 UTF-16LE 'He_P1ay_Basketball_Very_We11!Hahahahaha!'，与卡片 PoC 的 utf-16le 解码一致；未运行游戏/其余 PoC。frontmatter 无 sources/source_url。
+  notes: 已对照 content.md 与 15 张图核对：Mono 的 Data/Managed/Assembly-CSharp.dll 识别、dnSpy 定位关键方法、某题的 SHA1 1001 + MD5 大写前 20、Encoding.Unicode key/iv + Base64 + DES、另一题的 GetKey 种子/32 字节异或均一致。本机用原文密文与 key 验证 DES 解密得到 UTF-16LE 'He_P1ay_Basketball_Very_We11!Hahahahaha!'，与卡片 PoC 的 utf-16le 解码一致；未运行游戏/其余 PoC。frontmatter 无 sources/source_url。
 url: /docs/code-analysis/reverse/windows/code-analysis-reverse-windows-unity-mono-assembly-csharp-dnspy-analysis/
 draft: false
 kb_aliases:
@@ -72,7 +72,7 @@ import hashlib
 s = '1001'
 h = hashlib.md5(s.encode()).hexdigest().upper()[:20]
 print(h)   # B8C37E33DEFDE51CF91E
-# 原文最终 flag：BJDCTF{B8C37E33DEFDE51CF91E}
+# 原文最终 flag：flag{...}
 ```
 
 ```python

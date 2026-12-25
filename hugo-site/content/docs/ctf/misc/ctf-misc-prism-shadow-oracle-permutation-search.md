@@ -67,7 +67,7 @@ TLS 交互服务有七层 seal，每层给出 24 个 sticker 的扫描面、转�
 4. 解析 `oracle` 的 goal_type 与目标；按类型生成目标扫描数组（cycle 按 left_to_right 方向）。
 5. 把目标映射为位置序列，按预算选择 MITM（<=12 步）或 beam（17-22 步）搜索，把命令序列转换为本轮真实 turn 命令。
 6. 执行 `turn`，`verify` 提交；等待 C++ 求解时每 15 秒发 `scan ids` keepalive。
-7. 连续打开七层 seal，读取最终 `d3ctf{...}`。
+7. 连续打开七层 seal，读取最终 `flag{...}`。
 
 ## PoC
 

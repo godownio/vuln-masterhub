@@ -21,7 +21,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V523
   verified_at: '2026-11-11T13:51:40+08:00'
-  notes: '已对照原文（第 7 题 威尔逊）并独立复算：A1/A2 均为素数，B 与 A 的差为 93811/67901（符合 randint(1e3,1e5)），逐项求逆元积还原 B!%A，nextprime 得 p、q，r=n/(pq) 为素数且 p*q*r==n，三素数 phi、(e=0x1001) 解密得 b''RoarCTF{wm-CongrAtu1ation4-1t4-ju4t-A-bAby-R4A}''。修正：1) 原文注释与卡片原写 #flag{...} 漏 RoarCTF 前缀，已按复算明文改为 b''RoarCTF{...}'' 并注明；2) 原理中“B! 的直接阶乘有 10^150 量级的因子”表述错误（B 本身约 10^154 量级/513 位，B! 远大于此），已修正为 B 的量级描述。dedup 候选（prime modulus phi、multiprime cube、Williams p+1 等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。'
+  notes: '已对照原文（第 7 题 威尔逊）并独立复算：A1/A2 均为素数，B 与 A 的差为 93811/67901（符合 randint(1e3,1e5)），逐项求逆元积还原 B!%A，nextprime 得 p、q，r=n/(pq) 为素数且 p*q*r==n，三素数 phi、(e=0x1001) 解密得 b''flag{...}''。修正：1) 原文注释与卡片原写 #flag{...} 漏前缀，已按复算明文改为 b''flag{...}'' 并注明；2) 原理中“B! 的直接阶乘有 10^150 量级的因子”表述错误（B 本身约 10^154 量级/513 位，B! 远大于此），已修正为 B 的量级描述。dedup 候选（prime modulus phi、multiprime cube、Williams p+1 等）均非同链；dup-scan 无涉及 pair。原文无组件版本，未设 affected_versions。'
 url: /docs/crypto/rsa/ctf-crypto-rsa-wilson-factorial-mod-prime-nextprime/
 draft: false
 kb_aliases:
@@ -88,7 +88,7 @@ r = n // (p * q)
 phi = (p - 1) * (q - 1) * (r - 1)
 d = gmpy2.invert(e, phi)
 print(libnum.n2s(int(pow(c, d, n))))
-# b'RoarCTF{wm-CongrAtu1ation4-1t4-ju4t-A-bAby-R4A}'（原文注释漏了 RoarCTF 前缀，复算明文以 b'RoarCTF{...}' 为准）
+# b'flag{...}'（原文注释漏了前缀，复算明文以 b'flag{...}' 为准）
 ```
 
 ## 变体与关联

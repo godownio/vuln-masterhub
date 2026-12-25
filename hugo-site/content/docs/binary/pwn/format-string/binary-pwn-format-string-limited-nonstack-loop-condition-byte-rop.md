@@ -34,7 +34,7 @@ kb_aliases:
 - 改循环条件扩充写
 - AES 单块格式化字符串
 - 两级指针格式化写
-- ciscn 2024 anime
+- anime 非栈循环条件写
 - '%hhn 逐字节写 ROP'
 ---
 
@@ -125,7 +125,7 @@ payload = flat(pop_rdi, bin_sh, ret, system)
 rop(payload, stack_ret)
 ```
 
-说明：`pop_rdi`、`ret`、`system`、`bin_sh` 由泄露的 libc 基址计算；`stack_ret` 由 `%19$p` 泄露的栈地址减去样本固定偏移得到。原文为 ciscn 2024 `anime`，参数槽 19/49 与 `0x2c` 偏移均为该样本实测值，未在本机复跑。
+说明：`pop_rdi`、`ret`、`system`、`bin_sh` 由泄露的 libc 基址计算；`stack_ret` 由 `%19$p` 泄露的栈地址减去样本固定偏移得到。原文为 `anime` 题，参数槽 19/49 与 `0x2c` 偏移均为该样本实测值，未在本机复跑。
 
 ## 变体与关联
 

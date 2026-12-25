@@ -11,7 +11,7 @@ aliases:
 - 两种 k 位长
 - k 位长泄露
 - 格 CVP 恢复私钥
-- 2025 强网杯 ECDSA
+- 2025 ECDSA
 tags:
 - ecdsa
 - ecc

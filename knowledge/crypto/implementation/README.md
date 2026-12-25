@@ -36,6 +36,7 @@
 | [加权狄利克雷前缀和隐藏参数：h(n)=Σ d·w(d) 的递推反演还原密钥流](crypto-implementation-dirichlet-convolution-parameter-inversion.md) | verified | high | 2026-11-05 |
 | [单轮 SPN 白盒式选择明文攻击：逐字节线性差分表恢复 k0，中间相遇解目标密文](crypto-implementation-single-round-spn-chosen-plaintext-key-recovery.md) | verified | high | 2026-11-05 |
 | [小参数 LWE 暴力枚举：n=6、s∈{0..3}、噪声±1 直接搜 secret 并派生 AES key](crypto-implementation-small-lwe-secret-bruteforce-aes-key.md) | verified | high | 2026-11-06 |
+| [自实现分组密码轮函数中外部参数控制的下标 XOR 写越界改写密钥，加密输出即密钥](crypto-implementation-custom-cipher-controlled-index-xor-key-leak.md) | verified | low | 2026-12-14 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

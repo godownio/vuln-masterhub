@@ -30,8 +30,16 @@ Hessian 反序列化与利用链。
 | [Apache Seata 8091 Netty RPC Hessian 反序列化入口：codec 22 直接反序列化请求体](web-java-deser-hessian-seata-8091-rpc-codec22.md) | verified | medium | 2026-11-05 |
 | [aspectjweaver LazyMethodGen.toString 链：经 AjAttribute 读取走到 ObjectInputStream 二次反序列化](web-java-deser-hessian-aspectj-lazymethodgen-second-order.md) | verified | high | 2026-11-05 |
 | [Dubbo 2.7.6–2.7.9 Hessian 反序列化补丁绕过：方法参数类型非空使 pts≠EMPTY_CLASS_ARRAY，isGenericCall/isEcho 白名单检查被跳过](web-java-deser-hessian-dubbo-pts-emptyclassarray-filter-bypass.md) | verified | medium | 2026-11-09 |
+| [Dubbo 2.7.7 绕过 getInvocationWithoutData：provider 日志级别 DEBUG 时异常拼接 inv 仍触发 ToStringBean/JdbcRowSetImpl JNDI](web-java-deser-hessian-dubbo-getinvocationwithoutdata-debug-bypass.md) | verified | high | 2026-11-22 |
+| [Dubbo 2.7.7–2.7.8 Hessian 修复绕过（CVE-2020-11995）：方法名改成 $invoke/$invokeAsync/$echo 通过 isGenericCall 方法名检查](web-java-deser-hessian-dubbo-generic-method-name-invoke-bypass.md) | verified | medium | 2026-11-16 |
+| [Dubbo <=2.7.4 服务不存在异常信息拼接 inv 触发后反序列化 toString RCE：RpcInvocation.toString→ToStringBean→JdbcRowSetImpl JNDI](web-java-deser-hessian-dubbo-getinvoker-exception-arg-tostring-rce.md) | verified | high | 2026-11-22 |
+| [Dubbo CVE-2022-39198（hessian-lite ≤3.2.12）：Hessian2 HashMap→XString.equals→fastjson JSONObject.toString 触发任意 getter，UnixPrintServiceLookup.getDefaultPrintService 命令注入](web-java-deser-hessian-dubbo-cve-2022-39198-xstring-jsonobject-unixprint-getter.md) | verified | high | 2026-11-15 |
+| [Dubbo CVE-2023-23638 native 原生反序列化 + Fastjson2 BAVA/TemplatesImpl 链：先用泛化调用预热 TzdbZoneRulesProvider 绕过 System.setProperties 副作用](web-java-deser-hessian-dubbo-cve-2023-23638-native-fastjson2-tzdb-preinit-rce.md) | verified | high | 2026-11-14 |
+| [Dubbo Hessian2 反序列化加固：Dubbo SPI 替换 Serialization，子类 Hessian2Input 在 readObject 前检查 _classDefs 黑名单](web-java-deser-hessian-dubbo-spi-serialization-classdefs-blacklist.md) | verified | medium | 2026-12-14 |
 | [Dubbo provider Hessian2 反序列化入口（<=2.7.6）：DecodeableRpcInvocation 解码 RPC 参数触发 HashMap→EqualsBean/ToStringBean→JdbcRowSetImpl JNDI RCE](web-java-deser-hessian-dubbo-provider-argument-deserialization-rce.md) | verified | high | 2026-11-09 |
 | [Dubbo SerializeClassChecker 绕过（CVE-2023-23638）：native 模式用 System/ConfigUtils 打开开关、raw.return 用 Map 改写单例字段](web-java-deser-hessian-dubbo-generic-filter-serializeclasschecker-bypass.md) | verified | medium | 2026-11-12 |
+| [Dubbo 协议序列化 ID 篡改（CVE-2021-25641）：5 bit 标志改成 Kryo/FST，Map 反序列化经 Fastjson JSONObject.toString 触发 TemplatesImpl](web-java-deser-hessian-dubbo-serialization-id-kryo-fst-rce.md) | verified | high | 2026-11-16 |
+| [Dubbo 服务不存在异常拼接 inv 触发 RpcInvocation.toString→XBean2(xbean-naming ReadOnlyBinding)→JNDI Reference 远程类加载 RCE（2.6.3 实测）](web-java-deser-hessian-dubbo-getinvoker-xbean2-readonlybinding-jndi-rce.md) | verified | high | 2026-12-14 |
 | [Dubbo 泛化调用 GenericFilter 反序列化（CVE-2021-30179）：raw.return/bean/native 三种 generic 方式实例化任意类](web-java-deser-hessian-dubbo-generic-filter-realize-deserialization.md) | verified | medium | 2026-11-12 |
 | [Hessian + ConcurrentHashMap 交叉 MapEntry 触发 ServerManagerImpl 执行命令](web-java-deser-hessian-concurrenthashmap-servermanager-exec.md) | verified | high | 2026-11-05 |
 | [Hessian 3.x JavaDeserializer 调构造器 + 反射赋值：非 Serializable 的 sun.print.UnixPrintServiceLookup 经 PrinterChangeListener 线程执行 lpcAllCom 命令（4.x Unsafe allocateInstance 不触发）](web-java-deser-hessian-javadeserializer-constructor-unixprintservicelookup-rce.md) | verified | medium | 2026-11-13 |
@@ -46,14 +54,18 @@ Hessian 反序列化与利用链。
 | [Hessian 链用 SignedObject 二次反序列化绕过 transient 限制加载 TemplatesImpl](web-java-deser-hessian-signedobject-second-order-templates.md) | verified | high | 2026-11-05 |
 | [Hessian2 TreeMap + CustomProxy 触发 sun.tracing ProviderSkeleton/DTraceProbe 反射调用：FileCredentialsCache.exec RCE](web-java-deser-hessian-treemap-customproxy-dtraceprobe-exec.md) | verified | high | 2026-11-06 |
 | [Hessian2 前置 C 字节制造协议错误，在 expect 拼接中隐式调用 toString](web-java-deser-hessian2-protocol-error-tostring-trigger.md) | verified | high | 2026-11-05 |
+| [Hessian2 反序列化后调 toString：fastjson JSONArray 触发 Solon UnpooledDataSource.getConnection 打 H2 INIT JavaScript RCE](web-java-deser-hessian-jsonarray-tostring-solon-datasource-h2-init.md) | verified | high | 2026-12-10 |
 | [Hessian2 类型化 Map 打 Hutool JSONObject：put→JSONUtil.wrap 对 JDK 类调 toString，AtomicReference 适配 POJONode 形成任意 getter 触发](web-java-deser-hessian-typed-map-jsonobject-wrap-tostring.md) | verified | high | 2026-11-10 |
 | [HessianProxyFactory 作为 JNDI ObjectFactory：lookup 后调用方法触发二次 Hessian 反序列化](web-java-deser-hessian-proxyfactory-jndi-deserialization.md) | verified | medium | 2026-11-05 |
+| [HessianServiceExporter/HessianServlet 反序列化 payload 协议头封装：H/C/c 三种入口前缀（Hessian2 需追加 C，c 分支用 readHeader 触发 readObject）](web-java-deser-hessian-exporter-servlet-protocol-header-wrap.md) | verified | high | 2026-12-10 |
 | [HessianServlet 实战入口：手搓 Hessian 调用在方法参数/Header 处触发 readObject](web-java-deser-hessian-hessianservlet-argument-header-entry.md) | verified | high | 2026-11-07 |
 | [JDK 21/11.0.29 JNDI trustSerialData 绕过：Reference-only + HessianProxyFactory + POJONode/UnixPrintService 命令执行](web-java-deser-hessian-jndi-reference-only-unixprintservice.md) | verified | high | 2026-11-06 |
 | [Nacos raft 请求触发 Hessian 反序列化：AbstractProcessor#handleRequest→JRaftServer#applyOperation→InstanceMetadataProcessor#onApply](web-java-deser-hessian-nacos-raft-abstractprocessor-entry.md) | verified | medium | 2026-11-12 |
 | [SOFARPC CVE-2024-23636：SOFA Hessian 黑名单绕过，TreeSet/RdnEntry.compareTo 触发 XStringForFSB/MultiUIDefaults 到 SwingLazyValue JNDI RCE（仅 JDK）](web-java-deser-hessian-sofarpc-cve-2024-23636-blacklist-bypass.md) | verified | high | 2026-11-12 |
+| [Solon REST 接口 application/hessian 请求体自动 Hessian2 反序列化（changeBody→Hessian2Input.readObject）](web-java-deser-hessian-solon-application-hessian-content-type-entry.md) | verified | high | 2026-12-13 |
+| [SwingLazyValue 调实例方法：Class.getMethod 按运行期类精确匹配，须用 (Method,Object,Object[]) 双重 MethodUtil.invoke 构造](web-java-deser-hessian-swinglazyvalue-methodutil-double-invoke.md) | verified | high | 2026-12-13 |
 | [XXL-Job /api Hessian 反序列化实战 WAF 绕过：//api 双斜杠 + javachain 脏数据/超长 UTF-8 混淆](web-java-deser-hessian-xxl-job-api-waf-bypass-dirty-data.md) | verified | high | 2026-11-07 |
-| [XXL-Job Admin /api 前台未授权 Hessian 反序列化入口](web-java-deser-hessian-xxl-job-admin-api-entry.md) | verified | high | 2026-11-05 |
+| [XXL-Job Admin /api 前台未授权 Hessian 反序列化入口](web-java-deser-hessian-xxl-job-admin-api-entry.md) | verified | high | 2026-11-15 |
 | [手搓 Hessian 1.0 业务调用包：c/m/S 结构与长度回填改参数做注入测试](web-java-hessian-manual-call-packet-parameter-injection.md) | verified | high | 2026-11-12 |
 <!-- AUTO-INDEX:END -->
 

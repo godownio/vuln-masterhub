@@ -28,7 +28,7 @@ verification:
 url: /docs/ctf/pwn/ctf-pwn-vm-syscall-opcode-stack-leak-61byte-orw/
 draft: false
 kb_aliases:
-- SCTF vmcode
+- vmcode
 - VM 自实现 syscall 指令
 - 字节码构造 ORW
 - VM 取栈地址绕过 PIE

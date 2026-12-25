@@ -30,7 +30,7 @@ affected_versions: Apache 2.4.13+（原文：该版本起 ErrorDocument 文本�
 verification:
   verified_by: verifier-V18
   verified_at: '2026-11-05T02:19:01+08:00'
-  notes: 已对照原文与 img 02-04 核对：Apache 2.4.13+ ErrorDocument 文本参数表达式、%{file:/flag} 绕过 open_basedir、PCTF 题目 file_put_contents 写 .htaccess 后访问不存在页读 /love1145141919810、%{req:} / %{QUERY_STRING} / %{unbase64:} / <If> 布尔盲注均与原文一致；affected_versions 按原文 2.4.13+ 标注
+  notes: 已对照原文与 img 02-04 核对：Apache 2.4.13+ ErrorDocument 文本参数表达式、%{file:/flag} 绕过 open_basedir、file_put_contents 写 .htaccess 后访问不存在页读 /love1145141919810、%{req:} / %{QUERY_STRING} / %{unbase64:} / <If> 布尔盲注均与原文一致；affected_versions 按原文 2.4.13+ 标注
 ---
 
 ## 一句话结论

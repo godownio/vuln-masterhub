@@ -1,12 +1,12 @@
 ---
 id: web-generic-sqli-php-multi-param-concat-backslash-cross-boundary
-title: PHP 多参数拼接 SQL 注入：逐参数正则过滤被跨参数拆分绕过 + 反斜杠逃逸单引号，时间盲注读 flag（CISCN 2024 php2）
+title: PHP 多参数拼接 SQL 注入：逐参数正则过滤被跨参数拆分绕过 + 反斜杠逃逸单引号，时间盲注读 flag（php2）
 type: scenario
 domain: web
 path: web/generic/sqli
 technique: php-multi-param-concat-filter-cross-boundary-backslash
 aliases:
-- CISCN 2024 php2
+- php2
 - chkstr 绕过
 - 多参数拼接注入
 - 跨参数 SQL 注入
@@ -114,4 +114,4 @@ print(data[:-1])
 
 - 检测：代码审计关注“多参数拼接同一条 SQL + 逐参数过滤”的模式；WAF 应在拼接后/规范化后检测完整 SQL，而不是分别看每个参数；监控带反斜杠、注释符、`sleep`/`if(` 的请求。
 - 防御：使用预处理语句/参数化查询；过滤应在完整 SQL 语义上做，不能只逐参数；统一转义反斜杠与引号并禁用多语句；最小数据库权限（只读账号）；错误关闭不等于安全，时间盲注仍可利用；对 `sleep`/重查询做限速与审计。
-- 说明：本文为 CTF 题目（CISCN 2024 华东北赛区 php2）的完整注入链，severity 记为 medium（数据库数据读取）；仅用于授权测试。
+- 说明：本文为 CTF 题目（华东北赛区 php2）的完整注入链，severity 记为 medium（数据库数据读取）；仅用于授权测试。

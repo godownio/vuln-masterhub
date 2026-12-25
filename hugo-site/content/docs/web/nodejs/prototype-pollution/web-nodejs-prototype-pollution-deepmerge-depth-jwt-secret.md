@@ -111,7 +111,7 @@ Content-Type: application/json
 {"reference":"1ba6356bfe5e67a6f3ccc651eb438a8c"}
 ```
 
-案例响应：`{"status":"completed","report":"DASCTF{8e76030a-ebab-4ae6-8dd0-29b20211afbd}"}`。
+案例响应：`{"status":"completed","report":"flag{...}"}`。
 
 ## 变体与关联
 

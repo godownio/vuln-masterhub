@@ -32,13 +32,18 @@ weight: 1
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
 | [AMM 首个 LP 存款人通胀攻击：捐赠 + sync 抬高 LP 单价，后续存款向下取整被吞（MINIMUM_LIQUIDITY 防御）](blockchain-defi-amm-first-lp-inflation-donation-rounding/) | verified | medium | 2026-11-06 |
+| [Anchor merge 指令未校验传参账户与角色数组映射、且允许同一账户充当 character1/character2：Anchor 二次序列化后写覆盖前写，零消耗无限升级](blockchain-defi-solana-anchor-duplicate-mutable-account-merge-free-levelup/) | verified | medium | 2026-12-11 |
+| [CREATE2 预计算地址抢先转币破坏 specialReceiver 白名单 balanceOf==0 校验 + 可预测随机数增发，抽干 Uniswap V2 池](blockchain-defi-create2-prefund-specialreceiver-whitelist-predictable-random-drain/) | verified | high | 2026-12-11 |
 | [DApp 后端代付 gas 却不校验 to/data：前端 ABI 编码可任意改写，借项目方 relayer 调任意合约的 mint/burn](blockchain-defi-dapp-backend-unvalidated-calldata-arbitrary-call-gas-sponsored/) | verified | medium | 2026-11-08 |
 | [DeFi 利润分配少付：swap 分支把待发金额覆盖为换出额，漏掉合约已有 ETH](blockchain-defi-profit-splitter-amount-overwrite-underpay/) | verified | high | 2026-11-11 |
+| [DeFi 跨协议信用借空：闪电贷内循环 supply sUSD 铸 cySUSD 再按翻倍额度借回，放大抵押后借空 Iron Bank 资产（Cream Finance 2021-02 事件）](blockchain-defi-recursive-collateral-cysusd-ironbank-flashloan-drain/) | verified | low | 2026-11-17 |
 | [DEX 无交易费挖矿：手续费按输入币收取 + 挖矿门槛仅校验含 EOS，自建垃圾币对刷量套利](blockchain-defi-dex-zero-fee-mining-worthless-token-wash-swap/) | verified | medium | 2026-11-11 |
 | [DEX 现货兑换价操纵：按池子余额比例反复 swap 抽干一侧储备](blockchain-defi-dex-spot-reserve-swap-drain/) | verified | high | 2026-11-07 |
 | [DexTwo 任意代币兑换：未校验交易对，自建代币 1:1 换走池内全部真币](blockchain-defi-dextwo-arbitrary-token-swap-drain/) | verified | high | 2026-11-07 |
 | [EOS 币币交换假充值：contract 与 symbol 分开校验，contract0 的 sym1 冒充交易对币种](blockchain-defi-eos-swap-contract-symbol-separate-check-fake-deposit/) | verified | medium | 2026-11-11 |
+| [Solana system create_account 拒绝已有余额地址：提前向 boss PDA 转入少量 lamports 使地牢生成失败，未击败 boss 即满足胜利条件](blockchain-defi-solana-system-create-account-prefund-pda-dungeon-fail/) | verified | medium | 2026-12-11 |
 | [Solana 拍卖程序账户生命周期缺陷：关闭后同 auction_id 重建 PDA，复用旧 bidder_state 盗取 vault](blockchain-defi-solana-auction-pda-reuse-bidder-state-vault-drain/) | verified | high | 2026-11-06 |
+| [批量兑换 batchSwap 中除法取整方向不一致：5 步 GIVEN_OUT 组合放大舍入误差，零本金抽干稳定币池](blockchain-defi-batchswap-rounding-direction-inconsistency-arbitrage/) | verified | high | 2026-12-11 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

@@ -26,6 +26,7 @@ MVEL 表达式注入。
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Apache Unomi CVE-2020-13942 MVEL 分支：condition 参数值 script:: 前缀触发 MVEL 求值，已实例化 Runtime 绕过 SecureFilteringClassLoader](web-java-expression-mvel-unomi-cve-2020-13942-script-prefix-runtime.md) | verified | high | 2026-11-20 |
 | [泛微 e-cology 后台 outter_encryptclassOperation.jsp 反射调用 MVEL ShellSession.exec：RASP 绕过并写 JSP](web-java-expression-mvel-weaver-outter-encryptclass-shellsession-rce.md) | verified | high | 2026-11-07 |
 <!-- AUTO-INDEX:END -->
 

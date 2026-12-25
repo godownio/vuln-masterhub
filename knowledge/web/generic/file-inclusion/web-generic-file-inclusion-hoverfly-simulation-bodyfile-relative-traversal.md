@@ -23,13 +23,14 @@ cve: []
 severity: high
 confidence: high
 status: verified
-affected_versions: < 1.10.3
+affected_versions: Hoverfly v1.10.3（原文标题标注；1.10.5 修复）
 created: '2026-11-08'
 updated: '2026-11-08'
 verification:
   verified_by: verifier-T2-W3
   verified_at: '2026-11-08T12:41:20+08:00'
   notes: 已对照原文核对：POST/PUT 触发差异、bodyFile 字段、readResponseBodyFile 只校验 IsAbs、putOrReplaceSimulation 先 DeleteSimulation 再导入、修复版 ResolveAndValidatePath 均与原文一致；受影响版本 Up to (excluding) 1.10.3 与复现版本 1.10.2 来自原文标注。修正了卡内对 Go filepath.Join 的错误表述（原文/Go 行为：Join 内部会 Clean，只是没有子路径边界校验）。未验证点：未本地起容器复现读取，POST 冲突细节依原文说明。
+  additional_notes: 2026-12-12 依文章 16645 核对修正：原文标题标注 v1.10.3 存在任意文件读取，代码分析基于 1.10.2 源码，且 1.10.5 新增 ResolveAndValidatePath 修复；原值 "< 1.10.3" 与该表述不符，已按原文更新。
 ---
 
 ## 一句话结论

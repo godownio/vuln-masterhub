@@ -24,7 +24,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V168
   verified_at: '2026-11-06T10:06:05+08:00'
-  notes: 已对照原文与18张截图核对：Hessian 4.0.66、白名单5包、Maybe.compareTo→TreeMap回调、ObjectFactoryDelegatingInvocationHandler默认分支、TargetBeanObjectFactory.getObject→SimpleJndiBeanFactory.getBean→lookup、EXP字段设置均一致；未验证点：未复跑EXP，原题为RCTF 2025且Maybe为题目提供。
+  notes: 已对照原文与18张截图核对：Hessian 4.0.66、白名单5包、Maybe.compareTo→TreeMap回调、ObjectFactoryDelegatingInvocationHandler默认分支、TargetBeanObjectFactory.getObject→SimpleJndiBeanFactory.getBean→lookup、EXP字段设置均一致；未验证点：未复跑EXP，原题为且Maybe为题目提供。
 url: /docs/web/java/deserialization/hessian/web-java-deser-hessian-spring-proxy-invocationhandler-jndi/
 draft: false
 kb_aliases:

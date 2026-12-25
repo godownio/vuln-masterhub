@@ -7,7 +7,6 @@ path: crypto/rsa
 technique: rsa-dq-low-bits-qinvp-univariate-coppersmith
 aliases:
 - corrupted_key
-- 蓝帽杯2022
 - dq 低位泄露
 - qinvp
 - q 模 p 的逆
@@ -67,7 +66,7 @@ verification:
 ## PoC
 
 ```python
-# sage；原文蓝帽杯2022 corrupted_key 参数
+# sage；原文参数
 t = qinvp
 PR.<x> = PolynomialRing(Zmod(n))
 dq = 2^120 * x + dq_low

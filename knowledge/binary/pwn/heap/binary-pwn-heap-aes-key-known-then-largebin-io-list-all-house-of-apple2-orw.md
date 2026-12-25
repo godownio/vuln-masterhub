@@ -6,7 +6,7 @@ domain: binary
 path: binary/pwn/heap
 technique: aes-key-known-largebin-io-list-all-house-of-apple2-orw
 aliases:
-- 强网杯2024 final heap
+- final heap
 - 0x30 申请上限伪造 largebin chunk
 - largebin attack _IO_list_all
 - House of Apple2 _IO_wfile_jumps

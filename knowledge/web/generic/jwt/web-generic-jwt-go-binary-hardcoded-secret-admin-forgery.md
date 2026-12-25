@@ -27,7 +27,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:31:24+08:00'
-  notes: 已对照原文与图08-11核对：附件为 Linux amd64 Go 服务端二进制、提示 HS256 角色校验、strings 得 secret_key=rMw_2026_litctf_jwt_secret_key!!、注册用户 JWT payload 为 role=user/iss=reverseMyWeb/sub=sun/exp/iat、jwt.io 改 role=admin 用该 secret 签名后访问 /flag 成功，均与卡片一致（卡内 PoC 的 sub 用 attacker 而非原文 sun，属示例值，不影响签名伪造）。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图08-11核对：附件为 Linux amd64 Go 服务端二进制、提示 HS256 角色校验、strings 得 secret_key=rMw_2026_demo_jwt_secret_key!!、注册用户 JWT payload 为 role=user/iss=reverseMyWeb/sub=sun/exp/iat、jwt.io 改 role=admin 用该 secret 签名后访问 /flag 成功，均与卡片一致（卡内 PoC 的 sub 用 attacker 而非原文 sun，属示例值，不影响签名伪造）。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
@@ -50,7 +50,7 @@ Go 服务端二进制常以明文字符串保留 JWT 签名密钥；攻击者拿
 ## 利用步骤
 
 1. 对附件二进制执行 `strings server | grep -iE "secret|jwt|key"`，或放入 Ghidra/IDA 搜索 JWT 相关函数与字符串。
-2. 提取候选密钥（本例为 `rMw_2026_litctf_jwt_secret_key!!`），并记录 `iss`、claims 字段。
+2. 提取候选密钥（本例为 `rMw_2026_demo_jwt_secret_key!!`），并记录 `iss`、claims 字段。
 3. 注册普通账号并登录，抓取返回的 JWT，在 jwt.io 或本地解码确认 payload 结构。
 4. 用提取到的密钥、保持 `iss`/`sub`/时间字段格式，把 `role` 改为 `admin` 重新签名。
 5. 携带伪造 JWT 访问 `/flag` 或管理接口，返回 200 与 flag 即成功。
@@ -59,12 +59,12 @@ Go 服务端二进制常以明文字符串保留 JWT 签名密钥；攻击者拿
 
 ```bash
 strings server | grep -iE "secret|jwt"
-# secret_key=rMw_2026_litctf_jwt_secret_key!!
+# secret_key=rMw_2026_demo_jwt_secret_key!!
 ```
 
 ```python
 import jwt, time
-secret = "rMw_2026_litctf_jwt_secret_key!!"
+secret = "rMw_2026_demo_jwt_secret_key!!"
 payload = {
     "role": "admin",
     "iss": "reverseMyWeb",

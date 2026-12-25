@@ -12,7 +12,6 @@ aliases:
 - glibc 2.39 largebin
 - tcache_bins 放大
 - 大 chunk tcache poisoning
-- NCTF ezheap
 tags:
 - pwn
 - heap

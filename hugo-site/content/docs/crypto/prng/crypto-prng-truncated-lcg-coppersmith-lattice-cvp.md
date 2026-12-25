@@ -109,7 +109,7 @@ for sign in (1, -1):
         break
 ```
 
-案例输出：`Nepctf{C0pp3rsm1th_m33ts_LLL_in_Latt1c3_w0rld!}`。
+案例输出：`flag{...}`。
 
 ## 变体与关联
 

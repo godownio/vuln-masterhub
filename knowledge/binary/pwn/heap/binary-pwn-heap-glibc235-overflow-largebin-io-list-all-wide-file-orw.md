@@ -7,7 +7,6 @@ path: binary/pwn/heap
 technique: glibc235-heap-overflow-largebin-io-list-all-wide-file-orw
 aliases:
 - EzHeap
-- ciscn 2024 EzHeap
 - 无 UAF 堆溢出 largebin
 - _IO_list_all largebin attack
 - wide FILE leave_ret ORW

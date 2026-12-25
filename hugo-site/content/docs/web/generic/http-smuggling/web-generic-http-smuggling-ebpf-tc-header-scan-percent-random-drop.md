@@ -32,7 +32,6 @@ kb_aliases:
 - tc ingress 关键字过滤
 - TCP 分段绕过关键字
 - Range 分块重试
-- UofTCTF Firewall
 ---
 
 ## 一句话结论

@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:16:08+08:00'
-  notes: 已对照原文与图05核对：/api/v1/project/detail 拒绝后返回 trace_id，/feedback 的 stack_trace 为 hex pickle（8004...），解码得 type=FLAG_OBJECT、flag=ISCC{c4refu11_debug_tr4ce_l34k_1d0r}、project_id=flag-project-001、timestamp，与卡片一致。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图05核对：/api/v1/project/detail 拒绝后返回 trace_id，/feedback 的 stack_trace 为 hex pickle（8004...），解码得 type=FLAG_OBJECT、flag=flag{c4refu11_debug_tr4ce_l34k_1d0r}、project_id=flag-project-001、timestamp，与卡片一致。未验证点：PoC 未本机复跑；原文无受影响版本；frontmatter 无 sources/source_url。
 url: /docs/web/python/framework/web-python-framework-debug-feedback-trace-pickle-leak/
 draft: false
 kb_aliases:
@@ -65,7 +65,7 @@ kb_aliases:
 2. 向受保护接口提交请求（如 `{"project_id":"flag-project-001"}`），拿到 `error`、`message`、`trace_id`。
 3. 按提示访问 `/project/flag-project-001` 使 Cookie 更新，保留新会话。
 4. 向 `/feedback` 提交 `trace_id=<上一步的 ID>`，获取 JSON 响应中的 `stack_trace`、`metadata`、`request_data` 等字段。
-5. 对 `stack_trace` 做 hex 解码：`bytes.fromhex(...)`；用 `pickletools.dis` 查看结构，或直接 `strings`/正则搜索 `ISCC{`、`flag`。
+5. 对 `stack_trace` 做 hex 解码：`bytes.fromhex(...)`；用 `pickletools.dis` 查看结构，或直接 `strings`/正则搜索 `flag{`、`flag`。
 6. 从反序列化结果或可打印字符串中提取 flag；继续检查 `request_data`、`metadata` 是否泄露其他内部字段。
 
 ## PoC

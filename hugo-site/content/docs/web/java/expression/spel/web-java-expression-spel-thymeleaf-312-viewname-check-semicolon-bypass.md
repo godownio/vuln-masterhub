@@ -35,7 +35,7 @@ kb_aliases:
 - SpringRequestUtils 绕过
 - 分号绕过视图名校验
 - removeSemicolonContent 差异
-- 羊城杯 Thymeleaf
+- Thymeleaf
 ---
 
 ## 一句话结论

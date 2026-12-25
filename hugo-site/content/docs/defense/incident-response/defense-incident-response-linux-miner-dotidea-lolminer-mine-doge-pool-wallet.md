@@ -29,7 +29,7 @@ verification:
 url: /docs/defense/incident-response/defense-incident-response-linux-miner-dotidea-lolminer-mine-doge-pool-wallet/
 draft: false
 kb_aliases:
-- 陇剑杯 sevrer save
+- sevrer save
 - lolMiner 取证
 - mine_doge.sh
 - .idea 隐藏挖矿

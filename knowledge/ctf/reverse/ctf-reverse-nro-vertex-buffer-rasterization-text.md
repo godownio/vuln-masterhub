@@ -29,12 +29,12 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:08:59+08:00'
-  notes: 已对照原文核对：glBufferData 0x16650、6 float/顶点步长 24、glDrawArrays 0xEEE、数据偏移 0x44BC60 与 +0x10 shift、NDC 转屏幕与光栅化过滤条件均一致。注意点：原文脚本注释渲染文本为 texsaw{2switch1918462350923>，而原文最终 flag 为 texsaw{2switch1918402350923}，卡片采用最终 flag，属原文内部不一致；无 nro 附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：glBufferData 0x16650、6 float/顶点步长 24、glDrawArrays 0xEEE、数据偏移 0x44BC60 与 +0x10 shift、NDC 转屏幕与光栅化过滤条件均一致。注意点：原文脚本注释渲染文本为 flag{2switch1918462350923>，而原文最终 flag 为 flag{2switch1918402350923}，卡片采用最终 flag，属原文内部不一致；无 nro 附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
 
-`drawing.nro` 用 OpenGL 把一大块顶点数据画成白字：`glBufferData` 上传 `0x16650` 字节，`glVertexAttribPointer` 说明每顶点 6 个 float（`x,y,z,r,g,b`，步长 24），`glDrawArrays(GL_TRIANGLES,0,0xEEE)` 画三角形；把顶点流起点后移 `0x10` 后按 NDC 转屏幕坐标、光栅化三角形，即可读出 flag `texsaw{2switch1918402350923}`。
+`drawing.nro` 用 OpenGL 把一大块顶点数据画成白字：`glBufferData` 上传 `0x16650` 字节，`glVertexAttribPointer` 说明每顶点 6 个 float（`x,y,z,r,g,b`，步长 24），`glDrawArrays(GL_TRIANGLES,0,0xEEE)` 画三角形；把顶点流起点后移 `0x10` 后按 NDC 转屏幕坐标、光栅化三角形，即可读出 flag `flag{2switch1918402350923}`。
 
 ## 原理
 
@@ -43,7 +43,7 @@ verification:
 - **数据位置**：原始 NRO 里顶点数据在 `0x44BC60`，但题目叫 “not drawing”，前面多塞了 `0x10` 字节；直接按程序原样画会错位，必须把起点后移 `0x10` 才能还原真正的图。
 - **坐标转换**：OpenGL NDC `[-1,1]` → 屏幕 `sx=(x*0.5+0.5)*(W-1)`、`sy=(1-(y*0.5+0.5))*(H-1)`；本题 `W=1600,H=900`。
 - **过滤**：跳过非有限值、`|x|/|y|/|z|>2`、颜色越界、颜色均值 < 0.5 的三角形，避免尾部坏数据和背景。
-- **结果**：渲染出白字；最后一位可能画坏，按 flag 格式补 `}`；原文最终 flag `texsaw{2switch1918402350923}`。
+- **结果**：渲染出白字；最后一位可能画坏，按 flag 格式补 `}`；原文最终 flag `flag{2switch1918402350923}`。
 
 ## 触发条件
 

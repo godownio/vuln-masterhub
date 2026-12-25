@@ -25,7 +25,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V564
   verified_at: '2026-11-12T08:05:51+08:00'
-  notes: 已对照原文核对：原文给出华为杯startschool完整Express源码(/do、/view写data.html)与bot.js(zombie require、waitDuration、setCookie admin、visit 127.0.0.1/view)，payload document.write(this.constructor.constructor(...)) 内层为 return(global.process.mainModule.constructor._load(child_process).execSync(ls / > data.html).toString())，与卡一致；卡内bot页面脚本运行在Node进程、constructor.constructor取宿主Function、mainModule.constructor._load等价require、httpOnly Cookie挡不住（命令在bot进程内执行）均与原文逻辑吻合；原文未给bot端执行结果截图，属按源码推导。dedup无同链（binary-pwn-sandbox-escape-nodejs-vm-constructor-constructor共享原语但触发为vm执行用户脚本，属related不同环境）；4张图中无本卡对应图。未复跑；无组件版本，未set-versions。
+  notes: 已对照原文核对：原文给出startschool完整Express源码(/do、/view写data.html)与bot.js(zombie require、waitDuration、setCookie admin、visit 127.0.0.1/view)，payload document.write(this.constructor.constructor(...)) 内层为 return(global.process.mainModule.constructor._load(child_process).execSync(ls / > data.html).toString)，与卡一致；卡内bot页面脚本运行在Node进程、constructor.constructor取宿主Function、mainModule.constructor._load等价require、httpOnly Cookie挡不住（命令在bot进程内执行）均与原文逻辑吻合；原文未给bot端执行结果截图，属按源码推导。dedup无同链（binary-pwn-sandbox-escape-nodejs-vm-constructor-constructor共享原语但触发为vm执行用户脚本，属related不同环境）；4张图中无本卡对应图。未复跑；无组件版本，未set-versions。
 url: /docs/web/generic/xss/web-generic-xss-node-bot-zombie-constructor-process-rce/
 draft: false
 kb_aliases:
@@ -46,7 +46,7 @@ kb_aliases:
 - **bot 的渲染器就是 Node 进程**：`zombie` 是纯 Node 实现的无头浏览器，页面 `<script>` 由它在 Node 进程内解析执行；没有浏览器多进程沙箱，脚本的全局对象与 Node 运行时共享上下文。
 - **构造函数链拿宿主 Function**：脚本顶层 `this` 的 `constructor` 是宿主 `Object`，`Object.constructor` 是宿主 `Function`；`this.constructor.constructor(code)` 生成在宿主 Realm 求值的函数，因此能访问宿主 `global`，`Function("return global.process")()` 返回 Node 的 `process`。
 - **从 process 到命令执行**：`process.mainModule` 是 CommonJS 主模块，`process.mainModule.constructor` 是 `Module`，`_load` 等价于 `require`；`_load('child_process').execSync('cmd')` 在 bot 进程权限下执行系统命令并返回 stdout。原文用 `execSync('ls / > data.html')` 把结果写回 bot 访问的页面文件，攻击者再访问 `/view` 读取，形成回显。
-- **CTF 场景（华为杯 startschool）**：Express 的 `/do` 与 `/view` 把用户提交的姓名/年龄/专业/邮箱直接写进 `data.html`；`bot.js` 用 zombie 创建浏览器、设置 `admin` Cookie（`httpOnly: true`，但 zombie 设置的是它自己的 cookie jar）并访问 `http://127.0.0.1/view`。攻击者在 `data.html` 注入 `document.write(this.constructor.constructor(...))`，bot 访问时脚本执行，把 `ls /` 结果覆盖到 `data.html`，攻击者随后读取。
+- **CTF 场景**：Express 的 `/do` 与 `/view` 把用户提交的姓名/年龄/专业/邮箱直接写进 `data.html`；`bot.js` 用 zombie 创建浏览器、设置 `admin` Cookie（`httpOnly: true`，但 zombie 设置的是它自己的 cookie jar）并访问 `http://127.0.0.1/view`。攻击者在 `data.html` 注入 `document.write(this.constructor.constructor(...))`，bot 访问时脚本执行，把 `ls /` 结果覆盖到 `data.html`，攻击者随后读取。
 - **为什么 HTTP-only Cookie 挡不住**：脚本不需要读取 Cookie；bot 自己带着管理员 Cookie 访问页面，命令在 bot 进程内执行，直接读文件/执行命令即可。
 - **前提**：bot 用 Node 版无头浏览器（zombie/jsdom/vm 类）执行页面 JS；bot 会访问攻击者可控内容；bot 进程有敏感权限（读 flag 文件/内网）。
 

@@ -26,6 +26,7 @@
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [Hex-Rays 反编译不支持的新指令（ARMv8.3 PAC）会丢操作数：IDAPython 复用 HLT 的 CF_CHG1|CF_USE2|CF_USE3 特征位并加隐藏第三操作数，保留 __asm 且寄存器使用正确](tools-ida-hexrays-new-insn-hlt-feature-bits-hidden-operand.md) | verified | medium | 2026-12-20 |
 | [IDA Appcall：在调试进程上下文中调用样本函数，直接跑 RC4/解密/校验逻辑](tools-ida-appcall-debug-context-function-invocation.md) | verified | high | 2026-11-07 |
 | [IDA FLIRT/FLAIR 自定义静态库签名：从 .lib/.a 生成 .pat/.sig 恢复库函数名](tools-ida-flirt-flair-custom-library-signature.md) | verified | high | 2026-11-06 |
 | [IDA Hex-Rays ctree 宏还原：把 LIST_ENTRY 自指初始化折叠为 InitializeListHead(&x)](tools-ida-hexrays-ctree-initialize-list-head-fold.md) | verified | high | 2026-11-06 |
@@ -38,6 +39,8 @@
 | [IDAPython 批量解密调用点 XOR 字符串：回溯 mov r8d/lea rdx 参数并自动注释](tools-ida-xor-string-call-arg-backtrack-decrypt.md) | verified | high | 2026-11-06 |
 | [Ponce 符号执行解输入校验：符号化输入内存 + 关键比较断点 + SMT Negate and Inject 求解](tools-ida-ponce-symbolic-execution-smt-negate-inject.md) | verified | high | 2026-11-11 |
 | [内核驱动逆向：用源码结构体在 IDA Local Types 导入并校正 Hex-Rays 反编译](tools-ida-kernel-source-struct-import-decompiler-cleanup.md) | verified | high | 2026-11-06 |
+| [自定义指令集 binary 附带一个 DLL：识别为 IDA 处理器模块（processor_t/LPH）放入 procs，再逆 notify 的 ana/emu/out 还原指令语义](tools-ida-processor-module-custom-isa-reverse.md) | verified | medium | 2026-12-17 |
+| [静态链接 stripped ELF 的 libc 符号恢复：GCC 串锁定 libc 版本，加载 sig-database 同名 FLIRT 签名后从 __libc_start_main 定位 main](tools-ida-sig-database-libc-version-match-static-elf.md) | verified | medium | 2026-11-14 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

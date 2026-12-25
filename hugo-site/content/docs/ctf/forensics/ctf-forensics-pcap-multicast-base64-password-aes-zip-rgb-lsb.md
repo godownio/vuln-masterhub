@@ -25,7 +25,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:21:06+08:00'
-  notes: 已对照原文与图01-05核对：io,phs/conv,ip 显示 1500 UDP 组播噪声 + 9 TCP/HTTP 帧；组播 Base64 解出 ShengDongJiXi@36-1-6（图02）；HTTP JSON instruction 为 Base64 AES ZIP；解出 PNG 按 RGB LSB 得 ISCC{w1d3vf1c4t10no_1s_th3_k3y_t0_fvM1ct0Try}（图04/05），均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文与图01-05核对：io,phs/conv,ip 显示 1500 UDP 组播噪声 + 9 TCP/HTTP 帧；组播 Base64 解出 ShengDongJiXi@36-1-6（图02）；HTTP JSON instruction 为 Base64 AES ZIP；解出 PNG 按 RGB LSB 得 flag{w1d3vf1c4t10no_1s_th3_k3y_t0_fvM1ct0Try}（图04/05），均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/forensics/ctf-forensics-pcap-multicast-base64-password-aes-zip-rgb-lsb/
 draft: false
 kb_aliases:
@@ -46,7 +46,7 @@ kb_aliases:
 - **噪声层与指令层分离**：组播包数量大、目的地址固定、payload 看似随机，但其中夹带可打印 Base64；真正的控制指令只在极少的 HTTP 会话里。先做 `io,phs`/`conv,ip` 统计可以把分析量从上千包收缩到个位数会话。
 - **口令筛选**：对整份 pcap 做 `strings` 后按 Base64 字符集和长度筛候选，再要求解码结果可打印、含字母数字与至少一个特殊符号（`@-_!#$%^&*`），并按出现次数排序；动态附件会换口令，但规则不变。
 - **AES ZIP**：ZIP 的 AES 加密需要口令，`7z` 或 `pyzipper` 都可解；JSON 字段只是 Base64 包装。
-- **RGB-LSB**：内层 PNG 很小、颜色数极少，说明 RGB 通道只在最低位抖动；按行优先读取 `R,G,B` 的 bit 并每 8 位大端打包，字节流开头通常直接出现 `ISCC{`。
+- **RGB-LSB**：内层 PNG 很小、颜色数极少，说明 RGB 通道只在最低位抖动；按行优先读取 `R,G,B` 的 bit 并每 8 位大端打包，字节流开头通常直接出现 `flag{`。
 
 ## 触发条件
 

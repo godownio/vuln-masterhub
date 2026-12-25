@@ -20,7 +20,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:31:37+08:00'
-  notes: 已对照原文核对：M=2^32、前 8 个输出公开、A=(x3-x2)/(x2-x1)、C=x2-A*x1、seed=(x1-C)/A、前 8 输出回代验证、跳过前 8 取低字节作 XOR keystream、flag VishwaCTF{s33ds_4r3_n3v3r_s4f3_1ns1d3_pr1m3s_4nd_n01s3} 均一致（已手工核对公式）。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：M=2^32、前 8 个输出公开、A=(x3-x2)/(x2-x1)、C=x2-A*x1、seed=(x1-C)/A、前 8 输出回代验证、跳过前 8 取低字节作 XOR keystream、flag flag{...} 均一致（已手工核对公式）。未验证点：PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/crypto/prng/crypto-prng-lcg-known-modulus-xor-keystream/
 draft: false
 kb_aliases:

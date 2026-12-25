@@ -12,7 +12,6 @@ aliases:
 - 字节过滤 0x0f 0xcd 0x80 0x2f
 - RSP=0 shellcode
 - The Void Echo
-- NCTF pwn_worker
 tags:
 - pwn
 - shellcode

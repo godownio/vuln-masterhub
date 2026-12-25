@@ -42,7 +42,7 @@ kb_aliases:
 
 - `HashMap.readObject()` 在恢复键值对时调用 `putVal(hash(key), key, value, ...)`，其中 `hash(key)` 会调用 `key.hashCode()`。
 - `java.net.URL.hashCode()` 的实现是：若 `hashCode == -1`，则调用 `handler.hashCode(this)`；URL 的默认 handler 会解析主机名（DNS 查询），随后把结果缓存到 `hashCode` 字段。因此对一个指向攻击者域名的 URL 计算 hashCode 会产生一次 DNS 请求。
-- URL 的 `hashCode` 字段是 transient，反序列化后为初始值 -1，所以 `HashMap.readObject()` 时一定会重新计算并触发 DNS。
+- URL 的 `hashCode` 是普通整型字段（会随序列化流恢复，并非 transient）；URL 中 transient 的是 `handler`。因此生成 payload 时若为规避 put 触发的 DNS 而把它改成非 -1 值，必须在序列化前重置为 -1，否则目标端反序列化时 `URL.hashCode()` 会直接返回缓存值、不再重算，也就不会发起 DNS。
 - 在生成 payload 时，`HashMap.put(url, null)` 本身也会调用 `url.hashCode()`，导致生成端先发一次 DNS 请求，干扰“到底是生成时还是目标反序列化时触发”的判断。解决方法是反射把 `URL.hashCode` 先设为非 -1 的值（如 1），完成 `put` 后再设回 -1，再序列化。
 - URLDNS 只证明“目标会反序列化”，不执行命令、不加载类，因此适合作为无副作用的存在性探测。
 

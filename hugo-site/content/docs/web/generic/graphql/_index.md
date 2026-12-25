@@ -31,6 +31,7 @@ introspection、批量查询、注入与授权缺陷。
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
+| [GraphQL checkPass 把输入逐字符编码后在报错中回显：用密文前缀 oracle 逐位爆破出明文口令](web-generic-graphql-checkpass-encoded-prefix-oracle-bruteforce/) | verified | medium | 2026-12-14 |
 | [GraphQL CSRF：端点接受 x-www-form-urlencoded/GET 且无 CSRF Token，跨站自动提交表单以受害者身份执行 changeEmail mutation](web-generic-graphql-csrf-form-encoded-mutation/) | verified | high | 2026-11-11 |
 | [GraphQL importPaste 命令注入：host/port/path/scheme 拼进 curl，path=/; sleep 10 在服务端执行任意命令](web-generic-graphql-importpaste-command-injection/) | verified | high | 2026-11-08 |
 | [GraphQL systemDiagnostics 诊断查询把 cmd 参数直接交给 shell：uname -a 等命令输出原样回显](web-generic-graphql-systemdiagnostics-cmd-injection/) | verified | high | 2026-11-11 |

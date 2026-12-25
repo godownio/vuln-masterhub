@@ -28,7 +28,7 @@ updated: '2026-11-13'
 verification:
   verified_by: verifier-V651
   verified_at: '2026-11-13T05:04:08+08:00'
-  notes: 已对照原文（xz.aliyun.com/news/12489，Misc-3 2.4 节）与全部37张图逐张核对：图27 为被横向条纹化的 Password.png；图35 PIL+NumPy 按 for i in range(5) / z[:, i::5, :] = img[:, i::5, :] 拆分后某相位清晰显示 PPeRLR6SEmHGC，与卡内 PoC 的步长参数 N=5 逐字一致；图34/37 该密码成功解压 baseout.7z（flag.txt 为 DASCTF{d68b6013-d70a-4ada-926d-68fe3265360a}），与一句话结论一致；图36 Raster-Terminator 自动爆破横向步长并输出切割图，与卡内关联工具描述一致。dedup 报告 top 候选（螺旋置乱、低频缩小、16bit 低位等）均为不同隐写手法，无同一利用链；dup-scan.json 30 对不涉及本卡。CTF 无组件版本，不设 affected_versions。未验证点：未在本机重跑脚本（原文截图已给出结果）。
+  notes: 已对照原文（xz.aliyun.com/news/12489，Misc-3 2.4 节）与全部37张图逐张核对：图27 为被横向条纹化的 Password.png；图35 PIL+NumPy 按 for i in range(5) / z[:, i::5, :] = img[:, i::5, :] 拆分后某相位清晰显示 PPeRLR6SEmHGC，与卡内 PoC 的步长参数 N=5 逐字一致；图34/37 该密码成功解压 baseout.7z（flag.txt 为 flag{...}），与一句话结论一致；图36 Raster-Terminator 自动爆破横向步长并输出切割图，与卡内关联工具描述一致。dedup 报告 top 候选（螺旋置乱、低频缩小、16bit 低位等）均为不同隐写手法，无同一利用链；dup-scan.json 30 对不涉及本卡。CTF 无组件版本，不设 affected_versions。未验证点：未在本机重跑脚本（原文截图已给出结果）。
 ---
 
 ## 一句话结论

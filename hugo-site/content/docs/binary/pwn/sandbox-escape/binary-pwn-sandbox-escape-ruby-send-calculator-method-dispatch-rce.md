@@ -90,7 +90,7 @@ total 8
 -rwxr-xr-x 1 nobody nogroup 1164 Jul  2 06:11 run
 true
 > cat system flag.txt
-jail{me_when_i_uhhh_escape}
+flag{me_when_i_uhhh_escape}
 true
 ```
 

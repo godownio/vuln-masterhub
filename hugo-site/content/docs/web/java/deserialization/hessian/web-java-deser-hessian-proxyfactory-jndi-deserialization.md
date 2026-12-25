@@ -22,14 +22,14 @@ cve: []
 verification:
   verified_by: verifier-V8
   verified_at: '2026-11-05T00:31:53+08:00'
-  notes: 已对照原文与图 47-49 核对 HessianProxyFactory 实现 ObjectFactory、getObjectInstance→HessianProxy 动态代理、invoke 出站并 readReply 反序列化、HabF 头；原文来自 AliyunCTF2026，仅给服务端代码与 java-chains 截图，无完整执行截图，confidence medium 合理；PoC 未在本机执行。
+  notes: 已对照原文与图 47-49 核对 HessianProxyFactory 实现 ObjectFactory、getObjectInstance→HessianProxy 动态代理、invoke 出站并 readReply 反序列化、HabF 头；原文来自，仅给服务端代码与 java-chains 截图，无完整执行截图，confidence medium 合理；PoC 未在本机执行。
 url: /docs/web/java/deserialization/hessian/web-java-deser-hessian-proxyfactory-jndi-deserialization/
 draft: false
 kb_aliases:
 - HessianProxyFactory JNDI
 - JNDI 转 Hessian 反序列化
 - HessianProxy invoke readReply
-- AliyunCTF Hessian 链
+- Hessian 链
 - ObjectFactory Hessian 利用
 ---
 
@@ -95,7 +95,7 @@ if (code == 'H') {
 }
 ```
 
-原文将该链作为 AliyunCTF2026 的利用手法，并说明 java-chains 可生成对应 payload；原文未给出完整执行截图，confidence 标 medium。
+原文将该链作为 的利用手法，并说明 java-chains 可生成对应 payload；原文未给出完整执行截图，confidence 标 medium。
 
 ## 变体与关联
 

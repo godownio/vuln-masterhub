@@ -36,7 +36,7 @@ kb_aliases:
 - PassWAF2 hexdump
 - ASCII 列保留短标签
 - 反序列化写 track.php
-- 2024 春秋杯
+- 2024
 ---
 
 ## 一句话结论
@@ -79,7 +79,7 @@ kb_aliases:
 <?php
 class STU{ public $stu; }
 class SDU{ public $Dazhuan; }
-class CTF{ public $hackman; public $filename; }
+class flag{...}
 
 $sdu = new SDU();  $stu = new STU();  $ctf = new CTF();
 $sdu->Dazhuan = $stu;          // __wakeup 里 $stu() → STU::__invoke

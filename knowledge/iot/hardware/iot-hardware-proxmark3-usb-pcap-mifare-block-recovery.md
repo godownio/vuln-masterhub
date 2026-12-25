@@ -31,7 +31,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V274
   verified_at: '2026-11-07T23:22:43+08:00'
-  notes: 已对照原文核对：tshark -e usb.capdata导出、PM3a/PM3b帧magic/len/cmd解析、cmd 0x620对应mf_readblock_t{blockno,keytype,key[6]}、res[10:-2]写回out[blockno]、64块按块号重排取首字节拼接均与正文脚本及img01/02一致；最终crew{s3al_mak3_flag_l0ng_t0_c0v3r_th3s3_bl0cks!}与原文一致。未复跑原文pcapng。
+  notes: 已对照原文核对：tshark -e usb.capdata导出、PM3a/PM3b帧magic/len/cmd解析、cmd 0x620对应mf_readblock_t{blockno,keytype,key[6]}、res[10:-2]写回out[blockno]、64块按块号重排取首字节拼接均与正文脚本及img01/02一致；最终flag{s3al_mak3_flag_l0ng_t0_c0v3r_th3s3_bl0cks!}与原文一致。未复跑原文pcapng。
 ---
 
 ## 一句话结论
@@ -64,7 +64,7 @@ verification:
 3. 对 `cmd == 0x620` 的请求，读 `blockno = data[0]`，把响应 16 字节写入 `out[blockno]`。
 4. 忽略 0x107（version）、0x109（ping）、0x112（capabilities）等非读块命令。
 5. 把 `out` 的 64 块拼成 `card.bin`；取每块首字节、去掉 `\x00`，按块号顺序拼接为字符串。
-6. 检查是否得到 `flag{...}`/`crew{...}`；若字符缺失，确认块号解析与 CRC 偏移是否正确。
+6. 检查是否得到 `flag{...}`/`flag{...}`；若字符缺失，确认块号解析与 CRC 偏移是否正确。
 
 ## PoC
 

@@ -23,11 +23,12 @@ severity: high
 confidence: high
 status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-11-14'
 verification:
   verified_by: verifier-T1-28
   verified_at: '2026-11-08T15:06:05+08:00'
   notes: 已对照原文核对：图07-09 证实 %0d%0a 头注入、后端日志 a:admin、Apache/2.4.55 响应头与 curl PoC；affected_versions 已清空（2.4.55 系 Dockerfile 目标环境版本，原文未写受影响区间），CVE 保留自原文引用链接
+affected_versions: 2.4.0 <= Apache HTTP Server <= 2.4.55（另一原文显式标注的影响版本）
 ---
 
 ## 一句话结论

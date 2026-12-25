@@ -21,15 +21,16 @@ tags:
 - sqlmap
 - dollar-brace
 - tmall
-cve: []
+cve: [CVE-2024-40560]
 severity: high
 confidence: high
 status: verified
 created: '2026-11-07'
-updated: '2026-11-07'
+updated: '2026-12-10'
 verification:
   verified_by: verifier-V240
   verified_at: '2026-11-07T10:34:18+08:00'
+  additional_notes: 2026-12-10 依文章 17302（原标题标注 CVE-2024-40560，Mini-Tmall 后台未授权 reward 接口 SQL 时间盲注）补录 CVE 映射；该文 reward 注入场景即本卡的 RewardMapper.xml ORDER BY ${orderUtil.orderBy} 一处，未授权入口由 Tmall AdminPermissionFilter contains+穿越 卡覆盖，无独立新手法。
   notes: 对照原文 img/14-26：全局搜索 ${ 命中 ProductMapper.xml:88/134、ProductOrderMapper.xml:104、RewardMapper.xml:74、UserMapper.xml:70 五处 ORDER BY ${orderUtil.orderBy}；img/18 确认五个 Controller 以 orderBy/isDesc 构造 OrderUtil，仅空串转 null；img/22 sqlmap 判定 MySQL>=5.0.12 time-based blind，payload orderBy=1 AND (SELECT 1255 FROM (SELECT(SLEEP(5)))DGRX)，78 请求/64 次 500。与 mybatis-dollar-brace、java-identifier-table-order-by 通用卡差异成立。原文无版本信息。
 ---
 

@@ -93,7 +93,7 @@ cp[String.fromCharCode(101,120,101,99)]('whoami');
 ## 变体与关联
 
 - 变体（构造方式）：`atob()`/`Buffer.from(..., 'hex')`、`decodeURIComponent('%65%78%65%63')`、`String.raw`、多行注释/换行插在关键字中间（仅绕过行式匹配）等；本质都是“源码文本 ≠ 运行时字符串”。
-- 变体（组合绕过）：当 `+`、`concat`、`Buffer`、`\`、`[` `]` 都被同一条正则封禁时，用嵌套模板字符串 + `String.fromCharCode` + `Reflect.get`/`Reflect.ownKeys` 组合避开全部字面量，见 NKCTF 实例卡。
+- 变体（组合绕过）：当 `+`、`concat`、`Buffer`、`\`、`[` `]` 都被同一条正则封禁时，用嵌套模板字符串 + `String.fromCharCode` + `Reflect.get`/`Reflect.ownKeys` 组合避开全部字面量，见相关实例卡。
 - 边界：若 WAF 先对输入解码/常量折叠再匹配，或改用 AST 白名单（禁止字符串拼接、动态属性、反射），本手法失效；`String.fromCharCode` 需已知目标字符串的 ASCII 序列。
 - 关联：[[binary-pwn-sandbox-escape-nodejs-vm-waf-reflect-ownkeys-bypass]]（同一套构造手法在 vm 沙箱 + 方括号封禁场景下的完整逃逸链）、[[web-nodejs-expression-blacklist-string-concat-process-env]]（Bun 表达式 `includes` 黑名单下的拼接绕过）、[[web-nodejs-child-process-exec-keyword-waf-spawn-bypass]]（换 API 而非换字符串的另一种绕过思路）。
 - 关联：[[web-python-waf-bypass-dynamic-attribute-keyword-split]]（Python 中字符串拼接/`getattr`/`chr` 的同类运行时构造思路）。

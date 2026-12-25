@@ -47,7 +47,7 @@ kb_aliases:
 - **密钥派生**：点击序列 `VVFGDXGFAXXV` 先按步长 4 交错重排：`tmp = ''.join(seq[i] for start in [1,0,2,3] for i in range(start, len(seq), 4))` → `VXXVDAFGXGFV`。然后每 2 字符一组，按 row/col 表映射到 36 字符字母表 `1t3k7lmhy2s6n58wfzoqpe9gcjuxbdairv04` 的下标，查 S-box 后与递增计数器 `ctr = (ctr + 0x13) & 0xff` 异或，得到 32 字节 key。
 - **row/col 表**：`row = {'A':0,'D':6,'F':12,'G':18,'V':24,'X':30}`，`col = {'A':0,'D':1,'F':2,'G':3,'V':4,'X':5}`；`alph[row[a] + col[b]]` 的取值范围是 0..35。
 - **密文**：base64 `z5hNvYOCx3SmRtyC9LmQdCI8NG6wcQ4l63I8Jkmg6cY=` 解码后每字节 XOR `0x66`，得到 `a9fe2bdbe5e4a112c020bae492dff612445a5208d61768438d145a402fc68fa0`。
-- **为什么能解**：S-box 是双射，逆表可构造；AES 的线性层和密钥扩展结构不变，按标准逆流程即可。本题明文 `whi5ker_7r4ce_ayAP`，flag 为 `ISCC{whi5ker_7r4ce_ayAP}`。
+- **为什么能解**：S-box 是双射，逆表可构造；AES 的线性层和密钥扩展结构不变，按标准逆流程即可。本题明文 `whi5ker_7r4ce_ayAP`，flag 为 `flag{whi5ker_7r4ce_ayAP}`。
 
 ## 触发条件
 
@@ -63,7 +63,7 @@ kb_aliases:
 3. 从 DEX 恢复点击序列、坐标表和 36 字符字母表；按步长 4 重排并派生 32 字节 key。
 4. base64 解码密文，逐字节 XOR `0x66`。
 5. 用自定义 S-box 做 AES-256 密钥扩展（SubWord 用 S-box），按标准逆轮解密每个 16 字节块。
-6. 去 NUL/填充，拼 `ISCC{...}`；用重新加密或 native 校验复核。
+6. 去 NUL/填充，拼 `flag{...}`；用重新加密或 native 校验复核。
 
 ## PoC
 

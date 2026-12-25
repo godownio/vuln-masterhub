@@ -22,7 +22,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-T2-3W6
   verified_at: '2026-11-09T00:36:21+08:00'
-  notes: 已对照原文核对（ACTF 2023 master of orw）：seccomp 规则逐条禁 read/write/open/pread64/writev/sendfile/execve/openat/execveat 等并 KILL、未列 425/426；io_uring_setup+io_uring_enter 两次系统调用、IORING_OFF_SQ_RING/CQ_RING/SQES 偏移 0/0x8000000/0x10000000、三次 mmap、sq_off.array/tail 与 cq_off.cqes 用法、SQE opcode 0x12/0x16/0x17（18/22/23）与 rbp=rdx+0xa00 的寄存器残值用法均与正文一致；本次核对未读取图片（本篇正文无 img 引用），仅依据正文；未验证点为汇编 shellcode 依赖具体栈布局与寄存器残值，属题目定制，未在本环境复跑；0x1ac/0x1b5 等规则语义未逐一确认；原文为 CTF 题未标受影响版本，未填 affected_versions
+  notes: 已对照原文核对：seccomp 规则逐条禁 read/write/open/pread64/writev/sendfile/execve/openat/execveat 等并 KILL、未列 425/426；io_uring_setup+io_uring_enter 两次系统调用、IORING_OFF_SQ_RING/CQ_RING/SQES 偏移 0/0x8000000/0x10000000、三次 mmap、sq_off.array/tail 与 cq_off.cqes 用法、SQE opcode 0x12/0x16/0x17（18/22/23）与 rbp=rdx+0xa00 的寄存器残值用法均与正文一致；本次核对未读取图片（本篇正文无 img 引用），仅依据正文；未验证点为汇编 shellcode 依赖具体栈布局与寄存器残值，属题目定制，未在本环境复跑；0x1ac/0x1b5 等规则语义未逐一确认；原文为 CTF 题未标受影响版本，未填 affected_versions
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-seccomp-io-uring-sqe-openat-read-write/
 draft: false
 kb_aliases:
@@ -30,7 +30,6 @@ kb_aliases:
 - io_uring_setup io_uring_enter ORW
 - seccomp 黑名单漏 io_uring
 - shellcode 用 io_uring 读 flag
-- ACTF master of orw
 ---
 
 ## 一句话结论

@@ -23,7 +23,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:22:43+08:00'
-  notes: 已对照原文核对：/backup/app.py.bak 的 doc 字典、doc.get(title) 回显、doc.get(flag) 被拦、BuiltinBridge 索引 117 的 __builtins__[chr]、chr(102/108/97/103) 拼 flag、回显 ISCC{enterprise_red_doc_preview}，均与卡片一致。未验证点：PoC 未本机复跑；原文无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：/backup/app.py.bak 的 doc 字典、doc.get(title) 回显、doc.get(flag) 被拦、BuiltinBridge 索引 117 的 __builtins__[chr]、chr(102/108/97/103) 拼 flag、回显 flag{enterprise_red_doc_preview}，均与卡片一致。未验证点：PoC 未本机复跑；原文无组件版本；frontmatter 无 sources/source_url。
 url: /docs/web/python/ssti/web-python-ssti-jinja2-flag-keyword-chr-subclass-index-bypass/
 draft: false
 kb_aliases:

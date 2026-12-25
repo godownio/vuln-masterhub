@@ -131,7 +131,7 @@ echo: <base64(serialize(hashtable))>
 
 - 变体：Hibernate 版本不同时 getter 链入口可能变化；`GetterMethodImpl` 可指向其他无参 getter；JRMP 内层可用 CC1/CC3/CC4/Jackson；若目标不出网，可改用 `RMIConnector`/`JdbcRowSetImpl` 等本地二次反序列化点（见关联卡）。
 - 关联：[[web-java-deser-readobject-reflection-rmiconnector-secondary]]（`YouFindThis` 反射 + `RMIConnector.connect(Map)` 的本地二次反序列化，适合不出网场景）、[[web-java-deserialization-jackson-pojonode-spring-aop-templatesimpl-jdk17]]（内层 POJONode/EventListenerList 链）、[[web-java-deser-commonscollections-cc1-transformedmap]]、[[web-java-deser-commonscollections-cc6-cc3-templatesimpl]]（内层 CC 链）、[[web-java-deserialization-hashmap-business-field-local-file-read]]（Hashtable/HashMap 触发 hashCode 的类似入口）。
-- 同题：ISCTF `Regretful_Deser`，JDK 8u472 + Hibernate 5.6.15 + commons-collections 3.2.1；入口 `/api/echo` 的 `Pass` 哈希碰撞 + `echo` 反序列化。
+- 同题（某 CTF 题），JDK 8u472 + Hibernate 5.6.15 + commons-collections 3.2.1；入口 `/api/echo` 的 `Pass` 哈希碰撞 + `echo` 反序列化。
 
 ## 检测与防御
 

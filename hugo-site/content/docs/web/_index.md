@@ -37,7 +37,7 @@ Web 应用漏洞、框架/组件利用、协议与认证、注入与文件类问
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
-| （暂无卡片） | | | |
+| [字符集受限命令注入：禁用 `/` 与 `;` 时用 `cd ..` + `echo $(pwd)` 拼出 /flag，cp/tar 经可读文件外带](web-command-injection-cd-pwd-path-reconstruction-exfil/) | verified | medium | 2026-12-13 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

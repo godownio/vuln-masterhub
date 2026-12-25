@@ -6,7 +6,6 @@ domain: ai-security
 path: ai-security/supply-chain
 technique: textgenwebui-lora-adapter-torchscript-weights-only-bypass-filewrite
 aliases:
-- VCTF2025 ez_train
 - training.py adapter_model.bin
 - LoRA 训练 torch.load
 - weights_only=True 绕过

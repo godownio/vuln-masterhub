@@ -6,7 +6,6 @@ domain: binary
 path: binary/pwn/heap
 technique: cjson-unicode-overflow-array-spray-house-of-orange-protobuf-rop
 aliases:
-- Real World CTF Corrupted GI
 - cJSON 堆溢出 RCE
 - 数组喷堆绕过 WAF
 - House of Orange 双 free chunk
@@ -33,7 +32,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V574
   verified_at: '2026-11-12T11:01:28+08:00'
-  notes: 已对照12916原文(中英双语726行)与全部4图核对，无读取失败：图01数组节点喷堆缩小top、图02申请大块释放旧top(House of Orange)、图03再次构造第二个free chunk、图04溢出第一个free chunk改第二个fd构造fastbin attack，与卡片原理/步骤一致。原文parse_string代码确认\u后ptr+=4越过长度计算所见的引号导致溢出；WAF用PCRE2\s与cJSON skip(≤0x20)差异绕过数组正则(script用\x11)；完整pwntools脚本含两次House of Orange(size 0x1041→0x41、0x21f81→0xb1)、fastbin fake fd 0x67601a、protobuf data段.alloc/.free函数指针pivot、mov rax,[rdi+0x28]取getenv加system-getenv偏移、ROP call rax执行命令，卡片技术点/PoC与之一致。原文只写较早版本cJSON、未给版本区间，affected_versions空缺正确。dedup：首位为卡片自身；与binary-pwn-heap-cjson-parse-string-unicode-escape-unbounded-overflow同sink但该卡仅溢出原语(confidence medium、未打通RCE)，新卡为Real World CTF Corrupted GI完整CGI+WAF+Full RELRO+protobuf RCE链；与house-of-orange系列打GOT/hook的卡目标与环境不同，非同链，库内无同题卡。frontmatter无sources与既有卡规范一致；内部wiki链接均存在。PoC未复跑。
+  notes: 已对照12916原文(中英双语726行)与全部4图核对，无读取失败：图01数组节点喷堆缩小top、图02申请大块释放旧top(House of Orange)、图03再次构造第二个free chunk、图04溢出第一个free chunk改第二个fd构造fastbin attack，与卡片原理/步骤一致。原文parse_string代码确认\u后ptr+=4越过长度计算所见的引号导致溢出；WAF用PCRE2\s与cJSON skip(≤0x20)差异绕过数组正则(script用\x11)；完整pwntools脚本含两次House of Orange(size 0x1041→0x41、0x21f81→0xb1)、fastbin fake fd 0x67601a、protobuf data段.alloc/.free函数指针pivot、mov rax,[rdi+0x28]取getenv加system-getenv偏移、ROP call rax执行命令，卡片技术点/PoC与之一致。原文只写较早版本cJSON、未给版本区间，affected_versions空缺正确。dedup：首位为卡片自身；与binary-pwn-heap-cjson-parse-string-unicode-escape-unbounded-overflow同sink但该卡仅溢出原语(confidence medium、未打通RCE)，新卡为完整 CGI+WAF+Full RELRO+protobuf RCE 链；与house-of-orange系列打GOT/hook的卡目标与环境不同，非同链，库内无同题卡。frontmatter无sources与既有卡规范一致；内部wiki链接均存在。PoC未复跑。
 ---
 
 ## 一句话结论

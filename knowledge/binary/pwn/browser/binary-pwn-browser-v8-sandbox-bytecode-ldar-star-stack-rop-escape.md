@@ -57,7 +57,7 @@ V8 沙箱把 JS 对象堆限制在指针压缩笼内，沙箱内的任意读写�
 
 # PoC
 
-见原文 exp（Google CTF 2023 v8box 官方解法复现）：核心片段——
+见原文 exp（某 CTF 题解法复现）：核心片段——
 
 ```javascript
 let memory = new DataView(new Sandbox.MemoryView(0, 0x100000000));

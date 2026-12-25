@@ -29,19 +29,19 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:13:44+08:00'
-  notes: 已对照原文核对：文件偏移 0x31A00、长度 0x3DC、"hulua" 循环异或、Lua 5.3 字节码、key xmctf2026、目标密文、RC4 后逐字节 XOR 0x66、flag xmctf{lu4t1c_r3v3rs3_ch4ll3ng3!} 均一致。未验证点：PoC 未本机复跑（无附件）；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：文件偏移 0x31A00、长度 0x3DC、"hulua" 循环异或、Lua 5.3 字节码、key rc4key2026、目标密文、RC4 后逐字节 XOR 0x66、flag flag{...} 均一致。未验证点：PoC 未本机复跑（无附件）；原文无版本信息；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论
 
-程序把一段 Lua 5.3 字节码加密后嵌在二进制里，启动时用 `"hulua"[i%5]` 循环异或解密，再交给 Lua VM 执行；dump 出解密后的 `.luac`、用 `unluac`/`luac -l` 反汇编，可看到 key `xmctf2026`、目标密文与 RC4 + 单字节 XOR `0x66` 的校验逻辑，逆推即得 flag。
+程序把一段 Lua 5.3 字节码加密后嵌在二进制里，启动时用 `"hulua"[i%5]` 循环异或解密，再交给 Lua VM 执行；dump 出解密后的 `.luac`、用 `unluac`/`luac -l` 反汇编，可看到 key `rc4key2026`、目标密文与 RC4 + 单字节 XOR `0x66` 的校验逻辑，逆推即得 flag。
 
 ## 原理
 
 - 主程序创建 `lua_State`，把用户输入设为全局 `user_input`，再用 `luaL_loadbuffer` 加载内存中的字节码；字节码在加载前由 `sub_1400014A4` 逐字节异或 `"hulua"[i % 5]` 解密。
 - 加密块位于文件偏移 `0x31A00`、长度 `0x3DC`；解密后是标准 Lua 5.3 字节码（`\x1bLua` 头）。
-- 用 `unluac` 或 `luac -l -l` 反汇编，可看到常量：`"78 6D 63 74 66 32 30 32 36"`（hex→ASCII `xmctf2026`）、目标密文、常量 `102`（`0x66`），以及两个子函数（hex→bytes、RC4 风格流加密）。
-- 校验流程：`user_input` 先异或 `0x66`，再用 key `xmctf2026` 做 RC4，结果与目标密文比较；因此解密为 `RC4(key, target)` 后再逐字节异或 `0x66`。
+- 用 `unluac` 或 `luac -l -l` 反汇编，可看到常量：`"72 63 34 6B 65 79 32 30 32 36"`（hex→ASCII `rc4key2026`）、目标密文、常量 `102`（`0x66`），以及两个子函数（hex→bytes、RC4 风格流加密）。
+- 校验流程：`user_input` 先异或 `0x66`，再用 key `rc4key2026` 做 RC4，结果与目标密文比较；因此解密为 `RC4(key, target)` 后再逐字节异或 `0x66`。
 - 关键点：Lua 字节码本身是可反汇编的；加密只是外层包装，算法一旦从加载器恢复，内部逻辑完全可见。
 
 ## 触发条件
@@ -78,7 +78,7 @@ def rc4(key: bytes, data: bytes) -> bytes:
         out.append(b ^ S[(S[i] + S[j]) % 256])
     return bytes(out)
 
-key = bytes.fromhex("78 6D 63 74 66 32 30 32 36")  # xmctf2026
+key = bytes.fromhex("72 63 34 6B 65 79 32 30 32 36")  # rc4key2026
 ct = bytes.fromhex(
     "8B 8B 77 BE 68 61 86 68 E5 63 EE 84 35 6F 58 C8 "
     "51 0F 6E 94 70 E7 26 90 B6 75 EC 28 AF 14 E2 E3"

@@ -30,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V127
   verified_at: '2026-11-06T04:22:25+08:00'
-  notes: 已对照原文核对：注册 admin/admin123、flag-project-001、/api/v1/project/detail 拒绝返回 trace_id、/feedback 回读 stack_trace、hex pickle 解出 type=FLAG_OBJECT/flag=ISCC{c4refu11_debug_tr4ce_l34k_1d0r}，均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：注册 admin/admin123、flag-project-001、/api/v1/project/detail 拒绝返回 trace_id、/feedback 回读 stack_trace、hex pickle 解出 type=FLAG_OBJECT/flag=flag{c4refu11_debug_tr4ce_l34k_1d0r}，均与卡片一致。未验证点：PoC 未本机复跑；CTF 无组件版本；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

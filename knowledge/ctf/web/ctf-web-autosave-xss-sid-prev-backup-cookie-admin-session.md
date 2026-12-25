@@ -7,7 +7,6 @@ path: ctf/web
 technique: autosave-xss-sid-prev-backup-cookie-hijack
 aliases:
 - Personal Blog
-- UofTCTF Personal Blog
 - autosave 存储型 XSS
 - sid_prev cookie
 - magic link 备份旧会话
@@ -31,7 +30,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V166
   verified_at: '2026-11-06T13:58:45+08:00'
-  notes: 已对照原文与图01核对：/api/save 走 sanitizeHtml 而 /api/autosave 原样写 draftContent、编辑页非转义渲染、cookieOptions httpOnly:false、/magic/:token 把旧 sid 复制到 sid_prev、resolveSession 只看 sid、/flag 只查 isAdmin、report 相对路径用 APP_ORIGIN 补全；exp 链 autosave XSS→magic→report→读 sid_prev→换 sid→fetch /flag→写回文章均与原文一致。图01 显示取得 uoftctf{533M5_l1k3_17_W4snt_50_p3r50n41...}。无 sources/source_url；技术卡无产品版本。未在本机复跑。
+  notes: 已对照原文与图01核对：/api/save 走 sanitizeHtml 而 /api/autosave 原样写 draftContent、编辑页非转义渲染、cookieOptions httpOnly:false、/magic/:token 把旧 sid 复制到 sid_prev、resolveSession 只看 sid、/flag 只查 isAdmin、report 相对路径用 APP_ORIGIN 补全；exp 链 autosave XSS→magic→report→读 sid_prev→换 sid→fetch /flag→写回文章均与原文一致。图01 显示取得 flag{...}。无 sources/source_url；技术卡无产品版本。未在本机复跑。
 ---
 
 ## 一句话结论

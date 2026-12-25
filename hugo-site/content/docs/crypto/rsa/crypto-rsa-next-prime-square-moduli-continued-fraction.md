@@ -32,7 +32,6 @@ kb_aliases:
 - p1^2*q1 RSA
 - 连分数恢复 q1
 - 完全平方因子
-- HECTF ez_rsa
 ---
 
 ## 一句话结论
@@ -112,7 +111,7 @@ for num, den in convergents(n2, n1):
     break
 ```
 
-原文输出：`HECTF{cRoss_0v3r_v&ry_yOxi}`。
+原文输出：`flag{...}`。
 
 ## 变体与关联
 

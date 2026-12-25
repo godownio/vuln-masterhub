@@ -12,7 +12,6 @@ aliases:
 - -2147483648
 - read 长度绕过
 - 0x30 栈缓冲区溢出
-- 2025 安徽省赛 abs
 tags:
 - pwn
 - stack

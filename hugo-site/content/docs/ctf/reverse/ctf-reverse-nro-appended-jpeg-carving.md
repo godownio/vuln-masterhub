@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:08:47+08:00'
-  notes: 已对照原文核对：NRO 尾部 JPEG SOI/EOI 偏移 5931064/5937349、6285 字节、256x256、flag texsaw{switch96959d49370} 均一致。未验证点：无 nro 附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：NRO 尾部 JPEG SOI/EOI 偏移 5931064/5937349、6285 字节、256x256、flag flag{switch96959d49370} 均一致。未验证点：无 nro 附件，PoC 未复跑；CTF 题无受影响版本；frontmatter 无 sources/source_url。
 url: /docs/ctf/reverse/ctf-reverse-nro-appended-jpeg-carving/
 draft: false
 kb_aliases:
@@ -36,7 +36,7 @@ kb_aliases:
 
 ## 一句话结论
 
-`drawing.nro` 是 Switch homebrew 可执行文件，文件尾部追加了一张完整 JPEG；在二进制中搜 `FF D8 FF`（SOI）到 `FF D9`（EOI）的边界，按偏移切片即可 carve 出 6285 字节的 256×256 JPEG，图片上就是 flag `texsaw{switch96959d49370}`。
+`drawing.nro` 是 Switch homebrew 可执行文件，文件尾部追加了一张完整 JPEG；在二进制中搜 `FF D8 FF`（SOI）到 `FF D9`（EOI）的边界，按偏移切片即可 carve 出 6285 字节的 256×256 JPEG，图片上就是 flag `flag{switch96959d49370}`。
 
 ## 原理
 
@@ -44,7 +44,7 @@ kb_aliases:
 - **JPEG 边界**：JPEG 以 `FF D8 FF` 开始（SOI + APP0/其他标记），以 `FF D9` 结束（EOI）。在二进制中搜索这两个标记，取第一处 SOI 和其后第一处 EOI，即可切出完整 JPEG。
 - **本题数据**：起始偏移 `5931064`、结束偏移 `5937349`，长度 `6285`；`file` 识别为 `JPEG image data, JFIF standard 1.01, 256x256`，说明 carve 正确。
 - **为什么不是误切**：`file` 能识别为有效 JPEG，且图片内容可读；若切到随机数据，`file` 不会给出完整 JPEG 头/尺寸。
-- **结果**：图片上显示 `texsaw{switch96959d49370}`。
+- **结果**：图片上显示 `flag{switch96959d49370}`。
 
 ## 触发条件
 

@@ -31,7 +31,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V91
   verified_at: '2026-11-05T19:39:07+08:00'
-  notes: 已对照原文与5图核对：Set_VPN malloc(0xf0)、custom_ptr=+0xe8、apply_cb=+0x10、pass=0x20 跨字段覆盖、Edit_VPN_Custom memcpy 写、Apply_VPN call [vpn_list+0x10]；gdb 图确认 RDX=...5c21(dispatch_action+116)、RDI=...94f0、堆上 jmp 0x...95f0 及 execve 写 flag，最终 GET /flag.html 得到 SUCTF{test_flag}。原文为 CTF 题复现且链已打通；无组件版本标记，未设 affected_versions。frontmatter无sources/source_url。
+  notes: 已对照原文与5图核对：Set_VPN malloc(0xf0)、custom_ptr=+0xe8、apply_cb=+0x10、pass=0x20 跨字段覆盖、Edit_VPN_Custom memcpy 写、Apply_VPN call [vpn_list+0x10]；gdb 图确认 RDX=...5c21(dispatch_action+116)、RDI=...94f0、堆上 jmp 0x...95f0 及 execve 写 flag，最终 GET /flag.html 得到 flag{...}。原文为 CTF 题复现且链已打通；无组件版本标记，未设 affected_versions。frontmatter无sources/source_url。
 ---
 
 ## 一句话结论

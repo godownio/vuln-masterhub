@@ -32,6 +32,7 @@ verification:
   verified_by: verifier-V8
   verified_at: '2026-11-05T00:31:49+08:00'
   notes: 已对照原文图 50-61 核对 SwingLazyValue/ProxyLazyValue.createValue、UIDefaults.get、PKCS9Attributes/MimeTypeParameterList/XString/AudioFileFormat.Type 触发 toString、ServerManagerImpl/JavaWrapper/MethodUtil/Trampoline 等 sink；原文多数 sink 仅给 POC 链接未内联完整代码，卡内已如实注明；PoC 未在本机执行。
+  additional_notes: 2026-12-12 依文章 16858 复核修正：JDK-only 链写文件 sink 的类路径应为 com.sun.org.apache.xml.internal.security.utils.JavaUtils（原误记为 xalan.internal.utils），与公开链及本文 payload 一致。
 ---
 
 ## 一句话结论
@@ -56,7 +57,7 @@ Hessian 反序列化触发 `toString` 后，可经 `UIDefaults.get()` 调用 `Pr
   - `ServerManagerImpl.getActiveServers` → `ServerTableEntry.activate` → `Runtime.getRuntime().exec(activationCmd)`（getter 触发，也可配合 fastjson/jackson）；
   - `ClassPathXmlApplicationContext(String)` 构造方法加载远程/本地 XML（需 spring-context）；
   - `com.sun.tools.javac.processing.JavaWrapper._main` → `runMain` 反射调用目标类 public static void `_main(String[])`（JDK<8u251，可配合 BCEL 加载字节码）；
-  - `com.sun.org.apache.xalan.internal.utils.JavaUtils.writeBytesToFilename` 写文件 + `System.load` 加载 dll/so（一次请求完成写文件与加载）；
+  - `com.sun.org.apache.xml.internal.security.utils.JavaUtils.writeBytesToFilename` 写文件 + `System.load` 加载 dll/so（一次请求完成写文件与加载）；
   - `DumpBytecode.dumpBytecode`（nashorn.jar，JDK8，需 ProxyLazyValue 加载）；
   - `MethodUtil.invoke` 把可调用范围从 public static 扩展到 public 实例方法。
 

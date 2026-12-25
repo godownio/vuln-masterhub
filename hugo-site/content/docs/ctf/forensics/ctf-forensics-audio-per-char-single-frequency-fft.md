@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:29:34+08:00'
-  notes: 已对照原文核对：每字符频率 freq=((ch^0xA5)+0x11)*9+500、44100Hz、每字符 0x14AC=5292 样本（0.12s）、正弦采样 sin(2πf i/44100)*28000、分段 FFT 主频反查字符、flag kashiCTF{MUSIC_VIBES_but_all_1_w4nt_15_a_MDrOrq} 均一致。未验证点：无 WAV 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：每字符频率 freq=((ch^0xA5)+0x11)*9+500、44100Hz、每字符 0x14AC=5292 样本（0.12s）、正弦采样 sin(2πf i/44100)*28000、分段 FFT 主频反查字符、flag flag{...} 均一致。未验证点：无 WAV 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/ctf/forensics/ctf-forensics-audio-per-char-single-frequency-fft/
 draft: false
 kb_aliases:
@@ -56,7 +56,7 @@ kb_aliases:
 3. 按段长切分音频；对每段加 Hanning 窗、做 `rfft`，取非直流最大峰对应频率。
 4. 用频率表最近邻反查字符；按顺序拼接。
 5. 若结果有噪声，调整段长/窗函数/峰值插值，或对相邻段做平滑；检查是否有静音/间隔段。
-6. 输出 flag；必要时用已知前缀（如 `kashiCTF{`）校准偏移/频率表。
+6. 输出 flag；必要时用已知前缀（如 `flag{`）校准偏移/频率表。
 
 ## PoC
 
@@ -84,7 +84,7 @@ for i in range(0, len(audio) - seg_len + 1, seg_len):
 print("".join(out))
 ```
 
-说明：PoC 为原文 exp 的结构化精简，未在本机执行；原文还原出 `kashiCTF{MUSIC_VIBES_but_all_1_w4nt_15_a_MDrOrq}`。
+说明：PoC 为原文 exp 的结构化精简，未在本机执行；原文还原出 `flag{...}`。
 
 ## 变体与关联
 

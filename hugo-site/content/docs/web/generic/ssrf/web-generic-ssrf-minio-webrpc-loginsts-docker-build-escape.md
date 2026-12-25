@@ -14,6 +14,7 @@ tags:
 - remote-build
 - container-escape
 cve: []
+affected_versions: MinIO RELEASE.2021-01-30T00-20-58Z 之前（原文明确）
 severity: critical
 confidence: high
 status: verified
@@ -23,6 +24,7 @@ verification:
   verified_by: verifier-T2-3W
   verified_at: '2026-11-08T17:13:23+08:00'
   notes: 已对照原文核对（/minio/webrpc web.LoginSTS、Host 可控、307 Location 指向 127.0.0.1:2375、/build?remote=、Dockerfile 内 bash /dev/tcp 发包一致）；本次核对未读取图片，仅依据正文；未验证 MinIO 受影响版本区间
+  additional_notes: 2026-12-12 依文章 16772 补录受影响版本：原文明确 MinIO RELEASE.2021-01-30T00-20-58Z 之前存在该链；该文与本草稿同链，不另建卡。
 url: /docs/web/generic/ssrf/web-generic-ssrf-minio-webrpc-loginsts-docker-build-escape/
 draft: false
 kb_aliases:

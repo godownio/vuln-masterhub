@@ -28,9 +28,9 @@ status: verified
 created: '2026-11-06'
 updated: '2026-11-06'
 verification:
-  verified_by: verifier-V154
-  verified_at: '2026-11-06T07:40:40+08:00'
-  notes: 已对照原文与4张图核对：show() read(0,buf,0x30) 后 printf(buf)、全保护；exp 用 %7$p%11$p 泄 libc/栈（-0x84570/-0x118）、one_gadget 0xe3b01、ogg1=ogg&0xffffff、ogg2=((ogg>>24)&0xffffff)-ogg1、payload ljust(0x20)+p64(stack)+p64(stack+3)、%10$n/%11$n 指向 buf+0x20/0x28 的重叠 3+3 字节写与原文一致；图01-03 为栈布局/参数/调试过程，图04 专门指出 Python 中 - 优先级高于 & 的括号错误，卡内已还原。未验证点：原文为 2026 楚慧杯 house_1 非预期解，未本机复跑；one_gadget 约束与 %10/%11 参数槽、stack 偏移需按目标 libc/栈帧复核（卡内 confidence=medium 已注明）；图02/03 含作者调试中间态；frontmatter 无 sources/source_url（全库惯例）。
+ verified_by: verifier-V154
+ verified_at: '2026-11-06T07:40:40+08:00'
+ notes: 已对照原文与4张图核对：show read(0,buf,0x30) 后 printf(buf)、全保护；exp 用 %7$p%11$p 泄 libc/栈（0x84570/-0x118）、one_gadget 0xe3b01、ogg1=ogg&0xffffff、ogg2=((ogg>>24)&0xffffff)-ogg1、payload ljust(0x20)+p64(stack)+p64(stack+3)、%10$n/%11$n 指向 buf+0x20/0x28 的重叠 3+3 字节写与原文一致；图01-03 为栈布局/参数/调试过程，图04 专门指出 Python 中 - 优先级高于 & 的括号错误，卡内已还原。未验证点：原文为 2026 house_1 非预期解，未本机复跑；one_gadget 约束与 %10/%11 参数槽、stack 偏移需按目标 libc/栈帧复核（卡内 confidence=medium 已注明）；图02/03 含作者调试中间态；frontmatter 无 sources/source_url（全库惯例）。
 ---
 
 ## 一句话结论

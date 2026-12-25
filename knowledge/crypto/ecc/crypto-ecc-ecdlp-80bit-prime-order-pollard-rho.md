@@ -57,7 +57,7 @@ verification:
 2. 定义 `G = E(Gx, Gy)`、`Q = E(Qx, Qy)`，确认 `G` 的阶为 `n`（`n*G == E(0)`）。
 3. 调用 `discrete_log_rho(Q, G, ord=n, operation='+')`；也可用 `discrete_log(Q, G, ord=n, operation='+')` 让 Sage 自动选择算法。
 4. 单进程耗时较长；把随机游走按起点/步进拆分到多进程（或使用 Sage 的并行接口），汇总碰撞结果。
-5. 得到 `a` 后按题目编码转回字节（本题 `a = int(flag[5:-1], 16)`），验证 `a*G == Q`，再按 `0xGame{...}` 包裹提交。
+5. 得到 `a` 后按题目编码转回字节（本题 `a = int(flag[5:-1], 16)`），验证 `a*G == Q`，再按 `flag{...}` 包裹提交。
 
 ## PoC
 
@@ -79,7 +79,7 @@ print(hex(a))
 assert a * G == Q
 ```
 
-本题解出的 `a` 对应 `0xGame{c9d1bdbf5b83a0742072}`。
+本题解出的 `a` 对应 `flag{c9d1bdbf5b83a0742072}`。
 
 ## 变体与关联
 

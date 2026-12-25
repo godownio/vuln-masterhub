@@ -85,7 +85,7 @@ for y in range(h):
 img.save("flag_rev.png")
 ```
 
-随后用二维码工具扫描 `flag_rev.png`；原文还原出的二维码解码后得到 flag（形如 `sknb{...}`）。
+随后用二维码工具扫描 `flag_rev.png`；原文还原出的二维码解码后得到 flag（形如 `flag{...}`）。
 
 ## 变体与关联
 

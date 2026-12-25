@@ -25,9 +25,9 @@ status: verified
 created: '2026-11-11'
 updated: '2026-11-11'
 verification:
-  verified_by: verifier-V536
-  verified_at: '2026-11-11T18:39:20+08:00'
-  notes: 已对照原文与 img02-06 逐张核对：/chfs/files?filepath= 返回 JSON 目录列表（img02）、filepath=../../../../../ 上跳可见 flag 目录（img03/04）、filepath=.. 列出的 base64 文件名可解码为 admin:gdgm.edu.cn@M1n9K1n9P@as（img05）、/chfs/downloaddir/../../../../flag 返回 application/zip 且含 flag/flag.txt（img06）、单文件走 /chfs/shared（原文正文）——卡片与原文一致。证据来自 VNCTF2024 CutePath CTF 题环境，卡片已标 confidence low 并注明真实产品需自行验证版本/默认配置，符合规范。原文『先创建目录再拦截 downloaddir 请求』的触发技巧卡片未收录（直接构造请求即可复现，不影响链条）。dedup 0 duplicate，与 luckyframeweb/mee-admin/zipdownload 等『下载接口拼接路径』卡非同链。保留。
+ verified_by: verifier-V536
+ verified_at: '2026-11-11T18:39:20+08:00'
+ notes: 已对照原文与 img02-06 逐张核对：/chfs/files?filepath= 返回 JSON 目录列表（img02）、filepath=../../../../../ 上跳可见 flag 目录（img03/04）、filepath=.. 列出的 base64 文件名可解码为 admin:gdgm.edu.cn@M1n9K1n9P@as（img05）、/chfs/downloaddir/../../../../flag 返回 application/zip 且含 flag/flag.txt（img06）、单文件走 /chfs/shared（原文正文）——卡片与原文一致。证据来自 CutePath CTF 题环境，卡片已标 confidence low 并注明真实产品需自行验证版本/默认配置，符合规范。原文『先创建目录再拦截 downloaddir 请求』的触发技巧卡片未收录（直接构造请求即可复现，不影响链条）。dedup 0 duplicate，与 luckyframeweb/mee-admin/zipdownload 等『下载接口拼接路径』卡非同链。保留。
 ---
 
 ## 一句话结论

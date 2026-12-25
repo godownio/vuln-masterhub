@@ -31,9 +31,13 @@ weight: 1
 <!-- AUTO-INDEX:START -->
 | 卡片 | 状态 | 置信度 | 更新时间 |
 |---|---|---|---|
-| [CB1 CommonsBeanutils BeanComparator + PriorityQueue 触发 TemplatesImpl](web-java-deser-commonsbeanutils-cb1-beancomparator-priorityqueue/) | verified | high | 2026-11-05 |
+| [CB BeanComparator 以 property=object 触发 SignedObject.getObject 二次反序列化，绕过 resolveClass 类名黑名单](web-java-deser-commonsbeanutils-beancomparator-signedobject-secondary/) | verified | high | 2026-12-13 |
+| [CB1 CommonsBeanutils BeanComparator + PriorityQueue 触发 TemplatesImpl](web-java-deser-commonsbeanutils-cb1-beancomparator-priorityqueue/) | verified | high | 2026-11-13 |
 | [CC4/CC2 PriorityQueue + TransformingComparator 触发 TemplatesImpl 字节码](web-java-deser-commonscollections-cc4-priorityqueue-templatesimpl/) | verified | high | 2026-11-05 |
+| [Click1 链：PriorityQueue + Click Column$ColumnComparator 反射 getter 触发 TemplatesImpl](web-java-deser-click1-columncomparator-priorityqueue-templatesimpl/) | verified | high | 2026-11-17 |
 | [Commons Collections 4.0 CC2 链：PriorityQueue → TransformingComparator → ChainedTransformer/InvokerTransformer 反射执行 Runtime.exec 或 TemplatesImpl](web-java-deser-commonscollections-cc2-chained-invoker-priorityqueue/) | verified | high | 2026-11-07 |
+| [commons-collections4 TreeBag 入口链：TreeBag.readObject → AbstractMapBag.doReadObject → TreeMap.put 比较触发 TransformingComparator → InvokerTransformer → TemplatesImpl](web-java-deser-commonscollections4-treebag-transformingcomparator-templatesimpl/) | verified | high | 2026-11-14 |
+| [CommonsBeanutils CB1 链在无 Commons Collections 环境：BeanComparator 双参构造换 AttrCompare 比较器](web-java-deser-commonsbeanutils-cb1-attrompare-no-commonscollections/) | verified | high | 2026-11-13 |
 | [Fury 二次反序列化桥：UsingToStringOrdering→AbstractMemoryDataStore→IOUtils.deserialize 触发二阶段 gadget](web-java-deser-fury-usingtostring-datastore-ioutils-secondary-deser/) | verified | high | 2026-11-06 |
 | [Fury 反序列化经 PriorityQueue/TransformingComparator 触发 AspectJ StoreableCachingMap：写 JRE 扩展 jar 加载 RCE](web-java-deser-fury-priorityqueue-aspectj-jre-jar-write-rce/) | verified | high | 2026-11-06 |
 | [Fury 反序列化黑名单绕过：feilong PropertyComparator + PriorityQueue 触发 getter → Hutool MapProxy/BeanConverter 二次反序列化 → TemplatesImpl RCE](web-java-deser-comparator-fury-mapproxy-beanconverter-secondary-deser-templatesimpl-rce/) | verified | high | 2026-11-07 |
@@ -42,6 +46,7 @@ weight: 1
 | [PriorityQueue 比较器触发 toString 的通用构造](priorityqueue/) | draft | medium | 2026-11-04 |
 | [Rhino 环境下 Comparator 链触发 toString](rhino/) | draft | medium | 2026-11-04 |
 | [ysoserial Jython 链（jython <= 2.5.2）：PyFunction 代理 Comparator + PyBytecode 执行 CPython 字节码写文件并 execfile](web-java-deser-jython-pyfunction-pybytecode/) | verified | high | 2026-11-11 |
+| [包白名单反序列化绕过：任意 getter 动态代理作 PriorityQueue 比较器，compare 触发 SignedObject.getObject 二次反序列化](web-java-deser-comparator-priorityqueue-proxy-getter-signedobject-second-deser/) | verified | high | 2026-12-10 |
 <!-- AUTO-INDEX:END -->
 
 ## 新增规范

@@ -11,7 +11,6 @@ aliases:
 - 业务逻辑后置绕过
 - JSON 配置藏 WebShell
 - 调试分支免杀
-- 伏魔杯 AI 检测绕过
 tags:
 - ai-security
 - detection-bypass

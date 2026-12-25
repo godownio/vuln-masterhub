@@ -10,7 +10,6 @@ aliases:
 - hardlink softlink LNKPTR
 - VFS 任意读写
 - SROP ORW
-- NCTF VFS
 - inode 表任意地址读写
 tags:
 - pwn
@@ -57,7 +56,7 @@ verification:
 ## 触发条件
 
 - 目标为 VFS 模拟器，提供 `HARDLINK`/`SOFTLINK`/`READ`/`WRITE`/`TOUCH`/`LIST`/`QUIT` 命令；inode 表与 disk 在可预测的栈/全局布局。
-- 漏洞版本：hardlink 不检查 `inode_accessible`、softlink 对 `type == 1` 跳过 `perm` 复制（如原文 NCTF2026 VFS）。
+- 漏洞版本：hardlink 不检查 `inode_accessible`、softlink 对 `type == 1` 跳过 `perm` 复制（如原文 VFS）。
 - 程序 Partial RELRO、No canary、No PIE、NX；seccomp 放行全部 syscall（包含 rt_sigreturn）；有可写返回地址/栈空间。
 - 已知或可泄露 libc 基址（write@GOT）与栈/inode 表地址；能通过 `READ/WRITE` 触发任意读写。
 - SROP 需要 `rt_sigreturn` 系统调用可用（seccomp 允许或未过滤）；栈空间足够放多个 frame。

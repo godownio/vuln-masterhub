@@ -12,9 +12,13 @@ tags:
 - reflective-loading
 severity: medium
 confidence: high
-status: draft
+status: verified
 created: '2026-11-08'
-updated: '2026-11-08'
+updated: '2026-12-22'
+verification:
+  verified_by: verifier-V1546
+  verified_at: '2026-12-22T17:25:09+08:00'
+  notes: 已对照原文全文与图01/03/04/08/09核对：伪装 New Purchase Order.exe（描述 QuantumCalc Pro，图01）、Form1.InitializeComponent 中 GetObject("sv") as Bitmap、RetrieveColorData(bitmap, list, 71680) 以 GetPixel 按 R/G/B 收集字节（图03/04）、LateBinding.LateGet(AppDomain.CurrentDomain, null, GetString("az") 返回 Load) 反射加载、GetTypes()[0] 得 MainForm 后 Activator.CreateInstance（原文）；第二阶段从自身资源再取 Bitmap 并经 RestoreOriginalBitmap 还原（图08/09）后 dump、动态解析类名方法名 Invoke 调用（FgNZFlgdye）；第三阶段经 de4dot 反混淆后含 Defender 排除、复制自身、schtasks XML 计划任务与傀儡进程注入（图17/20/21/28），均与原文一致；dedup 与 code-analysis-reverse-windows-dotnet-multistage-resource-assembly-load-dump 为 related（对方为资源字节数组自引用 XOR 解密循环 + dnSpy 模块 dump，本卡为 Bitmap 像素隐写 + LateBinding 动态调用，提取机制不同），非同链；未设 affected_versions；未执行 PoC。
 url: /docs/code-analysis/reverse/windows/dotnet-bitmap-stego-multistage-reflective-load/
 draft: false
 kb_aliases:

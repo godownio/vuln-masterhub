@@ -30,7 +30,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V227
   verified_at: '2026-11-07T06:35:40+08:00'
-  notes: 已对照原文 crypto1 题目、Sage 脚本与 img04-09 核对：dp*e-1 枚举 k 得 P/Q、f(x)=x^2-(P+Q)x+P*Q、small_roots 得 m、Beaufort+位置移位还原与 flag DASCTF{OVVCMCWIEUVYDSJRHDQPRG} 均一致；m=223bit/28 字节，满足 m<n^(1/2)。与 18856 标准 n 上 dp 分解卡为 related：本卡分解的是复合模数 N=P*Q 且多一步 Coppersmith，非重复。未验证点：未本机复跑 Sage。
+  notes: 已对照原文 crypto1 题目、Sage 脚本与 img04-09 核对：dp*e-1 枚举 k 得 P/Q、f(x)=x^2-(P+Q)x+P*Q、small_roots 得 m、Beaufort+位置移位还原与 flag flag{...} 均一致；m=223bit/28 字节，满足 m<n^(1/2)。与 18856 标准 n 上 dp 分解卡为 related：本卡分解的是复合模数 N=P*Q 且多一步 Coppersmith，非重复。未验证点：未本机复跑 Sage。
 ---
 
 ## 一句话结论
@@ -58,7 +58,7 @@ verification:
 1. 计算 `temp = dp*e - 1`；枚举 k=1..100000，若 `temp % k == 0`，令 `P=(temp//k)+1`，检查 `N % P == 0`，命中后 `Q = N//P`。
 2. 在 Sage 中构造 `f = x^2 - (P+Q)*x + P*Q` over `Zmod(n)`，调用 `f.small_roots()` 得到 m。
 3. `m` 转 bytes 得到中间字符串；按题目格式补回 `{}`（若被截断）。
-4. 用 Beaufort（密钥 "DASCTF"）解密一次（自反），再按字符位置减 `index+1` 恢复原始大写字母串。
+4. 用 Beaufort（密钥 ""）解密一次（自反），再按字符位置减 `index+1` 恢复原始大写字母串。
 5. 得到 flag。
 
 ## PoC
@@ -90,7 +90,7 @@ Python（逆 Beaufort + 位置移位）：
 ```python
 from Crypto.Util.number import long_to_bytes
 LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-KEY = 'DASCTF'
+KEY = 'flag'
 
 def beaufort(text, key=KEY):
     res, ki = [], 0
@@ -114,7 +114,7 @@ flag = ''.join(
 print(flag)
 ```
 
-原文运行结果：`DASCTF{OVVCMCWIEUVYDSJRHDQPRG}`。
+原文运行结果：`flag{...}`。
 
 ## 变体与关联
 

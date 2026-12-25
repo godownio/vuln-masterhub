@@ -8,7 +8,6 @@ technique: ret2shellcode-mprotect-bss-rwx
 aliases:
 - mprotect ret2shellcode
 - bss 页可执行
-- GDOUCTF Shellcode
 - 短 shellcode 23 字节
 - 全局变量写 shellcode
 - RWX 页利用
@@ -30,7 +29,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V117
   verified_at: '2026-11-06T01:44:57+08:00'
-  notes: 已对照原文与29张图核对：GDOUCTF 2023 Shellcode 主函数 buf[10] 位于 rbp-0xA、mprotect 将 &stdout 所在 bss 页置 RWX、read(0,&name,0x25)、第二次 read(0,buf,0x40)；name_address=0x6010A0 与最终脚本一致，偏移 0x0A+8=0x12 与原文一致；23/22 字节短 shellcode 以原文最终脚本 b0 3b 版本为准（该版本实为22字节，正文另列 6a 3b 58 的23字节版本）。未验证点：未复跑 exp；无受影响版本/CVE；frontmatter 无 sources/source_url。
+  notes: 已对照原文与29张图核对：主函数 buf[10] 位于 rbp-0xA、mprotect 将 &stdout 所在 bss 页置 RWX、read(0,&name,0x25)、第二次 read(0,buf,0x40)；name_address=0x6010A0 与最终脚本一致，偏移 0x0A+8=0x12 与原文一致；23/22 字节短 shellcode 以原文最终脚本 b0 3b 版本为准（该版本实为22字节，正文另列 6a 3b 58 的23字节版本）。未验证点：未复跑 exp；无受影响版本/CVE；frontmatter 无 sources/source_url。
 ---
 
 ## 一句话结论

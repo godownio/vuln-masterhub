@@ -17,9 +17,13 @@ tags:
 cve: []
 severity: low
 confidence: high
-status: draft
+status: verified
 created: '2026-11-13'
 updated: '2026-11-13'
+verification:
+  verified_by: verifier-V698
+  verified_at: '2026-11-13T20:10:30+08:00'
+  notes: 已对照原文与全部22张截图核对：图01 ELF shared object+libc.so.6、图02 __libc_start_main thunk 的 XREF[2] 两个引用（0010108b(c)/00103fc0(*)）、图03 调用点前 LEA RDI,[FUN_001011a1]、图04/05 main 栈帧与 printf、图07/08 scanf 与 DAT_00102027=%d、图09 main 负数检查 JS 与 factorial 调用、图10-13 变量/函数重命名、图14/15/17 factorial 循环 MOV EAX,i→CMP EAX,[input]→JLE LAB_0010117e（3b 45 ec / 7e e3）、图16 函数图、图18-20 Patch Instruction：CMP dword ptr [RBP + -0x14],EAX 编码 39 45 ec，JLE→JNC 0x0010117e 编码 73 e3，与卡内步骤和字节表逐字一致；图21 Export ELF、图22 原版输入 2147483647 挂起（^C）而补丁版输出 The factorial of 2147483647 is 1.。原文自述的残留缺陷（补丁只修死循环、64 位累乘溢出导致结果为 1）已在卡内原理“修复边界”、PoC 验证结果与变体“正确修复”三处如实注明。dedup：首候选为卡自身 exact，次候选 ctf-pwn-signed-int-wrap-range-check-system 判 new（sink 为 scanf 回绕绕过范围校验拿 shell，与本卡 Ghidra 补丁工作流不同链）；dup-scan 无涉及本卡 pair。未验证点：未本机复跑；原文未给源码，卡内等价 C 代码已注明非原文样本；无 sources/source_url。
 url: /docs/tools/ghidra/tools-ghidra-listing-patch-signed-comparison-loop/
 draft: false
 kb_aliases:

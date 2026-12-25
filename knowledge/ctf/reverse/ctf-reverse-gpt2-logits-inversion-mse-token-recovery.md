@@ -42,7 +42,7 @@ verification:
 - **逐步恢复**：从第 1 个 token 开始，每次只枚举候选集，恢复一个 token 后把它加入前缀，继续下一个位置；84 步即可恢复整段 84 个 token。
 - **剪枝**：
   - 字符集约束：只保留 decode 后落在 `[A-Za-z0-9_{}]` 且长度 1–5 的 token，过滤控制符、空格和长 BPE 残片；
-  - 前缀 hint：flag 常以 `LilacCTF{` 开头，可把前 6 步候选锁死为 `L`/`il`/`ac`/`CT`/`F`/`{`；
+  - 前缀 hint：flag 常以 `flag{` 开头，可据此锁定开头若干步的候选；
   - 批量评估：一次把几百个候选拼成 batch 前向，取每行最后一位 logits；
   - loss 断崖：某步 best loss 突然大于 `1e-3`，说明前缀走歪，应回溯/换候选。
 - **为什么可行**：题目通常用公开模型（如 `gpt2-medium`）在固定环境生成 target logits，没有加噪/量化；模型是确定性的，logits 就是“输入的函数”，因此可逐位反推。
@@ -60,7 +60,7 @@ verification:
 1. 加载 `target_logits.npy`，确认形状、`seq_len`、`vocab_size` 与模型配置一致。
 2. 加载同一模型（`GPT2LMHeadModel`/`GPT2Tokenizer`），`model.eval()`，固定 dtype/设备。
 3. 构造全局候选 token：遍历 vocab，`tokenizer.decode([tid])` 长度 1–5 且字符都在允许集合内。
-4. 对前几个已知前缀（如 `LilacCTF{`）用 hint 锁定候选，避免早期分支。
+4. 对前几个已知前缀（如 `flag{`）用 hint 锁定候选，避免早期分支。
 5. 逐位置恢复：对每个候选 `c` 组 batch `prefix+[c]`，取 `logits[:, -1, :]`，与 `target_logits[0, t-1, :]` 做 MSE，选最小。
 6. 记录 best loss；若某步 loss > `1e-3`，回溯上一步换次优候选或扩大候选集。
 7. 恢复完 `seq_len` 个 token 后 `tokenizer.decode`，检查 `flag{...}` 格式；必要时用 loss 断崖定位并手工修正。

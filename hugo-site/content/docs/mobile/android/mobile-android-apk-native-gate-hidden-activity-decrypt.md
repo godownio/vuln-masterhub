@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V124
   verified_at: '2026-11-06T04:32:00+08:00'
-  notes: 已对照原文核对：包名 com.ctf.artgallery、GalleryActivity 长按延迟 800ms 启动 CanvasActivity、g() 的 nativeLoaded/反调试/runtimeSignal/verifyGateNative/decryptFlagNative 流程、verifyGateNative 的 x^=0x6c8e9cf5+mix32==0xd15ea5ed、decryptFlagNative 不使用 signal、三段 11 字节交错/33 字节 perm/LCG 0x19660d/0x3c6ef35f/nibble sbox/ror8 与 flag VishwaCTF{secret_gallery_exposed} 均一致。未验证点：无 APK 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
+  notes: 已对照原文核对：包名 com.ctf.artgallery、GalleryActivity 长按延迟 800ms 启动 CanvasActivity、g() 的 nativeLoaded/反调试/runtimeSignal/verifyGateNative/decryptFlagNative 流程、verifyGateNative 的 x^=0x6c8e9cf5+mix32==0xd15ea5ed、decryptFlagNative 不使用 signal、三段 11 字节交错/33 字节 perm/LCG 0x19660d/0x3c6ef35f/nibble sbox/ror8 与 flag flag{...} 均一致。未验证点：无 APK 附件，PoC 未本机复跑；原文无版本信息；frontmatter 无 sources/source_url。
 url: /docs/mobile/android/mobile-android-apk-native-gate-hidden-activity-decrypt/
 draft: false
 kb_aliases:

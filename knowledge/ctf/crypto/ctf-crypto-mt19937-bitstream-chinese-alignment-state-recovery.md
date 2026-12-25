@@ -44,7 +44,7 @@ verification:
 - **错位陷阱**：若按“除逗号句号外的所有字符都消耗 bit”来对齐，遇到非中文（数字、英文、标点）时不会消耗 bit，但错误实现会消耗，导致从某处开始整体错位，后续全盘乱码、SHA-256 对不上。
 - **状态恢复**：Python `random` 是 MT19937，内部 624 个 32-bit 状态；拿到连续 624 个 `getrandbits(32)` 的 **tempered** 输出即可 `untemper` 还原状态。本题 19968 个 bit 正好对应 624 个 32-bit 输出。
 - **预测**：`random.Random().setstate((3, tuple(state + [624]), None))` 克隆状态；继续 `getrandbits(32)` 补齐剩余 bit；再按“中文位”规则解密全文。
-- **验证**：对还原明文计算 `sha256`，按题目格式 `LilacCTF{<sha256>}` 提交。
+- **验证**：对还原明文计算 `sha256`，按题目格式 `flag{...}` 提交。
 
 ## 触发条件
 
@@ -123,7 +123,7 @@ for ch in ciphertext:
     else:
         out.append(ch)
 plain = "".join(out)
-print("LilacCTF{" + hashlib.sha256(plain.encode()).hexdigest() + "}")
+print("flag{...}")
 ```
 
 说明：PoC 按原文的 `getrandbits(50000)`/中文位规则重写；`known_plain` 需足够长（≥19968 个中文 bit）。未在本机对附件复跑。

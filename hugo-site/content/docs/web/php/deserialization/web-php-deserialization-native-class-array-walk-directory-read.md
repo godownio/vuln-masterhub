@@ -115,7 +115,7 @@ echo serialize($S);
 ?>
 ```
 
-说明：原文在 [GHCTF 2024 新生赛] ezzz_unserialize 中实测列出根目录并发现 flag 文件名；`md5(md5('esW')) == 123` 的具体取值依赖 PHP 弱比较，迁移时需按目标验证。本库未复跑。
+说明：原文在 [ 新生赛] ezzz_unserialize 中实测列出根目录并发现 flag 文件名；`md5(md5('esW')) == 123` 的具体取值依赖 PHP 弱比较，迁移时需按目标验证。本库未复跑。
 
 ## 变体与关联
 

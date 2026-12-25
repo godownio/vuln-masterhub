@@ -15,7 +15,8 @@ tags:
 - cms
 - httpclient
 affected_versions: PublicCMS V4.0.202302.e（原文源码版本）
-cve: []
+cve:
+- CVE-2024-40544
 severity: medium
 confidence: high
 status: verified
@@ -25,6 +26,7 @@ verification:
   verified_by: verifier-V276
   verified_at: '2026-11-07T23:50:37+08:00'
   notes: 已对照原文与 17 张图核对：img02-03 MethodController 分发、img06 @RequestMapping(/method/{name}) 与 appToken 校验/authorizedApis、img08 GetHtmlMethod 的 url/parameters/body/headers 与 GET/POST 分支、img09 /api/appToken 换 token（appToken 93bcd6b2...、expiryDate 1699458910219）、img10/11 127.0.0.1:3306 7ms、8888 2055ms 的时延探测均一致；affected_versions 为原文源码目录 V4.0.202302.e（img01），保留。
+  additional_notes: 2026-12-11 依文章 16955 补录：该文为同一 /api/method/getHtml + appToken SSRF 的 CVE-2024-40544 编号（同端点、同流程、同回显/端口探测），并入本卡 cve 与别名，不另建卡。
 url: /docs/web/generic/ssrf/web-generic-ssrf-publiccms-method-gethtml-apptoken/
 draft: false
 kb_aliases:
@@ -35,6 +37,7 @@ kb_aliases:
 - appToken 接口
 - PublicCMS 应用授权
 - 时延端口探测
+- CVE-2024-40544
 ---
 
 ## 一句话结论

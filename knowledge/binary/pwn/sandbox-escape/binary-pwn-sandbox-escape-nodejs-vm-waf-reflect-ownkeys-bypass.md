@@ -6,7 +6,6 @@ domain: binary
 path: binary/pwn/sandbox-escape
 technique: nodejs-vm-escape-waf-reflect-keyword-bypass
 aliases:
-- NKCTF 2024 全世界最简单的 ctf
 - vm 沙箱逃逸 WAF 绕过
 - Reflect.ownKeys 绕过黑名单
 - String.fromCharCode 绕过 process
@@ -34,7 +33,7 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V291
   verified_at: '2026-11-08T08:23:26+08:00'
-  notes: 已对照原文核对：NKCTF WAF正则(无/i)、Process.toLowerCase/String.fromCharCode拼process、Reflect.get+Reflect.ownKeys替代方括号与exec字面量、Proxy get陷阱+arguments.callee.caller取宿主函数均与原文一致；PoC中按原文意图用return global并通过Reflect取process；未本机执行。
+  notes: 已对照原文核对：WAF正则(无/i)、Process.toLowerCase/String.fromCharCode拼process、Reflect.get+Reflect.ownKeys替代方括号与exec字面量、Proxy get陷阱+arguments.callee.caller取宿主函数均与原文一致；PoC中按原文意图用return global并通过Reflect取process；未本机执行。
 ---
 
 ## 一句话结论

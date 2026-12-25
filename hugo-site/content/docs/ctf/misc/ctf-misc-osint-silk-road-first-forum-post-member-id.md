@@ -77,13 +77,13 @@ s = "altoid_243390_http://tydgccykixpbu6uz.onion"
 rot13 = codecs.encode(s, 'rot_13')
 b64 = base64.b64encode(rot13.encode()).decode()
 sha256 = hashlib.sha256(b64.encode()).hexdigest()
-print("Vianu_CTF{" + sha256 + "}")
+print("flag{...}")
 ```
 
 输出：
 
 ```text
-Vianu_CTF{dd951c9000a8f8d90d1afcb7d1b31049f161e53b3d3547114319b2cb6cbf52fe}
+flag{...}
 ```
 
 原文还强调：帖子/用户资料中的地址为 `http://tydgccykixpbu6uz.onion`，Profile 显示 Member # 243390、注册时间 01/27/11；PoC 未在本机复跑。

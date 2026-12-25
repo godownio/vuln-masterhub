@@ -22,7 +22,7 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-V371
   verified_at: '2026-11-09T05:53:42+08:00'
-  notes: 已对照原文核对；图09 file:///d:/1.txt、图10 netdoc:/d:/1.txt 读文件结果 {XXE=XXE ATTACK}、图11 netdoc:///var/www/html/ 返回 pass.html/index.html/LCTF.php 等目录项与卡内 PoC 一致；协议支持表（图06）含 netdoc；原文未在 Java Web 目标上打通 OOB，仅本地演示
+  notes: 已对照原文核对；图09 file:///d:/1.txt、图10 netdoc:/d:/1.txt 读文件结果 {XXE=XXE ATTACK}、图11 netdoc:///var/www/html/ 返回 pass.html/index.html/flag.php 等目录项与卡内 PoC 一致；协议支持表（图06）含 netdoc；原文未在 Java Web 目标上打通 OOB，仅本地演示
 url: /docs/web/generic/xxe/web-generic-xxe-java-netdoc-file-directory-listing/
 draft: false
 kb_aliases:

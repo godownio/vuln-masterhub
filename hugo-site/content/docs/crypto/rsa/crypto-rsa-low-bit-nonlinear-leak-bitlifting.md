@@ -22,7 +22,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V156
   verified_at: '2026-11-06T07:40:09+08:00'
-  notes: 已对照原文rsa Level3与图60核对：从p,q为奇数(1,1)起逐位枚举，要求p*q≡n mod 2^(k+1)且leak_mod(p,q,k+1)≡leak，循环range(1,1536)，leak表达式含p*C1^q*C2^(p&q)<<64^(p|q)<<48^(p^q)*C3、S=(p+q)&(2^128-1)、T=(p*q)&(2^64-1)、L=(A+S)^T，与原文逐行一致。PoC已用原文n/c/leak本机复跑，恢复3072-bit n的p/q并解出dart{379c9308-e9a8-45a1-bd55-45bbd822e86d}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
+  notes: 已对照原文rsa Level3与图60核对：从p,q为奇数(1,1)起逐位枚举，要求p*q≡n mod 2^(k+1)且leak_mod(p,q,k+1)≡leak，循环range(1,1536)，leak表达式含p*C1^q*C2^(p&q)<<64^(p|q)<<48^(p^q)*C3、S=(p+q)&(2^128-1)、T=(p*q)&(2^64-1)、L=(A+S)^T，与原文逐行一致。PoC已用原文n/c/leak本机复跑，恢复3072-bit n的p/q并解出flag{379c9308-e9a8-45a1-bd55-45bbd822e86d}。未验证点：CTF题无组件版本，未设置versions；frontmatter无sources/source_url。
 url: /docs/crypto/rsa/crypto-rsa-low-bit-nonlinear-leak-bitlifting/
 draft: false
 kb_aliases:
@@ -31,7 +31,6 @@ kb_aliases:
 - 非线性 leak 恢复
 - 部分密钥泄漏
 - 逐位枚举分解 N
-- 阿里CTF rsa level3
 ---
 
 ## 一句话结论

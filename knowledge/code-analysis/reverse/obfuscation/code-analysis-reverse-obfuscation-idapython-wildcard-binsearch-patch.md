@@ -27,9 +27,9 @@ status: verified
 created: '2026-11-09'
 updated: '2026-11-09'
 verification:
-  verified_by: verifier-V382
-  verified_at: '2026-11-09T08:43:00+08:00'
-  notes: 已对照原文第六节去花脚本与 GFCTF/NCTF 例题脚本核对：ida_bytes.bin_search(start,end,pattern,mask,flags)、BIN_SEARCH_FORWARD/NOBREAK/NOSHOW、BADADDR 语义正确；worker 对原文 mask 的修正复核成立——原文 replace('00','01') 使固定字节 mask=0x01，IDA 位掩码语义下只比较最低位会误报，本卡改为固定字节 0xFF/通配 0x00 的严格写法正确(pattern 处通配填 0 亦正确)；半字节掩码 0x0F 的说明正确。与 tools-ida-xor-string-call-arg-backtrack-decrypt 等现有 IDAPython 卡任务不同，非重复。原文未给版本，已 clear。
+ verified_by: verifier-V382
+ verified_at: '2026-11-09T08:43:00+08:00'
+ notes: 已对照原文第六节去花脚本与原文例题脚本核对：ida_bytes.bin_search(start,end,pattern,mask,flags)、BIN_SEARCH_FORWARD/NOBREAK/NOSHOW、BADADDR 语义正确；worker 对原文 mask 的修正复核成立——原文 replace('00','01') 使固定字节 mask=0x01，IDA 位掩码语义下只比较最低位会误报，本卡改为固定字节 0xFF/通配 0x00 的严格写法正确(pattern 处通配填 0 亦正确)；半字节掩码 0x0F 的说明正确。与 tools-ida-xor-string-call-arg-backtrack-decrypt 等现有 IDAPython 卡任务不同，非重复。原文未给版本，已 clear。
 ---
 
 ## 一句话结论
@@ -101,7 +101,7 @@ for hit in find_all(0x1000, 0x5000, "EB FF C0 BF ?? 00 00 00 E8"):
 
 - **文本模式编译**：IDA 自带 `parse_binpat_str` 可解析 `"48 8B ?? ?0 90"` 这类带半字节通配的文本模式，得到 `compiled_binpat_t` 后用 `bin_search` 的编译版接口；适合需要 nibble 级通配的场景。
 - **只搜不 patch**：`find_bytes`/`bin_search` 可用于定位后下断点、动态跟踪；patch 只是后续动作。
-- **关联**：[[code-analysis-reverse-obfuscation-arm64-jni-onload-junk-jump-br-patch]]（`bin_search` 精确模式 + 模拟求跳转目标 + keystone patch）、[[code-analysis-reverse-obfuscation-tcc-junk-controlflow-idc-deobfuscation]]（IDC 固定串替换）、[[code-analysis-reverse-obfuscation-jz-skip-e8-junk-ida-repair]]（jz/E8 花指令修复）、[[code-analysis-reverse-obfuscation-call5-retaddr-jump-eb-e9-rebuild]]（通配模式命中后的跳转重建）、[[ctf-reverse-gfctf2021-wordy-jmp-db-patch-putchar-extract]]（通配搜索 + 读取立即数字符的 CTF 应用）。
+- **关联**：[[code-analysis-reverse-obfuscation-arm64-jni-onload-junk-jump-br-patch]]（`bin_search` 精确模式 + 模拟求跳转目标 + keystone patch）、[[code-analysis-reverse-obfuscation-tcc-junk-controlflow-idc-deobfuscation]]（IDC 固定串替换）、[[code-analysis-reverse-obfuscation-jz-skip-e8-junk-ida-repair]]（jz/E8 花指令修复）、[[code-analysis-reverse-obfuscation-call5-retaddr-jump-eb-e9-rebuild]]（通配模式命中后的跳转重建）、[[ctf-reverse-wordy-jmp-db-patch-putchar-extract]]（通配搜索 + 读取立即数字符的 CTF 应用）。
 - **边界**：位掩码部分匹配容易误伤；x86 变长指令下同一字节串可能落在不同指令边界，需用 `create_insn`/上下文确认；patch 后若被其他跳转引用需重新检查交叉引用。
 
 ## 检测与防御

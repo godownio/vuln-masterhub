@@ -25,8 +25,8 @@ severity: critical
 confidence: high
 status: verified
 created: '2026-11-05'
-updated: '2026-11-13'
-affected_versions: Apache Shiro <= 1.2.4
+updated: '2026-11-18'
+affected_versions: <= 1.2.4（原文明确）
 verification:
   verified_by: verifier-V653-fix
   verified_at: '2026-11-13T05:45:42+08:00'

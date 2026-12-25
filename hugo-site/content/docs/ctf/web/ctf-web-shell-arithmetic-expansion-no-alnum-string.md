@@ -28,7 +28,6 @@ url: /docs/ctf/web/ctf-web-shell-arithmetic-expansion-no-alnum-string/
 draft: false
 kb_aliases:
 - 百万美元的诱惑
-- LitCTF2024 web
 - $((~$(()))) 构造 -1
 - 无字母数字 命令替换 算术展开
 - 12.php 拼接

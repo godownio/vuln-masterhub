@@ -12,7 +12,7 @@ aliases:
 - JDK17 Spring 黑名单绕过
 - javax.swing java.security 黑名单
 - XString equals POJONode toString
-- VNCTF 2026 black coffee
+- black coffee
 tags:
 - java
 - deserialization

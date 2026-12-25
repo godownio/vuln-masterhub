@@ -100,7 +100,7 @@ for delta in range(-2**16, 2**16 + 1):
 原文数据命中 `m=155455820692697783953491152103673430935`（delta=-3406，a2=590661429227），解出：
 
 ```text
-ISCTF{i7_533M5_Lik3_You_R34lLy_UNd3R574nd_Polinomials_4nD_RSA}
+flag{...}
 ```
 
 ## 变体与关联

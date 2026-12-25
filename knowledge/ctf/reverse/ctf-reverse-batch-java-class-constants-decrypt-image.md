@@ -58,7 +58,7 @@ verification:
 3. 按类中 `main` 的实际顺序重放逆变换：先逆异或（`b ^= rol8(iArr[i], r)`），再逆减法（`b = (b - iArr[(i + off) % 8]) & 0xFF`）；注意原代码是先异或后减法，逆向时顺序要反过来。
 4. 把每个类的结果按 `Chal` 序号从小到大拼接，写入 `flag.png`；检查 PNG 魔数与 IHDR，确认图片可打开。
 5. 若图片花屏/错位，尝试每类只取前 4 字节、交换异或/减法顺序、或把 `rol8` 改为 `ror8`；以 PNG 魔数与 CRC 为校验。
-6. 打开图片读取 flag（原文得到 `sknb{now_you_can_say_bye_bye_bytecode_...}` 形式）。
+6. 打开图片读取 flag（原文得到 `flag{now_you_can_say_bye_bye_bytecode_...}` 形式）。
 
 ## PoC
 

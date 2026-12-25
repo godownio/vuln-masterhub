@@ -24,7 +24,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V534
   verified_at: '2026-11-11T17:16:45+08:00'
-  notes: 已对照原文全文与30张截图逐张核对：img25 为完整 EL 载荷请求，true.getClass().forName 加载 toChars 拼出的 ScriptEngineManager，newInstance 后 getEngineByName JavaScript，再 eval toChars 拼出的 Runtime.exec 命令；img26 为 dnslog.cn 外带记录 sictf64177ed4-9254-dc2f-8d30-88aaef1b8264.waumze.dnslog.cn，与卡片原理/PoC 一致。dedup：JEXL 卡为 JEXL 语法加 1.toString 起手，EL scanner 卡为方括号加 concat 关键字拆分加 Scanner 回显，均非同链；dup-scan.json 不涉及。路径 web/java/expression 合法。未执行 payload
+  notes: 已对照原文全文与30张截图逐张核对：img25 为完整 EL 载荷请求，true.getClass().forName 加载 toChars 拼出的 ScriptEngineManager，newInstance 后 getEngineByName JavaScript，再 eval toChars 拼出的 Runtime.exec 命令；img26 为 dnslog.cn 外带记录 <子域>.waumze.dnslog.cn，与卡片原理/PoC 一致。dedup：JEXL 卡为 JEXL 语法加 1.toString 起手，EL scanner 卡为方括号加 concat 关键字拆分加 Scanner 回显，均非同链；dup-scan.json 不涉及。路径 web/java/expression 合法。未执行 payload
 url: /docs/web/java/expression/web-java-expression-el-no-quote-tochars-string-construction-bypass/
 draft: false
 kb_aliases:
@@ -82,7 +82,7 @@ print("")
 ABC ${true.getClass().forName(<toChars 拼出的 "javax.script.ScriptEngineManager">).newInstance().getEngineByName("JavaScript").eval(<toChars 拼出的命令>)}
 ```
 
-原文最终在 DNS 日志中收到外带查询（如 `sictf<...>.dnslog.cn`），证明命令执行与数据外带成功。
+原文最终在 DNS 日志中收到外带查询（如 `<subdomain>.dnslog.cn`），证明命令执行与数据外带成功。
 
 ## 变体与关联
 

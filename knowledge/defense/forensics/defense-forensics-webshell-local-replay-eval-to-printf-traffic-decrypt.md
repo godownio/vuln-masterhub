@@ -25,9 +25,9 @@ status: verified
 created: '2026-11-13'
 updated: '2026-11-13'
 verification:
-  verified_by: verifier-V651
-  verified_at: '2026-11-13T05:03:55+08:00'
-  notes: 已对照原文（xz.aliyun.com/news/12489，2023浙江省大学生网络与信息安全决赛-Misc篇 Misc-3 NewGrating）与全部37张图逐张核对：图19 上传请求中 shell.php 源码含 $key="e46023a69f8db309" 与 //DASCTF 注释、未加载 openssl 时 base64_decode+key[i+1&15] 异或、加载时 openssl_decrypt AES128；图20 冰蝎 v3.0 Beta 11 连接本地 PHP 5.6.9 成功；图22/23 显示把 class C 内 eval($p."") 改为 printf($p."")（截图原文，卡内已按截图逐字修正，原稿写的 printf("%s",$p) 保留为更稳妥变体说明）；图24 回放加密 POST 体后响应为 eval(base64_decode('...'))；图25 解码得 cd /www/admin/www.webshell.com_80/wwwroot/upload/ ;ls；图28/29 将流4发送数据拆为4-1轮~4-7轮共7轮；图30/31 FileReverse-Tools 导出 PNG、图32/33 导出 7z，均与卡一致。dedup：top 候选冰蝎 AES-CBC/ECB 解密卡均为'取 key 手写解密器'，本卡为'本地回放+改 sink'，非同一条利用链，dedup_review 成立；dup-scan.json 30 对不涉及本卡。CTF 无组件版本，不设 affected_versions。未验证点：未在本机回放 pcap 复现。
+ verified_by: verifier-V651
+ verified_at: '2026-11-13T05:03:55+08:00'
+ notes: 已对照原文（xz.aliyun.com/news/12489，2023浙江省大学生网络与信息安全决赛-Misc篇 Misc-3 NewGrating）与全部37张图逐张核对：图19 上传请求中 shell.php 源码含 $key="e46023a69f8db309" 与 //注释、未加载 openssl 时 base64_decode+key[i+1&15] 异或、加载时 openssl_decrypt AES128；图20 冰蝎 v3.0 Beta 11 连接本地 PHP 5.6.9 成功；图22/23 显示把 class C 内 eval($p."") 改为 printf($p."")（截图原文，卡内已按截图逐字修正，原稿写的 printf("%s",$p) 保留为更稳妥变体说明）；图24 回放加密 POST 体后响应为 eval(base64_decode('...'))；图25 解码得 cd /www/admin/www.webshell.com_80/wwwroot/upload/ ;ls；图28/29 将流4发送数据拆为4-1轮~4-7轮共7轮；图30/31 FileReverse-Tools 导出 PNG、图32/33 导出 7z，均与卡一致。dedup：top 候选冰蝎 AES-CBC/ECB 解密卡均为'取 key 手写解密器'，本卡为'本地回放+改 sink'，非同一条利用链，dedup_review 成立；dup-scan.json 30 对不涉及本卡。CTF 无组件版本，不设 affected_versions。未验证点：未在本机回放 pcap 复现。
 ---
 
 ## 一句话结论
@@ -52,7 +52,7 @@ verification:
 
 ## 利用步骤
 
-1. Wireshark 追踪 TCP 流，定位上传马的请求，导出马源码（本文例题为冰蝎 3 PHP，`$key="e46023a69f8db309"`，连接密码 DASCTF）。
+1. Wireshark 追踪 TCP 流，定位上传马的请求，导出马源码（本文例题为冰蝎 3 PHP，`$key="e46023a69f8db309"`，连接密码）。
 2. 在一次性容器/断网虚拟机中部署（如 `php -S 127.0.0.1:8080` 或 Apache+PHP），把马放到 web 目录。
 3. 将马末尾的 `@call_user_func(new C(),$params);`（或 `eval($p."")`）改为 `printf($p."");`（截图原文），保留其上的 `base64_decode/openssl_decrypt/XOR` 与 key、session 逻辑，保存。
 4. 在 Wireshark 中过滤该马的 POST 请求，选择“发送的数据包”，把每个请求体复制出来；用同 Content-Type（通常 `application/x-www-form-urlencoded`）POST 到本地马。

@@ -54,7 +54,7 @@ verification:
 2. 构造 256 字节 `m2`：默认填 `A`（0x41），把 `conditions` 中每个位置设为对应值。
 3. 用 `AES.new(KEY, AES.MODE_CBC, IV).encrypt(bytes(m2))` 得到 256 字节密文，`base64.b64encode` 编码。
 4. 连接服务，读到 `c2.encode('base64')=` 提示后提交 base64；服务端解密后 9 个位置全部匹配，打印 flag。
-5. 本题得到 `0xGame{th15 15 my v1ct0ry}`；可用本地 `AES.decrypt` 复核每个位置。
+5. 本题得到 `flag{th15 15 my v1ct0ry}`；可用本地 `AES.decrypt` 复核每个位置。
 
 ## PoC
 

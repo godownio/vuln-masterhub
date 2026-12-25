@@ -21,7 +21,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V599
   verified_at: '2026-11-12T17:12:32+08:00'
-  notes: 已对照原文核对：四因子 n=p·q·p1·q1、两组平衡二因子分解 (p·q)(p1·q1) 与 (p·q1)(q·p1)、从 √n 平方差遍历收集两组解、交叉 gcd 还原素因子，与原文绿城杯 RSA2-PLUS 段一致。复算通过：p/q 随机 256 位、p1=next_prime(p)、q1=next_prime(q)，n 1022 位，fermat_pairs 690 步得到两组 511 位平衡分解，交叉 gcd 得到 4 个素数且乘积=n。dedup 与基础费马卡（两素数一次命中）及连续素数链卡（prevprime/nextprime 重建）不同，new 成立。原文无组件版本。
+  notes: 已对照原文核对：四因子 n=p·q·p1·q1、两组平衡二因子分解 (p·q)(p1·q1) 与 (p·q1)(q·p1)、从 √n 平方差遍历收集两组解、交叉 gcd 还原素因子，与原文该题段落一致。复算通过：p/q 随机 256 位、p1=next_prime(p)、q1=next_prime(q)，n 1022 位，fermat_pairs 690 步得到两组 511 位平衡分解，交叉 gcd 得到 4 个素数且乘积=n。dedup 与基础费马卡（两素数一次命中）及连续素数链卡（prevprime/nextprime 重建）不同，new 成立。原文无组件版本。
 url: /docs/crypto/rsa/crypto-rsa-fermat-multiprime-close-pair-gcd/
 draft: false
 kb_aliases:
@@ -30,7 +30,6 @@ kb_aliases:
 - 近邻素数对乘积分组
 - 平方差遍历取两组解
 - gcd 还原四因子
-- 绿城杯 RSA2-PLUS
 ---
 
 ## 一句话结论

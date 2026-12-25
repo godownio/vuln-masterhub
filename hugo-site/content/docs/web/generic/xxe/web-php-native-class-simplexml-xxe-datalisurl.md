@@ -22,7 +22,7 @@ updated: '2026-11-11'
 verification:
   verified_by: verifier-V534
   verified_at: '2026-11-11T17:21:23+08:00'
-  notes: 已对照原文全文与16张截图逐张核对：img10 PHP 手册确认 dataIsURL=true 时 data 为 XML 文档路径/URL，img11/12/13 为 SUCTF Homework 计算器 module=calc&args 参数可控，img14 VPS 日志确认 test/evil.xml、test/send.xml 与带 base64 的回连，与卡片 PoC/原理一致。触发方式与三个构造参数（url, options=2, dataIsURL=true）与原文一致。已修正卡片一处技术细节：options=2 是 LIBXML_NOENT（替换实体），不是 LIBXML_PARSEHUGE。原文未提受影响 PHP 版本，affected_versions 保持为空。
+  notes: 已对照原文全文与16张截图逐张核对：img10 PHP 手册确认 dataIsURL=true 时 data 为 XML 文档路径/URL，img11/12/13 为 Homework 计算器 module=calc&args 参数可控，img14 VPS 日志确认 test/evil.xml、test/send.xml 与带 base64 的回连，与卡片 PoC/原理一致。触发方式与三个构造参数（url, options=2, dataIsURL=true）与原文一致。已修正卡片一处技术细节：options=2 是 LIBXML_NOENT（替换实体），不是 LIBXML_PARSEHUGE。原文未提受影响 PHP 版本，affected_versions 保持为空。
 url: /docs/web/generic/xxe/web-php-native-class-simplexml-xxe-datalisurl/
 draft: false
 kb_aliases:
@@ -30,7 +30,7 @@ kb_aliases:
 - dataIsURL XXE
 - PHP 原生类 XXE
 - new SimpleXMLElement($url,2,true)
-- SUCTF 2018 Homework
+- Homework
 ---
 
 ## 一句话结论

@@ -26,7 +26,6 @@ verification:
 url: /docs/web/php/rce/web-php-rce-eval-quoted-function-input-helper-waf-bypass/
 draft: false
 kb_aliases:
-- 武功山杯 萍水相逢
 - ThinkPHP6 eval 绕过
 - '''phpinfo''() 绕过'
 - input() 助手函数

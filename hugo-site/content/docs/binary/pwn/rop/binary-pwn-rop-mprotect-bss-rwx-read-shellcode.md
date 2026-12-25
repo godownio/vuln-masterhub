@@ -30,7 +30,6 @@ kb_aliases:
 - mprotect 利用
 - ROP mprotect bss
 - mprotect(0x4E8000,0x1000,7)
-- ciscn2023 烧烤摊儿
 - shaokao mprotect
 - read 写入 shellcode
 ---

@@ -29,7 +29,7 @@ updated: '2026-11-05'
 verification:
   verified_by: verifier-V77
   verified_at: '2026-11-05T16:50:11+08:00'
-  notes: 已对照原文核对：UAF free 不置空、原地压缩（原文自述实战可能不成立）、jmp 与 pwn03 弹栈方案均一致；卡内弹栈示例补上了置空写入并提示按实际验证；未复跑
+  notes: 已对照原文核对：UAF free 不置空、原地压缩（原文自述实战可能不成立）、jmp 与另一题弹栈方案均一致；卡内弹栈示例补上了置空写入并提示按实际验证；未复跑
 ---
 
 ## 一句话结论
@@ -101,7 +101,7 @@ call    0x1160                    ; 安全例程负责 free + 置空
 
 ## 变体与关联
 
-- 结构体型 UAF（`ptr/size` 两个字段）：释放后要同时清空 ptr 与 size，避免 size 泄露或越界读；可参考文章 pwn03 的“取 chunk 地址 → free → 清空”补丁。
+- 结构体型 UAF（`ptr/size` 两个字段）：释放后要同时清空 ptr 与 size，避免 size 泄露或越界读；可参考文章另一题的“取 chunk 地址 → free → 清空”补丁。
 - 多释放点：同一对象可能在删除、替换、退出清理等多处被 free，需逐一补丁。
 - 若目标是 C++ 对象，置空指针还不够，虚表/引用计数等字段也要处理。
 - 关联卡片：[[ctf-pwn-awdp-format-string-patch]]、[[binary-pwn-heap-uaf-tcache-poison-global-environ-stack-rop]]、[[binary-pwn-heap-uaf-function-pointer-hijack]]。

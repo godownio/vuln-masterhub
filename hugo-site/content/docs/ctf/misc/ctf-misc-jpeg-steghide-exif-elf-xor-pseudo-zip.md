@@ -25,7 +25,7 @@ updated: '2026-11-07'
 verification:
   verified_by: verifier-V227
   verified_at: '2026-11-07T06:35:44+08:00'
-  notes: 已对照原文 misc2 与 img14-26 核对：JPEG 尾部 Base64 解码得 64 位 01 串、EXIF 备注 jzxcvb123 作 steghide 口令得 test.zip、test 伪加密修复、ELF .rodata 64 位 01 串逐位 XOR（s[i]-48）、两串异或=HELLo123（已脚本复算）、flag DASCTF{qwe789qwe789} 一致。未验证点：steghide 与伪加密修复未复跑。
+  notes: 已对照原文 misc2 与 img14-26 核对：JPEG 尾部 Base64 解码得 64 位 01 串、EXIF 备注 jzxcvb123 作 steghide 口令得 test.zip、test 伪加密修复、ELF .rodata 64 位 01 串逐位 XOR（s[i]-48）、两串异或=HELLo123（已脚本复算）、flag flag{...} 一致。未验证点：steghide 与伪加密修复未复跑。
 url: /docs/ctf/misc/ctf-misc-jpeg-steghide-exif-elf-xor-pseudo-zip/
 draft: false
 kb_aliases:
@@ -86,7 +86,7 @@ python -c "a='1100111011100101000110111101000010001011001010110110001001100110';
 # 0100100001100101010011000100110001101111001100010011001000110011 -> HELLo123
 ```
 
-原文用该口令解压得到 `flag.txt`：`DASCTF{qwe789qwe789}`。
+原文用该口令解压得到 `flag.txt`：`flag{...}`。
 
 ## 变体与关联
 

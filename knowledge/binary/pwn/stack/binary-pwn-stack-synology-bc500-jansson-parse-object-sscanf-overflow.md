@@ -11,7 +11,7 @@ aliases:
 - sscanf %s 无宽度限制
 - synocam_param.cgi json_loads
 - Pwn2Own 2023 Synology
-- RWCTF 6th Let's party in the house
+- 6th Let's party in the house
 - $HTTP_A 命令执行
 tags:
 - pwn

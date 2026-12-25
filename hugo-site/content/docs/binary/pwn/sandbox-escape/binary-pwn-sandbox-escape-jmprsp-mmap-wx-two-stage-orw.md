@@ -28,7 +28,6 @@ verification:
 url: /docs/binary/pwn/sandbox-escape/binary-pwn-sandbox-escape-jmprsp-mmap-wx-two-stage-orw/
 draft: false
 kb_aliases:
-- 极客大挑战 2019 Not Bad
 - Not Bad pwn
 - jmp_rsp 0x400A01
 - sub rsp 0x30 jmp rsp

@@ -28,19 +28,19 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V161
   verified_at: '2026-11-06T09:53:39+08:00'
-  notes: 已对照原文核对：flag_enc XOR 3 字节 salt 循环、已知前缀 grodno{ 恢复 salt、128 组 HMAC-SHA256 截断 4 字节全匹配验证、最终 flag 均一致；PoC 为原文脚本重写，未复跑。
+  notes: 已对照原文核对：flag_enc XOR 3 字节 salt 循环、已知前缀 flag{ 恢复 salt、128 组 HMAC-SHA256 截断 4 字节全匹配验证、最终 flag 均一致；PoC 为原文脚本重写，未复跑。
 ---
 
 ## 一句话结论
 
-当 `flag_enc = flag XOR (salt 循环重复)` 且 salt 只有 3 字节时，已知 flag 前缀 `grodno{` 即可直接解出 salt；再用数据集中 128 组 `HMAC-SHA256(key=salt, msg)[:4]` 全部匹配来验证 salt，最后用同一 salt 循环 XOR 解密 `flag_enc`。
+当 `flag_enc = flag XOR (salt 循环重复)` 且 salt 只有 3 字节时，已知 flag 前缀 `flag{` 即可直接解出 salt；再用数据集中 128 组 `HMAC-SHA256(key=salt, msg)[:4]` 全部匹配来验证 salt，最后用同一 salt 循环 XOR 解密 `flag_enc`。
 
 ## 原理
 
 - **循环 XOR**：`C[i] = P[i] XOR salt[i % 3]`；已知前 3 个明文字节（如 `gro`）即可 `salt[i]=C[i]^P[i]`，得到 3 字节 salt。
 - **前缀一致性**：用候选 salt 检查后续前缀字节 `C[i] XOR salt[i%3] == P[i]`；若一致，salt 基本确定。
 - **MAC 验证**：数据集给出 128 组 `(message, mac)`，`mac=HMAC-SHA256(key=salt,msg)` 截断前 4 字节；用候选 salt 重算全部 MAC，若 128 条全匹配，说明 salt 正确（4 字节截断的偶然碰撞概率约 `2^-32`，128 条同时碰撞可忽略）。
-- **解密**：`flag = flag_enc XOR salt`（循环重复）；本题得到 `grodno{Walter_put_your_salt_away_Walter}`。
+- **解密**：`flag = flag_enc XOR salt`（循环重复）；本题得到 `flag{Walter_put_your_salt_away_Walter}`。
 - **为什么可行**：盐太短且直接当 HMAC key 使用；已知明文前缀泄露 key，MAC 数据集又提供了强验证 oracle；HMAC 本身安全，但 key 太短/可猜。
 - **边界**：若 salt 长度未知，可枚举 1..N 并用前缀/MAC 验证；若 flag 前缀未知，可用频率/字典或 MAC oracle 逐步猜。
 
@@ -57,7 +57,7 @@ verification:
 2. 用已知 flag 前缀的前 `salt_len` 字节恢复 salt：`salt[i]=flag_enc[i]^prefix[i]`。
 3. 用前缀后续字节检查 `flag_enc[i]^salt[i%len]==prefix[i]`，排除错误候选。
 4. 对数据集中每条 `(message, mac)` 计算 `HMAC-SHA256(salt,msg)[:4]`，确认全部匹配。
-5. 用 `flag_enc XOR salt` 循环解密，检查 `grodno{...}`/`flag{...}` 格式。
+5. 用 `flag_enc XOR salt` 循环解密，检查 `flag{...}`/`flag{...}` 格式。
 6. 若 salt 长度未知，枚举 1..16，重复 2–4，取全匹配者。
 
 ## PoC
@@ -80,7 +80,7 @@ def xor_repeat(data: bytes, key: bytes) -> bytes:
 
 data = json.load(open("dataset.json"))
 flag_enc = bytes.fromhex(data["flag_enc"])
-prefix = b"grodno{"
+prefix = b"flag{"
 salt = bytes(flag_enc[i] ^ prefix[i] for i in range(3))
 print("salt =", salt.hex())
 

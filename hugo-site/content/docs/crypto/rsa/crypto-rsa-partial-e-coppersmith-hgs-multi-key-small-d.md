@@ -60,7 +60,7 @@ kb_aliases:
 1. 从损坏 PEM 提取共同的 `n` 和残片 `e0/e1_hi/e2_hi`；确认 `e1/e2` 各缺 256 bit。
 2. 对每个残片构造 `f(x)=((hi<<256)+x)^3 - fingerprint`，`small_roots(X=2^256, beta=1.0)` 求 `x`；用 `pow(e,3,n)==fingerprint` 校验。
 3. 得到 `e0/e1/e2` 后，构造 HGS 多密钥格（多变量多项式、monomials、`construct_relation`），对 `alpha` 从 0.30 到 0.45 逐档尝试 LLL，解出 `φ(n)` 的倍数，进而求 `p/q`（判别式 `s^2-4n` 为完全平方）。
-4. 计算 `φ=(p-1)(q-1)`，`d=inverse(e0*e1*e2, φ)`，`m=pow(c,d,n)`，转字节得到 flag `0xGame{Welcome home}`。
+4. 计算 `φ=(p-1)(q-1)`，`d=inverse(e0*e1*e2, φ)`，`m=pow(c,d,n)`，转字节得到 flag `flag{Welcome home}`。
 
 ## PoC
 

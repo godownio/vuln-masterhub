@@ -24,12 +24,12 @@ updated: '2026-11-09'
 verification:
   verified_by: verifier-V362
   verified_at: '2026-11-09T03:10:28+08:00'
-  notes: 已对照原文与6张图片核对：Proxy.php/index.php/Db.php 源码、BE=shell+Host 指向攻击者 VPS 的触发请求(图01)、SQLite format 3 头+CREATE TABLE exp+ RCTF{...} 回显(图02)、PDO SQLite exec 逐条执行与 ATTACH DATABASE '/var/www/html/dt.php' 写 PHP 马链均一致。--force 理由复核成立：与既有 web-generic-sqli-sqlite-attach-database-write-template-include 仅共享 ATTACH 写文件 sink；既有卡为 Node db.exec+EJS 模板 include 读文件，本卡为 PHP PDO+curl 代理取回攻击者响应体堆叠注入+写 .php 被直接请求执行，投递方式与最终执行链不同，不属同一条链，保留两张合理。无 affected_versions(通用场景)正确。未验证点：原文未给出 Host→SERVER_NAME 的服务器配置，卡内已标 confidence=medium 并在边界注明；未在本地复现环境重建。
+  notes: 已对照原文与6张图片核对：Proxy.php/index.php/Db.php 源码、BE=shell+Host 指向攻击者 VPS 的触发请求(图01)、SQLite format 3 头+CREATE TABLE exp+ flag{...} 回显(图02)、PDO SQLite exec 逐条执行与 ATTACH DATABASE '/var/www/html/dt.php' 写 PHP 马链均一致。--force 理由复核成立：与既有 web-generic-sqli-sqlite-attach-database-write-template-include 仅共享 ATTACH 写文件 sink；既有卡为 Node db.exec+EJS 模板 include 读文件，本卡为 PHP PDO+curl 代理取回攻击者响应体堆叠注入+写 .php 被直接请求执行，投递方式与最终执行链不同，不属同一条链，保留两张合理。无 affected_versions(通用场景)正确。未验证点：原文未给出 Host→SERVER_NAME 的服务器配置，卡内已标 confidence=medium 并在边界注明；未在本地复现环境重建。
 url: /docs/web/generic/sqli/web-generic-sqli-sqlite-attach-database-php-webshell-proxy-ssrf/
 draft: false
 kb_aliases:
 - SQLite ATTACH DATABASE 写 PHP 马
-- RCTF2024 Proxy
+- Proxy
 - PDO SQLite 堆叠注入写文件
 - SQLite 数据库文件当 PHP 执行
 - ATTACH DATABASE webshell
@@ -103,7 +103,7 @@ GET /dt.php?1=system('tac flag.php'); HTTP/1.1
 Host: target
 ```
 
-响应中二进制 SQLite 文件头之后即为命令输出（案例读到 `$flag = 'RCTF{...}';`）。
+响应中二进制 SQLite 文件头之后即为命令输出（案例读到 `$flag = 'flag{...}';`）。
 
 ## 变体与关联
 

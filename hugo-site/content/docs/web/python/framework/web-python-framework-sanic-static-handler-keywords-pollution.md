@@ -25,11 +25,11 @@ updated: '2026-11-08'
 verification:
   verified_by: verifier-V291
   verified_at: '2026-11-08T08:16:51+08:00'
-  notes: 已对照原文与19张图核对：pydash.set_路径、Cookie八进制登录、app.static handler.keywords.directory_handler/directory_view/directory._parts/file_or_directory、__file__ 四条利用面及DASCTF过滤变体均一致；已用pydash 5.1.2源码核对 RE_PATH_KEY_DELIM/unescape_path_key，用http.cookies验证\073解码为分号。原pydash 5.1.2/Sanic 3.11.2仅为原文挑战与复现环境版本，非受影响区间，已按brief清除affected_versions。未执行原文exploit。
+  notes: 已对照原文与19张图核对：pydash.set_路径、Cookie八进制登录、app.static handler.keywords.directory_handler/directory_view/directory._parts/file_or_directory、__file__ 四条利用面及过滤变体均一致；已用pydash 5.1.2源码核对 RE_PATH_KEY_DELIM/unescape_path_key，用http.cookies验证\073解码为分号。原pydash 5.1.2/Sanic 3.11.2仅为原文挑战与复现环境版本，非受影响区间，已按brief清除affected_versions。未执行原文exploit。
 url: /docs/web/python/framework/web-python-framework-sanic-static-handler-keywords-pollution/
 draft: false
 kb_aliases:
-- CISCN Sanic 原型链污染
+- Sanic 原型链污染
 - Sanic 类污染
 - app.static 污染
 - directory_view 目录查看器
@@ -64,7 +64,7 @@ Sanic 应用把用户可控的 `key`/`value` 交给 `pydash.set_(Pollute(), key,
 - 应用通过 `app.static(uri, file_or_directory)` 注册了静态路由（本链依赖其 handler 的 `keywords`/`directory_handler` 可达）。
 - 攻击者能进入调用 `pydash.set_` 的路由（本例需先通过登录/session 校验，见关联的 Cookie 八进制绕过卡）。
 - WAF 只做 `'_.' not in key` 这类字符串检查，且 pydash 版本支持反斜杠转义路径（5.1.2 已验证）。
-- 需要列表值的链（`_parts`）要求 value 类型未被限制为字符串；DASCTF 变体禁掉 list 后该子链失效，但 `directory_view` 仍可污染。
+- 需要列表值的链（`_parts`）要求 value 类型未被限制为字符串；变体禁掉 list 后该子链失效，但 `directory_view` 仍可污染。
 
 ## 利用步骤
 
@@ -115,7 +115,7 @@ Cookie: session=<登录后 session>
 
 ## 变体与关联
 
-- 变体：DASCTF Sanic's revenge 用 `'parts' not in key`、`'proc' not in str(value)`、`type(value) is not list` 过滤，封死 `_parts` 列表链；但 `directory_view=True` 仍可污染，可用于目录浏览，再结合文件名/其他读取面找 flag。
+- 变体：Sanic's revenge 用 `'parts' not in key`、`'proc' not in str(value)`、`type(value) is not list` 过滤，封死 `_parts` 列表链；但 `directory_view=True` 仍可污染，可用于目录浏览，再结合文件名/其他读取面找 flag。
 - 变体：同一链条可改 `__file__` 让 `/src` 读 flag，或改 `file_or_directory` 把静态路由变成任意文件下载。
 - 关联：[[web-python-pydash-set-attribute-path-pollution]] 是 pydash.set_ 路径穿越的通用原理与 Flask 场景；[[web-python-framework-pydash-set-jinja-loader-searchpath]] 是同一原语打 Flask 模板加载器。
 - 关联：[[web-generic-auth-cookie-octal-escape-semicolon-check-bypass]] 是本例进入 `/admin` 的登录绕过。

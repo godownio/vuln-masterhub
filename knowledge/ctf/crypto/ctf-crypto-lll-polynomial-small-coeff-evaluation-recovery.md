@@ -156,7 +156,7 @@ print(key.hex())
 # 再用 key + nonce 做 AES-CTR 解密 ct
 ```
 
-案例解出的 key 为 `6ba291ac100d770ebe0fb1220f793fde`，AES-CTR 解密得到 `DASCTF{Y0u_r3@11y_Kn0w_what_your_3V@lu@t3_pO1ynOmi@1!}`。
+案例解出的 key 为 `6ba291ac100d770ebe0fb1220f793fde`，AES-CTR 解密得到 `flag{...}`。
 
 ## 变体与关联
 

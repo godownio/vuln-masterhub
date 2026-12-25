@@ -79,7 +79,7 @@ print(long_to_bytes(msg).decode())
 完整数据代入（原文 N、ct1、ct2、e=65537）可解出：
 
 ```text
-ISCTF{Congratulations_you_master_Mathematical_ability}
+flag{...}
 ```
 
 ## 变体与关联

@@ -25,7 +25,7 @@ affected_versions: Nginx 1.22.0/1.21.6：\x85、\xA0；Nginx 1.20.2/1.18.0/1.16.
 verification:
   verified_by: verifier-V248
   verified_at: '2026-11-07T13:18:11+08:00'
-  notes: 已对照原文与 6 张图核对：Nginx 正则 location deny /secret、Flask 后端、/secret 后插入原始 0x85 字节、Hex 视图、返回 200 与 LILCTF flag 均与图 1-6 一致；affected_versions 已按原文 Nginx 版本/Flask 绕过字符对照表设置（1.22.0/1.21.6：0x85/0xA0；1.20.2/1.18.0/1.16.1 另含 0x1F/0x1E/0x1D/0x1C/0x0C/0x0B）。未验证点：仅 CTF 环境，未在真实目标复现；不同后端/版本需重新枚举字节。
+  notes: 已对照原文与 6 张图核对：Nginx 正则 location deny /secret、Flask 后端、/secret 后插入原始 0x85 字节、Hex 视图、返回 200 与 flag 均与图 1-6 一致；affected_versions 已按原文 Nginx 版本/Flask 绕过字符对照表设置（1.22.0/1.21.6：0x85/0xA0；1.20.2/1.18.0/1.16.1 另含 0x1F/0x1E/0x1D/0x1C/0x0C/0x0B）。未验证点：仅 CTF 环境，未在真实目标复现；不同后端/版本需重新枚举字节。
 url: /docs/web/generic/auth/web-generic-auth-nginx-regex-deny-unicode-byte-bypass/
 draft: false
 kb_aliases:

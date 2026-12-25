@@ -36,12 +36,12 @@ kb_aliases:
 
 ## 一句话结论
 
-AES 密钥只有少量字节未知（如已知 12 字节前缀 `LitCTF2026!!!`、仅 3 字节后缀未知）时，直接枚举 `256^3 = 16,777,216` 种后缀，用 AES-ECB 解密并检查明文是否以预期格式（如 `litctf{`）开头、PKCS#7 填充是否合法，即可唯一恢复密钥并解出 flag。
+AES 密钥只有少量字节未知（如已知 12 字节前缀 `KnownKey2026!`、仅 3 字节后缀未知）时，直接枚举 `256^3 = 16,777,216` 种后缀，用 AES-ECB 解密并检查明文是否以预期格式（如 `flag{`）开头、PKCS#7 填充是否合法，即可唯一恢复密钥并解出 flag。
 
 ## 原理
 
 - **密钥空间**：AES-128 密钥 16 字节；若 13 字节已知/固定、只有 3 字节未知，密钥空间仅 2^24，现代 CPU/GPU 可快速穷举。
-- **验证方式**：AES-ECB 解密后，明文通常有固定前缀（`litctf{`/`flag{`）、可打印字符、PKCS#7 填充（末尾 `pad` 个 `pad` 字节）；这些约束足以过滤错误候选。
+- **验证方式**：AES-ECB 解密后，明文通常有固定前缀（`flag{`/`flag{`）、可打印字符、PKCS#7 填充（末尾 `pad` 个 `pad` 字节）；这些约束足以过滤错误候选。
 - **ECB 特性**：同样的 16 字节明文块产生同样密文块，且无需 IV/nonce；解密是逐块独立的，便于暴力。
 - **为什么可行**：密钥熵不足/结构化（已知前缀 + 小后缀）使穷举成本远低于 2^128；这是密钥生成/管理缺陷，不是 AES 算法被攻破。
 
@@ -66,13 +66,13 @@ import itertools
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import unpad
 
-KEY_PREFIX = b"LitCTF2026!!!"   # 13 bytes, 3 unknown -> 16
+KEY_PREFIX = b"KnownKey2026!"   # 13 bytes, 3 unknown -> 16
 ciphertext = bytes.fromhex("0cdb2760c931f705912b0f4dedbc9bf1d844cdfd0cb9b6b24a3c8619064bb3a2a418873c76ac1b627523aab5497fd8d3")
 
 for suffix in itertools.product(range(256), repeat=3):
     key = KEY_PREFIX + bytes(suffix)
     dec = AES.new(key, AES.MODE_ECB).decrypt(ciphertext)
-    if dec.startswith(b"litctf{"):
+    if dec.startswith(b"flag{"):
         try:
             print(key, unpad(dec, AES.block_size))
             break

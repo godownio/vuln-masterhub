@@ -21,7 +21,7 @@ updated: '2026-11-06'
 verification:
   verified_by: verifier-V161
   verified_at: '2026-11-06T10:01:22+08:00'
-  notes: 已对照原文与图 18/20/22 核对：29 字节长度、KCTF{strings_lie_dont_trust!} 固定串 decoy、FNV-1a 常量 0x14650FB0739D0383/0x100000001B3 与目标 0xE76FA3DABA5D6F3A、sub_14C0 逐字节可逆变换、sub_1400 按 8+2+10+9 分段比较、C1/C2/v4=-61 均一致；未复跑逆变换脚本。
+  notes: 已对照原文与图 18/20/22 核对：29 字节长度、flag{...} 固定串 decoy、FNV-1a 常量 0x14650FB0739D0383/0x100000001B3 与目标 0xE76FA3DABA5D6F3A、sub_14C0 逐字节可逆变换、sub_1400 按 8+2+10+9 分段比较、C1/C2/v4=-61 均一致；未复跑逆变换脚本。
 url: /docs/ctf/reverse/ctf-reverse-fnv1a-decoy-29byte-transform-inverse/
 draft: false
 kb_aliases:
@@ -34,11 +34,11 @@ kb_aliases:
 
 ## 一句话结论
 
-程序先用 FNV-1a 哈希放行一个“假 flag”分支，真正的校验在后面：`sub_14C0` 对 29 字节输入做逐字节的加法/异或/8 位循环移位变换，再与 `.rodata` 中 8+2+10+9 字节常量比较；因为每步都是可逆的 8 位运算，按公式逐字节求逆即可还原 `KCTF{w3Lc0m3_T0_tHE_r3_w0rLD}`。
+程序先用 FNV-1a 哈希放行一个“假 flag”分支，真正的校验在后面：`sub_14C0` 对 29 字节输入做逐字节的加法/异或/8 位循环移位变换，再与 `.rodata` 中 8+2+10+9 字节常量比较；因为每步都是可逆的 8 位运算，按公式逐字节求逆即可还原 `flag{...}`。
 
 ## 原理
 
-- **假 flag 分支**：`main` 先检查固定字符串 `KCTF{strings_lie_dont_trust!}`（memcmp 29 字节），命中就打印“Congrats...not sure you'll get points”；再用 `sub_1470` 做 FNV-1a 64-bit（offset `0x14650FB0739D0383`、prime `0x100000001B3`）与 `0xE76FA3DABA5D6F3A` 比较，命中打印 `KCTF{hash_passes_but_fake!!!}`。这两个都是 decoy，不进入真正的 `Success! Real flag accepted.`。
+- **假 flag 分支**：`main` 先检查固定字符串 `flag{...}`（memcmp 29 字节），命中就打印“Congrats...not sure you'll get points”；再用 `sub_1470` 做 FNV-1a 64-bit（offset `0x14650FB0739D0383`、prime `0x100000001B3`）与 `0xE76FA3DABA5D6F3A` 比较，命中打印 `flag{...}`。这两个都是 decoy，不进入真正的 `Success! Real flag accepted.`。
 - **真校验**：只有前面都不 return，才执行 `sub_14C0(v5)` 变换，再 `sub_1400(v5, unk_2160, unk_2150, unk_2140)` 比较：
   - 前 8 字节与 `unk_2160[0:8]`；
   - 第 8–9 字节与 `unk_2160[8:10]`（2 字节）；
@@ -63,10 +63,10 @@ kb_aliases:
 
 ## 利用步骤
 
-1. 运行/反编译，标记所有成功分支；确认 `KCTF{strings_lie_dont_trust!}` 与 FNV-1a 分支是 decoy。
+1. 运行/反编译，标记所有成功分支；确认 `flag{...}` 与 FNV-1a 分支是 decoy。
 2. 定位真校验的 `sub_14C0` 变换和 `sub_1400` 比较；从 `.rodata` 拼出 29 字节密文（8+2+10+9）。
 3. 按汇编实现 `inv_sub_14C0`：维护 `v2/v3/v4`，逐字节求 `v6_low` 和 `plain`，再用密文字节更新状态。
-4. 解出 29 字节明文，检查 `KCTF{`/`}` 格式；用正向 `fwd_sub_14C0` 复验等于密文。
+4. 解出 29 字节明文，检查 `flag{...}` 格式；用正向 `fwd_sub_14C0` 复验等于密文。
 5. 若结果乱码，检查 `C1/C2` 取字节的端序、`rot1` 的位移、`v4` 初始值（本题 `-61`）和状态更新顺序。
 
 ## PoC

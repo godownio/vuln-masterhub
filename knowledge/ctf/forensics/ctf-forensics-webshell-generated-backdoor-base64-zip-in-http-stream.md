@@ -6,7 +6,7 @@ domain: ctf
 path: ctf/forensics
 technique: webshell-traffic-generated-backdoor-encrypted-zip-in-stream
 aliases:
-- 陇剑杯 ez_web
+- ez_web
 - ViewMore.php d00r.php
 - d00r.php 后门流量
 - base64 加密 zip 流量

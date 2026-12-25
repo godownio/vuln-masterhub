@@ -29,7 +29,7 @@ updated: '2026-11-12'
 verification:
   verified_by: verifier-V558
   verified_at: '2026-11-12T00:49:08+08:00'
-  notes: 已对照原文与图：原文 rawpy.imread('image.ARW') 用 raw_image_visible[0] 取原始传感器行，data & 0x01 拼二进制后 CyberChef From Binary(8) 还原；图02 输出中可见 L3HCTF{del1gh7ing_y0u_4lways__canon}，与卡一致（卡 PoC 用 flatten 展平并注明原文按单行演示，属合理泛化）。dedup top 候选为 PNG LSB 水印、双灰度、DCT、PNG shellcode 等，均非相机 RAW 传感器数据 LSB，new 成立。未验证点：未复跑 rawpy。
+  notes: 已对照原文与图：原文 rawpy.imread('image.ARW') 用 raw_image_visible[0] 取原始传感器行，data & 0x01 拼二进制后 CyberChef From Binary(8) 还原；图02 输出中可见 flag{...}，与卡一致（卡 PoC 用 flatten 展平并注明原文按单行演示，属合理泛化）。dedup top 候选为 PNG LSB 水印、双灰度、DCT、PNG shellcode 等，均非相机 RAW 传感器数据 LSB，new 成立。未验证点：未复跑 rawpy。
 ---
 
 ## 一句话结论
@@ -78,7 +78,7 @@ with rawpy.imread('image.ARW') as raw:
     print(bits)
 ```
 
-得到二进制串后交给 CyberChef `From Binary`，原文据此还原出 `L3HCTF{del1gh7ing_y0u_4lways__canon}`。
+得到二进制串后交给 CyberChef `From Binary`，原文据此还原出 `flag{...}`。
 
 ## 变体与关联
 

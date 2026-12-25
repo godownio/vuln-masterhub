@@ -80,7 +80,7 @@ r = requests.post(f"{BASE}/v1/chat/completions", headers=headers,
 print(r.json()["choices"][0]["message"]["content"])
 ```
 
-案例输出：`NepCTF{OhhHHH-y0u-nOw_hOw_t0_GeT_SHIt_Def4U1t_K3y672}`。
+案例输出：`flag{...}`。
 
 ## 变体与关联
 
